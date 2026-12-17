@@ -1,7 +1,12 @@
 # Releases the TypeScript package (typescript/) when a tag ts-vX.Y.Z is pushed (R-WEB-007, ADR-23).
-# The tag must equal `version` in typescript/package.json. The workflow tests, packs the package with
-# `npm pack` and attaches mockitdown-X.Y.Z.tgz to a GitHub release for the tag. It never publishes to
-# the npm registry and uses only its own GITHUB_TOKEN. Python releases (tags vX.Y.Z) are release.yml.
+# The tag must equal `version` in typescript/package.json. The `release` job tests, packs the package
+# with `npm pack` and attaches mockitdown-X.Y.Z.tgz to a GitHub release for the tag, with the workflow's
+# own GITHUB_TOKEN. The `publish` job then publishes that same archive to the npm registry as
+# `mockitdown` through npm trusted publishing (GitHub OIDC, environment `npm`, `npm publish --provenance`):
+# no npm token is stored anywhere. A version already on the registry (the first one is published by
+# hand, ADR-23.C3) is skipped with a notice. One-time setup on npmjs.com, package mockitdown → Settings →
+# Trusted publishing: GitHub Actions, user "bbogovich", repository "mockitdown", workflow
+# "release-ts.yml", environment "npm". Python releases (tags vX.Y.Z) are release.yml.
 name: release-ts
 on:
   push:
@@ -48,7 +53,13 @@ jobs:
           {
             echo "The mockitdown TypeScript package ${VERSION}: the core and the \`mockitdown-\` web components, as the \`npm pack\` archive."
             echo
-            echo "Install:"
+            echo "Install from the npm registry (once the \`publish\` job of this run has published it):"
+            echo
+            echo '```bash'
+            echo "npm install mockitdown@${VERSION}"
+            echo '```'
+            echo
+            echo "or from this release's archive:"
             echo
             echo '```bash'
             echo "npm install https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/mockitdown-${VERSION}.tgz"
@@ -60,3 +71,32 @@ jobs:
           } > "$RUNNER_TEMP/notes.md"
           gh release create "${GITHUB_REF_NAME}" "mockitdown-${VERSION}.tgz" \
             --title "mockitdown TypeScript ${VERSION}" --notes-file "$RUNNER_TEMP/notes.md" --verify-tag
+      - uses: actions/upload-artifact@v7
+        with: { name: npm-archive, path: "typescript/mockitdown-${{ env.VERSION }}.tgz", if-no-files-found: error }
+  publish:
+    # npm trusted publishing (R-WEB-007.C7, ADR-23.D2): GitHub-hosted runner, OIDC token, no stored token.
+    needs: release
+    runs-on: ubuntu-latest
+    environment: { name: npm, url: "https://www.npmjs.com/package/mockitdown" }
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/setup-node@v7
+        with: { node-version: "24.24.0" }   # Node 22.14.0 or later; bundles npm 11.21.3
+      - name: npm 11.5.1 or later
+        run: |
+          if ! node -e 'const [a,b,c]=process.argv[1].split(".").map(Number);process.exit(a>11||(a===11&&(b>5||(b===5&&c>=1)))?0:1)' "$(npm --version)"; then
+            npm install -g npm@11
+          fi
+          echo "node $(node --version), npm $(npm --version)"
+      - uses: actions/download-artifact@v8
+        with: { name: npm-archive, path: . }
+      - name: Publish to the npm registry
+        run: |
+          v="${GITHUB_REF_NAME#ts-v}"
+          if [ "$(npm view "mockitdown@$v" version 2>/dev/null || true)" = "$v" ]; then
+            echo "::notice::mockitdown@$v is already on the npm registry; not published again"
+            exit 0
+          fi
+          npm publish "./mockitdown-$v.tgz" --provenance --access public

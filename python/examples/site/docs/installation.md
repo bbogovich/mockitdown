@@ -135,9 +135,20 @@ css = stylesheet(result.packs)   # the stylesheet of the packs the figure uses
 
 ### Install
 
-The web components are not on the npm registry. Each release is published on the project's
+Install the package from the npm registry into a project (Node 22 or later):
+
+```bash
+npm install mockitdown
+```
+
+The registry has a version only once the project's maintainer has published one. If
+[its npm page](https://www.npmjs.com/package/mockitdown) shows none yet, use one of the two ways below.
+Each version on npm is published by the project's release workflow with provenance: the npm page shows
+the GitHub workflow run that built it.
+
+Each release is also published on the project's
 [GitHub releases](https://github.com/bbogovich/mockitdown/releases) page (tags `ts-vX.Y.Z`) as the
-archive `mockitdown-X.Y.Z.tgz`. Either install it into a project with npm, by its URL:
+archive `mockitdown-X.Y.Z.tgz`, the same files. Install it into a project with npm, by its URL:
 
 ```bash
 npm install https://github.com/bbogovich/mockitdown/releases/download/ts-vX.Y.Z/mockitdown-X.Y.Z.tgz
@@ -145,11 +156,16 @@ npm install https://github.com/bbogovich/mockitdown/releases/download/ts-vX.Y.Z/
 
 or download the archive, unpack it (`tar xzf mockitdown-X.Y.Z.tgz`) and copy its `package/dist/`
 folder next to your page as `dist/`. `dist/` holds `mockitdown.js`, the module that defines the
-elements, and `shared/`, the packs and stylesheets it loads.
+elements, and `shared/`, the packs and stylesheets it loads. After `npm install`, the same folder is
+`node_modules/mockitdown/dist/`.
 
-!!! note "Until the first release"
-    Until a `ts-v` release is published, build `dist/` from a clone of the repository:
-    `cd typescript && npm ci && npm run build` writes `typescript/dist/`.
+!!! note "Before the first release, and features not yet released"
+    Build `dist/` from a clone of the repository:
+
+    ```bash
+    git clone https://github.com/bbogovich/mockitdown && cd mockitdown/typescript
+    npm ci && npm run build      # writes typescript/dist/; npm pack makes the archive
+    ```
 
 ### Write a page
 

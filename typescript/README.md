@@ -20,8 +20,25 @@ See them at work: the **[designer](https://bbogovich.github.io/mockitdown/design
 
 ## Installing
 
-The package is not on the npm registry. Build it from the repository (Node 22 or later) and install the
-archive in your project:
+From the npm registry (Node 22 or later):
+
+```bash
+npm install mockitdown            # or a pinned version: npm install mockitdown@X.Y.Z
+```
+
+The registry has a version only once a maintainer has published one: until then, `npm view mockitdown`
+finds nothing, and one of the two ways below is the way. Each version on npm is published by the
+release workflow with provenance, so its [npm page](https://www.npmjs.com/package/mockitdown) shows the
+GitHub workflow run that built it.
+
+Every release is also attached to a [GitHub release](https://github.com/bbogovich/mockitdown/releases)
+with a tag `ts-vX.Y.Z`, as the same archive. It is installed by its URL, which pins that exact build:
+
+```bash
+npm install https://github.com/bbogovich/mockitdown/releases/download/ts-vX.Y.Z/mockitdown-X.Y.Z.tgz
+```
+
+Or build it from the repository and install the archive in your project (for features not yet released):
 
 ```bash
 git clone https://github.com/bbogovich/mockitdown && cd mockitdown/typescript
@@ -29,21 +46,16 @@ npm ci && npm run build && npm pack                   # writes mockitdown-X.Y.Z.
 cd /path/to/your/project && npm install /path/to/mockitdown/typescript/mockitdown-X.Y.Z.tgz
 ```
 
-A release is the same archive, attached to a [GitHub release](https://github.com/bbogovich/mockitdown/releases)
-with a tag `ts-vX.Y.Z`. If that page lists no such tag, there is no release and the build above is the way.
-A release is installed by its URL, which pins that exact build:
-
-```bash
-npm install https://github.com/bbogovich/mockitdown/releases/download/ts-vX.Y.Z/mockitdown-X.Y.Z.tgz
-```
-
-The archive holds `package.json`, this README, `LICENSE` and `dist/` (with `dist/shared/`); then
+The package holds `package.json`, this README, `LICENSE` and `dist/` (with `dist/shared/`); then
 `import … from "mockitdown"` (browser and Node) or `"mockitdown/node"` (Node, assets read from disk).
 
 Releasing (maintainers): set `version` in `typescript/package.json`, commit, push, then tag
 `ts-vX.Y.Z` and push the tag. `.github/workflows/release-ts.yml` checks that the tag equals the
 version, runs `npm ci`, `npm audit --audit-level=high` and `npm test`, packs the archive and creates
-the release `mockitdown TypeScript X.Y.Z` with it. A pushed tag is never moved or reused: a failed
+the release `mockitdown TypeScript X.Y.Z` with it; its `publish` job then publishes the same archive
+to npm through trusted publishing (no token), and skips a version the registry already has. The very
+first version is published by hand, and the trusted publisher is set up on npmjs.com, as the
+implementation site's Build and publish page says. A pushed tag is never moved or reused: a failed
 release after the GitHub release exists is followed by the next patch version (ADR-23).
 
 ## Package

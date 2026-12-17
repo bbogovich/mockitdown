@@ -31,8 +31,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/bbogovich/mockitdown.git",
+    "url": "git+https://github.com/bbogovich/mockitdown.git",
     "directory": "typescript"
+  },
+  "homepage": "https://bbogovich.github.io/mockitdown/",
+  "bugs": {
+    "url": "https://github.com/bbogovich/mockitdown/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json && node scripts/copy-shared.mjs",

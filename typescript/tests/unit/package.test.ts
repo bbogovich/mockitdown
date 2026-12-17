@@ -182,7 +182,8 @@ test("step 3: an @import sharing its line fails (C2, C6)", () => {
 });
 
 // R-WEB-007 TC-1 steps 1 and 2 (C1, C2, C3, C5, C7): the TypeScript release workflow, read as text.
-// R-WEB-007 TC-2 (C4, C8): the npm pack archive's content and the README's install command.
+// R-WEB-007 TC-2 (C4, C8): the npm pack archive's content and the README's install commands.
+// The publish job's details (environment, OIDC permission, Node and npm versions): python/tests/test_release_ts.py.
 const WORKFLOWS = join(REPO, ".github", "workflows");
 const releaseTs = (): string => readFileSync(join(WORKFLOWS, "release-ts.yml"), "utf8");
 
@@ -217,7 +218,7 @@ test("R-WEB-007 TC-1 step 1: release-ts.yml runs on ts-v tags only, and release.
   assert.ok(tagFilters(ts).map(glob).every((r) => r.test("ts-v0.1.0") && !r.test("v0.1.0")));
 });
 
-test("R-WEB-007 TC-1 step 2: the steps in order, contents: write, GITHUB_TOKEN only, no npm publish (C2, C3, C5, C7)", () => {
+test("R-WEB-007 TC-1 step 2: the steps in order, contents: write, GITHUB_TOKEN only, npm publish last and without a token (C2, C3, C5, C7)", () => {
   const ts = releaseTs();
   const steps = [
     ["the version check", /GITHUB_REF_NAME[\s\S]*?package\.json|package\.json[\s\S]*?GITHUB_REF_NAME/],
@@ -227,6 +228,11 @@ test("R-WEB-007 TC-1 step 2: the steps in order, contents: write, GITHUB_TOKEN o
     ["npm test", /\bnpm test\b/],
     ["npm pack", /\bnpm pack\b/],
     ["gh release create", /\bgh release create\b/],
+    ["the publish job", /^  publish:\s*\n\s+[\s\S]*?needs: release/m],
+    ["environment npm", /environment: \{ name: npm\b/],
+    ["id-token: write", /id-token: write/],
+    ["the registry check", /npm view "mockitdown@\$v" version/],
+    ["npm publish", /\bnpm publish "\.\/mockitdown-\$v\.tgz" --provenance --access public\b/],
   ] as const;
   let at = 0;
   for (const [name, re] of steps) {
@@ -237,8 +243,8 @@ test("R-WEB-007 TC-1 step 2: the steps in order, contents: write, GITHUB_TOKEN o
   assert.match(ts, /^permissions:\s*\n\s+contents: write\s*$/m);
   const secrets = [...ts.matchAll(/secrets\.([A-Za-z_]+)/g)].map((m) => m[1]);
   assert.deepEqual([...new Set(secrets)], ["GITHUB_TOKEN"]);
-  assert.ok(!/NPM_TOKEN|NODE_AUTH_TOKEN|registry-url/.test(ts), "no npm registry credentials");
-  assert.ok(!/\bnpm publish\b/.test(ts), "no npm publish");
+  assert.ok(!/NPM_TOKEN|NODE_AUTH_TOKEN|_authToken|registry-url/.test(ts), "no npm registry credentials");
+  assert.equal(ts.replace(/^\s*#.*$/gm, "").match(/\bnpm publish\b/g)?.length, 1, "one npm publish, in the publish job");
   // C2: the version check fails the job before anything is installed or built.
   assert.ok(ts.indexOf("exit 1") < ts.indexOf("npm ci"), "the version check exits before npm ci");
   // C5, C6: the title and the install command.
@@ -263,8 +269,17 @@ test("R-WEB-007 TC-2: npm pack lists the package files and dist/shared/, and no 
   }
 });
 
-test("R-WEB-007 TC-2: the README gives the GitHub release install command (C8)", () => {
-  const readme = readFileSync(join(PKG, "README.md"), "utf8");
-  assert.ok(readme.includes("releases/download/ts-v"));
-  assert.ok(readme.includes("npm install https://github.com/bbogovich/mockitdown/releases/download/"));
+test("R-WEB-007 TC-2: the README and the Installation page give npm install mockitdown first, then the release archive and the repository (C8)", () => {
+  const pages = [
+    ["typescript/README.md", readFileSync(join(PKG, "README.md"), "utf8")],
+    ["installation.md", readFileSync(join(REPO, "python", "examples", "site", "docs", "installation.md"), "utf8")],
+  ] as const;
+  for (const [name, text] of pages) {
+    const npm = text.search(/npm install mockitdown(?=[\s`])/);
+    const archive = text.indexOf("npm install https://github.com/bbogovich/mockitdown/releases/download/ts-v");
+    const repo = text.indexOf("git clone https://github.com/bbogovich/mockitdown");
+    assert.ok(npm >= 0, `${name}: npm install mockitdown`);
+    assert.ok(archive > npm, `${name}: the release archive's command after it`);
+    assert.ok(repo > npm, `${name}: the repository install after it`);
+  }
 });
