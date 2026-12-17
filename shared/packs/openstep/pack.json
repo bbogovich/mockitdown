@@ -1,0 +1,1121 @@
+{
+  "id": "openstep",
+  "name": "OPENSTEP 4.2 (1997)",
+  "framework": "OPENSTEP 4.2 for Mach · Application Kit and Workspace Manager on a colour display (1997)",
+  "version": "OPENSTEP 4.2",
+  "trademarks": "NeXT, the NeXT logo and NeXTSTEP are trademarks of Apple Inc.",
+  "modules": [
+    "OpenStep"
+  ],
+  "device": "desktop",
+  "chrome": {
+    "desktop": "window",
+    "wide": "window",
+    "tablet": "window",
+    "screen": "none",
+    "screen-large": "none",
+    "phone": "none"
+  },
+  "sizes": {
+    "desktop": [
+      640,
+      480
+    ],
+    "wide": [
+      832,
+      624
+    ],
+    "screen": [
+      1120,
+      832
+    ],
+    "screen-large": [
+      1120,
+      832
+    ]
+  },
+  "tokens": {
+    "light": {
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "none",
+      "shadow-3": "none",
+      "radius-s": "0px",
+      "radius-m": "0px",
+      "radius-l": "0px",
+      "radius-xl": "0px",
+      "radius-pill": "0px",
+      "font": "Helvetica, \"Helvetica Neue\", Arial, sans-serif",
+      "font-mono": "\"Ohlfs\", Courier, \"Courier New\", monospace",
+      "font-size": "12px",
+      "line-height": "1.3",
+      "icon-stroke": "1.5",
+      "icon-size": "16px",
+      "control-h": "24px",
+      "gap": "8px",
+      "pad": "10px",
+      "fs-display": "28px",
+      "fw-display": "700",
+      "fs-largeTitle": "24px",
+      "fw-largeTitle": "700",
+      "fs-title": "20px",
+      "fw-title": "700",
+      "fs-title2": "18px",
+      "fw-title2": "700",
+      "fs-title3": "14px",
+      "fw-title3": "700",
+      "fs-headline": "12px",
+      "fw-headline": "700",
+      "fs-subheadline": "12px",
+      "fw-subheadline": "400",
+      "fs-body": "12px",
+      "fw-body": "400",
+      "fs-callout": "12px",
+      "fw-callout": "400",
+      "fs-footnote": "10px",
+      "fw-footnote": "400",
+      "fs-caption": "10px",
+      "fw-caption": "400",
+      "fs-caption2": "9px",
+      "fw-caption2": "400",
+      "fs-overline": "9px",
+      "fw-overline": "700",
+      "callout": "#000000",
+      "on-callout": "#ffffff",
+      "marquee": "#000000",
+      "bg": "#aaaaaa",
+      "surface": "#aaaaaa",
+      "surface-2": "#aaaaaa",
+      "surface-3": "#555555",
+      "fg": "#000000",
+      "fg-2": "#000000",
+      "fg-3": "#555555",
+      "border": "#000000",
+      "divider": "#555555",
+      "accent": "#000000",
+      "on-accent": "#ffffff",
+      "accent-soft": "#ffffff",
+      "danger": "#000000",
+      "warning": "#000000",
+      "success": "#000000",
+      "info": "#000000",
+      "field-bg": "#ffffff",
+      "field-border": "#000000",
+      "chrome-bg": "#000000",
+      "chrome-fg": "#ffffff",
+      "color-red": "#ff0000",
+      "color-orange": "#ff8000",
+      "color-yellow": "#ffff00",
+      "color-green": "#00ff00",
+      "color-mint": "#00ff00",
+      "color-teal": "#00ffff",
+      "color-cyan": "#00ffff",
+      "color-blue": "#0000ff",
+      "color-indigo": "#0000ff",
+      "color-purple": "#800080",
+      "color-pink": "#ff00ff",
+      "color-brown": "#996633",
+      "color-gray": "#808080",
+      "chart-1": "#0000ff",
+      "chart-2": "#ff0000",
+      "chart-3": "#00ff00",
+      "chart-4": "#ff8000",
+      "chart-5": "#ff00ff",
+      "chart-6": "#00ffff",
+      "note": "#ffffff",
+      "code-bg": "#ffffff",
+      "code-fg": "#000000",
+      "code-kw": "#000000",
+      "code-str": "#555555",
+      "code-num": "#000000",
+      "code-comment": "#555555",
+      "code-fn": "#000000",
+      "code-type": "#000000",
+      "term-bg": "#ffffff",
+      "term-fg": "#000000",
+      "term-prompt": "#000000",
+      "grid-line": "#555555",
+      "map-land": "#aaaaaa",
+      "map-water": "#555555",
+      "map-park": "#ffffff",
+      "map-road": "#555555",
+      "sel": "#ffffff",
+      "sel-fg": "#000000",
+      "trough": "#555555",
+      "desktop": "#555577",
+      "title-key": "#000000",
+      "title-key-fg": "#ffffff",
+      "title-main": "#555555",
+      "title-main-fg": "#ffffff",
+      "title-inactive": "#aaaaaa",
+      "title-inactive-fg": "#000000",
+      "frame": "#000000",
+      "ruler-bg": "#aaaaaa",
+      "hi": "#ffffff",
+      "lo": "#555555",
+      "dk": "#000000",
+      "face": "#aaaaaa",
+      "raised": "inset 1px 1px 0 #ffffff, inset -1px -1px 0 #000000, inset -2px -2px 0 #555555",
+      "raised-thin": "inset 1px 1px 0 #ffffff, inset -1px -1px 0 #000000",
+      "pressed": "inset 1px 1px 0 #000000, inset -1px -1px 0 #ffffff",
+      "bezel": "inset 1px 1px 0 #555555, inset -1px -1px 0 #ffffff, inset 2px 2px 0 #000000, inset -2px -2px 0 #aaaaaa",
+      "groove": "inset 1px 1px 0 #555555, inset -1px -1px 0 #ffffff, inset 2px 2px 0 #ffffff, inset -2px -2px 0 #555555",
+      "menubar-bg": "#aaaaaa",
+      "menubar-fg": "#000000",
+      "menubar-sel": "#ffffff",
+      "menu-bg": "#aaaaaa",
+      "menu-fg": "#000000",
+      "menu-fg-2": "#555555",
+      "menu-fg-3": "#555555",
+      "menu-sep": "#555555",
+      "menu-sel": "#ffffff",
+      "on-menu-sel": "#000000",
+      "menu-shadow": "none",
+      "logo-cube": "#000000",
+      "tile-top": "#9696a4",
+      "tile-bottom": "#7a7a89"
+    },
+    "dark": {
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "none",
+      "shadow-3": "none",
+      "radius-s": "0px",
+      "radius-m": "0px",
+      "radius-l": "0px",
+      "radius-xl": "0px",
+      "radius-pill": "0px",
+      "font": "Helvetica, \"Helvetica Neue\", Arial, sans-serif",
+      "font-mono": "\"Ohlfs\", Courier, \"Courier New\", monospace",
+      "font-size": "12px",
+      "line-height": "1.3",
+      "icon-stroke": "1.5",
+      "icon-size": "16px",
+      "control-h": "24px",
+      "gap": "8px",
+      "pad": "10px",
+      "fs-display": "28px",
+      "fw-display": "700",
+      "fs-largeTitle": "24px",
+      "fw-largeTitle": "700",
+      "fs-title": "20px",
+      "fw-title": "700",
+      "fs-title2": "18px",
+      "fw-title2": "700",
+      "fs-title3": "14px",
+      "fw-title3": "700",
+      "fs-headline": "12px",
+      "fw-headline": "700",
+      "fs-subheadline": "12px",
+      "fw-subheadline": "400",
+      "fs-body": "12px",
+      "fw-body": "400",
+      "fs-callout": "12px",
+      "fw-callout": "400",
+      "fs-footnote": "10px",
+      "fw-footnote": "400",
+      "fs-caption": "10px",
+      "fw-caption": "400",
+      "fs-caption2": "9px",
+      "fw-caption2": "400",
+      "fs-overline": "9px",
+      "fw-overline": "700",
+      "callout": "#ffffff",
+      "on-callout": "#000000",
+      "marquee": "#ffffff",
+      "bg": "#555555",
+      "surface": "#555555",
+      "surface-2": "#555555",
+      "surface-3": "#000000",
+      "fg": "#ffffff",
+      "fg-2": "#ffffff",
+      "fg-3": "#aaaaaa",
+      "border": "#000000",
+      "divider": "#000000",
+      "accent": "#ffffff",
+      "on-accent": "#000000",
+      "accent-soft": "#aaaaaa",
+      "danger": "#ffffff",
+      "warning": "#ffffff",
+      "success": "#ffffff",
+      "info": "#ffffff",
+      "field-bg": "#000000",
+      "field-border": "#000000",
+      "chrome-bg": "#000000",
+      "chrome-fg": "#ffffff",
+      "color-red": "#ff0000",
+      "color-orange": "#ff8000",
+      "color-yellow": "#ffff00",
+      "color-green": "#00ff00",
+      "color-mint": "#00ff00",
+      "color-teal": "#00ffff",
+      "color-cyan": "#00ffff",
+      "color-blue": "#0000ff",
+      "color-indigo": "#0000ff",
+      "color-purple": "#800080",
+      "color-pink": "#ff00ff",
+      "color-brown": "#996633",
+      "color-gray": "#808080",
+      "chart-1": "#0000ff",
+      "chart-2": "#ff0000",
+      "chart-3": "#00ff00",
+      "chart-4": "#ff8000",
+      "chart-5": "#ff00ff",
+      "chart-6": "#00ffff",
+      "note": "#000000",
+      "code-bg": "#000000",
+      "code-fg": "#ffffff",
+      "code-kw": "#ffffff",
+      "code-str": "#aaaaaa",
+      "code-num": "#ffffff",
+      "code-comment": "#aaaaaa",
+      "code-fn": "#ffffff",
+      "code-type": "#ffffff",
+      "term-bg": "#000000",
+      "term-fg": "#ffffff",
+      "term-prompt": "#ffffff",
+      "grid-line": "#aaaaaa",
+      "map-land": "#555555",
+      "map-water": "#000000",
+      "map-park": "#aaaaaa",
+      "map-road": "#ffffff",
+      "sel": "#aaaaaa",
+      "sel-fg": "#000000",
+      "trough": "#000000",
+      "desktop": "#555577",
+      "title-key": "#ffffff",
+      "title-key-fg": "#000000",
+      "title-main": "#aaaaaa",
+      "title-main-fg": "#000000",
+      "title-inactive": "#555555",
+      "title-inactive-fg": "#ffffff",
+      "frame": "#000000",
+      "ruler-bg": "#555555",
+      "hi": "#aaaaaa",
+      "lo": "#000000",
+      "dk": "#000000",
+      "face": "#555555",
+      "raised": "inset 1px 1px 0 #aaaaaa, inset -1px -1px 0 #000000, inset -2px -2px 0 #000000",
+      "raised-thin": "inset 1px 1px 0 #aaaaaa, inset -1px -1px 0 #000000",
+      "pressed": "inset 1px 1px 0 #000000, inset -1px -1px 0 #aaaaaa",
+      "bezel": "inset 1px 1px 0 #000000, inset -1px -1px 0 #aaaaaa, inset 2px 2px 0 #000000, inset -2px -2px 0 #555555",
+      "groove": "inset 1px 1px 0 #000000, inset -1px -1px 0 #aaaaaa, inset 2px 2px 0 #aaaaaa, inset -2px -2px 0 #000000",
+      "menubar-bg": "#555555",
+      "menubar-fg": "#ffffff",
+      "menubar-sel": "#aaaaaa",
+      "menu-bg": "#555555",
+      "menu-fg": "#ffffff",
+      "menu-fg-2": "#aaaaaa",
+      "menu-fg-3": "#aaaaaa",
+      "menu-sep": "#000000",
+      "menu-sel": "#aaaaaa",
+      "on-menu-sel": "#000000",
+      "menu-shadow": "none",
+      "logo-cube": "#000000",
+      "tile-top": "#555555",
+      "tile-bottom": "#555555"
+    }
+  },
+  "fonts": {
+    "systemFont": "body",
+    "userFont": "body",
+    "boldSystemFont": "headline",
+    "menuFont": "body",
+    "titleBarFont": "headline",
+    "label": "footnote",
+    "panelTitle": "title2"
+  },
+  "icons": {
+    "Application": "application",
+    "Workspace": "nextLogo",
+    "Viewer": "folder",
+    "Edit": "edit",
+    "Mail": "mail",
+    "Terminal": "terminal",
+    "Preferences": "preferences",
+    "Librarian": "librarian",
+    "InterfaceBuilder": "application",
+    "Improv": "improv",
+    "Recycler": "recycler",
+    "Printer": "printer",
+    "Clock": "clock",
+    "Calculator": "calculator",
+    "Draw": "edit",
+    "Fax": "phone",
+    "Compose": "compose",
+    "Reply": "reply",
+    "Forward": "forward",
+    "Deliver": "mail",
+    "Next": "arrowDown",
+    "Previous": "arrowUp",
+    "Delete": "deleteSign",
+    "Find": "find",
+    "Mailboxes": "mailboxes",
+    "home": "home",
+    "file": "document",
+    "image": "picture",
+    "Sound": "speaker",
+    "Keyboard": "square.grid.3x3",
+    "Mouse": "location",
+    "Display": "computer",
+    "Localization": "globe",
+    "Password": "key",
+    "Menu": "line.3.horizontal",
+    "Time": "clock"
+  },
+  "modifiers": {
+    "keyEquivalentReturn": {
+      "attr": "variant",
+      "value": "default"
+    },
+    "isKey": {
+      "attr": "variant",
+      "value": "key"
+    },
+    "isMain": {
+      "attr": "variant",
+      "value": "main"
+    },
+    "highlighted": {
+      "attr": "selected"
+    }
+  },
+  "elements": {
+    "Workspace": {
+      "role": "canvas",
+      "doc": "The Workspace screen: the workspace's blue-grey backdrop; place Window, Menu and Dock with .position(x:y:) or frames"
+    },
+    "NXWorkspace": {
+      "role": "canvas",
+      "doc": "The Workspace screen: the workspace's blue-grey backdrop; place Window, Menu and Dock with .position(x:y:) or frames"
+    },
+    "Window": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "key"
+      },
+      "variants": [
+        "key",
+        "main",
+        "inactive"
+      ],
+      "doc": "A titled window: black title bar when key (.variant(.main) dark grey, .variant(.inactive) light grey), miniaturize button left, close button right, resize bar at the bottom"
+    },
+    "NSWindow": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "key"
+      },
+      "variants": [
+        "key",
+        "main",
+        "inactive"
+      ],
+      "doc": "A titled window: black title bar when key (.variant(.main) dark grey, .variant(.inactive) light grey), miniaturize button left, close button right, resize bar at the bottom"
+    },
+    "Panel": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "panel"
+      },
+      "variants": [
+        "panel",
+        "panelMain",
+        "panelInactive"
+      ],
+      "doc": "A panel (inspector, find, info): title bar with the close button only, no resize bar"
+    },
+    "NSPanel": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "panel"
+      },
+      "variants": [
+        "panel",
+        "panelMain",
+        "panelInactive"
+      ],
+      "doc": "A panel (inspector, find, info): title bar with the close button only, no resize bar"
+    },
+    "Menu": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "menu"
+      },
+      "variants": [
+        "menu",
+        "torn"
+      ],
+      "doc": "A vertical menu: black title bar over a column of menu cells; MenuItem / SubmenuItem children"
+    },
+    "NSMenu": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "menu"
+      },
+      "variants": [
+        "menu",
+        "torn"
+      ],
+      "doc": "A vertical menu: black title bar over a column of menu cells; MenuItem / SubmenuItem children"
+    },
+    "TornOffMenu": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "torn"
+      },
+      "doc": "A submenu torn off and left on screen: its title bar gains a close button"
+    },
+    "MenuItem": {
+      "role": "menuitem",
+      "params": [
+        "label"
+      ],
+      "doc": "A menu cell: shortcut: \"c\" shows the Command-key equivalent on the right; .selected() highlights it white"
+    },
+    "MenuCell": {
+      "role": "menuitem",
+      "params": [
+        "label"
+      ],
+      "doc": "A menu cell: shortcut: \"c\" shows the Command-key equivalent on the right; .selected() highlights it white"
+    },
+    "NSMenuItem": {
+      "role": "menuitem",
+      "params": [
+        "label"
+      ],
+      "doc": "A menu cell: shortcut: \"c\" shows the Command-key equivalent on the right; .selected() highlights it white"
+    },
+    "SubmenuItem": {
+      "role": "menuitem",
+      "params": [
+        "label"
+      ],
+      "doc": "A menu cell that opens a submenu (the arrow on the right); .selected() while its submenu is attached"
+    },
+    "NSSubmenuItem": {
+      "role": "menuitem",
+      "params": [
+        "label"
+      ],
+      "doc": "A menu cell that opens a submenu (the arrow on the right); .selected() while its submenu is attached"
+    },
+    "Button": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "variants": [
+        "default",
+        "plain",
+        "icontop",
+        "image"
+      ],
+      "doc": "A bevelled push button; .variant(.default) (or ReturnButton) adds the return glyph; .selected() is the highlighted (white) state"
+    },
+    "NSButton": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "variants": [
+        "default",
+        "plain",
+        "icontop",
+        "image"
+      ],
+      "doc": "A bevelled push button; .variant(.default) (or ReturnButton) adds the return glyph; .selected() is the highlighted (white) state"
+    },
+    "ButtonCell": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "variants": [
+        "default",
+        "plain",
+        "icontop",
+        "image"
+      ],
+      "doc": "A bevelled push button; .variant(.default) (or ReturnButton) adds the return glyph; .selected() is the highlighted (white) state"
+    },
+    "ReturnButton": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "default"
+      },
+      "doc": "The default button of a panel: the return-key glyph after its title"
+    },
+    "ImageButton": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "icontop"
+      },
+      "doc": "A button showing an icon above its title (Mail's and Preferences' button rows)"
+    },
+    "IconButton": {
+      "role": "button",
+      "params": [
+        "icon"
+      ],
+      "defaults": {
+        "variant": "image",
+        "iconOnly": true
+      },
+      "doc": "A square bevelled button with only an icon"
+    },
+    "Switch": {
+      "role": "checkbox",
+      "params": [
+        "label"
+      ],
+      "doc": "A switch: a small bevelled square that shows a check mark when on"
+    },
+    "NSSwitchButton": {
+      "role": "checkbox",
+      "params": [
+        "label"
+      ],
+      "doc": "A switch: a small bevelled square that shows a check mark when on"
+    },
+    "RadioButton": {
+      "role": "radio",
+      "params": [
+        "label"
+      ],
+      "doc": "A radio button: a round bezel, dark when on"
+    },
+    "NSRadioButton": {
+      "role": "radio",
+      "params": [
+        "label"
+      ],
+      "doc": "A radio button: a round bezel, dark when on"
+    },
+    "RadioMatrix": {
+      "role": "radiogroup",
+      "params": [
+        "label"
+      ],
+      "doc": "A Matrix of radio button cells: RadioMatrix(\"Title\", items: […], selection:)"
+    },
+    "Matrix": {
+      "role": "radiogroup",
+      "params": [
+        "label"
+      ],
+      "doc": "A Matrix of radio button cells: RadioMatrix(\"Title\", items: […], selection:)"
+    },
+    "TextField": {
+      "role": "textfield",
+      "params": [
+        "label"
+      ],
+      "doc": "A bezelled text field (white, sunken)"
+    },
+    "NSTextField": {
+      "role": "textfield",
+      "params": [
+        "label"
+      ],
+      "doc": "A bezelled text field (white, sunken)"
+    },
+    "SecureTextField": {
+      "role": "textfield",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "kind": "password"
+      },
+      "doc": "A text field that shows bullets"
+    },
+    "NSSecureTextField": {
+      "role": "textfield",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "kind": "password"
+      },
+      "doc": "A text field that shows bullets"
+    },
+    "FormCell": {
+      "role": "textfield",
+      "params": [
+        "label"
+      ],
+      "doc": "A Form entry: the title on the left, the bezelled field on the right"
+    },
+    "NSFormCell": {
+      "role": "textfield",
+      "params": [
+        "label"
+      ],
+      "doc": "A Form entry: the title on the left, the bezelled field on the right"
+    },
+    "Form": {
+      "role": "vstack",
+      "defaults": {
+        "alignment": "stretch",
+        "spacing": 4
+      },
+      "doc": "A Form: a column of FormCells"
+    },
+    "NSForm": {
+      "role": "vstack",
+      "defaults": {
+        "alignment": "stretch",
+        "spacing": 4
+      },
+      "doc": "A Form: a column of FormCells"
+    },
+    "TextView": {
+      "role": "textfield",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "kind": "multiline"
+      },
+      "doc": "A Text object in a ScrollView: white page with the scroller on the left"
+    },
+    "NSTextView": {
+      "role": "textfield",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "kind": "multiline"
+      },
+      "doc": "A Text object in a ScrollView: white page with the scroller on the left"
+    },
+    "NXText": {
+      "role": "textfield",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "kind": "multiline"
+      },
+      "doc": "A Text object in a ScrollView: white page with the scroller on the left"
+    },
+    "PopUpList": {
+      "role": "select",
+      "params": [
+        "label"
+      ],
+      "doc": "A pop-up list: a raised button with the small bar indicator on the right"
+    },
+    "NSPopUpButton": {
+      "role": "select",
+      "params": [
+        "label"
+      ],
+      "doc": "A pop-up list: a raised button with the small bar indicator on the right"
+    },
+    "PullDownList": {
+      "role": "select",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "pulldown"
+      },
+      "doc": "A pull-down list: a raised button with a down arrow"
+    },
+    "Slider": {
+      "role": "slider",
+      "params": [
+        "label"
+      ],
+      "doc": "A slider: a sunken dark grey trough and a raised knob with a dimple"
+    },
+    "NSSlider": {
+      "role": "slider",
+      "params": [
+        "label"
+      ],
+      "doc": "A slider: a sunken dark grey trough and a raised knob with a dimple"
+    },
+    "ColorWell": {
+      "role": "color",
+      "params": [
+        "color"
+      ],
+      "doc": "A colour well: a bevelled frame around a colour swatch"
+    },
+    "NXColorWell": {
+      "role": "color",
+      "params": [
+        "color"
+      ],
+      "doc": "A colour well: a bevelled frame around a colour swatch"
+    },
+    "NSColorWell": {
+      "role": "color",
+      "params": [
+        "color"
+      ],
+      "doc": "A colour well: a bevelled frame around a colour swatch"
+    },
+    "ScrollView": {
+      "role": "scroll",
+      "doc": "A ScrollView with its scroller on the LEFT (NeXT style: knob in a dark trough, both arrows at the bottom)"
+    },
+    "NSScrollView": {
+      "role": "scroll",
+      "doc": "A ScrollView with its scroller on the LEFT (NeXT style: knob in a dark trough, both arrows at the bottom)"
+    },
+    "Box": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "box"
+      },
+      "doc": "A Box: a grooved frame with its title at the top-left"
+    },
+    "NSBox": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "box"
+      },
+      "doc": "A Box: a grooved frame with its title at the top-left"
+    },
+    "SplitView": {
+      "role": "vstack",
+      "defaults": {
+        "alignment": "stretch",
+        "spacing": 0
+      },
+      "doc": "A split view: put Divider() between the panes to get the dimpled divider bar"
+    },
+    "NXSplitView": {
+      "role": "vstack",
+      "defaults": {
+        "alignment": "stretch",
+        "spacing": 0
+      },
+      "doc": "A split view: put Divider() between the panes to get the dimpled divider bar"
+    },
+    "NSSplitView": {
+      "role": "vstack",
+      "defaults": {
+        "alignment": "stretch",
+        "spacing": 0
+      },
+      "doc": "A split view: put Divider() between the panes to get the dimpled divider bar"
+    },
+    "Browser": {
+      "role": "hstack",
+      "defaults": {
+        "alignment": "stretch",
+        "spacing": 0
+      },
+      "doc": "The column browser: BrowserColumn children, each with its own scroller on the left"
+    },
+    "NXBrowser": {
+      "role": "hstack",
+      "defaults": {
+        "alignment": "stretch",
+        "spacing": 0
+      },
+      "doc": "The column browser: BrowserColumn children, each with its own scroller on the left"
+    },
+    "NSBrowser": {
+      "role": "hstack",
+      "defaults": {
+        "alignment": "stretch",
+        "spacing": 0
+      },
+      "doc": "The column browser: BrowserColumn children, each with its own scroller on the left"
+    },
+    "BrowserColumn": {
+      "role": "list",
+      "doc": "One column of a Browser: BrowserCell (branch, with the arrow) and BrowserLeaf rows"
+    },
+    "BrowserCell": {
+      "role": "listitem",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "chevron": true
+      },
+      "doc": "A branch cell (folder): title and the right arrow; .selected() highlights it white"
+    },
+    "BrowserLeaf": {
+      "role": "listitem",
+      "params": [
+        "title"
+      ],
+      "doc": "A leaf cell (file) without the arrow"
+    },
+    "Shelf": {
+      "role": "hstack",
+      "defaults": {
+        "spacing": 12,
+        "alignment": "top"
+      },
+      "doc": "The File Viewer's shelf: a row of FileIcons above the browser"
+    },
+    "PathView": {
+      "role": "hstack",
+      "defaults": {
+        "spacing": 0,
+        "alignment": "top"
+      },
+      "doc": "The File Viewer's icon path: a FileIcon per folder of the current path"
+    },
+    "FileIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "doc": "A Workspace icon: a 48 px picture with its name below; .selected() boxes the name"
+    },
+    "Dock": {
+      "role": "vstack",
+      "defaults": {
+        "spacing": 0,
+        "alignment": "center"
+      },
+      "doc": "The Dock: a column of 64 px tiles at the right edge of the screen",
+      "sample": "Dock() { DockTile(icon: \"Workspace\"); DockTile(\"Mail\", icon: \"Mail\"); DockTile(\"Edit\", icon: \"Edit\").variant(.idle) }"
+    },
+    "DockTile": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "running",
+        "iconOnly": true
+      },
+      "variants": [
+        "running",
+        "idle"
+      ],
+      "doc": "A 64 px Dock tile; .variant(.idle) shows the ellipsis of an application that is not running; icon: \"Workspace\" (the NeXT logo) tops the Dock",
+      "sample": "DockTile(icon: \"Workspace\")"
+    },
+    "AppIcon": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "running",
+        "iconOnly": true
+      },
+      "variants": [
+        "running",
+        "idle"
+      ],
+      "doc": "A 64 px Dock tile; .variant(.idle) shows the ellipsis of an application that is not running"
+    },
+    "MiniWindow": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "miniwindow"
+      },
+      "doc": "A miniaturized window: a 64 px tile with its title strip at the bottom"
+    },
+    "Ruler": {
+      "role": "toolbar",
+      "defaults": {
+        "variant": "ruler"
+      },
+      "doc": "The Text ruler: a tick-marked strip with alignment, spacing and tab controls"
+    },
+    "NSRulerView": {
+      "role": "toolbar",
+      "defaults": {
+        "variant": "ruler"
+      },
+      "doc": "The Text ruler: a tick-marked strip with alignment, spacing and tab controls"
+    },
+    "ButtonRow": {
+      "role": "toolbar",
+      "defaults": {
+        "variant": "buttonrow"
+      },
+      "doc": "A row of buttons along a window's top (Mail, Edit)"
+    },
+    "TableView": {
+      "role": "table",
+      "doc": "A table view: raised column titles over a white grid (Mail's message list)"
+    },
+    "DBTableView": {
+      "role": "table",
+      "doc": "A table view: raised column titles over a white grid (Mail's message list)"
+    },
+    "NSTableView": {
+      "role": "table",
+      "doc": "A table view: raised column titles over a white grid (Mail's message list)"
+    },
+    "AlertPanel": {
+      "role": "dialog",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "alert",
+        "icon": "Application"
+      },
+      "doc": "An alert panel: title bar, application icon, bold title, message and buttons with the default (return) one on the right"
+    },
+    "NXRunAlertPanel": {
+      "role": "dialog",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "alert",
+        "icon": "Application"
+      },
+      "doc": "An alert panel: title bar, application icon, bold title, message and buttons with the default (return) one on the right"
+    },
+    "ProgressIndicator": {
+      "role": "progress",
+      "doc": "A progress bar (OPENSTEP 4): sunken trough with a dark fill"
+    },
+    "NSProgressIndicator": {
+      "role": "progress",
+      "doc": "A progress bar (OPENSTEP 4): sunken trough with a dark fill"
+    },
+    "Terminal": {
+      "role": "code",
+      "params": [
+        "code"
+      ],
+      "defaults": {
+        "variant": "terminal"
+      },
+      "doc": "A Terminal window body (white, monospaced)"
+    },
+    "Separator": {
+      "role": "divider",
+      "doc": "An etched separator"
+    },
+    "Title": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "defaults": {
+        "font": "title2"
+      },
+      "doc": "A Helvetica Bold heading"
+    },
+    "CategoryTile": {
+      "role": "chip",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "category"
+      },
+      "doc": "A Lotus Improv category tile: a raised tab naming a category, dragged between the row, column and page areas",
+      "sample": "CategoryTile(\"Quarter\")"
+    }
+  },
+  "glyphs": {
+    "nextLogo": "<g transform=\"scale(.25) rotate(-28 30 32)\"><path fill=\"#000000\" d=\"M15 9.5l-7 7.5v36.5l7-7.5z\"/><path fill=\"#000000\" d=\"M15.5 47l-7 7h35.5l7.5-7z\"/><path fill=\"#000000\" d=\"M16 10h36v36h-36z\"/><path fill=\"#ff3322\" d=\"M19 27V13h2.5l7 10V13H31v14h-2.5l-7-10v10z\"/><path fill=\"#ffee11\" fill-rule=\"evenodd\" d=\"M34 17h14v6h-11.5v2h11.5v2h-14z M36.5 19h9v2h-9z\"/><path fill=\"#11ff22\" d=\"M19 31h2.8l3.2 4.6 3.2-4.6H31l-4.6 6 4.6 6h-2.8l-3.2-4.6-3.2 4.6H19l4.6-6z\"/><path fill=\"#ff00dd\" d=\"M34 31h14v2.5h-5.75v9.5h-2.5v-9.5h-5.75z\"/></g>",
+    "folder": "<path fill=\"#554433\" d=\"M1 4h14v10h-14z M5 2h6v2h-1v-1h-4v1h-1z\"/><path fill=\"#886655\" d=\"M2 5h12v8h-12z\"/><path fill=\"#aa7766\" d=\"M2 5h12v3h-12z\"/><path fill=\"#554433\" d=\"M7 6h2v4h-2z\"/>",
+    "document": "<path fill=\"#000000\" d=\"M3 1h7l3 3v11h-10z\"/><path fill=\"#ffffff\" d=\"M4 2h5v3h3v9h-8z\"/><path fill=\"#771199\" d=\"M5 7h6v1h-6z M5 11h4v1h-4z\"/><path fill=\"#0022aa\" d=\"M5 9h6v1h-6z\"/>",
+    "application": "<path fill=\"#000000\" d=\"M2 2h12v12h-12z\"/><path fill=\"#aaaaaa\" d=\"M3 3h10v10h-10z\"/><path fill=\"#332244\" d=\"M5 5h6v6h-6z\"/><path fill=\"#443366\" d=\"M6 6h4v1h-4z\"/>",
+    "home": "<path fill=\"#337733\" d=\"M0 14h16v1h-16z\"/><path fill=\"#664433\" d=\"M9 1l6 6h-12z\"/><path fill=\"#aa4444\" d=\"M12 1h2v4h-2z\"/><path fill=\"#ffffff\" d=\"M4 7h10v7h-10z\"/><path fill=\"#664433\" d=\"M4 7h10v1h-10z M8 10h2v4h-2z\"/><path fill=\"#000000\" d=\"M5 9h2v2h-2z M11 9h2v2h-2z\"/><path fill=\"#337733\" d=\"M2.5 3l2.5 4h-1l2 4h-1l1 3h-7l1-3h-1l2-4h-1z\"/><path fill=\"#003300\" d=\"M2 13h1v1h-1z\"/>",
+    "computer": "<path fill=\"#000000\" d=\"M2 1h12v9h-12z\"/><path fill=\"#dddddd\" d=\"M3 2h10v7h-10z\"/><path fill=\"#332244\" d=\"M4 3h8v5h-8z\"/><path fill=\"#443366\" d=\"M5 4h3v1h-3z\"/><path fill=\"#aaaaaa\" d=\"M6 10h4v2h-4z\"/><path fill=\"#000000\" d=\"M2 12h12v3h-12z\"/><path fill=\"#dddddd\" d=\"M3 13h10v1h-10z\"/><path fill=\"#22aa33\" d=\"M4 13h1v1h-1z\"/>",
+    "disk": "<path fill=\"#000000\" d=\"M1 5h14v6h-14z\"/><path fill=\"#aaaaaa\" d=\"M2 6h12v4h-12z\"/><path fill=\"#22aa33\" d=\"M11 7h2v2h-2z\"/>",
+    "recycler": "<path fill=\"#22aa33\" d=\"M6 1h4l2 4 1-1v4h-4l1-1-2-3-2 3h-3z M13 10l2 3-2 2h-3v1l-2-3 2-2v1h2l-1-2z M3 9l2 3h2v-1l2 3-2 2v-1h-3l-3-4z\"/>",
+    "printer": "<path fill=\"#000000\" d=\"M3 0h10v5h-10z\"/><path fill=\"#ffffff\" d=\"M4 1h8v4h-8z\"/><path fill=\"#000000\" d=\"M1 5h14v7h-14z\"/><path fill=\"#dddddd\" d=\"M2 6h12v5h-12z\"/><path fill=\"#22aa33\" d=\"M12 7h1v1h-1z\"/><path fill=\"#000000\" d=\"M3 10h10v6h-10z\"/><path fill=\"#ffffff\" d=\"M4 11h8v4h-8z\"/><path fill=\"#0022aa\" d=\"M5 12h6v1h-6z\"/>",
+    "mail": "<path fill=\"#000000\" d=\"M1 3h14v10h-14z\"/><path fill=\"#ffeebb\" d=\"M2 4h12v8h-12z\"/><path fill=\"#ff6677\" d=\"M11 5h2v2h-2z\"/><path fill=\"#773366\" d=\"M4 8h5v1h-5z M4 10h6v1h-6z\"/>",
+    "clock": "<path fill=\"#000000\" d=\"M5 1h6l4 4v6l-4 4h-6l-4-4v-6z\"/><path fill=\"#22244b\" d=\"M6 2l-3 3v6l3 3h4l3-3v-6l-3-3z\"/><path fill=\"#00ff20\" d=\"M7 4h2v4h3v2h-5z\"/>",
+    "calendar": "<path fill=\"#000000\" d=\"M2 2h12v13h-12z\"/><path fill=\"#ffffff\" d=\"M3 6h10v8h-10z\"/><path fill=\"#000000\" d=\"M5 8h2v2h-2z M9 10h2v2h-2z\"/><path fill=\"#aaaaaa\" d=\"M5 1h2v3h-2z M9 1h2v3h-2z\"/>",
+    "calculator": "<path fill=\"#000000\" d=\"M3 1h10v14h-10z\"/><path fill=\"#aaaaaa\" d=\"M4 2h8v12h-8z\"/><path fill=\"#22244b\" d=\"M4 2h8v3h-8z\"/><path fill=\"#00ff20\" d=\"M8 3h3v1h-3z\"/><path fill=\"#000000\" d=\"M5 7h2v2h-2z M9 7h2v2h-2z M5 10h2v2h-2z M9 10h2v2h-2z\"/>",
+    "librarian": "<path fill=\"#bb99ff\" d=\"M1 3h3v12h-3z\"/><path fill=\"#dd9988\" d=\"M5 2h3v13h-3z\"/><path fill=\"#77bbff\" d=\"M9 4h3v11h-3z\"/><path fill=\"#ddaa77\" d=\"M12.5 3.5l2-0.5 1 11-2 0.5z\"/><path fill=\"#000000\" d=\"M1 14h15v1h-15z\"/>",
+    "edit": "<path fill=\"#000000\" d=\"M2 3h8v12h-8z\"/><path fill=\"#ffffff\" d=\"M3 4h6v10h-6z\"/><path fill=\"#000000\" d=\"M4 6h4v1h-4z M4 8h3v1h-3z\"/><path fill=\"#ff8844\" d=\"M13 1l2 2-7 7-2-2z\"/><path fill=\"#995533\" d=\"M14 2l1 1-7 7-1-1z\"/><path fill=\"#ffbbaa\" d=\"M6 8l2 2-3 1z\"/>",
+    "terminal": "<path fill=\"#000000\" d=\"M1 2h14v12h-14z\"/><path fill=\"#dddddd\" d=\"M2 3h12v10h-12z\"/><path fill=\"#22244b\" d=\"M3 4h10v8h-10z\"/><path fill=\"#ffffff\" d=\"M4 6l2 1.5-2 1.5z\"/><path fill=\"#00ff20\" d=\"M7 9h4v1h-4z\"/>",
+    "preferences": "<path fill=\"#000000\" d=\"M1 1h14v5h-14z\"/><path fill=\"#22244b\" d=\"M2 2h12v3h-12z\"/><path fill=\"#00ff20\" d=\"M3 3h2v1h-2z M6 3h2v1h-2z M9 3h2v1h-2z M12 3h1v1h-1z\"/><path fill=\"#000000\" d=\"M3 7h10v8h-10z\"/><path fill=\"#aaaaaa\" d=\"M4 8h8v6h-8z\"/><path fill=\"#555555\" d=\"M5 10h2v3h-2z M8 10h3v3h-3z\"/>",
+    "check": "<path d=\"M1 8l2-2 3 3 7-7 2 2-9 9z\"/>",
+    "arrowUp": "<path d=\"M8 2l6 6h-4v6h-4v-6h-4z\"/>",
+    "arrowDown": "<path d=\"M6 2h4v6h4l-6 6-6-6h4z\"/>",
+    "deleteSign": "<path fill=\"#000000\" d=\"M5 1h6l4 4v6l-4 4h-6l-4-4v-6z\"/><path fill=\"#ff0000\" d=\"M5.5 2h5l3.5 3.5v5l-3.5 3.5h-5l-3.5-3.5v-5z\"/><path fill=\"#ffffff\" d=\"M4 7h8v2h-8z\"/>",
+    "find": "<path fill=\"#000000\" d=\"M3 1h4l2 2v4l-2 2h-4l-2-2v-4z\"/><path fill=\"#77bbff\" d=\"M3.5 2.5l-1 1v3l1 1h3l1-1v-3l-1-1z\"/><path fill=\"#995533\" d=\"M8 9l1-1 6 6-1 1z\"/>",
+    "compose": "<path fill=\"#000000\" d=\"M1 4h10v10h-10z\"/><path fill=\"#ffffff\" d=\"M2 5h8v8h-8z\"/><path fill=\"#773366\" d=\"M3 7h5v1h-5z M3 9h4v1h-4z\"/><path fill=\"#ff8844\" d=\"M13 1l2 2-6 6-2-2z\"/><path fill=\"#ffbbaa\" d=\"M7 7l2 2-3 1z\"/>",
+    "reply": "<path d=\"M6 3v3h5l3 3v4h-2v-3l-2-2h-4v3l-5-4z\"/>",
+    "forward": "<path d=\"M10 3l5 4-5 4v-3h-4l-2 2v3h-2v-4l3-3h5z\"/>",
+    "mailboxes": "<path fill=\"#333377\" d=\"M1 4h6v6h-6z M9 2h6v6h-6z\"/><path fill=\"#ffffff\" d=\"M2 5h4v1h-4z M10 3h4v1h-4z\"/><path fill=\"#995533\" d=\"M3 10h2v5h-2z M11 8h2v7h-2z\"/>",
+    "improv": "<path fill-rule=\"evenodd\" d=\"M1 1h14v14h-14z M2 2h3v3h-3z M6 2h8v3h-8z M2 6h3v8h-3z M6 6h3v3h-3z M10 6h4v3h-4z M6 10h3v4h-3z M10 10h4v4h-4z\"/>",
+    "picture": "<path fill=\"#000000\" d=\"M1 2h14v12h-14z\"/><path fill=\"#77bbff\" d=\"M2 3h12v10h-12z\"/><path fill=\"#337733\" d=\"M2 13l4-5 2 2 2-3 4 6z\"/><path fill=\"#ffee11\" d=\"M10 4h2v2h-2z\"/>"
+  },
+  "period": {
+    "palette": "truecolor",
+    "icons": {
+      "folder": "folder",
+      "doc": "document",
+      "doc.text": "document",
+      "app": "application",
+      "house": "home",
+      "archivebox": "disk",
+      "trash": "recycler",
+      "printer": "printer",
+      "envelope": "mail",
+      "clock": "clock",
+      "calendar": "calendar",
+      "number": "calculator",
+      "book": "librarian",
+      "square.and.pencil": "edit",
+      "pencil": "edit",
+      "gear": "preferences",
+      "checkmark": "check",
+      "arrow.up": "arrowUp",
+      "arrow.down": "arrowDown",
+      "arrowshape.turn.up.left": "reply",
+      "forward": "forward",
+      "paperplane": "mail",
+      "photo": "picture",
+      "Compose": "compose",
+      "Delete": "deleteSign"
+    },
+    "iconFallback": "text",
+    "imagery": "photo"
+  }
+}

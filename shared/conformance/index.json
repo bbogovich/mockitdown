@@ -685,6 +685,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-openstep",
+      "area": "pack"
+    },
+    {
       "name": "pack-palm",
       "area": "pack"
     },
@@ -1681,6 +1685,34 @@
       "area": "pack"
     },
     {
+      "name": "pack-openstep-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-openstep-own-2",
+      "area": "pack"
+    },
+    {
+      "name": "pack-openstep-own-3",
+      "area": "pack"
+    },
+    {
+      "name": "pack-openstep-own-4",
+      "area": "pack"
+    },
+    {
+      "name": "pack-openstep-own-5",
+      "area": "pack"
+    },
+    {
+      "name": "pack-openstep-own-6",
+      "area": "pack"
+    },
+    {
+      "name": "pack-openstep-own-7",
+      "area": "pack"
+    },
+    {
       "name": "pack-palm-own-1",
       "area": "pack"
     },
@@ -2403,6 +2435,10 @@
     {
       "name": "nextstep-screen",
       "area": "nextstep"
+    },
+    {
+      "name": "openstep-screen",
+      "area": "openstep"
     },
     {
       "name": "win31-screen",

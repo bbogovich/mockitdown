@@ -1,12 +1,11 @@
 {
  "id": "nextstep",
  "name": "NeXTSTEP",
- "framework": "NeXTSTEP 3.x Application Kit / OPENSTEP 4 · Workspace Manager (1989–1997)",
+ "framework": "NeXTSTEP 3.x Application Kit · Workspace Manager on the MegaPixel display's four greys (1989–1995)",
  "version": "NeXTSTEP 3.3",
  "modules": [
   "NeXTSTEP",
-  "AppKitNeXT",
-  "OpenStep"
+  "AppKitNeXT"
  ],
  "device": "desktop",
  "chrome": "window",

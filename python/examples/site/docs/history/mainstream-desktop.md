@@ -276,6 +276,73 @@ Workspace {
 Drawn with the [CDE pack](../retro/cde.md): the Front Panel along the bottom, with the workspace
 switch, One to Four, at its middle, and the File Manager open above it.
 
+## OPENSTEP and the purchase of NeXT
+
+NeXT's own system, NeXTSTEP, had been drawn in four greys on the MegaPixel display of NeXT's
+computers (see [Personal computers](personal-computers.md#nextstep)). Its last release was
+**OPENSTEP 4.2 for Mach**, of 1997, in NeXT's words primarily a bug-fix release. Its release notes
+cover OPENSTEP for Mach, OPENSTEP Enterprise and PDO, those of Project Builder OPENSTEP for Mach and
+for Windows, and 4.2 added Windows 95 as a platform to deploy programs on.[^os-rn][^os-feb][^os-pb]
+The notes were on NeXT's web site by January 1997,[^os-feb] and a dealer announced the release as
+shipping in June, for Intel, Sun and NeXT's own black hardware, for which it was the last.[^os-jun]
+
+On a colour display, OPENSTEP kept NeXTSTEP's grey windows, menus and controls; colour went into the
+icons, the workspace behind the windows, pictures and documents. Its Application Kit named the
+colours a program could ask for, from light grey, two thirds of white, to orange, purple and
+brown.[^os-nscolor] Programmers built applications with Project Builder, whose main window combined
+a browser of the project with a code editor.[^os-pb]
+
+By then NeXT belonged to Apple. Apple announced on 20 December 1996 that it would buy NeXT for $400
+million, that Steve Jobs would return, and that elements of NeXT's system would become part of the
+Mac OS.[^next] The release notes of 4.2 are copyright Apple Computer, 1997, and the disc kept by the
+Computer History Museum is copyright Apple but still carries the NeXT logo.[^os-rn][^os-chm] What
+followed was [Mac OS X](#mac-os-x-and-aqua), built on NeXT's system with a new interface.
+
+```mockitdown pack="openstep" device="desktop" chrome="none" appearance="both" title="OPENSTEP 4.2: the File Viewer in colour and the Dock"
+Workspace {
+  Window("File Viewer") {
+    PathView {
+      FileIcon("/", icon: "computer")
+      FileIcon("mara", icon: "home").selected()
+    }
+    ScrollView {
+      VStack(alignment: .leading, spacing: 10) {
+        HStack(spacing: 28) {
+          FileIcon("Apps", icon: "folder")
+          FileIcon("Mailboxes", icon: "folder")
+          FileIcon("estuary.rtf", icon: "document")
+        }
+        HStack(spacing: 28) {
+          FileIcon("salt-marsh.tiff", icon: "picture")
+          FileIcon("Survey.app", icon: "application")
+        }
+      }
+      .padding(12)
+      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+      .background(.surface)
+    }
+    .frame(maxHeight: .infinity)
+  }
+  .frame(width: 440, height: 330)
+  .position(x: 270, y: 250)
+
+  Dock {
+    DockTile(icon: "Workspace")
+    DockTile("Clock", icon: "Clock")
+    DockTile("Mail", icon: "Mail")
+    DockTile("Edit", icon: "Edit").variant(.idle)
+    DockTile("Terminal", icon: "Terminal").variant(.idle)
+    Spacer()
+    DockTile("Recycler", icon: "Recycler")
+  }
+  .frame(height: 480)
+  .position(x: 608, y: 240)
+}
+```
+
+Drawn with the [OPENSTEP 4.2 pack](../retro/openstep.md): the File Viewer and the Dock in the greys
+of NeXTSTEP, the icons, the NeXT logo and the workspace behind them in colour.
+
 ## Mac OS 8 and 9
 
 In March 1994 Apple announced Copland, the system that was to give the Macintosh what it lacked:
@@ -967,3 +1034,9 @@ Each source was opened, and the fact it supports checked, on the date given.
 [^jaguar]: "Apple Introduces Jaguar, the Next Major Release of Mac OS X", Apple Newsroom, 17 July 2002: available on 24 August; Quartz Extreme requires an NVIDIA GeForce2 MX, GeForce3 or GeForce4 card or an ATI AGP Radeon, with at least 16 MB of video memory. <https://www.apple.com/newsroom/2002/07/17Apple-Introduces-Jaguar-the-Next-Major-Release-of-Mac-OS-X/> (checked 2026-12-16).
 [^panther]: "Apple Announces Mac OS X Panther", Apple Newsroom, 8 October 2003: available on 24 October; Exposé shows all open windows at once, powered by Quartz. <https://www.apple.com/newsroom/2003/10/08Apple-Announces-Mac-OS-X-Panther/> (checked 2026-12-16).
 [^compiz]: "Compiz", openSUSE wiki, Novell, February 2006: a window manager and composite manager rendering with OpenGL, working only on Xgl; its cube plugin. Internet Archive copy. <https://web.archive.org/web/20060215071653/https://en.opensuse.org/Compiz> (checked 2026-12-16).
+[^os-rn]: "OPENSTEP 4.2 Developer Release Notes: An Introduction", NeXT, "OPENSTEP 4.2 Copyright 1997 by Apple Computer, Inc.": the notes apply to Releases 4.2 and 4.1, for OPENSTEP for Mach, OPENSTEP Enterprise and PDO. On the OPENSTEP Developer 4.2 CD-ROM. Discmaster. <https://discmaster.textfiles.com/browse/11413/Openstep%20Developer%204.2.iso> (checked 2026-12-17).
+[^os-feb]: Rob Blessin, "Openstep version 4.2 release notes", Usenet, 24 February 1997: the notes had been on NeXT's web site for about a month; "Release 4.2 is primarily a bug-fix release", which "also supports Windows 95 as a deployment platform". Discmaster. <https://discmaster.textfiles.com/view/30708/BGCD_8_Lib.iso/News/1997/Advocacy/02-Feb/Openstep_version_4_2_release_notes> (checked 2026-12-17).
+[^os-jun]: Rob Blessin, Black Hole, Incorporated, "Announcing 4.2 Openstep available here..Now Shipping!", Usenet, 5 June 1997: for Intel, NeXT and Sun hardware; "4.2 will be the last release for Black Hardware". Discmaster. <https://discmaster.textfiles.com/view/30708/BGCD_8_Lib.iso/News/1997/Market/06-Jun/Announcing_4_2_Openstep_available_here__Now_Shipping!> (checked 2026-12-17).
+[^os-nscolor]: "NSColor", OPENSTEP 4.2 Application Kit reference, NeXT, 1997: the named colours and their components. Discmaster. <https://discmaster.textfiles.com/view/11413/Openstep%20Developer%204.2.iso/NextLibrary/Frameworks/AppKit.framework/Versions/B/Resources/English.lproj/Documentation/Reference/Classes/NSColor.rtfd/TXT.rtf> (checked 2026-12-17).
+[^os-pb]: "OPENSTEP 4.2 Release Notes: Project Builder", Apple Computer, 1997: its main window "combines a project browser with a full-featured code editor". Discmaster. <https://discmaster.textfiles.com/view/11413/Openstep%20Developer%204.2.iso/NextLibrary/Documentation/NextDev/ReleaseNotes/ProjectBuilder.rtfd/TXT.rtf> (checked 2026-12-17).
+[^os-chm]: "Loose NextStep and OpenStep CDs", catalog number 102707236, Computer History Museum: "OpenStep Release 4.2 for Mach (CD-ROM) (1997) (Copyrighted Apple, but still uses NeXT logo)". <https://www.computerhistory.org/collections/catalog/102707236> (checked 2026-12-17).

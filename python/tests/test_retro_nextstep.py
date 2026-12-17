@@ -29,7 +29,9 @@ class NextstepPackTests(RetroPackChecks, unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.pack = _pack_json("nextstep")
-        cls.css = (SHARED / "packs" / "nextstep" / "pack.css").read_text(encoding="utf-8")
+        # the pack's stylesheet with the partial it shares with openstep (R-PACK-050.C2, R-PACK-018.C9)
+        cls.css = "\n".join((SHARED / "packs" / path).read_text(encoding="utf-8")
+                             for path in ("nextstep/pack.css", "_partials/next-appkit.css"))
 
     def test_screen_size(self):  # C22: the MegaPixel display
         self.assertEqual(self.pack["sizes"]["screen"], [1120, 832])

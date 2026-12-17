@@ -1,0 +1,89 @@
+// OPENSTEP 4.2 for Mach: a programmer's desk in the style of Project Builder. The project window holds a browser
+// of the project's parts (classes, headers, interfaces, images, frameworks) with one class selected and its
+// Objective-C source open in the editor below; the build panel beside it reports a finished build. The main menu
+// is at the top left and the Dock at the right, the NeXT logo in its colours at its top. The project, its classes
+// and the people are invented.
+Workspace {
+  Menu("ProjectBuilder") {
+    SubmenuItem("Info")
+    SubmenuItem("Project")
+    SubmenuItem("Files")
+    SubmenuItem("Edit")
+    SubmenuItem("Format")
+    SubmenuItem("Tools")
+    SubmenuItem("Windows")
+    SubmenuItem("Services")
+    MenuItem("Hide", shortcut: "h")
+    MenuItem("Quit", shortcut: "q")
+  }
+  .frame(width: 124)
+  .position(x: 62, y: 122.5)
+
+  Window("Tidewatch — ~/Projects/Tidewatch") {
+    ButtonRow {
+      Button("Inspector")
+      Button("Find")
+      Button("Build")
+      Button("Launch")
+      Spacer()
+      Text("Tidewatch.app").font(.caption)
+    }
+    NXBrowser {
+      BrowserColumn {
+        BrowserCell("Classes").selected()
+        BrowserCell("Headers")
+        BrowserCell("Other Sources")
+        BrowserCell("Interfaces")
+        BrowserCell("Images")
+        BrowserCell("Other Resources")
+        BrowserCell("Subprojects")
+        BrowserCell("Supporting Files")
+        BrowserCell("Frameworks")
+      }
+      BrowserColumn {
+        BrowserLeaf("GaugeView.m")
+        BrowserLeaf("StationList.m")
+        BrowserLeaf("TideController.m").selected()
+        BrowserLeaf("TideTable.m")
+      }
+    }
+    .frame(height: 196)
+    TextView(text: "#import \"TideController.h\"\n#import \"TideTable.h\"\n\n@implementation TideController\n\n- (void)awakeFromNib\n{\n    table = [[TideTable alloc] initWithStation:@\"North Quay\"];\n    [gaugeView setLevel:[table levelAtDate:[NSDate date]]];\n}\n\n- (void)nextHighWater:(id)sender\n{\n    NSCalendarDate *when = [table nextHighWaterAfter:[NSDate date]];\n    NSString *text = [when descriptionWithCalendarFormat:@\"%H:%M\"];\n    [timeField setStringValue:text];\n}\n\n@end", rows: 18)
+      .font(.system(.body, design: .monospaced))
+      .frame(maxHeight: .infinity)
+  }
+  .frame(width: 600, height: 620)
+  .position(x: 440, y: 400)
+
+  Panel("Tidewatch — Build") {
+    VStack(alignment: .leading, spacing: 8) {
+      HStack(spacing: 8) {
+        PopUpList(items: ["app", "debug", "install", "clean"], selection: "app").frame(width: 90)
+        Spacer()
+        Button("Options")
+        ReturnButton("Build")
+      }
+      TextView(text: "cc -g -O -c TideController.m\ncc -g -O -c TideTable.m\nld -o Tidewatch.app/Tidewatch\n\n=== Build succeeded ===", rows: 7)
+        .font(.system(.caption, design: .monospaced))
+        .frame(maxHeight: .infinity)
+    }
+    .padding(10)
+  }
+  .variant(.inactive)
+  .frame(width: 300, height: 250)
+  .position(x: 900, y: 640)
+
+  Dock {
+    DockTile(icon: "Workspace")
+    DockTile("Clock", icon: "Clock")
+    DockTile("ProjectBuilder", icon: "Application")
+    DockTile("InterfaceBuilder", icon: "InterfaceBuilder")
+    DockTile("Mail", icon: "Mail").variant(.idle)
+    DockTile("Edit", icon: "Edit").variant(.idle)
+    DockTile("Terminal", icon: "Terminal")
+    Spacer()
+    DockTile("Recycler", icon: "Recycler")
+  }
+  .frame(height: 832)
+  .position(x: 1088, y: 416)
+}

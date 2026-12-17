@@ -1,0 +1,24 @@
+/* mockitdown pack: openstep — OPENSTEP 4.2 for Mach (1997), the Application Kit and Workspace Manager on a colour display.
+ *
+ * The frames, menus and controls keep the Application Kit's greys: NSColor's lightGray (#aaa) for controls, its
+ * darkGray (#555) for their shadows, black and white. The drawing of every element is the partial next-appkit,
+ * shared with the nextstep pack (NeXTSTEP 3.x on the MegaPixel display's four greys); this file adds what colour
+ * changed: the NeXT logo with its coloured letters, the Workspace's colour icons and the Dock's shaded tiles. The
+ * workspace backdrop, pictures, charts and the named colours come from the tokens (R-PACK-050.C4), so the dark
+ * scheme (the greys turned round, the colours kept, R-PACK-050.C5) switches by tokens alone.
+ */
+
+@import "../_partials/next-appkit.css";
+
+/* ---------- the NeXT logo (R-PACK-050.C8): the black cube tilted 28 degrees, its lettering in colour ---------- */
+.mkd-pack-openstep .mkd-button:where([data-el="DockTile"], [data-el="AppIcon"]) .mkd-button__icon .mkd-icon[data-icon="openstep:nextLogo"] { width: 54px; height: 54px; }
+
+/* ---------- the Dock's tiles: shaded from top to bottom on a colour display ---------- */
+.mkd-pack-openstep .mkd-button:where([data-el="DockTile"], [data-el="AppIcon"]) { background: linear-gradient(var(--mkd-tile-top), var(--mkd-tile-bottom)); }
+.mkd-pack-openstep .mkd-button:where([data-el="DockTile"], [data-el="AppIcon"])[data-selected="true"] { background: var(--mkd-sel); }
+
+/* ---------- the Workspace's own icons: drawn crisp on their 16 x 16 grid, in their own colours ---------- */
+.mkd-pack-openstep .mkd-icon[data-icon^="openstep:"] { shape-rendering: crispEdges; }
+
+/* ---------- a selected file's icon stands on a white cell with rounded corners, its name on white below ---------- */
+.mkd-pack-openstep .mkd-label[data-el="FileIcon"][data-selected="true"] .mkd-label__icon { background: var(--mkd-hi); box-shadow: none; border-radius: 6px; color: var(--mkd-fg); }

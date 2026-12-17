@@ -1,8 +1,10 @@
 # NeXTSTEP
 
-The **nextstep** pack imitates **NeXTSTEP 3.x** (1992–1995), the classic look of the Application Kit
-and the Workspace Manager that NeXT shipped from NeXTSTEP 1.0 (1989) through 3.3 and OPENSTEP 4.x.
-Everything is drawn in the **two-bit greyscale** of the original MegaPixel display — black, dark grey
+The **nextstep** pack imitates the greyscale **NeXTSTEP 3.x** (1992–1995) of the MegaPixel display, the
+classic look of the Application Kit and the Workspace Manager that NeXT shipped from NeXTSTEP 1.0 (1989)
+through 3.3. The colour release that followed, OPENSTEP 4.2 for Mach, has a pack of its own,
+[**openstep**](openstep.md), with the same frames and controls and its icons, pictures and documents in
+colour. Everything is drawn in the **two-bit greyscale** of the original MegaPixel display — black, dark grey
 `#555`, light grey `#AAA` and white: windows have a one-pixel black frame, a **black title bar when
 key** (dark grey when main, light grey otherwise) with the **miniaturize button at the left** and the
 **close button at the right**, and a **resize bar** along the bottom. Applications have no menu bar:
@@ -17,7 +19,7 @@ the bottom. The Workspace Manager's File Viewer has the **shelf**, the icon path
 How NeXT built its interface on Unix and Display PostScript is told on the History page [Personal
 computers](../history/personal-computers.md#nextstep).
 
-[Select it](../tour.md#choosing-a-pack) with `import NeXTSTEP` (also `AppKitNeXT`, `OpenStep`) or `pack="nextstep"`. The default
+[Select it](../tour.md#choosing-a-pack) with `import NeXTSTEP` (also `AppKitNeXT`) or `pack="nextstep"`. The default
 device is a 640 × 480 window drawn by the `window` chrome (`window="main"` or `window="inactive"` on
 the fence greys its title bar); `device="screen"` gives the 1120 × 832 MegaPixel screen for a
 `Workspace` holding windows, menus and the Dock placed with `.position(x:y:)`. Elements use the

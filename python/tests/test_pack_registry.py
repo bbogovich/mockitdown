@@ -372,7 +372,7 @@ LOGO_NAME = re.compile(r"[Ll]ogo(?!ut)|AppleMenu|StartButton|StartOrb|AmigaKey")
 LOGO_CSS = re.compile(r"Amiga[- ]key|--mkd-[a-z-]+-logo\b", re.I)
 #: Written by hand: the shipped packs that draw a logo today (R-PACK-008.C11).
 DRAWS_A_LOGO = {"amiga", "android", "appkit-classic", "aqua", "atlassian", "beos", "blackberry", "cde", "fluent", "fluent-web", "gem", "geos", "gsos", "gtk", "irix", "kde-plasma", "lisa", "mac-classic", "macos9", "newton", "nextstep",
-                "palm", "riscos", "slds", "swiftui", "visi-on", "vista", "win31", "win95", "wince", "winxp"}
+                "openstep", "palm", "riscos", "slds", "swiftui", "visi-on", "vista", "win31", "win95", "wince", "winxp"}
 #: Written by hand: the notice of a pack whose real logos are drawn (ADR-16.D3) — every pack above, and the
 #: operating-system packs whose logos the follow-up issues draw (#109–#128).
 NOTICES = {
@@ -398,6 +398,7 @@ NOTICES = {
             "are trademarks of Apple Inc.",
     "mac-classic": "Apple, the Apple logo, Macintosh, Finder, MacPaint, MacWrite and HyperCard are trademarks of Apple Inc.",
     "nextstep": "NeXT, the NeXT logo and NeXTSTEP are trademarks of Apple Inc.",
+    "openstep": "NeXT, the NeXT logo and NeXTSTEP are trademarks of Apple Inc.",
     "newton": "Apple, Newton, the Newton logo and MessagePad are trademarks of Apple Inc.",
     "palm": "Palm OS, Graffiti and HotSync are trademarks of ACCESS Co., Ltd.; Palm, Palm V and the Palm logo are "
             "trademarks of TCL Corporation.",

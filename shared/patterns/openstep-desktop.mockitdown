@@ -1,0 +1,69 @@
+// OPENSTEP 4.2 for Mach on a colour display: the Workspace Manager's File Viewer in icon view, its shelf holding
+// the home folder and two folders, the icon path from the computer to the selected home folder and the home
+// folder's contents below, each in its colour icon. The Workspace menu stands at the top left; the Dock at the
+// right is topped by the NeXT logo in its colours, with the clock, Mail, the Librarian and Edit below it and the
+// Recycler at its foot. The backdrop is the workspace's blue-grey. Every name is invented.
+Workspace {
+  Menu("Workspace") {
+    SubmenuItem("Info")
+    SubmenuItem("File")
+    SubmenuItem("Edit")
+    SubmenuItem("Disk")
+    SubmenuItem("View")
+    SubmenuItem("Tools")
+    SubmenuItem("Windows")
+    SubmenuItem("Services")
+    MenuItem("Hide", shortcut: "h")
+    MenuItem("Log Out", shortcut: "q")
+  }
+  .frame(width: 112)
+  .position(x: 56, y: 122.5)
+
+  Window("File Viewer") {
+    Shelf {
+      FileIcon("mara", icon: "home")
+      FileIcon("NextApps", icon: "folder")
+      FileIcon("Fieldwork", icon: "folder")
+    }
+    Text("1.55GB available on hard disk").font(.caption).padding(.horizontal, 8)
+    PathView {
+      FileIcon("/", icon: "computer")
+      FileIcon("mara", icon: "home").selected()
+    }
+    ScrollView {
+      VStack(alignment: .leading, spacing: 10) {
+        HStack(spacing: 40) {
+          FileIcon("Apps", icon: "folder")
+          FileIcon("Library", icon: "folder")
+          FileIcon("Mailboxes", icon: "folder")
+          FileIcon("estuary.rtf", icon: "document")
+        }
+        HStack(spacing: 40) {
+          FileIcon("Fieldwork", icon: "folder")
+          FileIcon("salt-marsh.tiff", icon: "picture")
+          FileIcon("Survey.app", icon: "application")
+        }
+      }
+      .padding(12)
+      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+      .background(.surface)
+    }
+    .frame(maxHeight: .infinity)
+  }
+  .frame(width: 600, height: 460)
+  .position(x: 600, y: 470)
+
+  Dock {
+    DockTile(icon: "Workspace")
+    DockTile("Clock", icon: "Clock")
+    DockTile("Mail", icon: "Mail").variant(.idle)
+    DockTile("Librarian", icon: "Librarian").variant(.idle)
+    DockTile("Edit", icon: "Edit").variant(.idle)
+    DockTile("Preferences", icon: "Preferences").variant(.idle)
+    DockTile("Terminal", icon: "Terminal").variant(.idle)
+    Spacer()
+    DockTile("Recycler", icon: "Recycler")
+  }
+  .frame(height: 832)
+  .position(x: 1088, y: 416)
+}

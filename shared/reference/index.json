@@ -203,6 +203,7 @@
     "win95",
     "beos",
     "cde",
+    "openstep",
     "macos9",
     "aqua",
     "winxp",
@@ -271,6 +272,9 @@
     },
     {
      "pack": "cde"
+    },
+    {
+     "pack": "openstep"
     },
     {
      "pack": "macos9"

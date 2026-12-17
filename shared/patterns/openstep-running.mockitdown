@@ -1,0 +1,106 @@
+// OPENSTEP 4.2 for Mach running on a colour display: Edit holds a rich-text document with a heading in colour and
+// a picture of a salt marsh pasted into it, its ruler above; Mail's viewer stands beside it with a colour icon on
+// each of its buttons. Edit's menu is at the top left, the Format submenu torn off below it; a miniwindow lies at
+// the bottom left and the Dock, the NeXT logo in its colours at its top, at the right. The windows, menus and
+// controls stay grey; the documents, the picture and the icons are in colour. Every document and person is invented.
+Workspace {
+  Menu("Edit") {
+    SubmenuItem("Info")
+    SubmenuItem("File")
+    SubmenuItem("Edit")
+    SubmenuItem("Format")
+    SubmenuItem("Utilities")
+    SubmenuItem("Windows")
+    MenuItem("Print...", shortcut: "p")
+    SubmenuItem("Services")
+    MenuItem("Hide", shortcut: "h")
+    MenuItem("Quit", shortcut: "q")
+  }
+  .frame(width: 112)
+  .position(x: 56, y: 133.5)
+
+  TornOffMenu("Format") {
+    SubmenuItem("Font")
+    SubmenuItem("Text")
+    MenuItem("Page Layout...", shortcut: "P")
+    MenuItem("Wrap to Page", shortcut: "W")
+  }
+  .frame(width: 130)
+  .position(x: 65, y: 340)
+
+  Window("estuary.rtfd — ~/Fieldwork") {
+    Ruler {
+      PopUpList(items: ["Helvetica"], selection: "Helvetica").frame(width: 100)
+      PopUpList(items: ["12"], selection: "12").frame(width: 46)
+      Spacer()
+    }
+    VStack(alignment: .leading, spacing: 8) {
+      Text("Estuary survey, spring").font(.title3).foregroundStyle(.blue)
+      Text("The marsh at the river mouth after the April tides. The channel has moved about four metres to the east since the autumn count; the reed bed on the north bank is flowering early.")
+      Canvas {
+        Rectangle().fill(.cyan).frame(width: 400, height: 120).position(x: 200, y: 60)
+        Circle().fill(.yellow).frame(width: 40, height: 40).position(x: 330, y: 44)
+        Rectangle().fill(.blue).frame(width: 400, height: 50).position(x: 200, y: 145)
+        Rectangle().fill(.green).frame(width: 400, height: 70).position(x: 200, y: 205)
+        Ellipse().fill(.brown).frame(width: 160, height: 26).position(x: 110, y: 168)
+        Rectangle().fill(.orange).frame(width: 6, height: 36).position(x: 250, y: 158)
+        Rectangle().fill(.red).frame(width: 18, height: 10).position(x: 259, y: 145)
+      }
+      .frame(width: 400, height: 240)
+      Text("Counts").font(.headline).foregroundStyle(.red)
+      Text("Redshank 41, curlew 12, little egret 3. Two of the marker posts are down; see the table in the field book.")
+    }
+    .padding(10)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    .background(.fieldBg)
+  }
+  .frame(width: 440, height: 580)
+  .position(x: 400, y: 340)
+
+  Window("Active.mbox — ~/Mailboxes") {
+    ButtonRow {
+      VStack(spacing: 2) {
+        IconButton(icon: "Previous")
+        IconButton(icon: "Next")
+      }
+      ImageButton("Delete", icon: "Delete")
+      ImageButton("Reply", icon: "Reply")
+      ImageButton("Compose", icon: "Compose")
+      ImageButton("Mailboxes", icon: "Mailboxes")
+      Spacer()
+      Text("9 messages, 2 unread").font(.caption)
+    }
+    SplitView {
+      TableView(columns: ["", "Date", "From", "Subject"]) {
+        TableRow { Text("•"); Text("Apr 14"); Text("Joss Arkwright"); Text("Marker posts") }.selected()
+        TableRow { Text("•"); Text("Apr 14"); Text("Field Station"); Text("Boat rota for May") }
+        TableRow { Text(""); Text("Apr 11"); Text("Wen Ilsley"); Text("Re: egret count") }
+        TableRow { Text(""); Text("Apr 10"); Text("Mara Quill"); Text("Tide tables") }
+      }
+      .frame(height: 96)
+      Divider()
+      TextView(text: "From: Joss Arkwright\nTo: Mara Quill\nSubject: Marker posts\n\nMara,\n\nposts 7 and 9 on the north bank went over in the storm. I can bring two new ones on Thursday's boat.\n\nJoss", rows: 10)
+        .frame(maxHeight: .infinity)
+    }
+    .frame(maxHeight: .infinity)
+  }
+  .variant(.inactive)
+  .frame(width: 400, height: 420)
+  .position(x: 820, y: 560)
+
+  MiniWindow("tides.rtf", icon: "Edit").position(x: 32, y: 800)
+
+  Dock {
+    DockTile(icon: "Workspace")
+    DockTile("Clock", icon: "Clock")
+    DockTile("Mail", icon: "Mail")
+    DockTile("Librarian", icon: "Librarian").variant(.idle)
+    DockTile("Edit", icon: "Edit")
+    DockTile("Preferences", icon: "Preferences").variant(.idle)
+    DockTile("Terminal", icon: "Terminal").variant(.idle)
+    Spacer()
+    DockTile("Recycler", icon: "Recycler")
+  }
+  .frame(height: 832)
+  .position(x: 1088, y: 416)
+}
