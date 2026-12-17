@@ -12,6 +12,8 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.27.2 | 2026-12-16 | `REND.2` | As built (#216): the conformance case of a CommandMenu's shortcuts renamed swiftui-mac-menu-keys (R-DEV-009.TC-1) |
+| 0.27.1 | 2026-12-16 | `PACK.1`, `PACK.5`, `REND.1`, `REND.2` | As built (#216): small faults of swiftui and catalyst on a Mac and elsewhere: page dots, a date picker style on a container, CommandMenu shortcuts, ControlGroup, Accordion, List selection, grouped-form rows, GroupBox button, UIColorWell, spinner, scatter points, Color by its parts, riscos text-button badges |
 | 0.27.0 | 2026-12-16 | `PACK.1` | Group order, Retro Mobile and the History tab (R-PACK-012); History section (R-PACK-049), from SRC-33 |
 | 0.26.28 | 2026-12-16 | `REPO.1`, `WEB.2` | As built (#221): R-REPO-003.C11, the Python package's version has one source, version in python/pyproject.toml, reported by __version__ and --version however the package is installed or imported (TC-5); R-WEB-006.C4, the gallery home page installs the TypeScript library from a build of the repository and names a GitHub release only where one is listed |
 | 0.26.27 | 2026-12-16 | `PACK.1`, `WEB.2` | as built (#220): three key figures in a phone's row fit in any reader's letters |

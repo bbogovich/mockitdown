@@ -16,3 +16,7 @@ head and the cells of a column with `minDevice`, and an adaptive column of at mo
 `typescript/tests/browser/shared-examples.spec.mjs`, "a table drops the columns named with a larger smallest device":
 the texts shown at `phone` (also in Mac Catalyst's Mac idiom), `phone-landscape`, `tablet`, `desktop` and `fit` (C4);
 `dashboard` at `phone` in every pack (R-PACK-008.TC-2) has a grid narrower than its column's minimum in `win2` (C5).
+
+`python/tests/test_swiftui_mac_details.py` `StyleOnAContainer` and the conformance case `swiftui-colours-styles`, which both variants
+render alike: `.datePickerStyle(.graphical)` on a `VStack` or a `Form` styles the `DatePicker`s inside it and not the container, a picker's
+own `.datePickerStyle(.compact)` wins, and android's `DatePicker`, of another role, keeps the style written on it (C2).

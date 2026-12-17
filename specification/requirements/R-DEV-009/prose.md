@@ -21,3 +21,6 @@ bar anyway, with a warning, so the mistake is visible rather than silently dropp
 
 
 **Re-checked at specification 0.12.12.** Re-read after the clarification records of the items it cites (#81), which closed the suspect citations left by the test-case backfills (#54 to #60) and the SRC-19 import map (0.12.0). No obligation it rests on changed, and none of its clauses is altered.
+
+**Shortcuts in a `CommandMenu` (#216).** An open `CommandMenu` drew its buttons without their `.keyboardShortcut`; its items now
+show the glyphs as the menu bar's other menus do (C7, unchanged).

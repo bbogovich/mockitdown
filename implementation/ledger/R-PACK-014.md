@@ -2,9 +2,9 @@
 requirement: R-PACK-014
 title: SwiftUI control styles
 status: implemented
-version: 0.26.25
+version: 0.27.1
 date: 2026-12-16
-issue: 213
+issue: 216
 ---
 
 # R-PACK-014 — SwiftUI control styles
@@ -13,6 +13,7 @@ issue: 213
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.27.1 | 2026-12-16 | implemented | #216 | C20: a scatter of PointMarks with numeric x is placed by x (content.py / content.ts); 8-point dots (swiftui-core.css); IT-113 (#216) | [Rendering](../narrative/architecture/render.md), [Packs: SwiftUI, AppKit and Catalyst](../narrative/architecture/packs-apple.md), [Testing](../narrative/testing.md) |
 | 0.26.25 | 2026-12-16 | implemented | #213 | a circular ProgressView without a value is drawn as the activity indicator, a ColorPicker shows the colour of its selection, a PointMark draws points without a line; drop and questionmark have glyphs of their own (#213) | [Packs](../narrative/architecture/packs.md), [Rendering](../narrative/architecture/render.md), [Styles and assets](../narrative/architecture/styles-assets.md), [Flutter — `shared/packs/flutter/`](../narrative/architecture/flutter.md), [Testing](../narrative/testing.md) |
 | 0.26.23 | 2026-12-16 | implemented | #215 | C2, C3, C4, C6, C7 on a Mac: the month with its clock, the grouped form's ground, the level bar and the labels beside segmented controls and switches; IT-109 (#215) | [Packs](../narrative/architecture/packs.md), [Rendering](../narrative/architecture/render.md), [Testing](../narrative/testing.md) |
 | 0.26.20 | 2026-12-16 | implemented | #212 | C2, C3, C6: formVariants of swiftui and catalyst draw a date as .stepperField and an inline picker as .radioGroup at the Mac's forms, r_radiogroup / radiogroup writing the variant drawn; a button, link or menu of a .columns form stands among the controls on every form; IT-104 (#212) | [Packs](../narrative/architecture/packs.md), [Rendering](../narrative/architecture/render.md), [Testing](../narrative/testing.md) |

@@ -1,6 +1,6 @@
 ---
 title: "Rendering: markup"
-spec_version: 0.26.18
+spec_version: 0.27.1
 status: draft
 updated: 2026-12-16
 page_id: REND.1
@@ -116,6 +116,10 @@ Modifiers are how SwiftUI code says "16 points of padding, title font, secondary
 builder turns them into inline CSS that uses the same frame unit and tokens as the packs, so the
 result stays in proportion and follows light and dark mode.
 
+**A `Color` view by its parts (#216).** `Color(red:green:blue:)`, with or without an opacity, was accepted as a style but drawn
+as a view with a warning and the accent colour. The view and the style now read a colour the same way, so the view is drawn in that
+colour without a warning (C6).
+
 **R-REND-004.TC-1 — Modifiers become style and data**
 
 Automated by `tests/test_render.py::EvaluateRenderTests::test_modifiers_become_style_and_data`.
@@ -125,6 +129,9 @@ Automated by `tests/test_render.py::EvaluateRenderTests::test_modifiers_become_s
 Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
 
 1. C4, C5, C6, C8: conformance `lang-fonts`, `lang-colors`, `lang-modifiers-layout`, `lang-stacks-spacing`, `shape-*`; `python/tests/test_layout.py`; `python/tests/test_pack_registry.py` (font aliases); `python/tests/test_diagnostics.py` (code `modifier`).
+
+2. C6: `python/tests/test_swiftui_mac_details.py` `ColorByParts` and the conformance cases `lang-colors` and `swiftui-colours-styles`:
+   `Color(red:green:blue:)` as a view, with and without an opacity, and as a `foregroundStyle`, is that colour, without a warning.
 
 **R-REND-004.TC-3 — Colours that are not accepted; background content**
 
@@ -139,7 +146,7 @@ Automated by the conformance cases `lang-colour-not-accepted` (C7: `"red;backgro
 | C3 | The style builder MUST translate typography modifiers: `font` to `data-font` set to a canonical font style (`display`, `largeTitle`, `title`, `title2`, `title3`, `headline`, `subheadline`, `body`, `callout`, `footnote`, `caption`, `caption2`, `overline`) or to an explicit size and weight for `.system(size:weight:)`; `fontWeight`, `bold`, `italic`, `underline`, `strikethrough`, `monospaced`, `fontDesign`, `multilineTextAlignment`, `textCase` and `lineLimit` to the corresponding CSS. |
 | C4 | The style builder MUST resolve a font style name through the pack's `fonts` aliases, then the built-in aliases (for example `h4` → `title2`, `body2` → `callout`, `titleMedium` → `headline`). |
 | C5 | The style builder MUST translate `foregroundStyle`, `foregroundColor`, `background`, `tint`, `accentColor`, `fill` and `stroke` to colours, `opacity`, `cornerRadius`, `clipShape`, `shadow` and `border` to the corresponding CSS, and `hidden` to `visibility: hidden`. |
-| C6 | The style builder MUST accept as colours only: the named colours (`red`, `orange`, `yellow`, `green`, `mint`, `teal`, `cyan`, `blue`, `indigo`, `purple`, `pink`, `brown`, `gray`/`grey`) as their tokens; the semantic colours (`primary`, `secondary`, `tertiary`, `accentColor`, `tint`, `background`, `surface`, `danger`, `error`, `destructive`, `success`, `warning`, `info`, `separator`, `white`, `black`, `clear`, …) as their tokens or values; materials (`ultraThinMaterial` … `bar`); hex colours of 3, 4, 6 or 8 digits; `rgb()`/`rgba()`/`hsl()`/`hsla()` with numeric arguments; and `Color(red:green:blue:)`, `Color(hex:)` or `Color("<accepted colour>")`, each optionally with an opacity. |
+| C6 | The style builder MUST accept as colours only: the named colours (`red`, `orange`, `yellow`, `green`, `mint`, `teal`, `cyan`, `blue`, `indigo`, `purple`, `pink`, `brown`, `gray`/`grey`) as their tokens; the semantic colours (`primary`, `secondary`, `tertiary`, `accentColor`, `tint`, `background`, `surface`, `danger`, `error`, `destructive`, `success`, `warning`, `info`, `separator`, `white`, `black`, `clear`, …) as their tokens or values; materials (`ultraThinMaterial` … `bar`); hex colours of 3, 4, 6 or 8 digits; `rgb()`/`rgba()`/`hsl()`/`hsla()` with numeric arguments; and `Color(red:green:blue:)`, `Color(hex:)` or `Color("<accepted colour>")`, each optionally with an opacity, and a `Color` view MUST be drawn in any of them without a warning. |
 | C7 | If a colour value is not accepted, then the style builder MUST emit no style for it. |
 | C8 | The style builder MUST validate each `.class(…)` name against `[A-Za-z_][A-Za-z0-9_-]*` and warn "invalid class name" with code `modifier` for any other. |
 | C9 | The renderer MUST wrap a view with `.overlay(alignment:) { … }` content in `div.mkd-overlay-host` with the view in `__base` and the content in `__layer[data-align]`, and with `.background { … }` content in `__under` beneath `__base`. |
@@ -502,6 +509,7 @@ shortened):
 
 | Version | Date | Change |
 |---|---|---|
+| 0.27.1 | 2026-12-16 | as built (#216): page dots at the bottom of the pages, a date picker style on a container, a CommandMenu's shortcuts, a Mac ControlGroup, Accordion, List selection, grouped-form rows and GroupBox button, catalyst's colour well and spinner, scatter points by x, a Color view by its parts, the badge of a text button in riscos |
 | 0.26.18 | 2026-12-16 | as built (#210): a test case names the tests that verify the clauses the audit (#199) found untested |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.25.22 | 2026-12-15 | as built (#180): C10 and TC-3 speak of the vocabulary's Group; a pack's element of that name for its kit's own component (Mantine's Group, R-PACK-045.C4) lays out its children as that component does |
@@ -517,6 +525,7 @@ shortened):
 | 0.8.3 | 2026-11-25 | as built (#9): a Circle's stroke and shadow follow the circle (C5); shapes in .background(_, in:) and .clipShape() follow C2 (C6) |
 | 0.8.1 | 2026-11-25 | as built (#8): a deliberate overlap by negative leading margin (joined group segments, stacked avatars) is not a forbidden overlap (C5) |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.18 | 2026-12-16 | as built (#210): a test case names the tests that verify the clauses the audit (#199) found untested |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.25.22 | 2026-12-15 | as built (#180): C10 and TC-3 speak of the vocabulary's Group; a pack's element of that name for its kit's own component (Mantine's Group, R-PACK-045.C4) lays out its children as that component does |
 | 0.25.7 | 2026-12-14 | as built (#161): the children of a Group stand as the stack's own children, layered in a ZStack (C10, TC-3) |

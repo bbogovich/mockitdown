@@ -1,8 +1,8 @@
 ---
 title: Evaluation
-impl_version: 0.3.190
+impl_version: 0.3.209
 status: draft
-updated: 2026-12-15
+updated: 2026-12-16
 page_id: IMPL.EVAL
 ---
 
@@ -203,7 +203,10 @@ Closures are captured as `Thunk(closure, env)` and run only where views are expe
   `MAX_ITERATIONS = 500`.
 - `_apply_modifier` resolves the modifier against the pack's `modifiers` map, then
   `vocabulary.RENDERED`, then `vocabulary.IGNORED` (R-EVAL-009). Mapped modifiers write
-  `view.attrs[attr]`; rendered ones append a `Modifier` (M-VIEW-2).
+  `view.attrs[attr]`; rendered ones append a `Modifier` (M-VIEW-2). A pack modifier with `roles` (`datePickerStyle`: `["datepicker"]`) is applied by
+  `inherit.apply_style` (TypeScript `applyStyle` in `core/inherit.ts`): on the view itself when its role is listed or
+  when it has no descendants, otherwise on every descendant of a listed role that has no value of its own, so a style
+  written on a container reaches its pickers as in SwiftUI and an inner one wins (R-PACK-009.C2, #216).
 
 ## Vocabulary — `vocabulary.py`
 
@@ -257,3 +260,4 @@ Where they relied on a label being dropped, the fix went where the label belonge
 | 0.3.126 | 2026-12-14 | `evaluate.py` split into `env.py`, `component_loader.py`, `struct_cycles.py` and `operators.py`, parallel to the TypeScript core; the names importable from `mockitdown.evaluate` unchanged (#153) |
 | 0.3.174 | 2026-12-15 | `_number_stepper`, `numberStepper`: the core's number stepper where a pack's `Stepper` is a row of steps (R-EVAL-004.C13, #181) |
 | 0.3.190 | 2026-12-15 | The built-in string and sequence methods and the member lookups moved from `Evaluator` into `core/builtins.ts`; `evaluate.ts` 821 to 790 lines; behaviour unchanged (#205) |
+| 0.3.209 | 2026-12-16 | `inherit.py`, `inherit.ts`: a modifier with `roles` reaches the descendants of those roles (R-PACK-009.C2, #216) |

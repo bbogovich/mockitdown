@@ -34,3 +34,9 @@ verifies: [C1, C2, C3, C4, C5, C6, C8, C9, C10, C11, C12, C13, C14, C15, C16, C1
     and the clock of a graphical date, each alone and both, and the hands at the picker's time; the page and the boxes of a
     grouped form and a `GroupBox` with its label above; the labels beside their controls; the chevron of a `NavigationLink`; the
     measures of C18; the platform's samples (C5, C18).
+
+11. `typescript/tests/browser/swiftui-mac-details.spec.mjs`, at `desktop` and at `fit` on `macos`, in both letters: a `ControlGroup` 24 points tall with a fill, its icon
+    buttons without titles and its text buttons with them, whole; an `Accordion`'s chevron before its title as a `DisclosureGroup`'s (C16);
+    the selected row of a `List`, with and without a `Section`, filled and rounded 5 points, its title and icon white, the other row
+    without a fill; the three rows of a `.grouped` form, a `NavigationLink` among them, of one height of at least 37 points, the
+    link's separator inset 10 points at both ends; a `Button` in a `GroupBox` under half its width and centred (C18).

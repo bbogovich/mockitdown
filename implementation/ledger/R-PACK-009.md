@@ -2,9 +2,9 @@
 requirement: R-PACK-009
 title: The core vocabulary
 status: implemented
-version: 0.26.22
+version: 0.27.1
 date: 2026-12-16
-issue: 200
+issue: 216
 ---
 
 # R-PACK-009 — The core vocabulary
@@ -13,5 +13,6 @@ issue: 200
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.27.1 | 2026-12-16 | implemented | #216 | C2: datePickerStyle carries roles [datepicker] in base's pack.json; inherit.apply_style / applyStyle sets it on the date pickers inside a container that have none, a leaf of another role keeps it; IT-113 (#216) | [Evaluation](../narrative/architecture/evaluate.md), [Testing](../narrative/testing.md) |
 | 0.26.22 | 2026-12-16 | implemented | #200 | C4, C5: TableColumn(minDevice:) drops a column on smaller devices; an adaptive column is never wider than its grid (#200) | [Packs](../narrative/architecture/packs.md), [The pack gallery](../narrative/architecture/gallery.md), [Testing](../narrative/testing.md) |
 | 0.12.10 | 2026-11-27 | implemented | #59 | C1-C3 implemented (packs/base/pack.json); verified by test_pack_registry.py CoreVocabularyTests (TC-1); V1 134 elements as built; no code change (#59). | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |

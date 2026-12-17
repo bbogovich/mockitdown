@@ -50,3 +50,9 @@ pack goes by the API (C2) and draws it as the slider's platter with the value in
 **What the entry leaves out.** Inherited elements that no watch app shows, such as a strip of tabs, an app bar, a banner or the
 elaborate charts, are left out of the entry (C2), not refused: used in a `watch` mockup they render as before (R-PACK-047.C3).
 Most inherited elements have a sample in the watch's size and subject (C5), because the pack's own were written for a phone.
+
+**Smaller faults on a Mac (#216).** Compared with SwiftUI on macOS 27.2: a `ControlGroup` in a window's content is one grey box
+24 points tall, the icon buttons without titles, not a glass capsule; the core `Accordion` has a `DisclosureGroup`'s chevron before its
+label (C16); the selected row of a `List` that is not a sidebar is an accent rounded rectangle with white text, where it was the grey of
+a list without focus; a `NavigationLink` in a `.grouped` form was 10 points shorter than the switches beside it and its separator ran
+from another inset; and a `Button` in a `GroupBox` was stretched across the box, where the Mac keeps its width and centres it (C18).

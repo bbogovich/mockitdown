@@ -1,6 +1,6 @@
 ---
 title: "Packs: the later retro packs"
-impl_version: 0.3.205
+impl_version: 0.3.209
 status: draft
 updated: 2026-12-16
 page_id: IMPL.PACKS.RETRO2
@@ -211,7 +211,7 @@ arrows and `--ro-arrow`, each an inline SVG in Wimp colours).
 The period (R-PACK-031): `palette` the sixteen Wimp colours; 36 glyphs and the core icons for documents,
 folders, applications, discs, the printer, editing, painting, the palette, pictures, the calculator, the bell,
 settings, help, chevrons and arrows, minus and plus, the tick and the shapes mapped to them; `text` for the rest
-(a picture button grows to hold the word) and `dither-palette` pictures. The end of `pack.css` draws the shared
+(a picture button grows to hold the word; a badge stands inside any button, beside its picture or its word, #216) and `dither-palette` pictures. The end of `pack.css` draws the shared
 examples' parts in the sixteen colours (cream framed avatars and tags, events marked by a coloured left bar, a
 heat map through the dither filter, solid chart areas, diamond option pickers, check-icon switches, a centred
 toast with a cream title bar, inverted navigation selection and calendar day, square chips); no shared example
@@ -559,3 +559,4 @@ conformance case `news-screen`), `news-running`, `news-backgammon` and `news-ter
 | Version | Date | Change |
 |---|---|---|
 | 0.3.205 | 2026-12-16 | Split from [Packs](packs.md) by audit: its sections kept as they were; the history of their changes is in the revision history of that page |
+| 0.3.209 | 2026-12-16 | `riscos`: a button's badge inside the button, beside a word as beside a picture (R-PACK-024.C14, #216) |

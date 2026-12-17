@@ -31,3 +31,6 @@ and no omission: the period rules reduce them to the sixteen colours, the pack's
 
 **As built (#213).** RISC OS has no badges; the shared `admin-console` puts one on its bell. The pack's border is square and its icon
 fills the button, so a badge over the corner, as other packs draw it, covered the icon's edge (C14).
+
+**The badge of a text button (#216).** C14's rule for a picture button also moved the badge of a button with a word: it stood
+over the button's top edge. A badge now stands after the word or beside the picture, inside the button, which widens for it (C14).

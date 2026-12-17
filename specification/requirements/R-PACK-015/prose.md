@@ -24,3 +24,7 @@ Re-checked at 0.10.3 together with the items it cites or is cited by (specificat
 
 **As built (#213).** SwiftUI takes an alert's text fields from the closure of its buttons, so they arrive among the actions. They used to
 take the look of a button without its capsule and to count as a third action, which stacked Cancel and OK (C12).
+
+**The page dots (#216).** On an iPad and a Mac the floating tab bar's rules came after the page style's and won: the dots of
+`.tabViewStyle(.page)` were drawn as a wide bar of large pills at the top. They are now the dots of 8 points near the bottom of the
+pages on every device, and at `fit` they stay over the bottom of the pages in a frame of fixed height too, where they were pushed out (C6).

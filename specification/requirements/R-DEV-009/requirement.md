@@ -2,8 +2,8 @@
 id: R-DEV-009
 title: The macOS menu bar
 status: active
-version: 0.12.12
-rev: 3
+version: 0.27.2
+rev: 5
 page: REND.2
 slot: reqs
 order: 999
@@ -11,7 +11,7 @@ source: [SRC-9]
 realizes: [F-10]
 constrained_by: [A-REND-2]
 requires: [R-DEV-010]
-hash: 5a4f455f4031
+hash: 1db439050cd7
 refs: [R-DEV-010]
 pins: [specification@0.26.25]
 ---

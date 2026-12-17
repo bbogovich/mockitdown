@@ -1,6 +1,6 @@
 ---
 title: Rendering
-impl_version: 0.3.204
+impl_version: 0.3.209
 status: draft
 updated: 2026-12-16
 page_id: IMPL.REND
@@ -86,6 +86,8 @@ flowchart LR
   `toggle` → checkmark item, `menu` → submenu (chevron), `section` → header + rows, `group` → its rows.
   `keyboardShortcut` moved from the vocabulary's `ignored` list to `rendered`, and `commands` joined it,
   so both reach the renderer as modifiers.
+- Outside the bar, a `menuitem` drawn by `r_menuitem` (a `CommandMenu`'s buttons in a figure of their own) shows the same
+  glyphs from its `.keyboardShortcut` when it has no `shortcut:` of its own (`containers.py` / `containers.ts`, #216).
 - One menu opens (C8): the first in bar order that the title names, that carries
   `.open()`/`isPresented:`, or that holds an open submenu; it is drawn inside its
   `.mkd-menubar__menu` as `.mkd-menubar__dropdown`, so CSS places it under its title without
@@ -279,6 +281,8 @@ The svg names its logical height, `style="--mkd-plot-h:200"`, and `base`'s `pack
 (`max-height`, C5): a wider card keeps the plot in its middle and the labels near their own size. Not for a sparkline,
 nor for a chart with an inline height, which fills that height.
 
+A scatter built from `PointMark`s whose `x` values are all numbers places each point at its `x` (as `points:` would), not at its index, and writes no labels (C20 of R-PACK-014, #216; `content.py` / `content.ts`).
+
 ## SwiftUI control markup — `r_select`, `r_datepicker`, `r_progress`, `r_toolbar`, `r_list` (R-PACK-014)
 
 Both renderers (`render/roles/*.py`, `typescript/src/core/render/roles/*.ts`) add markup keyed on the
@@ -377,7 +381,8 @@ rounds gives back the byte. Until #162 the levels were written to four decimals 
 `StyleBuilder.build(view)` runs one `_m_<modifier>` handler per recorded modifier and returns
 `(style, data, classes)`. `u(n)` produces `calc(N * var(--u))`; `css_color` validates colours
 (named → `--mkd-color-*`, semantic → tokens, hex, `rgb()/hsl()`, `Color(...)`, opacity via
-`color-mix`); `FONT_STYLES` and `FONT_ALIASES` canonicalise fonts after the pack's own `fonts` map.
+`color-mix`, a `Color(red:green:blue:)` or `Color(.sRGB, red:…, opacity:)` call as `rgb()` with its alpha); `view_color` /
+`viewColor` gives a `Color` view's colour from its arguments, so `r_color` fills it and the arguments are read, not warned (R-REND-004.C6, #216); `FONT_STYLES` and `FONT_ALIASES` canonicalise fonts after the pack's own `fonts` map.
 
 ## Adding a role
 
@@ -424,3 +429,4 @@ rounds gives back the byte. Until #162 the levels were written to four decimals 
 | 0.3.199 | 2026-12-16 | `r_radiogroup` / `radiogroup` writes the variant a form draws as `data-variant` (R-PACK-014.C6, #212) |
 | 0.3.202 | 2026-12-16 | The date style `monthAndClock`: `__month`, `__clock`, `__hour`, `__period` (R-PACK-048.C18, #215) |
 | 0.3.204 | 2026-12-16 | A scatter chart's labels under its points; `--mkd-well` of a labelled row (R-REND-012.C11, R-PACK-014.C18) (#213) |
+| 0.3.209 | 2026-12-16 | A scatter of `PointMark`s by its numeric `x`; a `Color` view from its components; a menu item's `.keyboardShortcut` as glyphs (R-PACK-014.C20, R-REND-004.C6, R-DEV-009, #216) |

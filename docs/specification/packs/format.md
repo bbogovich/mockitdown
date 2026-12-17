@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.27.0
+spec_version: 0.27.1
 status: draft
 updated: 2026-12-16
 page_id: PACK.1
@@ -1112,6 +1112,11 @@ which is what makes imported component libraries portable (F-4.C6).
 
 **Re-checked at 0.11.0.** Its cited items A-PACK-2 changed with SRC-18 (all packs recorded, stylesheet partials, gallery home page and easter eggs, TypeScript release builds, new packs); no obligation of this item changed.
 
+**A style on a container (#216).** In SwiftUI `.datePickerStyle(.graphical)` written on a `Form` or a stack styles every date picker
+inside it. It used to set only the container's own `variant`, so the pickers stayed compact. The modifier now lists the role it styles
+(`"roles": ["datepicker"]`), and each `DatePicker` inside the container without a style of its own, or from a nearer container, takes it;
+a view of another role that has nothing inside it, as android's `DatePicker`, still takes the style written on it (C2).
+
 **R-PACK-009.TC-1 — The core vocabulary of base**
 
 Python unit tests `python/tests/test_pack_registry.py` `CoreVocabularyTests`: the 90 core elements of C1 by family, plus the elements other
@@ -1127,12 +1132,16 @@ head and the cells of a column with `minDevice`, and an adaptive column of at mo
 the texts shown at `phone` (also in Mac Catalyst's Mac idiom), `phone-landscape`, `tablet`, `desktop` and `fit` (C4);
 `dashboard` at `phone` in every pack (R-PACK-008.TC-2) has a grid narrower than its column's minimum in `win2` (C5).
 
+`python/tests/test_swiftui_mac_details.py` `StyleOnAContainer` and the conformance case `swiftui-colours-styles`, which both variants
+render alike: `.datePickerStyle(.graphical)` on a `VStack` or a `Form` styles the `DatePicker`s inside it and not the container, a picker's
+own `.datePickerStyle(.compact)` wins, and android's `DatePicker`, of another role, keeps the style written on it (C2).
+
 **Realizes.** F-3 · **Decisions.** ADR-4
 
 | | Statement |
 |---|---|
 | C1 | The `base` pack MUST define the core vocabulary inherited by every pack: layout (`VStack`, `HStack`, `ZStack`, `LazyVStack`, `LazyHStack`, `Grid`, `GridRow`, `LazyVGrid`, `LazyHGrid`, `ScrollView`, `Group`, `Spacer`, `Divider`), shapes and colour (`Rectangle`, `RoundedRectangle`, `Circle`, `Capsule`, `Ellipse`, `Color`), content (`Text`, `Label`, `Image`, `AsyncImage`, `Icon`, `Avatar`, `Badge`, `Chip`, `Tag`, `Link`, `ProgressView`, `Gauge`, `Rating`, `Placeholder`, `Chart`), controls (`Button`, `IconButton`, `FloatingActionButton`, `Toggle`, `Checkbox`, `RadioButton`, `RadioGroup`, `TextField`, `SecureField`, `TextEditor`, `SearchField`, `Picker`, `SegmentedControl`, `Slider`, `Stepper`, `DatePicker`, `Calendar`, `Dropzone`), navigation (`NavigationStack`, `NavigationView`, `NavigationSplitView`, `TabView`, `Tab`, `Tabs`, `AppBar`, `Sidebar`, `NavItem`, `Breadcrumb`, `Pagination`, `Steps`), containers (`Card`, `GroupBox`, `Section`, `List`, `Row`, `ListItem`, `NavigationLink`, `LabeledContent`, `Form`, `Table`, `TableRow`, `TableColumn`, `Toolbar`, `ToolbarItem`, `ToolbarItemGroup`, `ControlGroup`, `DisclosureGroup`, `Accordion`) and overlays (`Dialog`, `Alert`, `Sheet`, `Menu`, `MenuItem`, `Tooltip`, `Toast`, `Banner`). |
-| C2 | The `base` pack MUST map the SwiftUI style modifiers `buttonStyle`, `listStyle`, `pickerStyle`, `toggleStyle`, `textFieldStyle`, `datePickerStyle`, `tabViewStyle`, `progressViewStyle`, `gaugeStyle`, `menuStyle`, `formStyle`, `groupBoxStyle` and `navigationSplitViewStyle` to the `variant` attribute, `controlSize` to `size`, `buttonBorderShape` to `shape`, `labelStyle` to `labelStyle`, and the generic modifiers `variant`, `size`, `severity`, `state`, `selected`, `disabled`, `badge`, `elevation`, `density`, `expanded`, `open` and `color` to the attribute of the same name. |
+| C2 | The `base` pack MUST map the SwiftUI style modifiers `buttonStyle`, `listStyle`, `pickerStyle`, `toggleStyle`, `textFieldStyle`, `datePickerStyle`, `tabViewStyle`, `progressViewStyle`, `gaugeStyle`, `menuStyle`, `formStyle`, `groupBoxStyle` and `navigationSplitViewStyle` to the `variant` attribute (`datePickerStyle`, written on a container, on each `DatePicker` inside it that has no style of its own or from a nearer container), `controlSize` to `size`, `buttonBorderShape` to `shape`, `labelStyle` to `labelStyle`, and the generic modifiers `variant`, `size`, `severity`, `state`, `selected`, `disabled`, `badge`, `elevation`, `density`, `expanded`, `open` and `color` to the attribute of the same name. |
 | C3 | The `base` pack MUST declare the modules `Wireframe` and `Mockitdown`, default to the `desktop` device and draw no chrome. |
 | C4 | `TableColumn`, and a pack's element of the same role, MUST accept `minDevice` (`tablet` or `desktop`), the smallest device that shows the column: one with `tablet` MUST be hidden, head and cells, on an upright `phone` and on a `watch`, one with `desktop` also on an upright `tablet`, by the device of the figure whatever idiom it is drawn in, and both MUST be shown on every other device and in a `fit` figure; the markup holds every cell. |
 | C5 | A column of an adaptive grid (`GridItem(.adaptive(minimum:))`) MUST NOT be wider than the grid: in a narrower one it takes the grid's width. |
@@ -1369,6 +1378,10 @@ idiom, drawn as the `tablet` form, keeps the row.
 the Mac and the watch, which have rules of their own (C19). It is drawn still, like every other indicator of the pack, so a reader who
 asks for reduced motion sees the same. `PointMark` shared the line's kind (C20), and a colour picker always showed the accent (C18).
 
+**Points by their x (#216).** A `PointMark` with a number for x was placed by its order in the code, as a category, so a scatter
+chart's points stood evenly spaced. They now stand at their x on a linear axis when every x is a number, and Swift Charts' opaque dot of
+8 points replaces the small translucent one (C20).
+
 **R-PACK-014.TC-1 — SwiftUI control variants**
 
 Python and TypeScript render tests (conformance cases) per element and variant asserting the listed parts (e.g. graphical DatePicker has 7 weekday cells and one selected day; Picker .segmented has one segment per option; Gauge default is a linear track). Implemented as IT-19 (`python/tests/test_swiftui_controls.py` and the `control-*` conformance cases).
@@ -1395,6 +1408,9 @@ polyline) and the conformance case `swiftui-details`, and C18 and C19 drawn, C19
 `typescript/tests/browser/swiftui-details.spec.mjs`: the colour in the ring and in the Mac's capsule; the circular indicator on iPhone,
 iPad, Apple TV and Vision Pro, in both idioms of `catalyst` and as `flutter`'s Cupertino one, as large as the automatic one and without an
 animation, the label under it on an iPhone.
+
+C20's x and dot: `python/tests/test_swiftui_mac_details.py` `ScatterByX` (each point at its own x, in proportion) and the
+conformance case `swiftui-colours-styles`; `typescript/tests/browser/swiftui-mac-details.spec.mjs`, in both letters: four points in the order of their x, each dot of radius 4.
 
 **R-PACK-014.TC-2 — Selected table rows**
 
@@ -1429,7 +1445,7 @@ TC-M: open the gallery at `#pack=swiftui`, compare each card with the same contr
 | C17 | On `desktop` and `wide` forms a `Button` in a `Form`, in a `Section` of it or not, MUST be as wide as its title and its padding, at the start of its row in `.grouped` and of the controls column in `.columns`; only one with `.frame(maxWidth: .infinity)` fills that row or column, and a width of its own is kept, the title centred in either. On `phone` and `tablet` forms it MUST span its row. |
 | C18 | A `ColorPicker` MUST show the colour its `selection:` names, in the Mac's capsule on `desktop` and `wide` forms (R-PACK-048.C16) and in a ring of colours on the others, without a diagnostic; without a colour there it MUST show the accent colour. |
 | C19 | Outside the forms `desktop`, `wide` and `watch`, which have indicators of their own (R-PACK-048), a `ProgressView` without a value MUST be the same spoked activity indicator in the style `.circular` as in `.automatic`, drawn still, its label under it. |
-| C20 | A `PointMark` MUST draw its values as points without a line between them, on every platform of the pack. |
+| C20 | A `PointMark` MUST draw its values as points without a line between them, on every platform of the pack, each at its own x when the x values are numbers, as an opaque dot of 8 points. |
 | V1 | Each variant of each element above, built from its declared sample (R-PACK-013.C4), renders at `fit` with its listed parts present (checked by markup assertions) and, in the gallery, without overlapping boxes. |
 
 ---
@@ -1465,6 +1481,10 @@ Re-checked at 0.10.3 together with the items it cites or is cited by (specificat
 **As built (#213).** SwiftUI takes an alert's text fields from the closure of its buttons, so they arrive among the actions. They used to
 take the look of a button without its capsule and to count as a third action, which stacked Cancel and OK (C12).
 
+**The page dots (#216).** On an iPad and a Mac the floating tab bar's rules came after the page style's and won: the dots of
+`.tabViewStyle(.page)` were drawn as a wide bar of large pills at the top. They are now the dots of 8 points near the bottom of the
+pages on every device, and at `fit` they stay over the bottom of the pages in a frame of fixed height too, where they were pushed out (C6).
+
 **R-PACK-015.TC-1 — SwiftUI presentations**
 
 Python and TypeScript render tests per element asserting the parts (alert title, message, capsule actions; action-sheet rows and separate cancel; popover arrow; sheet grabber; tab item); browser box checks at `fit`. Button children become actions (C9); a popover alone has its anchor (C10); a lone `Tab` is a one-item bar (C11). Built as IT-20; the Mac's alert is measured by IT-104 (R-PACK-048.TC-1).
@@ -1476,6 +1496,9 @@ side by side below it, equally wide; two fields stand one above the other, and t
 **R-PACK-015.TC-2 — SwiftUI navigation containers**
 
 Render tests: TabView variants (content box above the bar box; page dots for `.page`); V1 split view columns and widths; `.prominentDetail` detail spans the frame. Built as IT-20.
+
+C6's page dots are measured in both letters by `typescript/tests/browser/swiftui-mac-details.spec.mjs`: on a phone, a tablet and in a `fit` frame of 200 × 100,
+three dots of 8 points inside the pages, their row centred, under half the pages' width and less than 16 points from their bottom.
 
 **R-PACK-015.TC-M1 — Visual comparison with SwiftUI**
 
@@ -1490,7 +1513,7 @@ TC-M: compare the gallery cards with Apple's iOS 26 and macOS 26 HIG screenshots
 | C3 | A `Popover` MUST render as a rounded Liquid Glass bubble with an arrow pointing at its anchor; alone, the arrow points up at a placeholder anchor above it. |
 | C4 | A `Sheet` MUST render from the bottom with rounded top corners, a grabber, its content and the dimmed screen above it (R-DEV-008.C4, C9). |
 | C5 | A `Tab` alone MUST render as one item of a tab bar (icon over label, selected tint) inside the tab bar capsule; inside a `TabView` it is one of its tabs. |
-| C6 | A `TabView` MUST render its selected tab's content above a floating Liquid Glass capsule tab bar with icon-over-label items and a highlight pill on the selected item, and the content MUST NOT extend under the bar at `fit`; `.page` MUST render the content with page indicator dots below it and no tab bar; `.sidebarAdaptable` MUST render as `.automatic` on a phone and as a sidebar list of the tabs on tablet and desktop; `.tabBarOnly` as `.automatic`. |
+| C6 | A `TabView` MUST render its selected tab's content above a floating Liquid Glass capsule tab bar with icon-over-label items and a highlight pill on the selected item, and the content MUST NOT extend under the bar at `fit`; `.page` MUST render the content with no tab bar and its page indicator: dots of 8 points, centred near the bottom edge of the pages on every device, inside a frame of fixed height at `fit` too; `.sidebarAdaptable` MUST render as `.automatic` on a phone and as a sidebar list of the tabs on tablet and desktop; `.tabBarOnly` as `.automatic`. |
 | C7 | A `NavigationSplitView` MUST take its columns from `sidebar:`/`content:`/`detail:` closures (or, unlabelled, the first child as sidebar and the last as detail, a middle child as content) and render two or three columns: the sidebar (a `.sidebar` list with its own navigation title, 320 points on a tablet and at `fit`, 220 on a desktop), the optional content column, and the detail with its title, separated by hairlines at `fit` and with `ios` chrome; a column's title is the `.navigationTitle` of its content unless the column is a `NavigationStack`, which draws its own bar; `.balanced` MUST share the width between the columns side by side (as `.automatic`) and `.prominentDetail` MUST keep the detail at full width with the sidebar floating over it; with `macos` or `ipados` chrome it MUST follow R-DEV-010.C3 and C6, and on a `phone` form R-DEV-010.C5 (the split view collapsed to its sidebar). |
 | C8 | At `fit` with no device, `NavigationSplitView` MUST render at least 640 × 360 points so that its columns are visible. |
 | C9 | In every pack, a dialog whose variant is `alert` or `action-sheet` and that has no `actions:` MUST render its `Button` children as its actions, in order and with their roles, and its other children in its body. |
@@ -1750,6 +1773,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.27.1 | 2026-12-16 | as built (#216): page dots at the bottom of the pages, a date picker style on a container, a CommandMenu's shortcuts, a Mac ControlGroup, Accordion, List selection, grouped-form rows and GroupBox button, catalyst's colour well and spinner, scatter points by x, a Color view by its parts, the badge of a text button in riscos |
 | 0.27.0 | 2026-12-16 | New R-PACK-049: History section of the example site; define and specify (#222): pack group order (Web alphabetical, Desktop by market share), Retro Mobile group, History section with cited pages (SRC-33) |
 | 0.26.27 | 2026-12-16 | as built (#220): three key figures in a phone's row are drawn smaller in every pack, and the tests over every pack use a Linux reader's letters |
 | 0.26.26 | 2026-12-16 | audit #218: as built — swiftui's six systems and later examples (R-PACK-008.C1, C39), the markup contract and partials (R-PACK-007.C1-C3), designer choice written <pack>/<platform> (R-PACK-047.C9), swiftui-mac-controls and role families watch and windows (A-PACK-2, A-REND-1); R-PACK-008 move recorded as not safe |
@@ -1845,6 +1869,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.26 | 2026-12-16 | audit #218: as built — swiftui's six systems and later examples (R-PACK-008.C1, C39), the markup contract and partials (R-PACK-007.C1-C3), designer choice written <pack>/<platform> (R-PACK-047.C9), swiftui-mac-controls and role families watch and windows (A-PACK-2, A-REND-1); R-PACK-008 move recorded as not safe |
 | 0.26.25 | 2026-12-16 | as built (#213): the circular activity indicator, a colour picker's chosen colour, points without a line and with their labels, an alert's text fields, the stepper of catalyst's Mac idiom, the badge of a picture button in riscos |
 | 0.26.24 | 2026-12-16 | as built (#201): text of every element sample at AA, inks for named colours, label colours on charts and callouts, grey disabled buttons in android and flutter; the current page in vuetify; as built (#201): the white clock and date over the home screen's wallpaper named as the exception to AA |
 | 0.26.23 | 2026-12-16 | as built (#215): the rest of the Mac's controls, boxes and labels: grouped ground, GroupBox label, month with clock, labels beside controls, gauges, progress, small parts |

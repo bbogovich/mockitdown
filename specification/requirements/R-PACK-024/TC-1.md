@@ -59,3 +59,6 @@ New tests, written by the issue that builds the pack:
 
 8. `typescript/tests/browser/swiftui-details.spec.mjs`, in both letters: the badge of an `IconButton` and of a `Button` with a
    picture alone stands right of the picture and within the button (C14).
+
+9. `typescript/tests/browser/swiftui-mac-details.spec.mjs`, in both letters: the badges of `Button("Alerts")` and `Button("Inbox messages")` stand after their word,
+   inside the button, and the word is whole (C14).

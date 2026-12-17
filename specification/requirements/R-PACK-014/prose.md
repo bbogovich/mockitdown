@@ -29,3 +29,7 @@ idiom, drawn as the `tablet` form, keeps the row.
 **As built (#213).** The circular style of a progress view without a value hid its ring and drew nothing in its place, everywhere but on
 the Mac and the watch, which have rules of their own (C19). It is drawn still, like every other indicator of the pack, so a reader who
 asks for reduced motion sees the same. `PointMark` shared the line's kind (C20), and a colour picker always showed the accent (C18).
+
+**Points by their x (#216).** A `PointMark` with a number for x was placed by its order in the code, as a category, so a scatter
+chart's points stood evenly spaced. They now stand at their x on a linear axis when every x is a number, and Swift Charts' opaque dot of
+8 points replaces the small translucent one (C20).

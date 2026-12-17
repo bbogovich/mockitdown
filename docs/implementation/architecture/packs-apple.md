@@ -1,6 +1,6 @@
 ---
 title: "Packs: SwiftUI, AppKit and Catalyst"
-impl_version: 0.3.205
+impl_version: 0.3.209
 status: draft
 updated: 2026-12-16
 page_id: IMPL.PACKS.APPLE
@@ -155,7 +155,16 @@ The partial stands after `swiftui-mac-chrome.css`, since a window's tabs stand i
 
 Most rules name `data-el`, so a `catalyst` element of another name keeps its look. `platforms.macos.samples` gives the entry's
 elements a Mac's sample where the pack's own was written for a phone. The comparison (macOS 27.2.1, off screen, 2026-12-16) is on
-issue #215. A `.datePickerStyle` on a container does not reach its pickers: write it on each. Tests: IT-109.
+issue #215. Tests: IT-109.
+
+**Small corrections (#216).** In a window's content a `ControlGroup` (role toolbar, not in a bar and not `.palette` or a
+menu style) is one grey box 24 points tall of joined buttons showing only their icons. The selected row of a `List` that is
+not a sidebar is an accent rectangle inset from the list's edges with white text, and the separators beside it are hidden.
+A plain row of a `.grouped` form (a `NavigationLink`) is 38 points tall with the other rows' padding and separator inset, and
+a `Button` in a `GroupBox` keeps its width, centred. `Accordion` takes `DisclosureGroup`'s chevron before the title
+(`swiftui-mac-windows.css`). `.tabViewStyle(.page)` draws its dots under the pages on every device, also over a tablet's and a
+Mac's floating bar, and at `fit` keeps them over the bottom of the pages (`swiftui-containers.css`). A `PointMark` is a dot of
+8 points (`r: 4px`, `swiftui-core.css`). The comparison with SwiftUI on macOS 27.2.1, off screen, is on issue #216. Tests: IT-113.
 
 On a `Desktop`, `mac-desktop.css` gives the four new windows the place in the stack that `Window` has.
 
@@ -460,7 +469,7 @@ Four `pack.json` keys, read by both registries and inherited (R-PACK-002.C12 to 
 
 **What it takes from SwiftUI for macOS.** The Mac idiom is drawn as `desktop`, so `swiftui-mac-windows.css` applies to it: plain
 buttons are push buttons, sheets cards, a `TabView` a segmented control, form rows stand as on a Mac, and alerts, `DatePicker`, `Picker`,
-`Stepper` and the loose text fields are the Mac's (#212), as are the boxes, labels and measures of `swiftui-mac-controls.css` (#215). `UIStepper` has the arrows of `Stepper` (#213). A `.switch` stays a check box there, and `UIDatePicker` keeps its own look. The iPad idiom is
+`Stepper` and the loose text fields are the Mac's (#212), as are the boxes, labels and measures of `swiftui-mac-controls.css` (#215). `UIStepper` has the arrows of `Stepper` (#213). `UIColorWell` is a 48 × 24 capsule of the colour in a white rim in both idioms (an inset shadow, so a colour written on it stays inside the rim; 62.3 × 31.2 before the iPad idiom's 77 %), and `UIActivityIndicatorView` is 16 points in the Mac idiom and 26 (20 on the screen) in the iPad idiom, as macOS 27.2 draws them (#216). A `.switch` stays a check box there, and `UIDatePicker` keeps its own look. The iPad idiom is
 `tablet` and keeps the iPadOS look. The new elements are inherited (246 in all); Catalyst has no platforms, so none is left
 out although Apple lists only `DisclosureTableRow` for it, and none of the watch's three.
 
@@ -473,3 +482,4 @@ second with `.userInterfaceIdiom(.pad)`; `catalyst-settings` is its settings win
 | Version | Date | Change |
 |---|---|---|
 | 0.3.205 | 2026-12-16 | Split from [Packs](packs.md) by audit: its sections kept as they were; the history of their changes is in the revision history of that page |
+| 0.3.209 | 2026-12-16 | `swiftui` on the Mac: `ControlGroup`, a list's selection, a grouped form's plain rows, a button in a `GroupBox`, `Accordion`; page dots on every device; 8-point `PointMark` dots; `catalyst`'s `UIColorWell` and spinner (R-PACK-048.C16, C18, R-PACK-015.C6, R-PACK-014.C20, R-PACK-041.C3, #216) |

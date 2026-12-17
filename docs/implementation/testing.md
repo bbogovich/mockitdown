@@ -1,6 +1,6 @@
 ---
 title: Testing
-impl_version: 0.3.208
+impl_version: 0.3.209
 status: draft
 updated: 2026-12-16
 page_id: IMPL.TEST
@@ -173,6 +173,7 @@ errors) and `diags(src, **options)`.
 | IT-110 | `python/tests/test_swiftui_details.py`, `typescript/tests/browser/swiftui-details.spec.mjs` (Playwright, Chromium), "a scatter chart writes its labels under the points" (`typescript/tests/unit/render.test.ts`), the conformance cases `swiftui-details` and `chart-scatter-labels` | a `PointMark`'s circles and no line, the labels under points; the glyphs of `drop` and `questionmark`; a `ColorPicker`'s colour; `minDevice` in the Reference and the guides; `gen_catalogue.py` with `--help` at six terminal widths, a missing page and a page. In the browser, also in wider letters: the circular indicator in `swiftui`'s platforms, `catalyst` and `flutter` against the automatic one, an alert's fields and buttons, on a watch too, `UIStepper` in both idioms, the colour in the well, the badge beside the picture in `riscos` | R-PACK-014.TC-1, R-PACK-015.TC-1, R-PACK-024.TC-1, R-PACK-041.TC-1, R-REND-012.TC-3 |
 | IT-111 | `typescript/tests/unit/project-texts.test.ts` | no workflow uses an `actions/` version that runs on Node 20, nor an action the test does not know; `README.md` and `typescript/README.md` do not call the web components unfinished, and `typescript/README.md` names every element `define.ts` defines | R-REPO-001.C5, R-REPO-003.C4, R-WEB-005.C5, R-WEB-007.C8 |
 | IT-112 | `python/tests/test_version.py` | `mockitdown.__version__` and `cli.main(["--version"])` equal `version` in `pyproject.toml` when imported from `python/src/`; `__init__.py` assigns no literal to `__version__`; a wheel built with `pip wheel` and unpacked as an installed copy (run with `-I`, its `.dist-info` first on `sys.path`) reports the same version through `__version__` and `--version` | R-REPO-003.TC-5 |
+| IT-113 | `python/tests/test_swiftui_mac_details.py`, `typescript/tests/browser/swiftui-mac-details.spec.mjs` (Playwright, Chromium, with `details-helpers.mjs`, which `swiftui-details.spec.mjs` now shares), the conformance cases `swiftui-colours-styles`, `swiftui-mac-menu-keys` and `lang-colors` | `.datePickerStyle` on a container reaching its date pickers but not a picker of another role, and kept on a leaf of another role (`android`'s `DatePicker`); a `CommandMenu` button's `.keyboardShortcut` as glyphs; a scatter of `PointMark`s placed by a numeric `x`; `Color(red:green:blue:)` and `Color(.sRGB, …, opacity:)` as views, without a warning. In the browser, also in wider letters: page dots on a tablet, a phone and at `fit` in a 200 × 100 frame; a `ControlGroup`, the `Accordion` chevron, a list's selection, a grouped form's rows and a `GroupBox`'s button on the Mac; `catalyst`'s colour well and spinner in both idioms; 8-point scatter dots ordered by `x`; the badges of text buttons in `riscos`; `gallery-render.spec.mjs` checks the `.page` dots near the bottom of the pages, not below them | R-PACK-009.TC-1, R-PACK-014.TC-1, R-PACK-015.TC-2, R-PACK-024.TC-1, R-PACK-041.TC-1, R-PACK-048.TC-1, R-DEV-009.TC-1, R-REND-004.TC-2 |
 
 ## The example site as fixture
 
@@ -386,3 +387,4 @@ test suite then covers it without new test code.
 | 0.3.206 | 2026-12-16 | IT-111: the action versions of the workflows and the READMEs' account of the web components (#219) |
 | 0.3.207 | 2026-12-16 | Fonts: wide letters over every pack, command output; IT-101: in a Linux reader's letters in every pack, the size of three key figures; IT-110: the help at any width (R-PACK-008.TC-2, R-WEB-005.TC-2, #220) |
 | 0.3.208 | 2026-12-16 | IT-112: the package version from `pyproject.toml`; IT-45: the home page's install note (R-REPO-003.TC-5, R-WEB-006.TC-1, #221) |
+| 0.3.209 | 2026-12-16 | IT-113: thirteen small faults of `swiftui`, `catalyst` and `riscos`; `details-helpers.mjs` (#216) |

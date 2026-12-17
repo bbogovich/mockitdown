@@ -21,3 +21,6 @@ verifies: [C1, C2, C3, C4, C5, C7]
 
 7. Browser test (`typescript/tests/browser/swiftui-details.spec.mjs`), in both letters: `UIStepper` and `Stepper` are the Mac's 20 × 24
    points of two arrows in the Mac idiom, and minus and plus beside each other in the iPad idiom (C3).
+
+8. `typescript/tests/browser/swiftui-mac-details.spec.mjs`, in both letters: the `UIColorWell` 48 × 24 points, rounded, its rim an inset shadow, and the
+   `UIActivityIndicatorView` 16 points in the Mac idiom; 48 × 24 and 20 points on screen in the iPad idiom (C3).
