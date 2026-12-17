@@ -225,6 +225,15 @@ guide menu now put CDE before Mac OS 8–9, `gen_reference.py` writes the Refere
 and `test_group_order.py` fails when a Retro or Retro Mobile label's year is earlier than the one above it, or the
 Reference menu's order differs.
 
+`handhelds.md` (pocket computers before the touch phone, #228) is the first page of the mobile era. Its four packs
+(Newton, Palm OS, Windows CE, BlackBerry) live under `docs/packs/`, so their captions link `../packs/<pack>.md`, and
+each mockup is drawn upright on the device (`device="phone" chrome="none"`) as the pack pages draw them. Systems
+before the packs or without one (the IBM Simon, General Magic's Magic Cap, Psion's EPOC and Symbian) are text-only
+sections in their place in the timeline, and a closing context section (small screens, batteries and memory) gathers
+the limits the systems shared. A caption that names a release with a year in it (Pocket PC 2002) cites its source,
+since the check of years reads captions too. The overview's note on Newton OS 2.1, which said no source named the
+version, now cites Apple's own guidelines of October 1996 for the name.
+
 Citations are footnotes (Python-Markdown's `footnotes`, enabled in `mkdocs.yml`): each definition names the source,
 its publisher and date, the fact it supports, the URL and `(checked YYYY-MM-DD)`. The extension places its list at the
 end of the page, which is under the page's last heading, *Sources*, so the rendered list sits there (R-PACK-049.C5)
@@ -400,3 +409,4 @@ something not in any menu: [a starship console](../demos/eggs/lcars/),
 | 0.3.215 | 2026-12-16 | The History's second era page, `personal-computers.md`, with text-only and court sections (R-PACK-049, #225) |
 | 0.3.216 | 2026-12-16 | The History's third era page, `mainstream-desktop.md`, with context sections and two menu labels corrected (R-PACK-049, #226) |
 | 0.3.217 | 2026-12-16 | The History's fourth era page, `modern-desktop.md`, with compare groups for systems without a pack; the Retro menu back in year order, with a test (R-PACK-049, R-PACK-012, #227) |
+| 0.3.218 | 2026-12-17 | The History's Handhelds page, `handhelds.md`, the first of the mobile era, with text-only sections for systems without a pack; the overview's Newton OS 2.1 note corrected (R-PACK-049, #228) |
