@@ -9,8 +9,10 @@ The platform packs added in 0.3 widen coverage to Android and the Linux desktops
 Release 0.4 adds four web kits from the recommended-next list (Ant Design, Tailwind Catalyst, IBM Carbon, GitHub Primer), the cross-platform .NET toolkit Avalonia UI and five retro systems (NLS, Windows 1.0, NeXTSTEP, Windows 95, Mac OS X Aqua); the retro pages are ordered by year so the section reads as a history of the GUI.
 **At 0.11.0 (SRC-18).** Four further retro systems, the Amiga and four handhelds join, each specified on
 the [Retro and handheld packs](retro-handheld.md) page. The Retro group is ordered by the year each
-system first appeared; the handhelds follow the current mobile frameworks in the Mobile group, which the
-generator assigns by their default device (`phone`).
+system first appeared; the handhelds followed the current mobile frameworks in the Mobile group, which the
+generator assigns by their default device (`phone`), until they moved to a Retro Mobile group of their own after
+Retro (R-PACK-012.C10, SRC-33). Since then the Web group is in alphabetical order of its labels, so C43 no longer
+places its web packs by hand (R-PACK-012.C9).
 
 **Operating-system packs and real logos (SRC-23).** C12 names the packs that imitate a whole system;
 each shows its bare desktop and the desktop with applications running (C10), faithful to the system

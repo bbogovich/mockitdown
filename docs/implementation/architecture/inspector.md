@@ -85,7 +85,8 @@ flowchart LR
   same node. Icon suggestions are one shadow `<datalist id="mkd-icons">`.
 
 - **The pack by platform** (C10, R-PACK-047.C9, C11, C12, #198): `inspect(session, pack, index)` gives the pack field
-  `groups`, those of `packChoices(index)`: the entries of `shared/reference/index.json`, then registered packs it does not
+  `groups`, those of `packChoices(index)`: the entries of `shared/reference/index.json` in its order (R-PACK-012.C11),
+  a pack's label the index's `name` where it gives one (the handhelds' years, #222), then registered packs it does not
   name. The element reads the index once (`loadPackIndex()`, `elements/reference.ts`) when the Mockup tab is first shown and
   draws an `<optgroup>` per group; until then, and when it cannot be read, the choices are one list sorted by name.
   The field's value is derived: `swiftui/macos` for `{pack: "swiftui", device: "desktop"}`. `setOption(session, "pack",

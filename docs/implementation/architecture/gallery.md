@@ -81,7 +81,8 @@ patterns on a phone, the web packs a browser window, the retro packs their windo
 ## One entry per platform
 
 A pack that names platforms (R-PACK-047) has one entry per platform, in the platform's group; `buildNav()` builds the panel
-from each group's `entries` in `index.json`. A selected entry is `{pack, platform}`, the platform `null` for a pack
+from each group's `entries` in `index.json`, in their order (R-PACK-012.C11). An entry's label is the index's `name` (a
+platform's, or a pack's own label such as `Palm OS 3.5 (2000)`, #222), else the pack's name from its reference file. A selected entry is `{pack, platform}`, the platform `null` for a pack
 without any. `entryFor` resolves it: a missing or unknown platform gives the pack's default one, which is the entry
 standing in the group that names the pack in `packs`.
 

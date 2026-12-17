@@ -10,7 +10,8 @@ page_id: PACK.5
 
 Packs requested after the first retro set (R-PACK-008.C7): the Amiga Workbench, Windows 1.0 in its
 default colours, a fuller Apple IIgs GS/OS, four further systems from the GUI timeline, and four
-handhelds for the Mobile group (F-3.C10 to C14, SRC-18#packs, SRC-18#mobile). Each requirement names
+handhelds, first in the Mobile group and now in a Retro Mobile group of their own after Retro (F-3.C10 to C14,
+SRC-18#packs, SRC-18#mobile, R-PACK-012.C10). Each requirement names
 the pack's identity, its group and place, its device and chrome, its colours, its own elements and the
 look a reader must recognise.
 

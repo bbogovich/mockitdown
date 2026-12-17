@@ -21,7 +21,7 @@ New tests, written by the issue that builds the pack:
    `alert-question` glyph, its message and the buttons Save, Discard and Cancel; the `ObjectChoiceField` sample
    shows its label and the `arrow-down` glyph, the `CheckboxField` sample is checked, the `EditField` sample shows
    To:, `ActivityIndicator()` is circular and `SeparatorField()` a separator; the stylesheet holds the parts of
-   C3 to C7; the pack is placed after `wince`, last in the Mobile group (C1–C8).
+   C3 to C7; the pack is placed after `wince`, last in the Retro Mobile group (C1–C8).
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).

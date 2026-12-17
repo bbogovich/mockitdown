@@ -22,7 +22,7 @@ New tests, written by the issue that builds the pack:
    sample is a `messagebox` titled "Pocket Word" with the `alert-question` glyph, the `Notification` sample a
    `notification` with Dismiss; `InputPanel()` draws 60 keys, rows starting at 123, Tab, CAP, Shift and Ctl;
    the scroll bar, document edit, combo box arrow and date picker render; the stylesheet holds the parts of C3
-   to C8; the pack is placed after `palm` in the Mobile group (C1–C8).
+   to C8; the pack is placed after `palm` in the Retro Mobile group (C1–C8).
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).

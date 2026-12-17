@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.27.1
+spec_version: 0.27.4
 status: draft
 updated: 2026-12-16
 page_id: PACK.5
@@ -10,7 +10,8 @@ page_id: PACK.5
 
 Packs requested after the first retro set (R-PACK-008.C7): the Amiga Workbench, Windows 1.0 in its
 default colours, a fuller Apple IIgs GS/OS, four further systems from the GUI timeline, and four
-handhelds for the Mobile group (F-3.C10 to C14, SRC-18#packs, SRC-18#mobile). Each requirement names
+handhelds, first in the Mobile group and now in a Retro Mobile group of their own after Retro (F-3.C10 to C14,
+SRC-18#packs, SRC-18#mobile, R-PACK-012.C10). Each requirement names
 the pack's identity, its group and place, its device and chrome, its colours, its own elements and the
 look a reader must recognise.
 
@@ -881,8 +882,8 @@ New tests, written by the issue that builds the pack:
    sample holds the folder tab "Unfiled Notes", then notes under `NoteRule` "11/23" with `Ink`, then the status
    bar; the `Slip` sample is a dialog with its title, `CloseBox()` renders `data-variant="close"`; the `Picker`
    sample is open with the chosen item selected; `Keyboard()` draws at least 40 keys among them q, p, a, l, z,
-   m, return, shift, space and del; the stylesheet holds the parts of C3 to C7; the pack is placed after
-   `android` in the Mobile group (C1–C8).
+   m, return, shift, space and del; the stylesheet holds the parts of C3 to C7; the pack is placed
+   first in the Retro Mobile group (C1–C8).
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).
@@ -931,7 +932,7 @@ clause).
 
 | | Statement |
 |---|---|
-| C1 | The pack `newton` MUST imitate Newton OS 2.1 on the MessagePad 2000/2100 (1997), with `framework` naming it, `version` "Newton OS 2.1", and the import modules `Newton`, `NewtonOS` and `NewtonScript`, listed in the Mobile group after `android` (R-PACK-008.C9). |
+| C1 | The pack `newton` MUST imitate Newton OS 2.1 on the MessagePad 2000/2100 (1997), with `framework` naming it, `version` "Newton OS 2.1", and the import modules `Newton`, `NewtonOS` and `NewtonScript`, first in the Retro Mobile group (R-PACK-008.C9, R-PACK-012.C10). |
 | C2 | Its default device MUST be `phone` at 320 × 480 points showing the whole upright screen, chrome `none`, with the MessagePad's case drawn as an outline outside the screen (R-DEV-001.C4), so that the generator files it under Mobile; the devices `tablet`, `desktop` and `wide` MUST be the same screen on its side, 480 × 320 points, chrome `none`. |
 | C3 | Its light tokens MUST use the MessagePad's greyscale LCD: background and `paper` `#C8CCBE` (the grey-green screen), `ink` `#1A1A1A`, and the four greys between them `lcd-1` `#A5A89D`, `lcd-2` `#82857C`, `lcd-3` `#60615C` and `lcd-4` `#3D3E3B`; its dark tokens MUST show the backlit screen: `paper` `#1F3A33` (dark blue-green), `ink` `#D8EEE4` and the greys `#445E56`, `#69827A`, `#8EA69D` and `#B3CAC1`; the case (`case`) MUST be `#1A1A1A` in both; text MUST be set in the Newton system font (`Espy Sans` with sans-serif fallbacks), and `Ink` in a pen-like hand (`font-ink`). |
 | C4 | The screen (`MessagePad`) MUST end in the button bar (`ButtonBar`) along the bottom: the `ButtonBarItem`s Names, Dates, Extras, Undo, Find and Assist, each an icon above its name, then the keyboard button (`KeyboardButton`) and the clock (`ButtonBarClock`) at the right; an unpositioned application MUST fill the screen above it, and slips and the `Keyboard` MUST float over it with `.position(x:y:)`. |
@@ -979,7 +980,7 @@ New tests, written by the issue that builds the pack:
    one open menu and the shortcut "N"; the `Alert` sample is an alert titled "Delete Memo" with the
    `alert-confirm` glyph; the `PalmScreen` sample holds the Launcher before the silkscreen, the battery gauge
    and the application glyphs; `Keyboard()` draws at least 40 keys among them q, p, a, l, z, m, tab, cap, shift
-   and space; the stylesheet holds the parts of C3 to C7; the pack is placed after `newton` in the Mobile group
+   and space; the stylesheet holds the parts of C3 to C7; the pack is placed after `newton` in the Retro Mobile group
    (C1–C8).
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
@@ -1029,7 +1030,7 @@ difference in the issue as a finding (fixed in the same issue, or a follow-up bu
 
 | | Statement |
 |---|---|
-| C1 | The pack `palm` MUST imitate Palm OS 3.5 on the Palm V (1999, 160 × 160 greyscale), with `framework` naming it, `version` "Palm OS 3.5", and the import modules `PalmOS`, `Palm` and `PalmPilot`, listed in the Mobile group after `newton` (R-PACK-008.C9). |
+| C1 | The pack `palm` MUST imitate Palm OS 3.5 on the Palm V (1999, 160 × 160 greyscale), with `framework` naming it, `version` "Palm OS 3.5", and the import modules `PalmOS`, `Palm` and `PalmPilot`, listed in the Retro Mobile group after `newton` (R-PACK-008.C9, R-PACK-012.C10). |
 | C2 | Its default device MUST be `phone` at 320 × 440 points showing the whole face: the 160 × 160 screen at two points per pixel (320 × 320) above the 120-point silkscreen, chrome `none`, with the Palm V's case drawn as an outline outside the face (R-DEV-001.C4); the devices `tablet`, `desktop` and `wide` MUST be the same face. |
 | C3 | Its light tokens MUST use the Palm V screen: background and `paper` `#B8C4A8` (grey-green LCD), `ink` `#101010`, and the two greys between them `lcd-1` `#808875` and `lcd-2` `#484C43`; its dark tokens MUST show the backlit screen, the inverted look of the Palm V backlight: `paper` `#101010`, `ink` `#B8C4A8`, `lcd-1` `#484C43` and `lcd-2` `#808875`; in both, the case (`case`) MUST be `#A4A6A4`, the silkscreen (`silk`) `#B8C4A8` and its print (`silk-ink`) `#484C43`, and text MUST be set in a sans-serif font standing for the Palm system font, 16 points on a 22-point line. |
 | C4 | A form (`Form`) MUST start with its title (`FormTitle`): the title in white bold in a black-filled tab with rounded top corners at the top left, a black rule continuing across the rest of the top, and the title's other children (a `CategoryTrigger`, the `BatteryGauge`, `PushButton`s) at the right above the rule; the form's content follows below. |
@@ -1083,7 +1084,7 @@ New tests, written by the issue that builds the pack:
    sample is a `messagebox` titled "Pocket Word" with the `alert-question` glyph, the `Notification` sample a
    `notification` with Dismiss; `InputPanel()` draws 60 keys, rows starting at 123, Tab, CAP, Shift and Ctl;
    the scroll bar, document edit, combo box arrow and date picker render; the stylesheet holds the parts of C3
-   to C8; the pack is placed after `palm` in the Mobile group (C1–C8).
+   to C8; the pack is placed after `palm` in the Retro Mobile group (C1–C8).
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).
@@ -1138,7 +1139,7 @@ follow-up bug citing the clause).
 
 | | Statement |
 |---|---|
-| C1 | The pack `wince` MUST imitate Pocket PC 2002 on Windows CE 3.0 (2001, 240 × 320 colour), with `framework` naming it, `version` "Pocket PC 2002", and the import modules `WindowsCE`, `PocketPC`, `WinCE` and `WindowsMobile`, listed in the Mobile group after `palm` (R-PACK-008.C9). |
+| C1 | The pack `wince` MUST imitate Pocket PC 2002 on Windows CE 3.0 (2001, 240 × 320 colour), with `framework` naming it, `version` "Pocket PC 2002", and the import modules `WindowsCE`, `PocketPC`, `WinCE` and `WindowsMobile`, listed in the Retro Mobile group after `palm` (R-PACK-008.C9, R-PACK-012.C10). |
 | C2 | Its default device MUST be `phone` at 480 × 640 points showing the whole screen: the 240 × 320 screen at two points per pixel, chrome `none`, with the device's case (`case` `#2E3138`) drawn as an outline outside the screen (R-DEV-001.C4); the devices `tablet`, `desktop` and `wide` MUST be the same screen. |
 | C3 | Its light tokens MUST use the Pocket PC 2002 default theme: the navigation bar a dark blue gradient from `nav-1` `#0A246A` to `nav-2` `#3A6EA5` with white text (`nav-fg`), the command bar light grey (`cmd-bg` `#D6D3CE`), content white (`bg`), the selection `sel` `#0A246A` with white text (`on-sel`), button faces `face` `#D6D3CE` with the `shadow` `#808080`, and text set in `Tahoma` with sans-serif fallbacks, 22 points on a 28-point line; its dark tokens MUST repeat the light ones, as Pocket PC 2002 had no dark theme. |
 | C4 | The navigation bar (`NavigationBar`, 52 points tall) MUST run across the top: the Windows flag (the glyph `windows-logo`) and the title in white bold at its left, then its children at its right: the connectivity and speaker icons, the time and, for dialogs and settings, the `OkButton`, "ok" in white in a circle (with `kind: "close"` the X). |
@@ -1191,7 +1192,7 @@ New tests, written by the issue that builds the pack:
    `alert-question` glyph, its message and the buttons Save, Discard and Cancel; the `ObjectChoiceField` sample
    shows its label and the `arrow-down` glyph, the `CheckboxField` sample is checked, the `EditField` sample shows
    To:, `ActivityIndicator()` is circular and `SeparatorField()` a separator; the stylesheet holds the parts of
-   C3 to C7; the pack is placed after `wince`, last in the Mobile group (C1–C8).
+   C3 to C7; the pack is placed after `wince`, last in the Retro Mobile group (C1–C8).
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).
@@ -1246,7 +1247,7 @@ follow-up bug citing the clause).
 
 | | Statement |
 |---|---|
-| C1 | The pack `blackberry` MUST imitate BlackBerry OS 5.0 on the BlackBerry Bold 9700 (2009) with its default Precision theme, with `framework` naming it, `version` "BlackBerry OS 5.0", and the import modules `BlackBerry`, `BlackBerryOS` and `RIM`, listed in the Mobile group after `wince` (R-PACK-008.C9). |
+| C1 | The pack `blackberry` MUST imitate BlackBerry OS 5.0 on the BlackBerry Bold 9700 (2009) with its default Precision theme, with `framework` naming it, `version` "BlackBerry OS 5.0", and the import modules `BlackBerry`, `BlackBerryOS` and `RIM`, listed in the Retro Mobile group after `wince` (R-PACK-008.C9, R-PACK-012.C10). |
 | C2 | Its default device MUST be `phone` at 480 × 360 points showing the whole screen: the Bold's landscape screen at one point per pixel, chrome `none`, with the device's case (`case` `#1C1C1C`) drawn as an outline outside the screen (R-DEV-001.C4); the devices `tablet`, `desktop` and `wide` MUST be the same screen. |
 | C3 | Its light tokens MUST use the Precision theme: the banner and the Home screen dark, a gradient from `dark-2` `#3A3A3A` to `dark-1` `#1B1B1B` with white text (`on-dark`), lists white (`bg`) with black text and thin `divider` `#D4D4D4` rules, the focus highlight a gradient from `hl-1` `#2F7BC9` to `hl-2` `#1A4F8B` with white text (`on-hl`), title bars a light grey gradient from `title-1` `#F4F4F4` to `title-2` `#D2D2D2`, date separators `date-bg` `#E6E6E6`, buttons a gradient from `btn-1` `#FBFBFB` to `btn-2` `#CFCFCF`, and text set in `BBAlpha Sans` with sans-serif fallbacks, 20 points on a 24-point line; its dark tokens MUST repeat the light ones, as the Precision theme had no dark variant. |
 | C4 | The status banner (`Banner`, 28 points tall; `kind: "home"` 60 points with the time in large type) MUST run across the top of every screen: the time, the date and the carrier (`Text`) at its left, then after a `Spacer` the `Indicator`s (a glyph and its count, `kind: "signal"` the network type before the bars) with the battery at its right; the Home screen (`HomeScreen`) MUST show the dark wallpaper with the full grid of the applications (`IconGrid`, rows of six `AppIcon`s on a dark translucent panel) or the dock row (`Dock`) along the bottom, the focused icon (`.selected()`) framed by the highlight and only its name shown, above the icons. |
@@ -1395,8 +1396,8 @@ Built in two issues: #140 the pack and `slds-record-page` (C1–C9, C11, C12 and
    font stack first, every element C5 names with its role, a sample for each element of C6 that needs one, and
    the `trademarks` notice of C8 (C1, C2, C3, C5, C6, C8).
 2. `test_packs.py` (every element renders), `gen_reference.py --check`, `test_no_duplicated_css_runs` and the
-   gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Web group directly after
-   `prime` (R-PACK-008.TC-1) and the example site has its page (C6, C9, C11).
+   gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Web group where its name
+   puts it (R-PACK-008.TC-1, R-PACK-012.TC-3) and the example site has its page (C6, C9, C11).
 3. `SldsIconTests`: every file in `shared/packs/slds/icons/` is listed in `icons/SOURCES.json` with its path in
    the Salesforce icon set and the SHA-256 of the original, and its own SHA-256 matches; `icons/LICENSE.md`
    names the icon set, Salesforce, Inc., "Creative Commons Attribution-NoDerivatives 4.0" with its URL and
@@ -1435,7 +1436,7 @@ repository, and records only that none is equal (C3).
 
 | | Statement |
 |---|---|
-| C1 | The pack `slds` MUST imitate the Salesforce Lightning Design System 2 (SLDS 2) with its Cosmos theme, as Lightning Experience shows it, with `framework` naming "Salesforce Lightning Design System 2 · Cosmos theme (approximated)", `version` "2", the import modules `SLDS` and `Lightning`, and MUST be listed in the Web group after `prime` (R-PACK-008.C1, C9). |
+| C1 | The pack `slds` MUST imitate the Salesforce Lightning Design System 2 (SLDS 2) with its Cosmos theme, as Lightning Experience shows it, with `framework` naming "Salesforce Lightning Design System 2 · Cosmos theme (approximated)", `version` "2", the import modules `SLDS` and `Lightning`, and MUST be listed in the Web group where its name puts it (R-PACK-008.C1, C9; R-PACK-012.C9). |
 | C2 | Its default device MUST be `desktop` with chrome `browser`, like the other web kits, and `phone` MUST show the Salesforce mobile app's frame: chrome `ios`, with `GlobalHeader` reduced to the logo, the search, the notifications and the user, and `PageHeader`'s actions on a line of their own. |
 | C3 | Its light and dark tokens MUST approximate the look of SLDS 2's Cosmos theme with values of the pack's own (ADR-26.D5) — at least the brand blue, the surface and container colours, the borders, the text colours, the error, warning and success colours, the radii and the shadow. Every value MUST be the pack's own choice: a colour computed from the pack's few base hues by the rule recorded on its implementation page, a size from the pack's own scale. A colour MUST NOT equal the one SLDS 2 gives the same role, except pure white, pure black and transparent; a plain size that any design system uses (a 4-point step, a 1-point border) MAY be the same. The pack's files, its tests and its pages MUST NOT name a styling hook (`--slds-g-*`), and no table maps its values to SLDS 2's. Text and controls MUST keep the contrast WCAG 2.2 AA asks for (4.5:1 for text, 3:1 for large text and for a control's outline) in light and dark, except where disabled. Text MUST use `"Salesforce Sans"` first with system sans-serif fallbacks; the font is not bundled (ADR-16.C1). |
 | C4 | The page shell MUST be drawn as Lightning Experience draws it: `GlobalHeader` (the logo at the left, the global search in the centre, the favourites, help, setup, notifications and user avatar at the right) over `NavigationBar` (the App Launcher's waffle, the app's name and its tabs, the current tab underlined in the brand colour); a page sits on the Cosmos background below them. |
@@ -1445,7 +1446,7 @@ repository, and records only that none is equal (C3).
 | C8 | The Salesforce cloud logo MUST be drawn from SVG in the pack's own stylesheet (`--mkd-salesforce-logo`), never fetched (ADR-16.D4), at the left of `GlobalHeader`, and the pack MUST declare the `trademarks` notice "Salesforce, the Salesforce logo, Lightning and Salesforce Lightning Design System are trademarks of Salesforce, Inc." (R-PACK-008.C11, C13). |
 | C9 | Rules the pack shares with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9). |
 | C10 | The gallery MUST show the pack's own examples before the shared ones (R-WEB-004.C33), each a pattern of `shared/patterns/` with `"packs": ["slds"]`, device `desktop` and chrome `browser`: `slds-record-page` (an Opportunity record page: the global header and navigation bar, the record's page header with its Highlights fields and actions, the Path, a Details card beside an Activity timeline and related-list cards), `slds-list-view` (an Accounts list view: the global header and navigation bar, the list view's header with its switcher, item count and actions, its search and list controls over a data table of twelve accounts with two rows selected, a sorted column and row actions) and `slds-home` (the Sales app's home page with cards: the quarter's performance as a line chart, the open pipeline as a bar chart, recent records, today's events and a task list); application content is invented (ADR-16.C2), and the example site's SLDS page MUST show `slds-record-page` and `slds-list-view`. Every shared example MUST render in `slds` without a diagnostic, its controls in SLDS's style, with no variant or omission; in both appearances a text, label, symbol or button in a named colour MUST take the pack's ink token of that hue, and a rating's stars the star token, because the palette's shades are made for areas; text in the accent colour MUST take the link token unless the author tinted it, so that they keep C3's contrast. |
-| C11 | The example site MUST have a page for the pack in the Web section after PrimeVue, and the reference page and `shared/reference/slds.json` MUST be generated (R-PACK-012). |
+| C11 | The example site MUST have a page for the pack in the Web section, where its name puts it (R-PACK-012.C9), and the reference page and `shared/reference/slds.json` MUST be generated (R-PACK-012). |
 | C12 | The conformance corpus MUST hold the pack's own-element cases (R-REPO-004.C2) and a case `slds-record-page` rendering that pattern, generated by `python/tools/gen_conformance.py`. |
 | V1 | The pack's elements render without a diagnostic, its reference page and gallery entry exist, its record page is recognisably Lightning Experience in colours of its own close to SLDS 2's Cosmos theme, its icons are SLDS's unmodified files with their attribution, and its logo and notice are present. |
 
@@ -1485,8 +1486,8 @@ at again in light and dark (the rest of C10).
    Atlassian Sans font stack first, every element C5 names with its role, a sample for each element of C6 that
    needs one, and the `trademarks` notice of C8 (C1, C2, C3, C5, C6, C8).
 2. `test_packs.py` (every element renders), `gen_reference.py --check`, `test_no_duplicated_css_runs` and the
-   gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Web group directly after
-   `slds` (R-PACK-008.TC-1) and the example site has its page (C6, C9, C11).
+   gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Web group where its name
+   puts it (R-PACK-008.TC-1, R-PACK-012.TC-3) and the example site has its page (C6, C9, C11).
 3. `AtlassianArtworkTests`: `shared/packs/atlassian/` holds only `pack.json` and `pack.css` (no copied icon or
    logo file), the glyphs and logo masks are SVG written in those files, and each icon C7 names is drawn by the
    pack (C7, C8).
@@ -1529,7 +1530,7 @@ repository, and records only that none is equal (C3).
 
 | | Statement |
 |---|---|
-| C1 | The pack `atlassian` MUST imitate the Atlassian Design System (ADS) in its current visual refresh — its design tokens, its Atlaskit React components and the refreshed typography and iconography — as Jira and Confluence Cloud show it, with `framework` naming "Atlassian Design System · Atlaskit, visual refresh (approximated)", `version` naming the refresh, the import modules `Atlassian` and `Atlaskit`, and MUST be listed in the Web group after `slds` (R-PACK-008.C1, C9). |
+| C1 | The pack `atlassian` MUST imitate the Atlassian Design System (ADS) in its current visual refresh — its design tokens, its Atlaskit React components and the refreshed typography and iconography — as Jira and Confluence Cloud show it, with `framework` naming "Atlassian Design System · Atlaskit, visual refresh (approximated)", `version` naming the refresh, the import modules `Atlassian` and `Atlaskit`, and MUST be listed in the Web group where its name puts it (R-PACK-008.C1, C9; R-PACK-012.C9). |
 | C2 | Its default device MUST be `desktop` with chrome `browser`, like the other web kits; on a `phone` (chrome `ios`) `TopNavigation` MUST keep its toggle, logo, search, create, notifications and avatar, `SideNavigation` inside a `PageLayout` MUST be hidden (it is behind the toggle), and a board column MUST keep a fixed width. |
 | C3 | Its light and dark tokens MUST approximate the look of ADS's light and dark themes with values of the pack's own (ADR-26.D5) — at least the brand and selected blues, the neutral surfaces and their raised and overlay elevations, the text and subtle text, the borders, and the danger, warning, success, discovery and information accents. Every value MUST be the pack's own choice: a colour computed from the pack's few base hues by the rule recorded on its implementation page, a size from the pack's own scale. A colour MUST NOT equal the one ADS gives the same role, except pure white, pure black and transparent; a plain size that any design system uses (a 4-point step, a 1-point border) MAY be the same. The pack's files, its tests and its pages MUST NOT name an ADS token (`color.background.*` and the like), and no table maps its values to ADS's. Text and controls MUST keep the contrast WCAG 2.2 AA asks for (4.5:1 for text, 3:1 for large text, for the outline of a field, a checkbox and a radio button, and for a status icon) in light and dark, except where disabled; the outline of a button, a segmented control or a stepper MAY be fainter, as ADS draws it, because its label or icon shows the control. No ADS package or token file is read (ADR-26.D3). Text MUST use `"Atlassian Sans"` first, then `"Charlie Text"`, then system sans-serif fallbacks; fonts are not bundled (ADR-16.C1). |
 | C4 | The page shell MUST be drawn as the refreshed Jira and Confluence draw it: `TopNavigation` (the side navigation's toggle, the app switcher, the product logo and name, the search field in the centre with the primary create button beside it, then notifications, help, settings and the profile avatar) beside or over `SideNavigation` (the space or project header, its sections and items, the current item selected in the selected colour, nested items and an expandable page tree), the content on the default surface. |
@@ -1539,7 +1540,7 @@ repository, and records only that none is equal (C3).
 | C8 | The Atlassian, Jira and Confluence logos MUST be drawn from SVG in the pack's own stylesheet (`--mkd-atlassian-logo`, `--mkd-jira-logo`, `--mkd-confluence-logo`), drawn anew rather than copied from `@atlaskit/logo` (ADR-26.D3), never fetched (ADR-16.D4), shown by `TopNavigation` for its product, and the pack MUST declare the `trademarks` notice "Atlassian, Jira, Confluence and their logos are trademarks of Atlassian Pty Ltd." (R-PACK-008.C11, C13). |
 | C9 | Rules the pack shares with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9). |
 | C10 | The gallery MUST show the pack's own examples before the shared ones (R-WEB-004.C33), each a pattern of `shared/patterns/` with `"packs": ["atlassian"]`, device `desktop` and chrome `browser`: `atlassian-board` (a Jira-like Scrum board: the top navigation, the project's side navigation, the board's header with sprint, filters and avatars, and columns To do, In progress, In review and Done holding issue cards), `atlassian-page` (a Confluence-like page: the top navigation, the space's side navigation with its page tree and the page selected in it, breadcrumbs and the page's actions, then in a centred column the page title, byline, headings, an information panel, a ruled table, a comment with its reply and the field for a new one) and `atlassian-issue` (a Jira-like issue view: the issue's key at the end of its breadcrumbs, its summary, description, child work items and activity with comments, beside its status button over the details panel of assignee, reporter, labels, priority, parent, due date, sprint and story points); application content is invented (ADR-16.C2), and the example site's Atlassian page MUST show `atlassian-board` and `atlassian-page`. Every shared example MUST render in `atlassian` without a diagnostic, its controls in ADS's style, with no variant or omission; in both appearances a text, label or button in a named colour MUST take the pack's ink token of that hue, and a rating's stars the star token, because the palette's shades are made for areas; text in the accent colour MUST take the link token unless the author tinted it, so that they keep C3's contrast. |
-| C11 | The example site MUST have a page for the pack in the Web section after SLDS, and the reference page and `shared/reference/atlassian.json` MUST be generated (R-PACK-012). |
+| C11 | The example site MUST have a page for the pack in the Web section, where its name puts it (R-PACK-012.C9), and the reference page and `shared/reference/atlassian.json` MUST be generated (R-PACK-012). |
 | C12 | The conformance corpus MUST hold the pack's own-element cases (R-REPO-004.C2) and a case `atlassian-board` rendering that pattern, generated by `python/tools/gen_conformance.py`. |
 | C13 | The pack MUST draw a `Comment` as ADS's comment — the 32-point avatar, the author and the time on one line, the text without a bubble, then its actions (a `ButtonGroup` of `subtle-link` buttons) with dots between them, a `Comment` inside another indented as its reply — and a `DynamicTable` with `variant: "bordered"` as the table of a Confluence page, its cells ruled and its header row filled. |
 | V1 | The pack's elements render without a diagnostic, its reference page and gallery entry exist, its board is recognisably Jira in colours of its own close to ADS's refresh, no ADS file is copied, and its logos and notice are present. |
@@ -1934,7 +1935,7 @@ Built in two issues: the pack with `fluent-web-teams-tab` (#174), then the Offic
    and samples, and the notice its clauses name; text on each surface and each control's outline have the contrast of
    WCAG 2.2 AA in light and dark where a clause asks it.
 2. `test_packs.py` (every element renders), `gen_reference.py --check`, `test_no_duplicated_css_runs` and the gallery's
-   every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Web group directly after `atlassian` (R-PACK-008.TC-1), the
+   every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Web group where its name puts it (R-PACK-008.TC-1, R-PACK-012.TC-3), the
    example site has its page, and the roadmap page no longer lists it.
 3. Browser test (`typescript/tests/browser/fluent-web.spec.mjs`), light and dark: `fluent-web-teams-tab` shows the parts its clause names, in the pack's tokens, requests nothing from
    the network and does not overflow; the conformance case `fluent-web-teams-tab` exists and both variants match it. The same file renders `Button`, a focused `Input` and a `TabList` in `fluent-web` and their counterparts (`TextBox`, `SelectorBar`) in `fluent` and finds C9's differences (V1).
@@ -2299,7 +2300,7 @@ Built in two issues: the pack with `chakra-dashboard`, then the other examples a
    container; text on each surface has the contrast of WCAG 2.2 AA in light and dark, Chakra's own shortfalls named and
    still short; the Lucide icons are the package's files byte for byte (SHA-256), with their licence.
 2. `test_packs.py` (every element renders), `gen_reference.py --check`, `test_no_duplicated_css_runs` and the gallery's
-   every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Web group directly after `fluent-web` (R-PACK-008.TC-1), the
+   every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Web group where its name puts it (R-PACK-008.TC-1, R-PACK-012.TC-3), the
    example site has its page, and the roadmap page no longer lists it.
 3. Browser test `typescript/tests/browser/chakra.spec.mjs`, light and dark: `chakra-dashboard` shows the parts its clause names, in the pack's tokens, requests nothing from
    the network and does not overflow; the text of the elements and of the dashboard keeps its contrast; V1 and the other
@@ -2361,7 +2362,7 @@ Mantine's `Stepper` is a row of steps; the vocabulary's number stepper keeps its
    modifier, `.radius(_:)` from `xs` to `xl`; text on each surface has the contrast of WCAG 2.2 AA in light and dark, Mantine's own
    shortfalls named and still short; an error's message and colour; the Tabler icons are the package's files byte for byte (SHA-256), with their licence.
 2. `test_packs.py` (every element renders), `gen_reference.py --check`, `test_no_duplicated_css_runs` and the gallery's
-   every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Web group directly after `chakra` (R-PACK-008.TC-1), the
+   every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Web group where its name puts it (R-PACK-008.TC-1, R-PACK-012.TC-3), the
    example site has its page, and the roadmap page no longer lists it.
 3. Browser test `typescript/tests/browser/mantine.spec.mjs`, light and dark: `mantine-app-shell` shows the parts its clause names, in the pack's tokens, requests nothing from
    the network and does not overflow; the text of the elements and of the app shell keeps its contrast but for pairs of ink and
@@ -2897,6 +2898,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.27.4 | 2026-12-16 | as built (#222): the handheld packs stand in the Retro Mobile group and the Web packs where their names put them (R-PACK-012.C9, C10) |
 | 0.27.1 | 2026-12-16 | as built (#216): page dots at the bottom of the pages, a date picker style on a container, a CommandMenu's shortcuts, a Mac ControlGroup, Accordion, List selection, grouped-form rows and GroupBox button, catalyst's colour well and spinner, scatter points by x, a Color view by its parts, the badge of a text button in riscos |
 | 0.26.26 | 2026-12-16 | audit #218: as built — swiftui's six systems and later examples (R-PACK-008.C1, C39), the markup contract and partials (R-PACK-007.C1-C3), designer choice written <pack>/<platform> (R-PACK-047.C9), swiftui-mac-controls and role families watch and windows (A-PACK-2, A-REND-1); R-PACK-008 move recorded as not safe |
 | 0.26.25 | 2026-12-16 | as built (#213): the circular activity indicator, a colour picker's chosen colour, points without a line and with their labels, an alert's text fields, the stepper of catalyst's Mac idiom, the badge of a picture button in riscos |
@@ -2973,6 +2975,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.27.1 | 2026-12-16 | as built (#216): page dots at the bottom of the pages, a date picker style on a container, a CommandMenu's shortcuts, a Mac ControlGroup, Accordion, List selection, grouped-form rows and GroupBox button, catalyst's colour well and spinner, scatter points by x, a Color view by its parts, the badge of a text button in riscos |
 | 0.26.26 | 2026-12-16 | audit #218: as built — swiftui's six systems and later examples (R-PACK-008.C1, C39), the markup contract and partials (R-PACK-007.C1-C3), designer choice written <pack>/<platform> (R-PACK-047.C9), swiftui-mac-controls and role families watch and windows (A-PACK-2, A-REND-1); R-PACK-008 move recorded as not safe |
 | 0.26.25 | 2026-12-16 | as built (#213): the circular activity indicator, a colour picker's chosen colour, points without a line and with their labels, an alert's text fields, the stepper of catalyst's Mac idiom, the badge of a picture button in riscos |
 | 0.26.23 | 2026-12-16 | as built (#215): the rest of the Mac's controls, boxes and labels: grouped ground, GroupBox label, month with clock, labels beside controls, gauges, progress, small parts |

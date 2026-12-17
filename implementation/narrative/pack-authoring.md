@@ -167,11 +167,17 @@ navigation and at least one complete screen following the framework's common pat
 dark (`appearance="both"`), and add it to the example site's navigation. Then generate the pack's
 element catalogue into the specification's [Pack catalogue](../specification/packs/catalogue.md).
 
-List a built-in pack once in `python/tools/pack_groups.py`, at its place in its group: `RETRO` (every one a period
-system), `WEB` (every one a toolkit), or `_DESKTOP` or `_MOBILE`, where the id is followed by what the pack imitates —
-`TOOLKIT`, `MODERN_SYSTEM` (today's, no `period`) or `PERIOD_SYSTEM` (a `period` is due). Everything else is
-derived: `gen_reference.py` orders the Reference menus by it, and the tests take from it which packs must be
-shipped, owe a `period`, owe a desktop and application examples, and the order of both navigations. Until a
+List a built-in pack once in `python/tools/pack_groups.py`, at its place in its group: `RETRO` or `RETRO_MOBILE`
+(every one a period system, by year), `WEB` (every one a toolkit, in any order: the Web group is sorted by the label
+each entry shows, case ignored, `BY_LABEL` and `label_key`), or `_DESKTOP` (by the desktop market share of its system,
+the figures and their source in the comment) or `_MOBILE`, where the id is followed by what the pack imitates —
+`TOOLKIT`, `MODERN_SYSTEM` (today's, no `period`) or `PERIOD_SYSTEM` (a `period` is due). `GROUPS` is the order of the
+groups, `LABELS` a menu label other than the pack's name (the handhelds' years). Everything else is
+derived: `gen_reference.py` orders the Reference menus, the Reference page and `shared/reference/index.json` by it
+(the index carries a `LABELS` entry as the pack's `name`), the gallery's side panel and the designer's pack choice
+read that index, and the hand-written User guide menu is checked against it (`test_site_nav.py`,
+`test_group_order.py`); the tests take from it which packs must be shipped, owe a `period`, owe a desktop and
+application examples, and the order of both navigations. Until a
 system pack's examples are complete, name it in `DESKTOP_ONLY` or `NOT_RUNNING` of `test_retro_packs.py`.
 
 A pack with platforms is listed at the place of its default platform; the others go to the end of the group they

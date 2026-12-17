@@ -2,8 +2,8 @@
 id: R-PACK-027
 title: Palm OS pack
 status: active
-version: 0.23.1
-rev: 7
+version: 0.27.4
+rev: 8
 page: PACK.5
 slot: reqs
 order: 9
@@ -11,12 +11,12 @@ source: [SRC-18]
 realizes: [F-3]
 constrained_by: [A-PACK-2]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
-hash: 40ca9d0e87d7
-refs: [ADR-16, R-DEV-001, R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
+hash: 73b36fe3d363
+refs: [ADR-16, R-DEV-001, R-PACK-008, R-PACK-012, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
 pins: [specification@0.26.26]
 ---
 
-C1: The pack `palm` MUST imitate Palm OS 3.5 on the Palm V (1999, 160 × 160 greyscale), with `framework` naming it, `version` "Palm OS 3.5", and the import modules `PalmOS`, `Palm` and `PalmPilot`, listed in the Mobile group after `newton` (R-PACK-008.C9).
+C1: The pack `palm` MUST imitate Palm OS 3.5 on the Palm V (1999, 160 × 160 greyscale), with `framework` naming it, `version` "Palm OS 3.5", and the import modules `PalmOS`, `Palm` and `PalmPilot`, listed in the Retro Mobile group after `newton` (R-PACK-008.C9, R-PACK-012.C10).
 C2: Its default device MUST be `phone` at 320 × 440 points showing the whole face: the 160 × 160 screen at two points per pixel (320 × 320) above the 120-point silkscreen, chrome `none`, with the Palm V's case drawn as an outline outside the face (R-DEV-001.C4); the devices `tablet`, `desktop` and `wide` MUST be the same face.
 C3: Its light tokens MUST use the Palm V screen: background and `paper` `#B8C4A8` (grey-green LCD), `ink` `#101010`, and the two greys between them `lcd-1` `#808875` and `lcd-2` `#484C43`; its dark tokens MUST show the backlit screen, the inverted look of the Palm V backlight: `paper` `#101010`, `ink` `#B8C4A8`, `lcd-1` `#484C43` and `lcd-2` `#808875`; in both, the case (`case`) MUST be `#A4A6A4`, the silkscreen (`silk`) `#B8C4A8` and its print (`silk-ink`) `#484C43`, and text MUST be set in a sans-serif font standing for the Palm system font, 16 points on a 22-point line.
 C4: A form (`Form`) MUST start with its title (`FormTitle`): the title in white bold in a black-filled tab with rounded top corners at the top left, a black rule continuing across the rest of the top, and the title's other children (a `CategoryTrigger`, the `BatteryGauge`, `PushButton`s) at the right above the rule; the form's content follows below.

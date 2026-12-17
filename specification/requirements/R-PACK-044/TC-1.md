@@ -9,7 +9,7 @@ verifies: [C1, C2, C3, C4, C5, C6, C8, C9, V1]
    container; text on each surface has the contrast of WCAG 2.2 AA in light and dark, Chakra's own shortfalls named and
    still short; the Lucide icons are the package's files byte for byte (SHA-256), with their licence.
 2. `test_packs.py` (every element renders), `gen_reference.py --check`, `test_no_duplicated_css_runs` and the gallery's
-   every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Web group directly after `fluent-web` (R-PACK-008.TC-1), the
+   every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Web group where its name puts it (R-PACK-008.TC-1, R-PACK-012.TC-3), the
    example site has its page, and the roadmap page no longer lists it.
 3. Browser test `typescript/tests/browser/chakra.spec.mjs`, light and dark: `chakra-dashboard` shows the parts its clause names, in the pack's tokens, requests nothing from
    the network and does not overflow; the text of the elements and of the dashboard keeps its contrast; V1 and the other

@@ -9,8 +9,8 @@ verifies: [C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12]
    font stack first, every element C5 names with its role, a sample for each element of C6 that needs one, and
    the `trademarks` notice of C8 (C1, C2, C3, C5, C6, C8).
 2. `test_packs.py` (every element renders), `gen_reference.py --check`, `test_no_duplicated_css_runs` and the
-   gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Web group directly after
-   `prime` (R-PACK-008.TC-1) and the example site has its page (C6, C9, C11).
+   gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Web group where its name
+   puts it (R-PACK-008.TC-1, R-PACK-012.TC-3) and the example site has its page (C6, C9, C11).
 3. `SldsIconTests`: every file in `shared/packs/slds/icons/` is listed in `icons/SOURCES.json` with its path in
    the Salesforce icon set and the SHA-256 of the original, and its own SHA-256 matches; `icons/LICENSE.md`
    names the icon set, Salesforce, Inc., "Creative Commons Attribution-NoDerivatives 4.0" with its URL and

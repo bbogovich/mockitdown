@@ -2,8 +2,8 @@
 id: R-PACK-045
 title: Mantine pack
 status: active
-version: 0.25.23
-rev: 2
+version: 0.27.4
+rev: 3
 page: PACK.5
 slot: reqs
 order: 19
@@ -12,7 +12,7 @@ realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-16, ADR-26]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
-hash: 62af7dc097b5
+hash: c5b634d2b0d9
 refs: [ADR-16, R-EVAL-004, R-PACK-008, R-PACK-018, R-WEB-004]
 pins: [specification@0.26.26]
 ---

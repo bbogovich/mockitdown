@@ -2,8 +2,8 @@
 id: R-PACK-029
 title: BlackBerry pack
 status: active
-version: 0.23.1
-rev: 7
+version: 0.27.4
+rev: 8
 page: PACK.5
 slot: reqs
 order: 11
@@ -11,12 +11,12 @@ source: [SRC-18]
 realizes: [F-3]
 constrained_by: [A-PACK-2]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
-hash: 41834df562ba
-refs: [ADR-16, R-DEV-001, R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
+hash: b3b9e9860f3c
+refs: [ADR-16, R-DEV-001, R-PACK-008, R-PACK-012, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
 pins: [specification@0.26.26]
 ---
 
-C1: The pack `blackberry` MUST imitate BlackBerry OS 5.0 on the BlackBerry Bold 9700 (2009) with its default Precision theme, with `framework` naming it, `version` "BlackBerry OS 5.0", and the import modules `BlackBerry`, `BlackBerryOS` and `RIM`, listed in the Mobile group after `wince` (R-PACK-008.C9).
+C1: The pack `blackberry` MUST imitate BlackBerry OS 5.0 on the BlackBerry Bold 9700 (2009) with its default Precision theme, with `framework` naming it, `version` "BlackBerry OS 5.0", and the import modules `BlackBerry`, `BlackBerryOS` and `RIM`, listed in the Retro Mobile group after `wince` (R-PACK-008.C9, R-PACK-012.C10).
 C2: Its default device MUST be `phone` at 480 × 360 points showing the whole screen: the Bold's landscape screen at one point per pixel, chrome `none`, with the device's case (`case` `#1C1C1C`) drawn as an outline outside the screen (R-DEV-001.C4); the devices `tablet`, `desktop` and `wide` MUST be the same screen.
 C3: Its light tokens MUST use the Precision theme: the banner and the Home screen dark, a gradient from `dark-2` `#3A3A3A` to `dark-1` `#1B1B1B` with white text (`on-dark`), lists white (`bg`) with black text and thin `divider` `#D4D4D4` rules, the focus highlight a gradient from `hl-1` `#2F7BC9` to `hl-2` `#1A4F8B` with white text (`on-hl`), title bars a light grey gradient from `title-1` `#F4F4F4` to `title-2` `#D2D2D2`, date separators `date-bg` `#E6E6E6`, buttons a gradient from `btn-1` `#FBFBFB` to `btn-2` `#CFCFCF`, and text set in `BBAlpha Sans` with sans-serif fallbacks, 20 points on a 24-point line; its dark tokens MUST repeat the light ones, as the Precision theme had no dark variant.
 C4: The status banner (`Banner`, 28 points tall; `kind: "home"` 60 points with the time in large type) MUST run across the top of every screen: the time, the date and the carrier (`Text`) at its left, then after a `Spacer` the `Indicator`s (a glyph and its count, `kind: "signal"` the network type before the bars) with the battery at its right; the Home screen (`HomeScreen`) MUST show the dark wallpaper with the full grid of the applications (`IconGrid`, rows of six `AppIcon`s on a dark translucent panel) or the dock row (`Dock`) along the bottom, the focused icon (`.selected()`) framed by the highlight and only its name shown, above the icons.

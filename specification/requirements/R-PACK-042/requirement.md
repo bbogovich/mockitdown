@@ -2,8 +2,8 @@
 id: R-PACK-042
 title: Fluent UI React v9 pack
 status: active
-version: 0.25.17
-rev: 2
+version: 0.27.4
+rev: 3
 page: PACK.5
 slot: reqs
 order: 16
@@ -12,7 +12,7 @@ realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-16, ADR-26]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
-hash: 46decbc8d879
+hash: 245ad298936b
 refs: [ADR-16, R-PACK-018, R-WEB-004]
 pins: [specification@0.26.26]
 ---

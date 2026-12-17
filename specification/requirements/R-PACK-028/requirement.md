@@ -2,8 +2,8 @@
 id: R-PACK-028
 title: Windows CE (Pocket PC) pack
 status: active
-version: 0.25.5
-rev: 8
+version: 0.27.4
+rev: 9
 page: PACK.5
 slot: reqs
 order: 10
@@ -11,12 +11,12 @@ source: [SRC-18]
 realizes: [F-3]
 constrained_by: [A-PACK-2]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
-hash: 44f184028382
-refs: [ADR-16, R-DEV-001, R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
+hash: 8fce5b2b9a58
+refs: [ADR-16, R-DEV-001, R-PACK-008, R-PACK-012, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
 pins: [specification@0.26.26]
 ---
 
-C1: The pack `wince` MUST imitate Pocket PC 2002 on Windows CE 3.0 (2001, 240 × 320 colour), with `framework` naming it, `version` "Pocket PC 2002", and the import modules `WindowsCE`, `PocketPC`, `WinCE` and `WindowsMobile`, listed in the Mobile group after `palm` (R-PACK-008.C9).
+C1: The pack `wince` MUST imitate Pocket PC 2002 on Windows CE 3.0 (2001, 240 × 320 colour), with `framework` naming it, `version` "Pocket PC 2002", and the import modules `WindowsCE`, `PocketPC`, `WinCE` and `WindowsMobile`, listed in the Retro Mobile group after `palm` (R-PACK-008.C9, R-PACK-012.C10).
 C2: Its default device MUST be `phone` at 480 × 640 points showing the whole screen: the 240 × 320 screen at two points per pixel, chrome `none`, with the device's case (`case` `#2E3138`) drawn as an outline outside the screen (R-DEV-001.C4); the devices `tablet`, `desktop` and `wide` MUST be the same screen.
 C3: Its light tokens MUST use the Pocket PC 2002 default theme: the navigation bar a dark blue gradient from `nav-1` `#0A246A` to `nav-2` `#3A6EA5` with white text (`nav-fg`), the command bar light grey (`cmd-bg` `#D6D3CE`), content white (`bg`), the selection `sel` `#0A246A` with white text (`on-sel`), button faces `face` `#D6D3CE` with the `shadow` `#808080`, and text set in `Tahoma` with sans-serif fallbacks, 22 points on a 28-point line; its dark tokens MUST repeat the light ones, as Pocket PC 2002 had no dark theme.
 C4: The navigation bar (`NavigationBar`, 52 points tall) MUST run across the top: the Windows flag (the glyph `windows-logo`) and the title in white bold at its left, then its children at its right: the connectivity and speaker icons, the time and, for dialogs and settings, the `OkButton`, "ok" in white in a circle (with `kind: "close"` the X).

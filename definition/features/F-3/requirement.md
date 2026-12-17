@@ -2,14 +2,14 @@
 id: F-3
 title: Framework design packs
 status: active
-version: 0.26.0
-rev: 16
+version: 0.26.1
+rev: 17
 page: FEAT.1
 slot: features
 order: 3
 family: authoring
 source: [SRC-2, SRC-3, SRC-4, SRC-5, SRC-6, SRC-7, SRC-9, SRC-18, SRC-22, SRC-23, SRC-26, SRC-28, SRC-29, SRC-30, SRC-31, SRC-32, SRC-33]
-hash: a78f43ead49b
+hash: f94a47936599
 requires: [F-2, F-10]
 refs: [F-14, R-PACK-009, R-PACK-018]
 pins: [definition@0.25.2]
@@ -19,7 +19,7 @@ G1: A mockup must look like the framework the final application is built with, s
 C1: A design pack provides the element vocabulary, design tokens, device chrome and stylesheet of one UI framework.
 C2: Packs are shipped for a neutral wireframe, a hand-drawn wireframe sketch, SwiftUI, Jetpack Compose (Android, Material 3), Windows with Fluent design (WinUI 3), GTK 4 (libadwaita), Qt 6 Widgets, Avalonia UI, KDE Plasma, Material UI (current major version), Angular Material, SAPUI5 (Fiori), Bootstrap, shadcn/ui, Ant Design, Tailwind Catalyst, IBM Carbon, GitHub Primer, Vuetify, PrimeVue / PrimeNG, the Salesforce Lightning Design System 2 and the Atlassian Design System; C20 and C21 name those added later.
 C3: Each framework pack offers the framework's native component names (for example Fluent's `InfoBar`) in addition to the portable core vocabulary shared by all packs.
-C4: Every pack offers the whole core vocabulary of the `base` pack (134 elements, R-PACK-009), each element drawn in the pack's own style or, where the pack defines none, inherited from `base`; a pack also declares its own elements, its framework's native components and variants, so that a framework pack offers between 142 and 322 elements in all, of which 8 (the sketch pack) to 154 are its own. Packs are grouped as the example site and the gallery list them: Core, Wireframe, Desktop, Web, Mobile and Retro.
+C4: Every pack offers the whole core vocabulary of the `base` pack (134 elements, R-PACK-009), each element drawn in the pack's own style or, where the pack defines none, inherited from `base`; a pack also declares its own elements, its framework's native components and variants, so that a framework pack offers between 142 and 322 elements in all, of which 8 (the sketch pack) to 154 are its own. Packs are grouped as the example site and the gallery list them: Core, Wireframe, Desktop, Web, Mobile, Watch, TV and headset, Retro and Retro Mobile (F-14.C10 to C12).
 C5: The pack is chosen per mockup by a fence attribute, by an `import <Module>` line in the block, by the `@Screen(pack:)` directive, or by the site's default.
 C6: Further frameworks can be added as packs without changing the notation; the example site's roadmap page lists the recommended next ones while there are any, and never one that has shipped.
 AC1: The same block written with core elements renders in every shipped pack, each time in that framework's visual style.
@@ -36,7 +36,7 @@ C10: A retro pack for the Commodore Amiga Workbench is shipped in the Retro grou
 C11: The Windows 1.0 pack shows Windows 1.0's default colour scheme — yellow menu bars, blue caption bars, red scroll bars, a blue and cyan desktop and a cyan icon area — rather than a monochrome look.
 C12: The Apple IIgs GS/OS pack covers the system beyond the Finder window: the boot screen, the Launcher, the desktop with its drive icons and Trash, coloured icons, the desk accessories, the Control Panel, the Teach text editor and the shut-down screen.
 C13: Further retro packs are shipped for systems with a distinct look of their own: Atari ST GEM, GEOS on the Commodore 64, Acorn RISC OS, SGI IRIX (the IRIX 6.5 Interactive Desktop), BeOS, the Xerox Alto, the Three Rivers PERQ (the PERQ Operating System), VisiCorp Visi On and Sun NeWS.
-C14: Classic handheld packs are shipped in the Mobile group for Apple Newton, Palm OS, Windows CE (Pocket PC) and BlackBerry.
+C14: Classic handheld packs are shipped in the Retro Mobile group for Apple Newton, Palm OS, Windows CE (Pocket PC) and BlackBerry (F-14.C12).
 C16: The gallery and the example site show each operating-system pack's system as a whole, not only its controls: a full desktop (on a handheld, the home screen) with the system's own file manager or launcher, menu bar or taskbar, disk or volume icons and Trash where the system has them, and the same desktop with applications running on it, among them mimics of two or three applications that were well known on that system. The operating-system packs are every retro and handheld pack and the current systems `swiftui` (macOS, iOS, iPadOS), `appkit-classic` (macOS 14), `android`, `fluent` (Windows 11), `gtk` (GNOME) and `kde-plasma`. The Windows 1.0 example of C11 is accepted as built.
 C17: Every example an operating-system pack shows is faithful to the original system: a shared example (a calendar, a chat, a dashboard …) is degraded to what the system could show — its colours to the system's palette, its icons to the system's own icons, photographs dithered or replaced as the system would have shown them, and controls the system lacked drawn as its nearest control — or is not offered for that pack when no faithful form exists.
 C18: The Engelbart NLS pack shows nothing the 1968 oN-Line System could not have shown, neither in how it draws an element nor in its examples; its gallery examples are the screens of the 1968 demonstration that the example site's NLS page shows, and no shared example is offered for it.

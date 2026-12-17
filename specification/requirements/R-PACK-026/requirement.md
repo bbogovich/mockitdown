@@ -2,8 +2,8 @@
 id: R-PACK-026
 title: Apple Newton pack
 status: active
-version: 0.23.1
-rev: 7
+version: 0.27.4
+rev: 8
 page: PACK.5
 slot: reqs
 order: 8
@@ -11,12 +11,12 @@ source: [SRC-18]
 realizes: [F-3]
 constrained_by: [A-PACK-2]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
-hash: 12fbe263e140
-refs: [ADR-16, R-DEV-001, R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
+hash: 46683b44cf99
+refs: [ADR-16, R-DEV-001, R-PACK-008, R-PACK-012, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
 pins: [specification@0.26.26]
 ---
 
-C1: The pack `newton` MUST imitate Newton OS 2.1 on the MessagePad 2000/2100 (1997), with `framework` naming it, `version` "Newton OS 2.1", and the import modules `Newton`, `NewtonOS` and `NewtonScript`, listed in the Mobile group after `android` (R-PACK-008.C9).
+C1: The pack `newton` MUST imitate Newton OS 2.1 on the MessagePad 2000/2100 (1997), with `framework` naming it, `version` "Newton OS 2.1", and the import modules `Newton`, `NewtonOS` and `NewtonScript`, first in the Retro Mobile group (R-PACK-008.C9, R-PACK-012.C10).
 C2: Its default device MUST be `phone` at 320 × 480 points showing the whole upright screen, chrome `none`, with the MessagePad's case drawn as an outline outside the screen (R-DEV-001.C4), so that the generator files it under Mobile; the devices `tablet`, `desktop` and `wide` MUST be the same screen on its side, 480 × 320 points, chrome `none`.
 C3: Its light tokens MUST use the MessagePad's greyscale LCD: background and `paper` `#C8CCBE` (the grey-green screen), `ink` `#1A1A1A`, and the four greys between them `lcd-1` `#A5A89D`, `lcd-2` `#82857C`, `lcd-3` `#60615C` and `lcd-4` `#3D3E3B`; its dark tokens MUST show the backlit screen: `paper` `#1F3A33` (dark blue-green), `ink` `#D8EEE4` and the greys `#445E56`, `#69827A`, `#8EA69D` and `#B3CAC1`; the case (`case`) MUST be `#1A1A1A` in both; text MUST be set in the Newton system font (`Espy Sans` with sans-serif fallbacks), and `Ink` in a pen-like hand (`font-ink`).
 C4: The screen (`MessagePad`) MUST end in the button bar (`ButtonBar`) along the bottom: the `ButtonBarItem`s Names, Dates, Extras, Undo, Find and Assist, each an icon above its name, then the keyboard button (`KeyboardButton`) and the clock (`ButtonBarClock`) at the right; an unpositioned application MUST fill the screen above it, and slips and the `Keyboard` MUST float over it with `.position(x:y:)`.

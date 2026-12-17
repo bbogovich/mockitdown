@@ -15,8 +15,8 @@ New tests, written by the issue that builds the pack:
    sample holds the folder tab "Unfiled Notes", then notes under `NoteRule` "11/23" with `Ink`, then the status
    bar; the `Slip` sample is a dialog with its title, `CloseBox()` renders `data-variant="close"`; the `Picker`
    sample is open with the chosen item selected; `Keyboard()` draws at least 40 keys among them q, p, a, l, z,
-   m, return, shift, space and del; the stylesheet holds the parts of C3 to C7; the pack is placed after
-   `android` in the Mobile group (C1–C8).
+   m, return, shift, space and del; the stylesheet holds the parts of C3 to C7; the pack is placed
+   first in the Retro Mobile group (C1–C8).
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).

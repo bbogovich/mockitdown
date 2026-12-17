@@ -18,7 +18,7 @@ F-20 | requirements | active | 0.23.1 r7 | FEAT.3 | Infinite canvas of named moc
 F-21 | requirements | active | 0.9.0 r0 | FEAT.3 | Structural editing of mockup source
 F-22 | requirements | active | 0.23.1 r2 | FEAT.3 | Designer demo and help on the published site
 F-23 | requirements | active | 0.26.0 r0 | FEAT.2 | History of graphical user interfaces
-F-3 | requirements | active | 0.26.0 r16 | FEAT.1 | Framework design packs
+F-3 | requirements | active | 0.26.1 r17 | FEAT.1 | Framework design packs
 F-4 | requirements | active | 0.25.2 r4 | FEAT.1 | Custom reusable components
 F-5 | requirements | active | 0.25.2 r2 | FEAT.1 | Embedded external assets
 F-6 | requirements | active | 0.25.1 r1 | FEAT.1 | Element identifiers and the Elements table

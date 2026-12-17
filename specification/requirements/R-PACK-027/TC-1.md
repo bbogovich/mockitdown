@@ -16,7 +16,7 @@ New tests, written by the issue that builds the pack:
    one open menu and the shortcut "N"; the `Alert` sample is an alert titled "Delete Memo" with the
    `alert-confirm` glyph; the `PalmScreen` sample holds the Launcher before the silkscreen, the battery gauge
    and the application glyphs; `Keyboard()` draws at least 40 keys among them q, p, a, l, z, m, tab, cap, shift
-   and space; the stylesheet holds the parts of C3 to C7; the pack is placed after `newton` in the Mobile group
+   and space; the stylesheet holds the parts of C3 to C7; the pack is placed after `newton` in the Retro Mobile group
    (C1–C8).
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in

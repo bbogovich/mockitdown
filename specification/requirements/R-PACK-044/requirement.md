@@ -2,8 +2,8 @@
 id: R-PACK-044
 title: Chakra UI v3 pack
 status: active
-version: 0.25.21
-rev: 2
+version: 0.27.4
+rev: 3
 page: PACK.5
 slot: reqs
 order: 18
@@ -12,7 +12,7 @@ realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-16, ADR-26]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
-hash: 6aba521440c7
+hash: 849a46978885
 refs: [ADR-16, R-PACK-008, R-PACK-018, R-WEB-004]
 pins: [specification@0.26.26]
 ---

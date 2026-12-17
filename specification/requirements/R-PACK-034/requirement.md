@@ -2,8 +2,8 @@
 id: R-PACK-034
 title: Salesforce Lightning Design System 2 pack
 status: active
-version: 0.24.1
-rev: 4
+version: 0.27.4
+rev: 5
 page: PACK.5
 slot: reqs
 order: 13
@@ -12,12 +12,12 @@ realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-16, ADR-26]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
-hash: fe6ba53a489d
+hash: c9573ce65cf4
 refs: [ADR-16, ADR-26, R-PACK-008, R-PACK-012, R-PACK-013, R-PACK-018, R-REPO-004, R-WEB-004]
 pins: [specification@0.26.26]
 ---
 
-C1: The pack `slds` MUST imitate the Salesforce Lightning Design System 2 (SLDS 2) with its Cosmos theme, as Lightning Experience shows it, with `framework` naming "Salesforce Lightning Design System 2 · Cosmos theme (approximated)", `version` "2", the import modules `SLDS` and `Lightning`, and MUST be listed in the Web group after `prime` (R-PACK-008.C1, C9).
+C1: The pack `slds` MUST imitate the Salesforce Lightning Design System 2 (SLDS 2) with its Cosmos theme, as Lightning Experience shows it, with `framework` naming "Salesforce Lightning Design System 2 · Cosmos theme (approximated)", `version` "2", the import modules `SLDS` and `Lightning`, and MUST be listed in the Web group where its name puts it (R-PACK-008.C1, C9; R-PACK-012.C9).
 C2: Its default device MUST be `desktop` with chrome `browser`, like the other web kits, and `phone` MUST show the Salesforce mobile app's frame: chrome `ios`, with `GlobalHeader` reduced to the logo, the search, the notifications and the user, and `PageHeader`'s actions on a line of their own.
 C3: Its light and dark tokens MUST approximate the look of SLDS 2's Cosmos theme with values of the pack's own (ADR-26.D5) — at least the brand blue, the surface and container colours, the borders, the text colours, the error, warning and success colours, the radii and the shadow. Every value MUST be the pack's own choice: a colour computed from the pack's few base hues by the rule recorded on its implementation page, a size from the pack's own scale. A colour MUST NOT equal the one SLDS 2 gives the same role, except pure white, pure black and transparent; a plain size that any design system uses (a 4-point step, a 1-point border) MAY be the same. The pack's files, its tests and its pages MUST NOT name a styling hook (`--slds-g-*`), and no table maps its values to SLDS 2's. Text and controls MUST keep the contrast WCAG 2.2 AA asks for (4.5:1 for text, 3:1 for large text and for a control's outline) in light and dark, except where disabled. Text MUST use `"Salesforce Sans"` first with system sans-serif fallbacks; the font is not bundled (ADR-16.C1).
 C4: The page shell MUST be drawn as Lightning Experience draws it: `GlobalHeader` (the logo at the left, the global search in the centre, the favourites, help, setup, notifications and user avatar at the right) over `NavigationBar` (the App Launcher's waffle, the app's name and its tabs, the current tab underlined in the brand colour); a page sits on the Cosmos background below them.
@@ -27,6 +27,6 @@ C7: Icons MUST be SLDS's own (ADR-26.D2): the utility icons, and the standard ob
 C8: The Salesforce cloud logo MUST be drawn from SVG in the pack's own stylesheet (`--mkd-salesforce-logo`), never fetched (ADR-16.D4), at the left of `GlobalHeader`, and the pack MUST declare the `trademarks` notice "Salesforce, the Salesforce logo, Lightning and Salesforce Lightning Design System are trademarks of Salesforce, Inc." (R-PACK-008.C11, C13).
 C9: Rules the pack shares with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9).
 C10: The gallery MUST show the pack's own examples before the shared ones (R-WEB-004.C33), each a pattern of `shared/patterns/` with `"packs": ["slds"]`, device `desktop` and chrome `browser`: `slds-record-page` (an Opportunity record page: the global header and navigation bar, the record's page header with its Highlights fields and actions, the Path, a Details card beside an Activity timeline and related-list cards), `slds-list-view` (an Accounts list view: the global header and navigation bar, the list view's header with its switcher, item count and actions, its search and list controls over a data table of twelve accounts with two rows selected, a sorted column and row actions) and `slds-home` (the Sales app's home page with cards: the quarter's performance as a line chart, the open pipeline as a bar chart, recent records, today's events and a task list); application content is invented (ADR-16.C2), and the example site's SLDS page MUST show `slds-record-page` and `slds-list-view`. Every shared example MUST render in `slds` without a diagnostic, its controls in SLDS's style, with no variant or omission; in both appearances a text, label, symbol or button in a named colour MUST take the pack's ink token of that hue, and a rating's stars the star token, because the palette's shades are made for areas; text in the accent colour MUST take the link token unless the author tinted it, so that they keep C3's contrast.
-C11: The example site MUST have a page for the pack in the Web section after PrimeVue, and the reference page and `shared/reference/slds.json` MUST be generated (R-PACK-012).
+C11: The example site MUST have a page for the pack in the Web section, where its name puts it (R-PACK-012.C9), and the reference page and `shared/reference/slds.json` MUST be generated (R-PACK-012).
 C12: The conformance corpus MUST hold the pack's own-element cases (R-REPO-004.C2) and a case `slds-record-page` rendering that pattern, generated by `python/tools/gen_conformance.py`.
 V1: The pack's elements render without a diagnostic, its reference page and gallery entry exist, its record page is recognisably Lightning Experience in colours of its own close to SLDS 2's Cosmos theme, its icons are SLDS's unmodified files with their attribution, and its logo and notice are present.

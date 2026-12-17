@@ -21,4 +21,4 @@ each pack issue of C8 (its pack is then listed and placed).
 5. The conformance corpus (R-REPO-004.C2, every shipped pack at least once) and the SwiftUI and Material
    control tests: style modifiers map to `variant` and render the framework's variants (C5).
 6. `python/tests/test_site_nav.py` `TestSiteNav.test_group_order`: the Reference nav and `shared/reference/index.json`
-   list the Retro and Mobile groups in the order of C9 and the packs of C43 where it places them, leaving out packs not yet built (C9, C43).
+   list the Retro, Mobile and Retro Mobile groups in the order of C9 and the packs of C43 where it places them, leaving out packs not yet built (C9, C43).
