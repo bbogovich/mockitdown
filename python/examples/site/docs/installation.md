@@ -26,10 +26,10 @@ python3 -m venv .venv
 .venv/bin/pip install "mockitdown[markdown]" zensical      # or: "mockitdown[markdown]" mkdocs
 ```
 
-!!! note "Until the next release"
-    The package on [PyPI](https://pypi.org/project/mockitdown/) is 0.4.0. The import map, library
-    blocks, qualified library names and templates described in this guide come with the release after
-    it; until then install the package from the repository instead:
+!!! note "Features not yet released"
+    The package on [PyPI](https://pypi.org/project/mockitdown/) is the latest release. This guide
+    describes the current source on GitHub, which can be ahead of it; if a feature described here is
+    missing from the release you installed, install the package from the repository instead:
     `.venv/bin/pip install "mockitdown[markdown] @ git+https://github.com/bbogovich/mockitdown.git#subdirectory=python" zensical`
 
 ### Configure the site

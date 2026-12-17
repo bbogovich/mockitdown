@@ -12,7 +12,8 @@ Xerox Star, Windows 1.0, NeXTSTEP, Windows 95 and Mac OS X Aqua to Windows Vista
 boards, numbered callouts, pointers and drag-select overlays are built in.
 
 This page describes the version it comes with. On GitHub that is the current source, which can be ahead of
-the [release on PyPI](https://pypi.org/project/mockitdown/); `mockitdown packs` lists the packs you have.
+the [release on PyPI](https://pypi.org/project/mockitdown/) (the install command below that takes the source
+gives the features not yet released); `mockitdown packs` lists the packs you have.
 
 **[Demos](https://bbogovich.github.io/mockitdown/demos/)** ·
 **[Documentation](https://bbogovich.github.io/mockitdown/)** ·
