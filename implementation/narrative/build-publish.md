@@ -199,6 +199,13 @@ the section. Footnote labels are short names of the source (`[^lampson]`), one d
 fact it supports. Where a source shows a pack page wrong about history, the pack page (and the pack's docs and
 reference, if they repeat it) is corrected in the same issue.
 
+`personal-computers.md` (1984 to 1992, #225) follows it with two kinds of section more: a system no pack draws (the
+X Window System) gets a text-only section in its place in the timeline, and a theme across the era's systems (Apple's
+look-and-feel suits against Digital Research, Microsoft and Hewlett-Packard, and Xerox's against Apple) gets a section
+of its own before the comparison, citing the court opinions. A mockup shows `appearance="both"` where its pack draws
+both well; the Windows 1.0 mockup shows light only, since the pack's dark inactive caption draws its title white on
+white.
+
 Citations are footnotes (Python-Markdown's `footnotes`, enabled in `mkdocs.yml`): each definition names the source,
 its publisher and date, the fact it supports, the URL and `(checked YYYY-MM-DD)`. The extension places its list at the
 end of the page, which is under the page's last heading, *Sources*, so the rendered list sits there (R-PACK-049.C5)
@@ -371,3 +378,4 @@ something not in any menu: [a starship console](../demos/eggs/lcars/),
 | 0.3.208 | 2026-12-16 | The version's one source, `pyproject.toml`, and how `__version__` reads it (R-REPO-003.C11, #221) |
 | 0.3.212 | 2026-12-16 | Header tabs: History after Gallery on both sites; the History section, `history_pages.py` and the link script (R-PACK-049, #223) |
 | 0.3.214 | 2026-12-16 | The History's first era page, `research.md`, and the pattern the era pages follow (R-PACK-049, #224) |
+| 0.3.215 | 2026-12-16 | The History's second era page, `personal-computers.md`, with text-only and court sections (R-PACK-049, #225) |
