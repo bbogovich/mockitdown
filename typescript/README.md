@@ -511,7 +511,9 @@ properties panel, elsewhere set `inspector.session`. Its fields come from the ty
   `pack` and the platform's default `device` in one undo step; `platform` is written only where pack and
   device would mean another platform. A mockup's platform is read from its device, so
   `{pack: "swiftui", device: "desktop"}` shows as SwiftUI for macOS and is not rewritten. The groups come from
-  `dist/shared/reference/index.json` (`loadPackIndex()`); without it the choices are one sorted list.
+  `dist/shared/reference/index.json` (`loadPackIndex()`), in its order (Core, Wireframe, Desktop, Web, Mobile,
+  Watch, TV and headset, Retro, Retro Mobile; the menus of the example site have the same); without it the
+  choices are one sorted list.
 - The model is `mockitdown/design`'s, usable without the element:
 
 ```js

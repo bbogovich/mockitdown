@@ -166,7 +166,7 @@ class SldsPackTests(OwnColourChecks, RetroPackChecks, unittest.TestCase):
         for name in ("slds-record-page", "slds-list-view"):
             self.assertIn((SHARED / "patterns" / f"{name}.mockitdown").read_text(encoding="utf-8").strip(), page, name)
         nav = (ROOT / "examples" / "site" / "mkdocs.yml").read_text(encoding="utf-8")
-        self.assertRegex(nav, r"packs/prime\.md\n\s+- Salesforce Lightning: packs/slds\.md\n")
+        self.assertRegex(nav, r"\n\s+- Salesforce Lightning: packs/slds\.md\n")  # its place in the group: test_group_order (R-PACK-012.C9)
 
 
 class SldsIconTests(unittest.TestCase):
@@ -398,7 +398,7 @@ class AtlassianPackTests(OwnColourChecks, RetroPackChecks, unittest.TestCase):
         for name in ("atlassian-board", "atlassian-page"):
             self.assertIn((SHARED / "patterns" / f"{name}.mockitdown").read_text(encoding="utf-8").strip(), page, name)
         nav = (ROOT / "examples" / "site" / "mkdocs.yml").read_text(encoding="utf-8")
-        self.assertRegex(nav, r"packs/slds\.md\n\s+- Atlassian: packs/atlassian\.md\n")
+        self.assertRegex(nav, r"\n\s+- Atlassian: packs/atlassian\.md\n")  # its place in the group: test_group_order (R-PACK-012.C9)
 
 
 class AtlassianArtworkTests(unittest.TestCase):

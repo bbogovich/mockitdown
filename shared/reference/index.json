@@ -29,9 +29,9 @@
     "appkit-classic",
     "catalyst",
     "gtk",
+    "kde-plasma",
     "qt",
-    "avalonia",
-    "kde-plasma"
+    "avalonia"
    ],
    "entries": [
     {
@@ -52,66 +52,66 @@
      "pack": "gtk"
     },
     {
+     "pack": "kde-plasma"
+    },
+    {
      "pack": "qt"
     },
     {
      "pack": "avalonia"
-    },
-    {
-     "pack": "kde-plasma"
     }
    ]
   },
   {
    "title": "Web",
    "packs": [
-    "mui",
     "angular-material",
-    "sapui5",
-    "bootstrap",
-    "shadcn",
     "antd",
-    "tailwind",
+    "atlassian",
+    "bootstrap",
     "carbon",
+    "chakra",
+    "fluent-web",
+    "mantine",
+    "mui",
     "primer",
-    "vuetify",
     "prime",
     "slds",
-    "atlassian",
-    "fluent-web",
-    "chakra",
-    "mantine"
+    "sapui5",
+    "shadcn",
+    "tailwind",
+    "vuetify"
    ],
    "entries": [
     {
-     "pack": "mui"
-    },
-    {
      "pack": "angular-material"
-    },
-    {
-     "pack": "sapui5"
-    },
-    {
-     "pack": "bootstrap"
-    },
-    {
-     "pack": "shadcn"
     },
     {
      "pack": "antd"
     },
     {
-     "pack": "tailwind"
+     "pack": "atlassian"
+    },
+    {
+     "pack": "bootstrap"
     },
     {
      "pack": "carbon"
     },
     {
-     "pack": "primer"
+     "pack": "chakra"
     },
     {
-     "pack": "vuetify"
+     "pack": "fluent-web"
+    },
+    {
+     "pack": "mantine"
+    },
+    {
+     "pack": "mui"
+    },
+    {
+     "pack": "primer"
     },
     {
      "pack": "prime"
@@ -120,16 +120,16 @@
      "pack": "slds"
     },
     {
-     "pack": "atlassian"
+     "pack": "sapui5"
     },
     {
-     "pack": "fluent-web"
+     "pack": "shadcn"
     },
     {
-     "pack": "chakra"
+     "pack": "tailwind"
     },
     {
-     "pack": "mantine"
+     "pack": "vuetify"
     }
    ]
   },
@@ -139,11 +139,7 @@
     "swiftui",
     "android",
     "ionic",
-    "flutter",
-    "newton",
-    "palm",
-    "wince",
-    "blackberry"
+    "flutter"
    ],
    "entries": [
     {
@@ -159,18 +155,6 @@
     },
     {
      "pack": "flutter"
-    },
-    {
-     "pack": "newton"
-    },
-    {
-     "pack": "palm"
-    },
-    {
-     "pack": "wince"
-    },
-    {
-     "pack": "blackberry"
     }
    ]
   },
@@ -299,6 +283,33 @@
     },
     {
      "pack": "vista"
+    }
+   ]
+  },
+  {
+   "title": "Retro Mobile",
+   "packs": [
+    "newton",
+    "palm",
+    "wince",
+    "blackberry"
+   ],
+   "entries": [
+    {
+     "pack": "newton",
+     "name": "Apple Newton (Newton OS 2.1, 1997)"
+    },
+    {
+     "pack": "palm",
+     "name": "Palm OS 3.5 (2000)"
+    },
+    {
+     "pack": "wince",
+     "name": "Windows CE (Pocket PC 2002, 2001)"
+    },
+    {
+     "pack": "blackberry",
+     "name": "BlackBerry OS 5 (2009)"
     }
    ]
   }

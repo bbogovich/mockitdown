@@ -17,7 +17,7 @@ import { stringOf } from "./inspect-values.js";
 
 // --- the index ------------------------------------------------------------------------------------
 
-/** One entry of a pack index's group: a pack, or one platform of it with the name it is listed under. */
+/** One entry of a pack index's group: a pack, or one platform of it, with the name it is listed under (a pack's only where it has a label of its own). */
 export interface PackEntry {
   pack: string;
   platform?: string | null;
@@ -202,7 +202,10 @@ export function packChoices(index: PackIndex | null = null): PackChoiceGroup[] {
       const platform = entry.platform ? pack?.platform(entry.platform) ?? null : null;
       const value = packChoiceValue(entry.pack, platform);
       // An entry that does not fit the registered pack (a host's own of that id) is left to the rest below.
-      if (pack && !placed.has(value) && !!platform === pack.platforms.length > 0) place(g.title, choiceOf(pack, platform));
+      // The index's name of a pack is its label there (R-PACK-012.C10), a platform's the platform's own.
+      if (pack && !placed.has(value) && !!platform === pack.platforms.length > 0) {
+        place(g.title, { ...choiceOf(pack, platform), ...(!platform && entry.name ? { label: entry.name } : {}) });
+      }
     }
   }
   for (const choice of all.filter((c) => !placed.has(c.value))) {

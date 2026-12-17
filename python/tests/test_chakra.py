@@ -69,7 +69,6 @@ class ChakraPackTests(WebPackChecks, RetroPackChecks, unittest.TestCase):
     """R-PACK-044 TC-1 step 1 (C1 to C4, C6, C8, C9) and step 2 (its place, page and roadmap)."""
 
     PACK = PACK
-    AFTER = "fluent-web"
     PARTIAL = "lucide-icons"
     CASE = "chakra-dashboard"
     SAMPLED = ("ButtonGroup", "InputGroup", "Field", "Fieldset", "PinInput", "PasswordInput", "Combobox", "CheckboxCard",
@@ -232,8 +231,8 @@ class ChakraPackTests(WebPackChecks, RetroPackChecks, unittest.TestCase):
         for name in ("dashboard", "checkout"):  # C7: the first two
             self.assertIn((SHARED / "patterns" / f"chakra-{name}.mockitdown").read_text(encoding="utf-8").strip(), page)
         nav = (site / "mkdocs.yml").read_text(encoding="utf-8")
-        self.assertRegex(nav, r"packs/fluent-web\.md\n\s+- Chakra UI: packs/chakra\.md\n")
-        self.assertRegex(nav, r"reference/fluent-web\.md\n\s+- Chakra UI: reference/chakra\.md\n")
+        self.assertRegex(nav, r"\n\s+- Chakra UI: packs/chakra\.md\n")  # its place in the group: test_group_order (R-PACK-012.C9)
+        self.assertRegex(nav, r"\n\s+- Chakra UI: reference/chakra\.md\n")  # its place in the group: test_group_order (R-PACK-012.C9)
         roadmap = (site / "docs" / "roadmap.md").read_text(encoding="utf-8")
         self.assertNotIn("Chakra", roadmap)
 

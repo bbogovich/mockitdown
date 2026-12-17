@@ -94,7 +94,6 @@ class MantinePackTests(WebPackChecks, RetroPackChecks, unittest.TestCase):
     """R-PACK-045 TC-1 step 1 (C1 to C4, C6, C8, C9, V1) and step 2 (its place, page and roadmap)."""
 
     PACK = PACK
-    AFTER = "chakra"
     PARTIAL = "tabler-icons"
     CASE = "mantine-app-shell"
     SAMPLED = ("AppShellNavbar", "Burger", "NavLink", "CopyButton", "PasswordInput", "JsonInput", "MultiSelect",
@@ -286,8 +285,8 @@ class MantinePackTests(WebPackChecks, RetroPackChecks, unittest.TestCase):
         for name in ("app-shell", "spotlight"):  # C7: the first two
             self.assertIn((SHARED / "patterns" / f"mantine-{name}.mockitdown").read_text(encoding="utf-8").strip(), page)
         nav = (site / "mkdocs.yml").read_text(encoding="utf-8")
-        self.assertRegex(nav, r"packs/chakra\.md\n\s+- Mantine: packs/mantine\.md\n")
-        self.assertRegex(nav, r"reference/chakra\.md\n\s+- Mantine: reference/mantine\.md\n")
+        self.assertRegex(nav, r"\n\s+- Mantine: packs/mantine\.md\n")  # its place in the group: test_group_order (R-PACK-012.C9)
+        self.assertRegex(nav, r"\n\s+- Mantine: reference/mantine\.md\n")  # its place in the group: test_group_order (R-PACK-012.C9)
         self.assertNotIn("Mantine", (site / "docs" / "roadmap.md").read_text(encoding="utf-8"))
 
 

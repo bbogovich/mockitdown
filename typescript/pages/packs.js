@@ -167,11 +167,13 @@ function buildNav() {
       h("a", { href: hashFor(e), dataset: e.platform ? { pack: e.pack, platform: e.platform } : { pack: e.pack } },
         h("span", {}, e.name ?? e.pack), h("span", { class: "id" }, "")))))),
   ));
-  // Pack names arrive with the reference files; the ids stand in until then. The index names the platforms'.
+  // Pack names arrive with the reference files; the ids stand in until then. The index names the platforms', and
+  // the packs with a label of their own (R-PACK-012.C10).
   for (const a of nav.querySelectorAll("a[data-pack]")) {
     const { pack, platform } = entryOf(a);
+    const named = gallery.index.groups.some((g) => entriesOf(g).some((e) => e.pack === pack && !e.platform && e.name));
     fetchJson(`${REFERENCE}${pack}.json`).then((ref) => {
-      if (!platform) a.firstChild.textContent = ref.name;
+      if (!platform && !named) a.firstChild.textContent = ref.name;
       a.lastChild.textContent = pack === ref.name.toLowerCase() ? "" : pack;
     }, () => {});
   }

@@ -82,7 +82,6 @@ class FluentWebPackTests(WebPackChecks, RetroPackChecks, unittest.TestCase):
     """R-PACK-042 TC-1 step 1 (C1 to C4, C6, C8, C9) and step 2 (its place, page and roadmap)."""
 
     PACK = PACK
-    AFTER = "atlassian"
     PARTIAL = "fluent-web-icons"
     CASE = "fluent-web-teams-tab"
     SAMPLED = ("CompoundButton", "SplitButton", "Field", "TagPicker", "Persona", "PresenceBadge", "DataGrid", "Dialog",
@@ -226,8 +225,8 @@ class FluentWebPackTests(WebPackChecks, RetroPackChecks, unittest.TestCase):
             self.assertIn((SHARED / "patterns" / f"{example}.mockitdown").read_text(encoding="utf-8").strip(), page)
         self.assertIn(self.pack["trademarks"], " ".join(page.split()))
         nav = (site / "mkdocs.yml").read_text(encoding="utf-8")
-        self.assertRegex(nav, r"packs/atlassian\.md\n\s+- Fluent UI React: packs/fluent-web\.md\n")
-        self.assertRegex(nav, r"reference/atlassian\.md\n\s+- Fluent UI React: reference/fluent-web\.md\n")
+        self.assertRegex(nav, r"\n\s+- Fluent UI React: packs/fluent-web\.md\n")  # its place in the group: test_group_order (R-PACK-012.C9)
+        self.assertRegex(nav, r"\n\s+- Fluent UI React: reference/fluent-web\.md\n")  # its place in the group: test_group_order (R-PACK-012.C9)
         self.assertNotIn("fluent-web", (site / "docs" / "roadmap.md").read_text(encoding="utf-8"))
 
 

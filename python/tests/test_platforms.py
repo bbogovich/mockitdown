@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import gen_reference  # noqa: E402
 from conformance_cases import build_cases  # noqa: E402
+from pack_groups import LABELS  # noqa: E402
 
 IDS = {"i": "ios", "m": "macos", "w": "watchos", "v": "visionos", "t": "tvos"}
 
@@ -299,7 +300,8 @@ class Reference(unittest.TestCase):
 
     def test_the_index(self):
         groups = {g["title"]: g for g in reference("index")["groups"]}
-        self.assertEqual(list(groups), ["Core", "Wireframe", "Desktop", "Web", "Mobile", "Watch, TV and headset", "Retro"])
+        self.assertEqual(list(groups), ["Core", "Wireframe", "Desktop", "Web", "Mobile", "Watch, TV and headset", "Retro",
+                                        "Retro Mobile"])
         found = [(t, e["platform"], e["name"]) for t, g in groups.items() for e in g["entries"] if e["pack"] == "swiftui"]
         self.assertEqual(sorted(found), sorted((g, i, n) for i, (n, g, _) in ENTRIES.items()))
         self.assertEqual([e["platform"] for e in groups["Watch, TV and headset"]["entries"]],
@@ -307,7 +309,9 @@ class Reference(unittest.TestCase):
         for t, g in groups.items():  # `packs` is what it was: each pack once, in one group
             rest = [e for e in g["entries"] if e.get("platform") in (None, "ios")]
             self.assertEqual([e["pack"] for e in rest], g["packs"], t)
-            self.assertTrue(all(set(e) == ({"pack", "platform", "name"} if e["pack"] == "swiftui" else {"pack"})
+            # a pack with a label of its own is named, the year of a handheld (R-PACK-012.C10)
+            self.assertTrue(all(set(e) == ({"pack", "platform", "name"} if e["pack"] == "swiftui"
+                                           else {"pack", "name"} if e["pack"] in LABELS else {"pack"})
                                 for e in g["entries"]), t)
 
     def test_the_menu(self):

@@ -26,30 +26,30 @@ the role it maps onto, its arguments, defaults and variants. **Core** is the voc
 | [AppKit (macOS 14)](appkit-classic.md) | AppKit · macOS 13 to 15 macOS 14 | `AppKit`, `Cocoa`, `AppKitClassic` | 195 |
 | [Mac Catalyst](catalyst.md) | Mac Catalyst · UIKit on macOS 26 macOS 26 | `MacCatalyst`, `Catalyst`, `UIKit` | 246 |
 | [GTK 4 · libadwaita](gtk.md) | GTK 4 with libadwaita and the Adwaita stylesheet (GNOME 48/49) GTK 4.18 · libadwaita 1.7/1.8 | `Gtk`, `Adwaita`, `Libadwaita`, `GNOME` | 254 |
+| [KDE Plasma (Breeze)](kde-plasma.md) | KDE Plasma 6 apps · Kirigami (KF6) and Qt Widgets · Breeze style, Breeze Light / Breeze Dark colours Plasma 6.2 · KDE Frameworks 6 | `KDE`, `Plasma`, `Breeze`, `Kirigami`, `KF6` | 268 |
 | [Qt Widgets (Fusion)](qt.md) | Qt 6 Widgets · Fusion style (cross-platform default palette) Qt 6.8 | `Qt`, `QtWidgets`, `Qt6`, `PySide`, `PyQt` | 204 |
 | [Avalonia UI](avalonia.md) | Avalonia UI 11 · FluentTheme (cross-platform .NET desktop apps) Avalonia 11.3 | `Avalonia`, `AvaloniaUI`, `Avalonia.Controls`, `Avalonia.Themes.Fluent` | 214 |
-| [KDE Plasma (Breeze)](kde-plasma.md) | KDE Plasma 6 apps · Kirigami (KF6) and Qt Widgets · Breeze style, Breeze Light / Breeze Dark colours Plasma 6.2 · KDE Frameworks 6 | `KDE`, `Plasma`, `Breeze`, `Kirigami`, `KF6` | 268 |
 
 ## Web
 
 | Pack | Imitates | Selected by | Elements |
 |---|---|---|---|
-| [Material UI](mui.md) | Material UI (MUI Core + MUI X) · React, default theme v9 | `MaterialUI`, `MUI` | 212 |
 | [Angular Material](angular-material.md) | Angular Material · Material 3 (azure theme) Angular Material 20 | `AngularMaterial`, `Angular` | 227 |
-| [SAPUI5](sapui5.md) | SAPUI5 / OpenUI5 · SAP Fiori Horizon theme (sap_horizon, sap_horizon_dark) 1.136 | `SAPUI5`, `OpenUI5`, `UI5`, `Fiori`, `sap.m`, `sap.f`, `sap.uxap`, `sap.tnt` | 242 |
-| [Bootstrap](bootstrap.md) | Bootstrap 5.3 (as used directly or through React-Bootstrap / ng-bootstrap), default theme 5.3 | `Bootstrap`, `ReactBootstrap` | 202 |
-| [shadcn/ui](shadcn.md) | shadcn/ui · new-york style, neutral base (Radix primitives, Tailwind CSS v4) shadcn 3 · Tailwind CSS 4 | `Shadcn`, `ShadcnUI`, `Radix` | 261 |
 | [Ant Design](antd.md) | Ant Design (antd) + ProComponents · React, default token theme v5 | `Antd`, `AntDesign`, `ProComponents` | 251 |
-| [Tailwind Catalyst](tailwind.md) | Catalyst — the Tailwind Plus application UI kit (Headless UI + Tailwind CSS v4), zinc neutrals, plus Tailwind Plus marketing sections Catalyst 2025 · Tailwind CSS 4.1 | `Tailwind`, `TailwindPlus`, `TailwindCatalyst` | 222 |
+| [Atlassian](atlassian.md) | Atlassian Design System · Atlaskit, visual refresh (approximated) visual refresh | `Atlassian`, `Atlaskit` | 164 |
+| [Bootstrap](bootstrap.md) | Bootstrap 5.3 (as used directly or through React-Bootstrap / ng-bootstrap), default theme 5.3 | `Bootstrap`, `ReactBootstrap` | 202 |
 | [Carbon](carbon.md) | IBM Carbon Design System v11 · @carbon/react, White theme (light) and g100 (dark); g10 / g90 zones via Theme 11 | `Carbon`, `CarbonReact` | 254 |
+| [Chakra UI](chakra.md) | Chakra UI v3 · React 3 | `Chakra`, `ChakraUI`, `ChakraReact` | 191 |
+| [Fluent UI React](fluent-web.md) | Fluent UI React v9 · Fluent 2 for the web 9 | `FluentWeb`, `FluentUIReact`, `FluentReactComponents` | 197 |
+| [Mantine](mantine.md) | Mantine 9 · React 9 | `Mantine`, `MantineCore`, `MantineReact` | 221 |
+| [Material UI](mui.md) | Material UI (MUI Core + MUI X) · React, default theme v9 | `MaterialUI`, `MUI` | 212 |
 | [Primer](primer.md) | GitHub Primer · Primer React components and Primer CSS, primitives light/dark default themes Primer React 37 · Primer Primitives 10 | `Primer`, `PrimerReact`, `GitHub` | 256 |
-| [Vuetify](vuetify.md) | Vuetify 3 · Vue 3, default theme (Material Design 2 blueprint) 3.x | `Vuetify`, `Vue` | 275 |
 | [PrimeVue · Aura](prime.md) | PrimeVue 4 / PrimeNG 18+ / PrimeReact (styled mode) · Aura theme preset PrimeVue 4 · @primeuix/themes Aura | `PrimeVue`, `PrimeNG`, `PrimeReact`, `Prime` | 221 |
 | [Salesforce Lightning](slds.md) | Salesforce Lightning Design System 2 · Cosmos theme (approximated) 2 | `SLDS`, `Lightning` | 172 |
-| [Atlassian](atlassian.md) | Atlassian Design System · Atlaskit, visual refresh (approximated) visual refresh | `Atlassian`, `Atlaskit` | 164 |
-| [Fluent UI React](fluent-web.md) | Fluent UI React v9 · Fluent 2 for the web 9 | `FluentWeb`, `FluentUIReact`, `FluentReactComponents` | 197 |
-| [Chakra UI](chakra.md) | Chakra UI v3 · React 3 | `Chakra`, `ChakraUI`, `ChakraReact` | 191 |
-| [Mantine](mantine.md) | Mantine 9 · React 9 | `Mantine`, `MantineCore`, `MantineReact` | 221 |
+| [SAPUI5](sapui5.md) | SAPUI5 / OpenUI5 · SAP Fiori Horizon theme (sap_horizon, sap_horizon_dark) 1.136 | `SAPUI5`, `OpenUI5`, `UI5`, `Fiori`, `sap.m`, `sap.f`, `sap.uxap`, `sap.tnt` | 242 |
+| [shadcn/ui](shadcn.md) | shadcn/ui · new-york style, neutral base (Radix primitives, Tailwind CSS v4) shadcn 3 · Tailwind CSS 4 | `Shadcn`, `ShadcnUI`, `Radix` | 261 |
+| [Tailwind Catalyst](tailwind.md) | Catalyst — the Tailwind Plus application UI kit (Headless UI + Tailwind CSS v4), zinc neutrals, plus Tailwind Plus marketing sections Catalyst 2025 · Tailwind CSS 4.1 | `Tailwind`, `TailwindPlus`, `TailwindCatalyst` | 222 |
+| [Vuetify](vuetify.md) | Vuetify 3 · Vue 3, default theme (Material Design 2 blueprint) 3.x | `Vuetify`, `Vue` | 275 |
 
 ## Mobile
 
@@ -59,10 +59,6 @@ the role it maps onto, its arguments, defaults and variants. **Core** is the voc
 | [Android · Jetpack Compose](android.md) | Jetpack Compose · Material 3 Expressive (baseline scheme) Compose Material 3 1.4 · Android 16 | `Android`, `JetpackCompose`, `Compose`, `Material3` | 253 |
 | [Ionic](ionic.md) | Ionic Framework 9 · iOS and Material modes 9 | `Ionic`, `IonicReact`, `IonicAngular`, `IonicVue` | 198 |
 | [Flutter](flutter.md) | Flutter · Material 3 and Cupertino Flutter 3.50 | `Flutter`, `FlutterMaterial`, `FlutterCupertino` | 322 |
-| [Apple Newton](newton.md) | Newton OS 2.1 on the MessagePad 2000/2100 (Apple, 1997): the Notepad, the Extras drawer and the button bar on the 320 × 480 greyscale screen Newton OS 2.1 | `Newton`, `NewtonOS`, `NewtonScript` | 155 |
-| [Palm OS](palm.md) | Palm OS 3.5 on the Palm V (Palm Computing, 1999): the Launcher, forms under their title tabs and the Graffiti silkscreen on the 160 × 160 greyscale screen Palm OS 3.5 | `PalmOS`, `Palm`, `PalmPilot` | 152 |
-| [Windows CE (Pocket PC)](wince.md) | Pocket PC 2002 on Windows CE 3.0 (Microsoft, 2001): the Today screen, the Start menu, the navigation and command bars and the input panel on the 240 × 320 colour screen Pocket PC 2002 | `WindowsCE`, `PocketPC`, `WinCE`, `WindowsMobile` | 158 |
-| [BlackBerry](blackberry.md) | BlackBerry OS 5.0 on the BlackBerry Bold 9700 (Research In Motion, 2009): the Home screen with its banner, dock and application grid, lists in the blue focus highlight, the BlackBerry menu and dialogs in the Precision theme on the 480 × 360 screen BlackBerry OS 5.0 | `BlackBerry`, `BlackBerryOS`, `RIM` | 153 |
 
 ## Watch, TV and headset
 
@@ -101,3 +97,12 @@ the role it maps onto, its arguments, defaults and variants. **Core** is the voc
 | [Mac OS X Aqua (2001)](aqua.md) | Mac OS X Aqua, early era (10.0 Cheetah – 10.2 Jaguar, Cocoa / Carbon) Mac OS X 10.2 | `Aqua`, `MacOSX`, `Cheetah`, `Jaguar` | 194 |
 | [Windows XP (Luna)](winxp.md) | Windows XP · Luna Blue visual style (Win32 common controls v6, shell) Windows XP (2001) | `WindowsXP`, `WinXP`, `Luna` | 223 |
 | [Windows Vista / 7 (Aero)](vista.md) | Windows Vista / Windows 7 · Aero Glass (common controls v6, Explorer, Task Dialog, UAC) Windows Vista (2007) – Windows 7 (2009) | `WindowsVista`, `Vista`, `Aero`, `Windows7` | 230 |
+
+## Retro Mobile
+
+| Pack | Imitates | Selected by | Elements |
+|---|---|---|---|
+| [Apple Newton (Newton OS 2.1, 1997)](newton.md) | Newton OS 2.1 on the MessagePad 2000/2100 (Apple, 1997): the Notepad, the Extras drawer and the button bar on the 320 × 480 greyscale screen Newton OS 2.1 | `Newton`, `NewtonOS`, `NewtonScript` | 155 |
+| [Palm OS 3.5 (2000)](palm.md) | Palm OS 3.5 on the Palm V (Palm Computing, 1999): the Launcher, forms under their title tabs and the Graffiti silkscreen on the 160 × 160 greyscale screen Palm OS 3.5 | `PalmOS`, `Palm`, `PalmPilot` | 152 |
+| [Windows CE (Pocket PC 2002, 2001)](wince.md) | Pocket PC 2002 on Windows CE 3.0 (Microsoft, 2001): the Today screen, the Start menu, the navigation and command bars and the input panel on the 240 × 320 colour screen Pocket PC 2002 | `WindowsCE`, `PocketPC`, `WinCE`, `WindowsMobile` | 158 |
+| [BlackBerry OS 5 (2009)](blackberry.md) | BlackBerry OS 5.0 on the BlackBerry Bold 9700 (Research In Motion, 2009): the Home screen with its banner, dock and application grid, lists in the blue focus highlight, the BlackBerry menu and dialogs in the Precision theme on the 480 × 360 screen BlackBerry OS 5.0 | `BlackBerry`, `BlackBerryOS`, `RIM` | 153 |

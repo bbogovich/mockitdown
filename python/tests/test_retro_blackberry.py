@@ -181,9 +181,9 @@ class BlackberryPackTests(RetroPackChecks, unittest.TestCase):
                        '[data-el="ObjectChoiceField"]', ".mkd-checkbox__box", ".mkd-dialog__actions"):
             self.assertIn(needle, css)
 
-    def test_mobile_group_place(self):  # C1: after wince (R-PACK-008.C9)
+    def test_mobile_group_place(self):  # C1: after wince, last of Retro Mobile (R-PACK-012.C10)
         index = json.loads((SHARED / "reference" / "index.json").read_text(encoding="utf-8"))
-        mobile = next(g["packs"] for g in index["groups"] if g["title"] == "Mobile")
+        mobile = next(g["packs"] for g in index["groups"] if g["title"] == "Retro Mobile")
         self.assertEqual(mobile[mobile.index("wince") + 1], "blackberry")
         self.assertEqual(mobile[-1], "blackberry")
 

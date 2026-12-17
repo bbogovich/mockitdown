@@ -149,11 +149,11 @@ class NewtonPackTests(RetroPackChecks, unittest.TestCase):
                        '[data-el="InputLine"]', ".mkd-kbd__key", '[data-el="StatusBar"]', '[data-el="DateHeader"]'):
             self.assertIn(needle, css)
 
-    def test_mobile_group_place(self):  # C1: after android (R-PACK-008.C9)
+    def test_mobile_group_place(self):  # C1: first of Retro Mobile (R-PACK-012.C10)
         index = json.loads((SHARED / "reference" / "index.json").read_text(encoding="utf-8"))
-        mobile = next(g["packs"] for g in index["groups"] if g["title"] == "Mobile")
-        self.assertEqual(mobile[mobile.index("android") + 1:mobile.index("android") + 3], ["ionic", "flutter"])  # R-PACK-043.C1, R-PACK-046.C1
-        self.assertEqual(mobile[mobile.index("flutter") + 1], "newton")
+        groups = {g["title"]: g["packs"] for g in index["groups"]}
+        self.assertEqual(groups["Retro Mobile"][0], "newton")
+        self.assertNotIn("newton", groups["Mobile"])
 
     #: C9, R-PACK-008.C10: the pack's own examples, in gallery order.
     EXAMPLES = ("newton-desktop", "newton-running", "newton-dates")

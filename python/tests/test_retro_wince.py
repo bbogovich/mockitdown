@@ -184,9 +184,9 @@ class WincePackTests(RetroPackChecks, unittest.TestCase):
                        '[data-variant="document"]', ".mkd-checkbox__box", ".mkd-radio__dot", ".mkd-kbd__key"):
             self.assertIn(needle, css)
 
-    def test_mobile_group_place(self):  # C1: after palm (R-PACK-008.C9)
+    def test_mobile_group_place(self):  # C1: after palm in Retro Mobile (R-PACK-012.C10)
         index = json.loads((SHARED / "reference" / "index.json").read_text(encoding="utf-8"))
-        mobile = next(g["packs"] for g in index["groups"] if g["title"] == "Mobile")
+        mobile = next(g["packs"] for g in index["groups"] if g["title"] == "Retro Mobile")
         self.assertEqual(mobile[mobile.index("palm") + 1], "wince")
 
     #: C9, R-PACK-008.C10: the pack's own examples, in gallery order.

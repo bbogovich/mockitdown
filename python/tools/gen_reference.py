@@ -43,8 +43,8 @@ and, for a pack with platforms only (R-PACK-047.C5), so that nothing is repeated
 
 Elements are in page order: the pack's own elements first, then the inherited core vocabulary, each
 sorted by name. `index.json` is `{"groups": [{"title", "packs": [id, ...], "entries": [...]}, ...], "hidden": [id, ...]}`:
-`packs` holds each pack once, `entries` what the menu lists, `{"pack"}` or, per platform, `{"pack",
-"platform", "name"}`; a group only platforms name has no packs. The hidden packs are sorted by id and in no
+`packs` holds each pack once, `entries` what the menu lists, `{"pack"}` (`{"pack", "name"}` for a pack with
+a label of its own, pack_groups.LABELS) or, per platform, `{"pack", "platform", "name"}`; a group only platforms name has no packs. The hidden packs are sorted by id and in no
 group; a hidden pack's `group` is null.
 
 A pack that declares a `trademarks` notice (R-PACK-008.C11) has it at the foot of its page, under
@@ -64,7 +64,7 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools")]
 from mockitdown import RenderOptions, render  # noqa: E402
 from mockitdown.options import DEVICES  # noqa: E402
 from mockitdown.packs import registry  # noqa: E402
-from pack_groups import KITS, PLATFORM_AFTER, RETRO, WIREFRAME  # noqa: E402
+from pack_groups import BY_LABEL, GROUPS, KITS, LABELS, PLATFORM_AFTER, RETRO, RETRO_MOBILE, WIREFRAME, label_key  # noqa: E402
 
 OUT = ROOT / "examples" / "site" / "docs" / "reference"
 JSON_OUT = ROOT.parent / "shared" / "reference"
@@ -363,6 +363,11 @@ def title(pid: str, plat: str | None = None) -> str:
     return p.platform(plat).name if plat else p.name
 
 
+def label(pid: str, plat: str | None = None) -> str:
+    """The label of a pack's or a platform's entry in the menus and the index: its title, or its LABELS entry."""
+    return LABELS.get(pid, title(pid)) if plat is None else title(pid, plat)
+
+
 def offered(pid: str, plat: str | None = None) -> tuple[list[str], list[str]]:
     """`_split`, on platform `plat` the elements available there (R-PACK-047.C2)."""
     p = registry().get(pid)
@@ -432,30 +437,39 @@ def kind(p) -> str:
 
 
 def groups() -> list[tuple[str, list[str]]]:
+    """The groups with their packs, in the order of pack_groups.py (R-PACK-012.C9, C11)."""
     reg = registry()
     ids = [i for i in reg.ids() if not reg.get(i).hidden]
     retro = [i for i in RETRO if i in ids]
+    retro_mobile = [i for i in RETRO_MOBILE if i in ids]
     wire = [i for i in WIREFRAME if i in ids]
-    rest = [i for i in ids if i not in retro and i not in wire and i != "base"]
+    rest = [i for i in ids if i not in retro + retro_mobile + wire and i != "base"]
     # A pack no group of pack_groups.py lists yet follows alphabetically.
     kits = [i for i in KITS if i in rest] + sorted(i for i in rest if i not in KITS)
     out = [("Core", ["base"])] + ([("Wireframe", wire)] if wire else [])
     out += [(t, [i for i in kits if kind(reg.get(i)) == k]) for k, t in KIND_TITLES.items()]
-    return out + [("Retro", retro)]
+    out += [("Retro", retro), ("Retro Mobile", retro_mobile)]
+    return [(t, sorted(ids, key=lambda i: label_key(label(i))) if t in BY_LABEL else ids) for t, ids in out]
+
+
+#: The groups that follow a group only platforms name (R-PACK-047.C6).
+_LAST = GROUPS[GROUPS.index("Retro"):]
 
 
 def entries() -> list[tuple[str, list[tuple[str, str | None]]]]:
     """The menu: the groups with their entries, a pack or one platform of it (R-PACK-047.C6). A group no pack is in
-    and only platforms name follows the groups of today's platforms, before Retro."""
+    and only platforms name follows the groups of today's platforms, before Retro; a BY_LABEL group is sorted by the
+    label of each entry (R-PACK-012.C9)."""
     reg = registry()
     out = {t: [(i, reg.get(i).platforms[0].id if reg.get(i).platforms else None) for i in ids] for t, ids in groups()}
-    retro = out.pop("Retro")
+    last = {t: out.pop(t) for t in _LAST if t in out}
     for pid in [i for _, ids in groups() for i in ids]:
         for p in reg.get(pid).platforms[1:]:
             listed = out.setdefault(p.group, [])
             after = [i for i, (q, _) in enumerate(listed) if q == PLATFORM_AFTER.get((pid, p.id))]
             listed.insert(after[0] + 1 if after else len(listed), (pid, p.id))
-    return [*out.items(), ("Retro", retro)]
+    out.update(last)
+    return [(t, sorted(es, key=lambda e: label_key(label(*e))) if t in BY_LABEL else es) for t, es in out.items()]
 
 
 def hidden() -> list[str]:
@@ -475,7 +489,7 @@ def index() -> str:
         for i, plat in ids:
             p = reg.get(i)
             mods = ", ".join(f"`{m}`" for m in p.modules) or "—"
-            out.append(f"| [{title(i, plat)}]({address(i, plat)}) | {imitated(p, plat)} | {mods} "
+            out.append(f"| [{label(i, plat)}]({address(i, plat)}) | {imitated(p, plat)} | {mods} "
                        f"| {sum(map(len, offered(i, plat)))} |")
         out.append("")
     return "\n".join(out)
@@ -489,7 +503,7 @@ def nav_yaml() -> str:
             lines.append(f"      - Core (base): reference/base.md")
             continue
         lines.append(f"      - {group}:")
-        lines += [f"          - {title(i, plat)}: reference/{address(i, plat)}" for i, plat in ids]
+        lines += [f"          - {label(i, plat)}: reference/{address(i, plat)}" for i, plat in ids]
     return "\n".join(lines)
 
 
@@ -526,7 +540,9 @@ def pack_json(pid: str, group: str | None, elements: list[dict]) -> str:
 
 
 def _entry(pid: str, plat: str | None) -> dict:
-    return {"pack": pid, "platform": plat, "name": title(pid, plat)} if plat else {"pack": pid}
+    if plat:
+        return {"pack": pid, "platform": plat, "name": title(pid, plat)}
+    return {"pack": pid, "name": LABELS[pid]} if pid in LABELS else {"pack": pid}
 
 
 def files() -> dict[Path, str]:

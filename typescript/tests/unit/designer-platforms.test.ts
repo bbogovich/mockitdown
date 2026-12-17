@@ -36,6 +36,9 @@ test("C9: one choice per platform in the index's groups, hidden packs left out, 
     [["fluent", registry.get("fluent").name], ["swiftui/macos", "SwiftUI for macOS"], ["appkit-classic", registry.get("appkit-classic").name]]);
   assert.deepEqual(of("Mobile")[0], { value: "swiftui/ios", label: "SwiftUI for iOS and iPadOS", pack: "swiftui", platform: "ios" });
   assert.deepEqual(of("Watch, TV and headset").map((c) => c.value), ["swiftui/watchos", "swiftui/visionos", "swiftui/tvos"]);
+  // R-PACK-012.C10: the handhelds of the past, with the labels the index gives them.
+  assert.deepEqual(of("Retro Mobile").map((c) => [c.value, c.label]), [["newton", "Apple Newton (Newton OS 2.1, 1997)"],
+    ["palm", "Palm OS 3.5 (2000)"], ["wince", "Windows CE (Pocket PC 2002, 2001)"], ["blackberry", "BlackBerry OS 5 (2009)"]]);
   const values = groups.flatMap((g) => g.choices.map((c) => c.value));
   assert.equal(new Set(values).size, values.length);
   for (const id of ["swiftui", "lcars", "hologram", "phosphor"]) assert.ok(!values.includes(id), id);

@@ -106,21 +106,23 @@ class IconPackChecks:
 
 
 class WebPackChecks:
-    """The pack class's checks of a web pack's place: after which pack it is listed, the partial its icons come
-    from and its conformance case. The class sets ``PACK``, ``AFTER``, ``PARTIAL`` and ``CASE``."""
+    """The pack class's checks of a web pack's place: listed in the web group, where its name puts it, the partial
+    its icons come from and its conformance case. The class sets ``PACK``, ``PARTIAL`` and ``CASE``."""
 
     PACK = ""
-    #: The pack the web group lists it directly after.
-    AFTER = ""
     #: The icon partial its stylesheet imports (a name without ``.css``).
     PARTIAL = ""
     #: The conformance case, which is also the name of its gallery example.
     CASE = ""
 
-    def test_listed_in_the_web_group(self):  # C1, R-PACK-008.TC-1
-        web = list(_load_tool("pack_groups").WEB)
-        self.assertEqual(web.count(self.PACK), 1)
-        self.assertEqual(web[web.index(self.AFTER) + 1], self.PACK)
+    def test_listed_in_the_web_group(self):  # C1, R-PACK-008.TC-1; by name, R-PACK-012.C9
+        groups = _load_tool("pack_groups")
+        self.assertEqual(list(groups.WEB).count(self.PACK), 1)
+        index = json.loads((SHARED / "reference" / "index.json").read_text(encoding="utf-8"))
+        web = next(g["packs"] for g in index["groups"] if g["title"] == "Web")
+        self.assertIn(self.PACK, web)
+        names = [json.loads((SHARED / "reference" / f"{i}.json").read_text(encoding="utf-8"))["name"] for i in web]
+        self.assertEqual(names, sorted(names, key=groups.label_key))
 
     def test_partials(self):  # C8
         self.assertIn(f'@import "../_partials/{self.PARTIAL}.css";', self.css)

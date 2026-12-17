@@ -5,7 +5,7 @@ import re
 import unittest
 
 from tests.helpers import ROOT
-from pack_groups import MOBILE, RETRO
+from pack_groups import MOBILE, RETRO, RETRO_MOBILE
 
 MKDOCS = ROOT / "examples" / "site" / "mkdocs.yml"
 GALLERY = "https://bbogovich.github.io/mockitdown/gallery/"
@@ -44,14 +44,15 @@ class TestSiteNav(unittest.TestCase):
         self.assertEqual(entries[1], ("Designer", DESIGNER))
 
     def test_group_order(self):
-        """R-PACK-008 TC-1 step 6 (C9): the Retro and Mobile groups in order, packs not yet built left out."""
+        """R-PACK-008 TC-1 step 6 (C9), R-PACK-012.C10: the Retro, Retro Mobile and Mobile groups in order, packs not
+        yet built left out."""
         import json
         from mockitdown.packs import PackRegistry
         built = set(PackRegistry().ids())
         index = json.loads((ROOT.parent / "shared" / "reference" / "index.json").read_text(encoding="utf-8"))
         groups = {g["title"]: g["packs"] for g in index["groups"]}
         ref = self.text.split("  - Reference:\n", 1)[1]
-        for title, order in (("Retro", RETRO), ("Mobile", MOBILE)):
+        for title, order in (("Retro", RETRO), ("Retro Mobile", RETRO_MOBILE), ("Mobile", MOBILE)):
             with self.subTest(group=title):
                 expected = [p for p in order if p in built]
                 self.assertEqual(groups[title], expected)
