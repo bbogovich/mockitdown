@@ -74,6 +74,8 @@ export function cssColor(v: unknown): string | null {
       opacity = v.args.length ? v.args[0] : null;
     }
     base = colorName_(colorName) || tokenColor(colorName);
+  } else if (v instanceof ViewList && v.views.length === 1 && v.views[0].role === "color") {
+    return viewColor(v.views[0]); // Color is an element: .foregroundStyle(Color(red: 0.9, green: 0.3, blue: 0.2))
   } else if (v instanceof CallValue && v.name === "Color") {
     if (v.args.length && typeof v.args[0] === "string") base = cssColor(v.args[0]);
     else if (v.kw("red") !== null) {
@@ -84,6 +86,7 @@ export function cssColor(v: unknown): string | null {
         return null;
       }
       base = `rgb(${pyRound(r * 255)} ${pyRound(g * 255)} ${pyRound(b * 255)})`;
+      opacity = v.kw("opacity");
     } else if (v.kw("hex") !== null) base = cssColor(pyStr(v.kw("hex")));
     else base = null;
   } else if (typeof v === "string") {
@@ -95,6 +98,22 @@ export function cssColor(v: unknown): string | null {
     return `color-mix(in srgb, ${base} ${pct}%, transparent)`;
   }
   return base;
+}
+
+/** The colour a modifier names: its argument, or the Color view taken as its content (.fill(Color(red: …))). */
+function colorArg(m: Modifier): unknown {
+  return m.args.length ? m.arg() : (m.content && m.content.length ? new ViewList(m.content) : null);
+}
+
+/** The colour a Color view names: Color(.blue), Color("#3478f6"), Color(red:green:blue:opacity:), Color(hex:). */
+export function viewColor(view: View): string | null {
+  const a = view.attrs;
+  const set = (k: string): boolean => a.get(k, null) !== null;
+  if (set("red") || set("hex")) {
+    const keys = ["red", "green", "blue", "opacity", "hex"].filter(set);
+    return cssColor(new CallValue("Color", [], keys.map((k) => [k, a.get(k)] as const)));
+  }
+  return cssColor(a.get("color", null));
 }
 
 function colorName_(n: string): string | null {
@@ -164,7 +183,7 @@ function enumRadius(e: EnumValue, style: StyleMap): void {
 const notFalse = (m: Modifier): boolean => m.arg(0, true) !== false;
 
 const foregroundStyle: Handler = (_b, m, style) => {
-  const c = cssColor(m.arg());
+  const c = cssColor(colorArg(m));
   if (c) {
     style.set("color", c);
     style.set("--mkd-current", c);
@@ -172,7 +191,7 @@ const foregroundStyle: Handler = (_b, m, style) => {
 };
 
 const tint: Handler = (_b, m, style) => {
-  const c = cssColor(m.arg());
+  const c = cssColor(colorArg(m));
   if (c) {
     style.set("--mkd-accent", c);
     style.set("--mkd-accent-soft", `color-mix(in srgb, ${c} 16%, transparent)`);
@@ -348,11 +367,11 @@ const HANDLERS: Record<string, Handler> = {
   tint,
   accentColor: tint,
   fill(_b, m, style) {
-    const c = cssColor(m.arg());
+    const c = cssColor(colorArg(m));
     if (c) style.set("--mkd-shape-fill", c);
   },
   stroke(_b, m, style, _data, _classes, _pad, view) {
-    const c = cssColor(m.arg()) || "currentColor";
+    const c = cssColor(colorArg(m)) || "currentColor";
     const w = u(m.kwargs.get("lineWidth", 1)) || "1px";
     style.set("--mkd-shape-fill", "transparent");
     // R-REND-014.C1, C4: drawn on the circle inside the frame, not on the frame
@@ -386,7 +405,7 @@ const HANDLERS: Record<string, Handler> = {
     else style.set("box-shadow", `0 ${y} ${length} ${c}`);
   },
   border(_b, m, style) {
-    const c = cssColor(m.arg()) || "var(--mkd-border)";
+    const c = cssColor(colorArg(m)) || "var(--mkd-border)";
     const w = u(m.kwargs.get("width", 1)) || "1px";
     style.set("border", `${w} solid ${c}`);
   },

@@ -2305,6 +2305,14 @@
       "area": "swiftui"
     },
     {
+      "name": "swiftui-colours-styles",
+      "area": "swiftui"
+    },
+    {
+      "name": "swiftui-mac-menu-keys",
+      "area": "swiftui"
+    },
+    {
       "name": "swiftui-watch-controls",
       "area": "swiftui"
     },

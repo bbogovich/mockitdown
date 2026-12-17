@@ -1,49 +1,7 @@
 // Small faults of swiftui and its neighbours in a browser (issue #213): the circular spinner, an alert's text field, the
 // stepper of catalyst's Mac idiom, the chosen colour in a well, and the badge of a picture button in riscos.
-import { expect, test } from "@playwright/test";
-import { open } from "./gallery-helpers.mjs";
-import { wideLetters, wideLettersLoaded } from "./wide-fonts.mjs";
-
-/** Draws code in the page and reads every named element: its box in points, and what the tests ask of its style. */
-function measure(page, code, attrs, parts) {
-  return page.evaluate(async ([code, attrs, parts]) => {
-    const m = document.createElement("mockitdown-mockup");
-    for (const [k, v] of Object.entries(attrs)) m.setAttribute(k, v);
-    m.code = code;
-    m.style.cssText = "display:block;width:1500px";
-    document.body.replaceChildren(m);
-    await m.rendered;
-    const frame = m.shadowRoot.querySelector(".mkd-frame"), out = { diagnostics: m.diagnostics.map(String) };
-    const screen = frame.querySelector(".mkd-screen"), scale = screen.getBoundingClientRect().width / screen.offsetWidth || 1;
-    for (const [name, selector] of Object.entries(parts)) {
-      out[name] = [...frame.querySelectorAll(selector)].map((e) => {
-        const b = e.getBoundingClientRect(), s = getComputedStyle(e), after = getComputedStyle(e, "::after"), before = getComputedStyle(e, "::before");
-        return { left: b.left / scale, right: b.right / scale, top: b.top / scale, bottom: b.bottom / scale, width: b.width / scale, height: b.height / scale,
-          shown: b.width > 0 && s.display !== "none", image: s.backgroundImage, background: s.backgroundColor, align: s.textAlign, radius: s.borderTopLeftRadius,
-          mask: s.maskImage, animation: s.animationName, after: `${after.backgroundImage} ${after.backgroundColor}`, before: before.content,
-          cut: e.scrollWidth > e.clientWidth + 1 };
-      });
-    }
-    return out;
-  }, [code, attrs, parts]);
-}
-
-/** One test in normal letters and one in wide ones. */
-function both(title, body) {
-  for (const wide of [false, true]) test(`TC-1: ${title}${wide ? ", in a Linux reader's wider letters" : ""}`, async ({ page }) => {
-    await page.setViewportSize({ width: 1700, height: 1200 });
-    if (wide) await wideLetters(page, "-apple-system");
-    const errors = await open(page, "#pack=swiftui");
-    if (wide) test.skip(!await wideLettersLoaded(page), "neither DejaVu Sans nor Verdana is installed");
-    await body(async (code, attrs, parts) => {
-      const r = await measure(page, code, attrs, parts);
-      expect(r.diagnostics, code).toEqual([]);
-      for (const name of Object.keys(parts)) expect(r[name].length, `${name} in ${JSON.stringify(attrs)}: ${code}`).toBeGreaterThan(0);
-      return r;
-    });
-    expect(errors).toEqual([]);
-  });
-}
+import { expect } from "@playwright/test";
+import { both } from "./details-helpers.mjs";
 
 const SPINNERS = [
   ["ProgressView().progressViewStyle(.circular)", { pack: "swiftui", device: "phone" }],

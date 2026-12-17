@@ -51,9 +51,15 @@
 /* ---------- UITextView: the text in a bordered box ---------- */
 .mkd-pack-catalyst .mkd-textfield[data-el="UITextView"] { align-items: flex-start; padding: 6px 8px; border-radius: 6px; background: var(--mkd-field-bg); box-shadow: inset 0 0 0 1px var(--mkd-field-border); }
 
-/* ---------- UIColorWell: the colour in a disc inside the colour ring ---------- */
-.mkd-pack-catalyst .mkd-color[data-el="UIColorWell"] { position: relative; z-index: 0; flex: none; width: 22px; height: 22px; margin: 5px; border-radius: 50%; box-shadow: 0 0 0 2px var(--mkd-bg); }
-.mkd-pack-catalyst .mkd-color[data-el="UIColorWell"]::before { content: ""; position: absolute; inset: -5px; z-index: -1; border-radius: 50%; background: conic-gradient(#ff3b30, #ffcc00, #34c759, #5ac8fa, #007aff, #af52de, #ff3b30); }
+/* ---------- UIColorWell: a 48 x 24 capsule of the colour in a white rim, in both idioms (measured on macOS 27.2, #216) ---------- */
+.mkd-pack-catalyst .mkd-color[data-el="UIColorWell"] { flex: none; width: 48px; height: 24px; margin: 0; border-radius: 999px; background: var(--mkd-accent); box-shadow: inset 0 0 0 3px var(--mkd-mac-control), 0 0 0 0.5px var(--mkd-mac-control-line), 0 1px 2px rgb(0 0 0 / 0.1); }
+/* the rim is an inset shadow, so a colour written on the element (an inline background) stays inside it; the iPad idiom is drawn
+ * at 77 %: 62.3 x 31.2 there is the same 48 x 24 on the screen */
+.mkd-pack-catalyst .mkd-frame[data-idiom="pad"] .mkd-color[data-el="UIColorWell"] { width: 62.3px; height: 31.2px; }
+
+/* ---------- UIActivityIndicatorView: 16 points in the Mac idiom, 20 in the iPad idiom (26 before the 77 % scale) ---------- */
+.mkd-pack-catalyst .mkd-frame[data-idiom="mac"] .mkd-progress[data-el="UIActivityIndicatorView"][data-indeterminate="true"] > :is(.mkd-progress__track, .mkd-progress__ring) { width: 16px; height: 16px; }
+.mkd-pack-catalyst .mkd-frame[data-idiom="pad"] .mkd-progress[data-el="UIActivityIndicatorView"][data-indeterminate="true"] > :is(.mkd-progress__track, .mkd-progress__ring) { width: 26px; height: 26px; }
 
 /* ---------- NSToolbar on its own: the unified toolbar's row of plain items ---------- */
 .mkd-pack-catalyst .mkd-hstack[data-el="NSToolbar"] { align-items: center; gap: 10px; min-height: 52px; padding: 0 12px; border-bottom: 1px solid var(--mkd-divider); }

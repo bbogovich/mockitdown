@@ -333,15 +333,19 @@
 .mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-tabs[data-placement="bottom"] .mkd-tabs__badge,
 .mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-tabs[data-placement="bottom"] .mkd-tabs__badge { position: static; margin-left: 4px; }
 /* .tabViewStyle(.page): page dots under the content, no tab bar */
-.mkd-scope .mkd-tabs[data-variant="page"][data-placement] > .mkd-tabs__bar { left: 50%; right: auto; bottom: 10px; transform: translateX(-50%); height: 20px; padding: 0 8px; gap: 9px; align-items: center; background: none; box-shadow: none; backdrop-filter: none; }
-.mkd-scope .mkd-tabs[data-variant="page"][data-placement] .mkd-tabs__tab { flex: none; width: 8px; height: 8px; padding: 0; border-radius: 50%; background: var(--mkd-fg-3); font-size: 0; }
-.mkd-scope .mkd-tabs[data-variant="page"][data-placement] .mkd-tabs__tab[aria-selected="true"] { background: var(--mkd-fg); }
+/* (on every device: these outrank the floating bar of a tablet and a Mac, whose rules come before) */
+.mkd-scope .mkd-frame .mkd-tabs[data-variant="page"][data-placement] > .mkd-tabs__bar { top: auto; left: 50%; right: auto; bottom: 10px; transform: translateX(-50%); width: auto; height: 20px; padding: 0 8px; gap: 9px; align-items: center; border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; }
+.mkd-scope .mkd-frame .mkd-tabs[data-variant="page"][data-placement] .mkd-tabs__tab { flex: none; width: 8px; height: 8px; min-width: 0; padding: 0; border-radius: 50%; background: var(--mkd-fg-3); font-size: 0; }
+.mkd-scope .mkd-frame .mkd-tabs[data-variant="page"][data-placement] .mkd-tabs__tab[aria-selected="true"] { background: var(--mkd-fg); }
 .mkd-scope .mkd-tabs[data-variant="page"] .mkd-tabs__tab > * { display: none; }
 /* at fit the content stands above the bar, never under it (R-PACK-015.C6) */
 .mkd-scope .mkd-frame[data-fit="true"] .mkd-tabs[data-placement="bottom"] > .mkd-tabs__panel { min-height: 120px; padding: 16px; }
 .mkd-scope .mkd-frame[data-fit="true"] .mkd-tabs[data-placement="bottom"] > .mkd-tabs__bar { position: static; align-self: stretch; margin: 8px 21px 2px; }
 .mkd-scope .mkd-frame[data-fit="true"] .mkd-tabs[data-placement="bottom"]:not([data-variant="page"]) .mkd-tabs__tab { min-width: 76px; padding: 0 8px; }
-.mkd-scope .mkd-frame[data-fit="true"] .mkd-tabs[data-variant="page"][data-placement] > .mkd-tabs__bar { align-self: center; transform: none; margin: 4px 0 8px; }
+/* at fit the dots stay over the bottom of the pages, inside a frame of fixed height too */
+.mkd-scope .mkd-frame[data-fit="true"] .mkd-tabs[data-variant="page"][data-placement] { overflow: hidden; }
+.mkd-scope .mkd-frame[data-fit="true"] .mkd-tabs[data-variant="page"][data-placement] > .mkd-tabs__panel { min-height: 152px; padding-bottom: 36px; }
+.mkd-scope .mkd-frame[data-fit="true"] .mkd-tabs[data-variant="page"][data-placement] > .mkd-tabs__bar { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); align-self: auto; margin: 0; }
 /* .sidebarAdaptable on iPadOS and macOS: the tabs as a sidebar list (on iPhone, the tab bar) */
 .mkd-scope .mkd-frame:is([data-device^="tablet"], [data-device="desktop"], [data-device="wide"]) .mkd-tabs[data-variant="sidebarAdaptable"] { flex-direction: row; }
 .mkd-scope .mkd-frame:is([data-device^="tablet"], [data-device="desktop"], [data-device="wide"]) .mkd-tabs[data-variant="sidebarAdaptable"][data-placement] > .mkd-tabs__bar {

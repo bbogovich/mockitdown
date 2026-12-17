@@ -12,7 +12,8 @@ import { intStr, isList, isSeq, isTuple, pyBool, PyDict, pyStr } from "../../val
 import { chartHasData, chartSpec, renderChart } from "../charts.js";
 import { cssColor, fontStyle, u } from "../style.js";
 import {
-  at, bool, esc, fmt, fx, has, initials, int, isNumOrBool, iter, LEADING_WS, name, num, or, or0, ordSum, pyRound,
+  at, bool, esc, fmt, fx, has, initials, int, isNum, isNumOrBool, iter, LEADING_WS, name, num, numValue, or, or0, ordSum,
+  pyRound,
   stripTags, textHtml,
 } from "../util.js";
 import type { RoleFn } from "../html.js";
@@ -223,8 +224,8 @@ export const ContentRoles: Record<string, RoleFn> = {
       } else series = [rawValues.filter((x) => !isSeq(x)).map(nz)];
     }
     const marks = v.children.filter((c) => c.name.endsWith("Mark"));
+    const markVal = (x: unknown): unknown => (x instanceof EnumValue && x.name === "value" && x.args.length ? x.args[x.args.length - 1] : x);
     if (marks.length && !series.length) { // Swift Charts: Chart { BarMark(x: .value("Day", "Mon"), y: .value("Steps", 7)) }
-      const markVal = (x: unknown): unknown => (x instanceof EnumValue && x.name === "value" && x.args.length ? x.args[x.args.length - 1] : x);
       series = [marks.map((c) => nz(markVal(at(c, "y", "angle", "value"))))];
       labels = marks.map((c) => fmt(markVal(at(c, "x", "label"))));
       if (kind === "bar") {
@@ -237,6 +238,15 @@ export const ContentRoles: Record<string, RoleFn> = {
     for (const p of iter(ptsSrc)) {
       if (isSeq(p)) points.push(p.map(nz));
       else if (p instanceof PyDict) points.push(["x", "y", "size", "group"].filter((k) => p.has(k)).map((k) => nz(p.get(k))));
+    }
+    if (marks.length && !points.length && kind === "scatter" && marks[0].name === "PointMark") {
+      const xy = marks.map((c) => [markVal(at(c, "x", "label")), markVal(at(c, "y", "angle", "value"))]);
+      if (xy.every(([x]) => isNum(x))) {
+        // PointMark(x: .value("Wind", 12), …) places its point at x = 12, not at its index
+        for (const [x, y] of xy) points.push([numValue(x as number), nz(y)]);
+        series = [];
+        labels = [];
+      }
     }
     const matrix = iter(or(at(v, "matrix", "grid"), [])).filter((row) => isList(row)).map((row) => (row as unknown[]).map(nz));
     const width = or0(num(at(v, "chartWidth", "plotWidth"), null), 360.0);

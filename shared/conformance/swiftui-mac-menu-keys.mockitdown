@@ -1,0 +1,11 @@
+// swiftui: keyboardShortcut on the Buttons of a hand-written menu-bar menu
+Desktop {
+  MenuBar {
+    CommandMenu("Format", open: true) {
+      Button("Bold").keyboardShortcut("b")
+      Button("Italic").keyboardShortcut("i", modifiers: [.command, .shift])
+      Button("Plain")
+    }
+  }
+}
+.frame(width: 320, height: 140)

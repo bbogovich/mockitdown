@@ -15,6 +15,7 @@ from . import roles, slots, vocabulary
 from .component_loader import ComponentLoader, ImportCache
 from .diagnostics import Diagnostics, Location, MockitdownError
 from .env import MAX_DEPTH, MAX_ITERATIONS, ONCE_MODIFIERS, Env, ImportContext, format_value, truthy
+from .inherit import apply_style
 from .libraries import Libraries, ambiguous_message, missing_message
 from .model import CallValue, EnumValue, Modifier, Screen, Thunk, View, ViewList
 from .operators import binary_op, dotted_name, text_call
@@ -55,6 +56,8 @@ class Evaluator:
         #: id() of the view nodes' syntax nodes of other sources (imported structs), which have no ordinal.
         self._foreign: set[int] = set()
         self._foreign_done: set[int] = set()
+        #: (id(view), attr) → the views a style modifier listing roles was set on (R-PACK-014).
+        self._styled: dict[tuple[int, str], View] = {}
 
     # --- entry -----------------------------------------------------------------------------------
 
@@ -548,7 +551,10 @@ class Evaluator:
                     # .blue.gradient names its colour (.containerBackground(.blue.gradient, for: .navigation))
                     value = value.namespace.rpartition(".")[2] if value.name == "gradient" and value.namespace \
                         else value.name
-                v.attrs[attr] = value
+                if "roles" in spec:
+                    apply_style(v, spec["roles"], attr, value, self._styled)
+                else:
+                    v.attrs[attr] = value
             else:
                 v.modifiers.append(Modifier(name, list(args), dict(kwargs), content, slots, member.loc))
         return targets

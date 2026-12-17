@@ -313,6 +313,7 @@
 .mkd-scope .mkd-chart__area { opacity: 0.22; }
 .mkd-scope .mkd-chart__plot:not(.mkd-chart__plot--bars) { background: repeating-linear-gradient(180deg, var(--mkd-separator) 0 1px, transparent 1px 25%); }
 .mkd-scope .mkd-chart__axis { font-size: 11px; color: var(--mkd-fg-2); }
+.mkd-scope .mkd-chart[data-kind="scatter"] .mkd-chart__dot { r: 4px; opacity: 1; stroke: none; } /* Swift Charts draws a PointMark as an opaque dot of 8pt */
 .mkd-scope .mkd-chart__legend { font-size: 12px; color: var(--mkd-fg-2); }
 .mkd-scope .mkd-chart__swatch { border-radius: 50%; }
 .mkd-scope .mkd-chart__pie[data-donut="true"] { -webkit-mask: radial-gradient(circle, transparent 60%, #000 61%); mask: radial-gradient(circle, transparent 60%, #000 61%); }

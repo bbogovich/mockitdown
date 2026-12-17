@@ -8,7 +8,7 @@
 
 import { CallValue, EnumValue } from "../../model.js";
 import { isList, pyBool } from "../../values.js";
-import { cssColor, u } from "../style.js";
+import { u, viewColor } from "../style.js";
 import { at, int, isNum, name, num, numValue } from "../util.js";
 import type { RoleFn } from "../html.js";
 
@@ -79,7 +79,7 @@ export const LayoutRoles: Record<string, RoleFn> = {
     return this.open(v, "shape", "div", { data: { shape: name(at(v, "shape")) || "rectangle" }, style }) + "</div>";
   },
   color(v) {
-    const c = cssColor(at(v, "color"));
+    const c = viewColor(v);
     return this.open(v, "color", "div", { style: c ? { background: c } : {} }) + "</div>";
   },
 };

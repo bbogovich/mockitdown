@@ -318,10 +318,13 @@ test("R-PACK-015 TC-1/TC-2: SwiftUI presentations and navigation containers at f
   expect(m.popover.arrow.b).toBeLessThanOrEqual(m.popover.dialog.t + 1);
   // C5: one tab item in the bar
   expect(m.tab.tabs.length).toBe(1);
-  // C6: the content above the bar at fit; the selected item's pill; page dots below the content
+  // C6: the content above the bar at fit; the selected item's pill; page dots near the bottom of the pages
   expect(m.tabview.panel.b).toBeLessThanOrEqual(m.tabview.bar.t + 1);
   expect(m.tabview.pill).not.toBe("rgba(0, 0, 0, 0)");
-  expect(m.page.bar.t).toBeGreaterThanOrEqual(m.page.panel.b - 1);
+  // (#216: the dots stand over the bottom edge of the pages, not under them)
+  expect(m.page.bar.b).toBeLessThanOrEqual(m.page.panel.b + 1);
+  expect(m.page.bar.b).toBeGreaterThanOrEqual(m.page.panel.b - 24);
+  expect(m.page.bar.t).toBeGreaterThan(m.page.panel.t);
   expect(m.page.bar.h).toBeLessThan(30);
   // C6: .sidebarAdaptable on a tablet: the tabs as a column beside the content
   expect(m.sidebarAdaptable.tabs[1].t).toBeGreaterThan(m.sidebarAdaptable.tabs[0].t);

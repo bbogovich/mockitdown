@@ -12,6 +12,7 @@ import { builtinMember, builtinMethod, isBuiltinMethod, NO_BUILTIN } from "./bui
 import { ComponentLoader } from "./component-loader.js";
 import { Diagnostics, Location, MockitdownError } from "./diagnostics.js";
 import { Env, formatValue, MAX_DEPTH, MAX_ITERATIONS, ONCE_MODIFIERS, truthy, type ImportContext } from "./env.js";
+import { applyStyle } from "./inherit.js";
 import { ambiguousMessage, Libraries, missingMessage } from "./libraries.js";
 import { CallValue, EnumValue, Modifier, Screen, Thunk, View, ViewList, type Value } from "./model.js";
 import { binaryOp, dottedName, range, subscript, textCall } from "./operators.js";
@@ -61,6 +62,8 @@ export class Evaluator {
   /** The view nodes' syntax nodes of other sources (imported structs), which have no ordinal. */
   private readonly foreign = new Set<A.Node>();
   private readonly foreignDone = new Set<A.StructDecl>();
+  /** The views a style modifier listing roles was set on, and its attributes (R-PACK-014). */
+  private readonly styled = new WeakMap<View, Set<string>>();
 
   constructor(registry: PackRegistry, diagnostics: Diagnostics, opts: {
     default_pack?: string; pack_override?: string | null; imports?: ImportContext; edit?: boolean;
@@ -605,7 +608,8 @@ export class Evaluator {
           // .blue.gradient names its colour (.containerBackground(.blue.gradient, for: .navigation))
           value = value.name === "gradient" && value.namespace ? value.namespace.slice(value.namespace.lastIndexOf(".") + 1) : value.name;
         }
-        v.attrs.set(attr, value);
+        if (spec.has("roles")) applyStyle(v, spec.get("roles") as unknown[], attr, value, this.styled);
+        else v.attrs.set(attr, value);
       } else {
         v.modifiers.push(new Modifier(name, [...args], kwargs.copy(), content, slots, member.loc));
       }

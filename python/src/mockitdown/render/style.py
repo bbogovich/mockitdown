@@ -63,6 +63,8 @@ def css_color(v: object) -> str | None:
         if name == "opacity" and v.namespace:  # .red.opacity(0.3) evaluates as namespace red, name opacity
             name, opacity = v.namespace, (v.args[0] if v.args else None)
         base = _color_name(name) or _token_color(name)
+    elif isinstance(v, ViewList) and len(v.views) == 1 and v.views[0].role == "color":
+        return view_color(v.views[0])  # Color is an element: .foregroundStyle(Color(red: 0.9, green: 0.3, blue: 0.2))
     elif isinstance(v, CallValue) and v.name == "Color":
         if v.args and isinstance(v.args[0], str):
             base = css_color(v.args[0])
@@ -72,6 +74,7 @@ def css_color(v: object) -> str | None:
             except (TypeError, ValueError):
                 return None
             base = f"rgb({round(r * 255)} {round(g * 255)} {round(b * 255)})"
+            opacity = v.kw("opacity")
         elif v.kw("hex") is not None:
             base = css_color(str(v.kw("hex")))
         else:
@@ -87,6 +90,20 @@ def css_color(v: object) -> str | None:
     if base and isinstance(opacity, (int, float)):
         return f"color-mix(in srgb, {base} {max(0, min(100, round(opacity * 100)))}%, transparent)"
     return base
+
+
+def _color_arg(m: Modifier) -> object:
+    """The colour a modifier names: its argument, or the Color view taken as its content (.fill(Color(red: …)))."""
+    return m.arg() if m.args else (ViewList(m.content) if m.content else None)
+
+
+def view_color(view: View) -> str | None:
+    """The colour a Color view names: Color(.blue), Color("#3478f6"), Color(red:green:blue:opacity:), Color(hex:)."""
+    a = view.attrs
+    if a.get("red") is not None or a.get("hex") is not None:
+        keys = ("red", "green", "blue", "opacity", "hex")
+        return css_color(CallValue("Color", (), tuple((k, a[k]) for k in keys if a.get(k) is not None)))
+    return css_color(a.get("color"))
 
 
 def _color_name(name: str) -> str | None:
@@ -310,7 +327,7 @@ class StyleBuilder:
 
     # --- colour and shape ---
     def _m_foregroundStyle(self, m, style, data, classes, pad, view):
-        c = css_color(m.arg())
+        c = css_color(_color_arg(m))
         if c:
             style["color"] = c
             style["--mkd-current"] = c
@@ -332,7 +349,7 @@ class StyleBuilder:
             self._enum_radius(r, style)
 
     def _m_tint(self, m, style, data, classes, pad, view):
-        c = css_color(m.arg())
+        c = css_color(_color_arg(m))
         if c:
             style["--mkd-accent"] = c
             style["--mkd-accent-soft"] = f"color-mix(in srgb, {c} 16%, transparent)"
@@ -341,12 +358,12 @@ class StyleBuilder:
     _m_accentColor = _m_tint
 
     def _m_fill(self, m, style, data, classes, pad, view):
-        c = css_color(m.arg())
+        c = css_color(_color_arg(m))
         if c:
             style["--mkd-shape-fill"] = c
 
     def _m_stroke(self, m, style, data, classes, pad, view):
-        c = css_color(m.arg()) or "currentColor"
+        c = css_color(_color_arg(m)) or "currentColor"
         w = u(m.kwargs.get("lineWidth", 1)) or "1px"
         style["--mkd-shape-fill"] = "transparent"
         if _is_circle(view):  # R-REND-014.C1, C4: drawn on the circle inside the frame, not on the frame
@@ -400,7 +417,7 @@ class StyleBuilder:
             style["box-shadow"] = f"0 {y} {length} {c}"
 
     def _m_border(self, m, style, data, classes, pad, view):
-        c = css_color(m.arg()) or "var(--mkd-border)"
+        c = css_color(_color_arg(m)) or "var(--mkd-border)"
         w = u(m.kwargs.get("width", 1)) or "1px"
         style["border"] = f"{w} solid {c}"
 

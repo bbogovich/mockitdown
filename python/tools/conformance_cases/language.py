@@ -55,9 +55,9 @@ def lang_cases() -> list[Case]:
         Case("lang-modifiers-layout", "padding, frame, background, border, corner radius",
              'Text("Box").padding(12).frame(width: 160, height: 60).background(.surface).border(.separator)'
              '.cornerRadius(8)'),
-        Case("lang-colors", "colour values (Color's red:, green:, blue: are not read: a warning each, R-EVAL-004.C9)",
+        Case("lang-colors", "colour values (Color(red:green:blue:) is that colour, #216)",
              'HStack { Color(.red); Color(.blue); Color("#336699"); '
-             'Color(red: 0.2, green: 0.6, blue: 0.4) }.frame(height: 40)', diagnostics=True),
+             'Color(red: 0.2, green: 0.6, blue: 0.4) }.frame(height: 40)'),
         Case("lang-escape", "HTML is escaped", 'Text("<b>not bold</b> & \\"quoted\\"")'),
         Case("lang-text-linefeed", "a line feed in text is a `<br>` (R-REND-005.C3)", 'Text("first\\nsecond")'),
         Case("lang-colour-not-accepted", "a colour that is not accepted emits no style (R-REND-004.C7)",

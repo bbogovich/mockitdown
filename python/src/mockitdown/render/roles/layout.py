@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from ...model import CallValue, EnumValue, View
 from .._util import _bool, _name, _num
-from ..style import css_color, u
+from ..style import u, view_color
 
 
 class LayoutRoles:
@@ -98,5 +98,5 @@ class LayoutRoles:
         return self.open(v, "shape", data={"shape": _name(v.attr("shape")) or "rectangle"}, style=style) + "</div>"
 
     def r_color(self, v: View) -> str:
-        c = css_color(v.attr("color"))
+        c = view_color(v)
         return self.open(v, "color", style={"background": c} if c else {}) + "</div>"

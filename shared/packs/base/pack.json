@@ -236,7 +236,8 @@
       "attr": "variant"
     },
     "datePickerStyle": {
-      "attr": "variant"
+      "attr": "variant",
+      "roles": ["datepicker"]
     },
     "tabViewStyle": {
       "attr": "variant"

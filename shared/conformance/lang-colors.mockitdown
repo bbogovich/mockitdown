@@ -1,2 +1,2 @@
-// colour values (Color's red:, green:, blue: are not read: a warning each, R-EVAL-004.C9)
+// colour values (Color(red:green:blue:) is that colour, #216)
 HStack { Color(.red); Color(.blue); Color("#336699"); Color(red: 0.2, green: 0.6, blue: 0.4) }.frame(height: 40)

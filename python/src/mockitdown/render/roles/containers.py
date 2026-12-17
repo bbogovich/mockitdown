@@ -446,8 +446,13 @@ class ContainerRoles:
         parts.append(f'<span class="mkd-menuitem__icon">{self.icon(icon, v=v)}</span>' if icon else "")
         parts.append(f'<span class="mkd-menuitem__label">{label}</span>')
         shortcut = v.attr("shortcut", "keyboardShortcut", "accelerator")
-        if shortcut:
-            parts.append(f'<span class="mkd-menuitem__shortcut">{esc(_fmt(shortcut))}</span>')
+        key = _fmt(shortcut) if shortcut else ""
+        m = v.mod("keyboardShortcut")
+        if not key and m is not None and m.args:
+            from ..menubar import shortcut as key_glyphs  # menubar imports the renderer
+            key = key_glyphs(m.arg(), m.kwargs.get("modifiers"))  # Button("Bold").keyboardShortcut("b") → ⌘B
+        if key:
+            parts.append(f'<span class="mkd-menuitem__shortcut">{esc(key)}</span>')
         if sub:
             parts.append(f'<span class="mkd-menuitem__chevron">{self.icon("chevron.right")}</span>')
         return self.open(v, "menuitem", data=data, attrs={"role": "menuitem"}) + "".join(parts) + "</div>"

@@ -11,6 +11,7 @@ import { isList, isSeq, pyBool, PyDict } from "../../values.js";
 import { cssColor, u } from "../style.js";
 import { at, bool, esc, fmt, fx, has, int, isNum, isNumOrBool, iter, name, num, numValue, or, textHtml } from "../util.js";
 import type { RoleFn } from "../html.js";
+import { shortcut as keyGlyphs } from "../menubar.js";
 import { WATCH_SCREENS, watchScreen } from "./watch.js";
 import { FILE_PANELS, filePanel, settingsTitle } from "./windows.js";
 
@@ -354,7 +355,11 @@ export const ContainerRoles: Record<string, RoleFn> = {
     parts.push(pyBool(icon) ? `<span class="mkd-menuitem__icon">${this.icon(icon, "mkd-icon", v)}</span>` : "");
     parts.push(`<span class="mkd-menuitem__label">${label}</span>`);
     const shortcut = at(v, "shortcut", "keyboardShortcut", "accelerator");
-    if (pyBool(shortcut)) parts.push(`<span class="mkd-menuitem__shortcut">${esc(fmt(shortcut))}</span>`);
+    let key = pyBool(shortcut) ? fmt(shortcut) : "";
+    const m = v.mod("keyboardShortcut");
+    // Button("Bold").keyboardShortcut("b") → ⌘B
+    if (!key && m !== null && m.args.length) key = keyGlyphs(m.arg(), m.kwargs.get("modifiers", null));
+    if (key) parts.push(`<span class="mkd-menuitem__shortcut">${esc(key)}</span>`);
     if (sub.length) parts.push(`<span class="mkd-menuitem__chevron">${this.icon("chevron.right")}</span>`);
     return this.open(v, "menuitem", "div", { data, attrs: { role: "menuitem" } }) + parts.join("") + "</div>";
   },

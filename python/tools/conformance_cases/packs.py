@@ -171,10 +171,42 @@ VStack {
 }"""
 
 
+COLOURS = """VStack {
+  Color(red: 0.9, green: 0.3, blue: 0.2).frame(width: 40, height: 20)
+  Color(red: 0.9, green: 0.3, blue: 0.2, opacity: 0.5).frame(width: 40, height: 20)
+  Text("Blue").foregroundStyle(Color(.blue))
+  Text("Green").foregroundStyle(Color(red: 0, green: 0.5, blue: 0))
+  HStack { DatePicker("Starts", selection: "2026-11-23"); DatePicker("Ends", selection: "2026-11-24").datePickerStyle(.compact) }
+  Chart {
+    PointMark(x: .value("Wind", 12), y: .value("Waves", 1.4))
+    PointMark(x: .value("Wind", 3), y: .value("Waves", 0.4))
+    PointMark(x: .value("Wind", 25), y: .value("Waves", 2.9))
+  }
+  .frame(height: 120)
+}
+.datePickerStyle(.graphical)"""
+
+MENU_KEYS = """Desktop {
+  MenuBar {
+    CommandMenu("Format", open: true) {
+      Button("Bold").keyboardShortcut("b")
+      Button("Italic").keyboardShortcut("i", modifiers: [.command, .shift])
+      Button("Plain")
+    }
+  }
+}
+.frame(width: 320, height: 140)"""
+
+
 def detail_cases() -> list[Case]:
-    """The chosen colour of a ColorPicker, the drop and the question mark, an alert that asks for a text (R-PACK-014)."""
+    """The chosen colour of a ColorPicker, the drop and the question mark, an alert that asks for a text (R-PACK-014);
+    colours by their parts, a picker style written on a container, PointMarks by their x, menu-bar shortcuts (#216)."""
     return [Case("swiftui-details", "swiftui: a circular spinner, chosen colours, drops, an alert's text field", DETAILS,
-                 {"pack": "swiftui", "device": "phone"})]
+                 {"pack": "swiftui", "device": "phone"}),
+            Case("swiftui-colours-styles", "swiftui: Color(red:green:blue:), .datePickerStyle on a container, PointMarks by x",
+                 COLOURS, {"pack": "swiftui", "device": "phone"}),
+            Case("swiftui-mac-menu-keys", "swiftui: keyboardShortcut on the Buttons of a hand-written menu-bar menu", MENU_KEYS,
+                 {"pack": "swiftui", "platform": "macos", "device": "fit"})]
 
 
 WATCH_CONTROLS = """Form {

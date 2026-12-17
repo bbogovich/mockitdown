@@ -241,9 +241,10 @@ class ContentRoles:
             else:
                 series = [[_num(x, 0) or 0.0 for x in raw_values if not isinstance(x, (list, tuple))]]
         marks = [c for c in v.children if c.name.endswith("Mark")]
+
+        def _mark_val(x):
+            return x.args[-1] if isinstance(x, EnumValue) and x.name == "value" and x.args else x
         if marks and not series:  # Swift Charts: Chart { BarMark(x: .value("Day", "Mon"), y: .value("Steps", 7)) }
-            def _mark_val(x):
-                return x.args[-1] if isinstance(x, EnumValue) and x.name == "value" and x.args else x
             series = [[_num(_mark_val(c.attr("y", "angle", "value")), 0) or 0.0 for c in marks]]
             labels = [_fmt(_mark_val(c.attr("x", "label"))) for c in marks]
             if kind == "bar":
@@ -256,6 +257,12 @@ class ContentRoles:
                 points.append([_num(x, 0) or 0.0 for x in p])
             elif isinstance(p, dict):
                 points.append([_num(p.get(k), 0) or 0.0 for k in ("x", "y", "size", "group") if k in p])
+        if marks and not points and kind == "scatter" and marks[0].name == "PointMark":
+            xy = [(_mark_val(c.attr("x", "label")), _mark_val(c.attr("y", "angle", "value"))) for c in marks]
+            if all(isinstance(x, (int, float)) and not isinstance(x, bool) for x, _ in xy):
+                # PointMark(x: .value("Wind", 12), …) places its point at x = 12, not at its index
+                points = [[float(x), _num(y, 0) or 0.0] for x, y in xy]
+                series, labels = [], []
         matrix = [[_num(x, 0) or 0.0 for x in row] for row in (v.attr("matrix", "grid") or []) if isinstance(row, list)]
         width = _num(v.attr("chartWidth", "plotWidth"), None) or 360.0
         height = _num(v.attr("chartHeight", "plotHeight"), None)
