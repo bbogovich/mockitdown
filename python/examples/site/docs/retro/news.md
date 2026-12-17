@@ -6,6 +6,9 @@ colour screen: a plain blue-green desktop and white windows with an italic title
 left and a stretch control at the bottom right. Colours are the 225 of that screen. The fonts name Times and Courier
 and fall back to the installed equivalents; nothing is downloaded.
 
+How NeWS drew windows with PostScript, beside the X Window System, is told on the History page [Personal
+computers](../history/personal-computers.md#news).
+
 [Select it](../tour.md#choosing-a-pack) with `import NeWS` (also `SunNeWS`, `LiteToolkit`) or `pack="news"` on the
 fence. The default device is the whole screen; `device="window"` is one window. Elements:
 

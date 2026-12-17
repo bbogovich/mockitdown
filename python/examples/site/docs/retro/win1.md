@@ -6,6 +6,9 @@ top to bottom, and an application that is not in use shrinks to an icon in the *
 bottom of the screen. Only dialog boxes, drop-down menus and a few pop-up windows (the Control Panel,
 About boxes) are drawn on top of the tiles.
 
+Why Windows 1.0 tiled its windows, and what that meant in Apple's suit against Microsoft, is told on the
+History page [Personal computers](../history/personal-computers.md#windows-10).
+
 The captions carry the window title and nothing else: no system-menu box and no minimise/maximise
 arrows (those arrived in 2.0 — compare the [Windows 2.x](win2.md) pack). Sizing, zooming and iconising
 went through the menus and the mouse. The rest is the familiar vocabulary: a menu bar under each caption with

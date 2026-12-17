@@ -22,7 +22,7 @@ of them. Pages not written yet are listed without a link.
 - **Overview**: this page, with the timeline below.
 - [Research and first products](research.md): the laboratories that invented the GUI, and the first
   computers sold with one.
-- **Personal computers**: the GUI reaches home and office computers.
+- [Personal computers](personal-computers.md): the GUI reaches home and office computers.
 - **The mainstream desktop**: the desktops most people used at work and at home.
 - **The modern desktop**: today's desktops and the toolkits programs are built with.
 - **Handhelds**: pocket computers driven by a pen or a keypad, before the touch phone.
@@ -45,17 +45,17 @@ page that tells the system's story, and the last column links to its pack.
 | 1981[^star] | Xerox Star (8010) | Xerox | [Research and first products](research.md#the-xerox-star) | [Xerox Star](../retro/xerox-star.md) |
 | 1983[^lisa] | Lisa Office System | Apple | [Research and first products](research.md#the-apple-lisa) | [Lisa Office System](../retro/lisa.md) |
 | 1983[^visi-guide][^visi-byte] | Visi On | VisiCorp | [Research and first products](research.md#visi-on) | [Visi On](../retro/visi-on.md) |
-| 1984[^lisa] | Macintosh, System 1 to 6 | Apple | Personal computers | [Macintosh](../retro/mac-classic.md) |
-| 1985[^gem-antic][^atari-nyt][^lisa] | GEM on the Atari ST | Digital Research (GEM) and Atari (the ST) | Personal computers | [Atari ST GEM](../retro/gem.md) |
-| 1985[^win1] | Windows 1.0 | Microsoft | Personal computers | [Windows 1.0](../retro/win1.md) |
-| 1986[^geos-guide][^geos-ref] | GEOS on the Commodore 64 | Berkeley Softworks | Personal computers | [GEOS](../retro/geos.md) |
-| 1986 (announced)[^news-book] | NeWS, the Network/extensible Window System | Sun Microsystems | Personal computers | [NeWS](../retro/news.md) |
-| 1987[^win2] | Windows 2.0 | Microsoft | Personal computers | [Windows 2.x](../retro/win2.md) |
-| 1988 (expected)[^amiga] | Amiga Workbench 1.3 | Commodore | Personal computers | [Amiga Workbench](../retro/amiga.md) |
-| 1988[^gsos-compute][^gsos-incider] | GS/OS on the Apple IIgs | Apple | Personal computers | [GS/OS](../retro/gsos.md) |
-| 1989 (planned)[^next] | NeXTSTEP 1.0 | NeXT | Personal computers | [NeXTSTEP](../retro/nextstep.md) |
-| 1991[^riscos] | RISC OS 3 | Acorn | Personal computers | [RISC OS 3](../retro/riscos.md) |
-| 1992[^win31] | Windows 3.1 | Microsoft | Personal computers | [Windows 3.1](../retro/win31.md) |
+| 1984[^lisa] | Macintosh, System 1 to 6 | Apple | [Personal computers](personal-computers.md#the-macintosh) | [Macintosh](../retro/mac-classic.md) |
+| 1985[^gem-antic][^atari-nyt][^lisa] | GEM on the Atari ST | Digital Research (GEM) and Atari (the ST) | [Personal computers](personal-computers.md#gem-and-the-atari-st) | [Atari ST GEM](../retro/gem.md) |
+| 1985[^win1] | Windows 1.0 | Microsoft | [Personal computers](personal-computers.md#windows-10) | [Windows 1.0](../retro/win1.md) |
+| 1986[^geos-guide][^geos-ref] | GEOS on the Commodore 64 | Berkeley Softworks | [Personal computers](personal-computers.md#geos) | [GEOS](../retro/geos.md) |
+| 1986 (announced)[^news-book] | NeWS, the Network/extensible Window System | Sun Microsystems | [Personal computers](personal-computers.md#news) | [NeWS](../retro/news.md) |
+| 1987[^win2] | Windows 2.0 | Microsoft | [Personal computers](personal-computers.md#windows-2) | [Windows 2.x](../retro/win2.md) |
+| 1988 (expected)[^amiga] | Amiga Workbench 1.3 | Commodore | [Personal computers](personal-computers.md#the-amiga-and-its-workbench) | [Amiga Workbench](../retro/amiga.md) |
+| 1988[^gsos-compute][^gsos-incider] | GS/OS on the Apple IIgs | Apple | [Personal computers](personal-computers.md#gsos-on-the-apple-iigs) | [GS/OS](../retro/gsos.md) |
+| 1989 (planned)[^next] | NeXTSTEP 1.0 | NeXT | [Personal computers](personal-computers.md#nextstep) | [NeXTSTEP](../retro/nextstep.md) |
+| 1991[^riscos] | RISC OS 3 | Acorn | [Personal computers](personal-computers.md#risc-os) | [RISC OS 3](../retro/riscos.md) |
+| 1992[^win31] | Windows 3.1 | Microsoft | [Personal computers](personal-computers.md#windows-30-and-31) | [Windows 3.1](../retro/win31.md) |
 | 1993[^indy] | IRIX with the Indigo Magic desktop | Silicon Graphics | The mainstream desktop | [IRIX](../retro/irix.md) |
 | 1995[^win95] | Windows 95 | Microsoft | The mainstream desktop | [Windows 95](../retro/win95.md) |
 | 1995[^cde][^cose] | CDE, the Common Desktop Environment | Hewlett-Packard, IBM, Novell and SunSoft | The mainstream desktop | [Solaris CDE](../retro/cde.md) |

@@ -11,6 +11,9 @@ alerts, Finder icons and the tool palette of a paint program. The system font is
 application font Geneva (the pack names `ChicagoFLF`, `Chicago`, `Charcoal` and `Geneva` and falls back
 to a bold sans-serif where they are missing; no fonts are downloaded).
 
+How the Macintosh fitted a graphical interface into 128 kilobytes, and how later versions added more programs at once and colour, is told on the History page [Personal
+computers](../history/personal-computers.md#the-macintosh).
+
 [Select it](../tour.md#choosing-a-pack) with `import MacClassic` (also `System6`, `Macintosh`) or `pack="mac-classic"` on the fence.
 The default device is the 512 × 342 screen of the compact Macs; `device="tablet"` is the 640 × 480 Mac II
 screen, `device="window"` makes the frame itself one document window (striped title bar, scroll bars,

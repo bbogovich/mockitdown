@@ -7,6 +7,9 @@ points thick and the 24 × 21 icon bitmaps stand 48 points wide. The screen is b
 a 50 % dither of the two, and the C64's light blue border (`#7869C4`) is drawn round the screen, outside
 it. The **dark** appearance inverts the screen: white on black.
 
+How GEOS brought menus, windows and icons to the Commodore 64 is told on the History page [Personal
+computers](../history/personal-computers.md#geos).
+
 The menu bar is a box at the top left of the screen, only as wide as its titles — geos, file, view, disk,
 select, page and options — which dotted rules separate; a menu opens below its title as a black-bordered
 box whose items dotted rules separate, the highlighted one inverted. The date and time stand in a box at

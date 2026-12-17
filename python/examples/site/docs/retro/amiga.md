@@ -17,6 +17,9 @@ the Amiga's fixed-pitch font, falling back to monospace fonts. Every shared exam
 (and the alert's red): pictures are dithered to them, segmented controls and switches become toggle
 gadgets, and a toast is a white-framed box in the middle of the screen.
 
+How the Amiga brought colour and several programs at once to a home computer is told on the History page
+[Personal computers](../history/personal-computers.md#the-amiga-and-its-workbench).
+
 [Select it](../tour.md#choosing-a-pack) with `import Amiga` (also `Workbench`, `Intuition`, `AmigaOS`) or `pack="amiga"` on the
 fence. The default device is the whole 640 × 512 screen with no chrome, for a `WorkbenchScreen` holding
 a `ScreenTitleBar` (or a `MenuStrip` while the right mouse button is held), windows and icons placed with

@@ -14,6 +14,9 @@ the bottom. The Workspace Manager's File Viewer has the **shelf**, the icon path
 **browser**; the **Dock** of 64-pixel tiles stands at the right edge of the screen. Type is Helvetica
 12 (`Helvetica`, `"Helvetica Neue"`, Arial) with Helvetica Bold for titles.
 
+How NeXT built its interface on Unix and Display PostScript is told on the History page [Personal
+computers](../history/personal-computers.md#nextstep).
+
 [Select it](../tour.md#choosing-a-pack) with `import NeXTSTEP` (also `AppKitNeXT`, `OpenStep`) or `pack="nextstep"`. The default
 device is a 640 × 480 window drawn by the `window` chrome (`window="main"` or `window="inactive"` on
 the fence greys its title bar); `device="screen"` gives the 1120 × 832 MegaPixel screen for a

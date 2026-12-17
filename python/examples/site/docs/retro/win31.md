@@ -10,6 +10,9 @@ buttons, scroll bars with arrow boxes, and everything set in the bold System fon
 `import Windows31` (also `Win31`, `Win16`) or `pack="win31"` on the fence; the default device is the
 800 × 600 screen, and `chrome="none"` turns the screen into the desktop for composing several windows.
 
+How Windows 3.0 and 3.1 came to the mainstream is told on the History page [Personal
+computers](../history/personal-computers.md#windows-30-and-31).
+
 Only the sixteen colours of the VGA palette are painted. The pack draws its own 32 × 32 icons for Program
 Manager's programs (`ProgramItem("Write", icon: "Write")`: `FileManager`, `ControlPanel`, `PrintManager`,
 `Clipboard`, `MSDOS`, `Setup`, `PIFEditor`, `ReadMe`, `Write`, `Paintbrush`, `Terminal`, `Notepad`,

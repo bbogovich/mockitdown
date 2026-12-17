@@ -138,6 +138,7 @@ nav:
   - History:
     - Overview: history/index.md
     - Research and first products: history/research.md
+    - Personal computers: history/personal-computers.md
   - Definition: https://bbogovich.github.io/mockitdown/definition/
   - Specification: https://bbogovich.github.io/mockitdown/specification/
   - Implementation: https://bbogovich.github.io/mockitdown/implementation/

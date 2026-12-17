@@ -13,6 +13,9 @@ application is its icon alone wherever it was put down on the desktop, with no n
 the fixed-pitch **System** font (stack `Fixedsys`, `Terminal`, `"Lucida Console"`, Monaco, Menlo,
 monospace — no web fonts).
 
+How Windows 2 came to overlap its windows, and the lawsuit that followed, is told on the History page
+[Personal computers](../history/personal-computers.md#windows-2).
+
 [Select it](../tour.md#choosing-a-pack) with `import Windows2` (also `Win2`, `MSDOSExecutive`) or `pack="win2"`. Elements use the
 dialog-template and window-class names of the Windows 2 SDK: `Window`, `MenuBar`, `MenuBarItem`,
 `PopupMenu`, `MenuItem`, `PushButton`, `DefPushButton`, `CheckBox`, `RadioButton`, `GroupBox`,

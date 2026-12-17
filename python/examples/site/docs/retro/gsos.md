@@ -11,6 +11,9 @@ outline round the default button, check boxes with an X, pop-up menus with a dro
 dialogs and alerts with the double frame, selection shown by inverting, and the Control Panel desk
 accessory. Type imitates Shaston, the IIgs system font, falling back to Chicago and Geneva.
 
+How the Apple IIgs got a colour Finder and then GS/OS is told on the History page [Personal
+computers](../history/personal-computers.md#gsos-on-the-apple-iigs).
+
 [Select it](../tour.md#choosing-a-pack) with `import GSOS` (also `AppleIIgs`, `IIgs`) or `pack="gsos"` on the fence. The default
 device is a 640 × 400 window drawn by the `window` chrome; `device="screen"` gives the whole screen for
 a `Desktop` holding a `MenuBar`, windows and icons placed with `.position(x:y:)`. The main elements

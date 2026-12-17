@@ -1,11 +1,14 @@
 # Atari ST GEM
 
 The **gem** pack imitates the **GEM Desktop of the Atari ST** — TOS 1.0 to 1.04 (1985–1989), with
-Digital Research's GEM held in ROM — in **medium resolution**. That screen is 640 × 200 pixels, each twice
+Digital Research's GEM held in ROM (the first STs of 1985 loaded it from disk) — in **medium resolution**. That screen is 640 × 200 pixels, each twice
 as tall as it is wide, drawn here as 640 × 400 points: horizontal rules are two points thick and vertical
 rules one, and the 32 × 32 icon bitmaps stand 64 points tall. Four colours make up everything: white,
 green `#00E000` (the desktop), red `#E00000` and black. The **dark** appearance is the monochrome
 high-resolution monitor: black on white windows over a grey dither desktop.
+
+How GEM came to the ST, and how Apple made Digital Research change it, is told on the History page
+[Personal computers](../history/personal-computers.md#gem-and-the-atari-st).
 
 The menu bar runs white across the top with Desk, File, View and Options; a menu drops when the pointer
 rests on its title — no click — as a white box with a black border and a one-point shadow, its disabled

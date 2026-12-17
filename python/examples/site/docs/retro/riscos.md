@@ -8,6 +8,9 @@ colours, drawn one point per pixel, and only the Wimp's sixteen colours are pain
 scroll bars' light grey sliders in mid grey wells (`#999999`). RISC OS 3 had one look, so the **dark**
 appearance repeats the light one.
 
+How Acorn's Arthur became RISC OS, with its icon bar and menus at the pointer, is told on the History page
+[Personal computers](../history/personal-computers.md#risc-os).
+
 There is no menu bar: every menu pops up at the pointer when the middle (Menu) button is clicked, with its
 title in a light grey bar above the items, a tick before a chosen item and an arrow after one that leads to a
 submenu or a dialogue box. A window has, from the left of its title bar, the **back** icon (it sends the
