@@ -194,7 +194,8 @@ for the terms a reader may not know, then one level-two section per system in ti
 overview's Era cell links), a level-three section where one system has several contributions, a closing comparison,
 *Where the sources differ* giving each version of a disputed fact with its source, and *Sources*. A system with a pack
 shows its contribution in a `mockitdown` fence in that pack, followed by a caption paragraph that begins
-`Drawn with the [<Name> pack](../retro/<pack>.md):` and says what the mockup shows; the pack page carries one sentence after its introduction linking back to
+`Drawn with the [<Name> pack](../retro/<pack>.md):` (a retro pack) or `Drawn with the [<Name> pack](../packs/<pack>.md):`
+(a modern or mobile pack, whose pages live under `docs/packs/`) and says what the mockup shows; the pack page carries one sentence after its introduction linking back to
 the section. Footnote labels are short names of the source (`[^lampson]`), one definition per source, reused for each
 fact it supports. Where a source shows a pack page wrong about history, the pack page (and the pack's docs and
 reference, if they repeat it) is corrected in the same issue.
@@ -233,6 +234,17 @@ sections in their place in the timeline, and a closing context section (small sc
 the limits the systems shared. A caption that names a release with a year in it (Pocket PC 2002) cites its source,
 since the check of years reads captions too. The overview's note on Newton OS 2.1, which said no source named the
 version, now cites Apple's own guidelines of October 1996 for the name.
+
+`touch.md` (phones, tablets, watches, televisions and headsets with touch, 2007 to today, #229) closes the mobile
+era. Its systems are drawn by the modern packs: SwiftUI for Apple's (`platform="ios"` for the iPhone, `platform="ios"
+device="tablet"` for the iPad, since the pack knows no `ipados` platform, and `watchos`, `tvos` and `visionos`),
+Android, Flutter and Ionic, so every caption links `../packs/<pack>.md`, and the mockups reuse the shared patterns the
+pack pages draw (`shared/patterns/`). A cross-platform toolkit shows the same idea twice, as each platform sees it:
+Ionic one settings screen in iOS mode (`device="phone"`) and in Material mode (`device="phone-android"`), Flutter
+its Material and its Cupertino widgets. Level-three sections carry a system's later steps (the App Store, iOS 7,
+Liquid Glass; Android Market and Google Play, Holo, Material Design, Jetpack Compose), and a context section (fingers,
+stores and new screens) explains why a watch, a television and a headset need interfaces of their own. The sections
+follow the overview's timeline rows, whose era links each land on the section with that row's pack.
 
 Citations are footnotes (Python-Markdown's `footnotes`, enabled in `mkdocs.yml`): each definition names the source,
 its publisher and date, the fact it supports, the URL and `(checked YYYY-MM-DD)`. The extension places its list at the
@@ -410,3 +422,4 @@ something not in any menu: [a starship console](../demos/eggs/lcars/),
 | 0.3.216 | 2026-12-16 | The History's third era page, `mainstream-desktop.md`, with context sections and two menu labels corrected (R-PACK-049, #226) |
 | 0.3.217 | 2026-12-16 | The History's fourth era page, `modern-desktop.md`, with compare groups for systems without a pack; the Retro menu back in year order, with a test (R-PACK-049, R-PACK-012, #227) |
 | 0.3.218 | 2026-12-17 | The History's Handhelds page, `handhelds.md`, the first of the mobile era, with text-only sections for systems without a pack; the overview's Newton OS 2.1 note corrected (R-PACK-049, #228) |
+| 0.3.219 | 2026-12-17 | The History's Touch page, `touch.md`, the last of the mobile era, drawn with the modern packs; the caption link of modern and mobile packs, `../packs/<pack>.md` (R-PACK-049, #229) |

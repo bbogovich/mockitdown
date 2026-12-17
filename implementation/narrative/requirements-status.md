@@ -4,7 +4,7 @@
 
 Specification .. A requirement is **outdated** when the specification changed it after the version recorded here; `vio-docs ledger diff <ID>` shows the clauses to apply.
 
-## Changes pending (32)
+## Changes pending (31)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -33,7 +33,6 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-007 | Pack stylesheet rules | 0.26.18 | 0.26.26 | 2026-12-16 | #210 |
 | R-PACK-011 | Argument aliases | 0.8.1 | 0.26.7 | 2026-11-25 | #8 |
 | R-PACK-018 | Stylesheet partials | 0.12.5 | 0.24.6 | 2026-11-27 | #55 |
-| R-PACK-025 | BeOS pack | 0.12.12 | 0.27.7 | 2026-11-29 | #70 |
 | R-PACK-030 | User guide: installation and defined terms | 0.12.12 | 0.19.17 | 2026-11-29 | #79 |
 | R-PACK-032 | NLS faithful to the 1968 demonstration | 0.16.0 | 0.23.1 | 2026-11-28 | #108 |
 | R-PACK-033 | SGI IRIX pack | 0.19.27 | 0.23.1 | 2026-11-29 | #134 |
@@ -45,7 +44,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
-| R-PACK-049 | History section of the example site | 0.27.5 | 0.27.5 | 2026-12-17 | #228 |
+| R-PACK-049 | History section of the example site | 0.27.5 | 0.27.5 | 2026-12-17 | #229 |
 
 ## Not started (13)
 
@@ -65,7 +64,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-009 | Presentations and navigation composition | — | 0.26.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.26.7 |  |  |
 
-## Implemented (126)
+## Implemented (127)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -139,6 +138,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-022 | Atari ST GEM pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
 | R-PACK-023 | GEOS pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
 | R-PACK-024 | RISC OS pack | 0.27.1 | 0.27.1 | 2026-12-16 | #216 |
+| R-PACK-025 | BeOS pack | 0.27.7 | 0.27.7 | 2026-12-16 | #227 |
 | R-PACK-026 | Apple Newton pack | 0.27.4 | 0.27.4 | 2026-12-16 | #222 |
 | R-PACK-027 | Palm OS pack | 0.27.4 | 0.27.4 | 2026-12-16 | #222 |
 | R-PACK-028 | Windows CE (Pocket PC) pack | 0.27.4 | 0.27.4 | 2026-12-16 | #222 |
