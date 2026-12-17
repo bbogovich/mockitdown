@@ -10,7 +10,7 @@ F-13 | requirements | active | 0.25.2 r1 | FEAT.2 | Command-line tool
 F-14 | requirements | active | 0.26.2 r8 | FEAT.2 | Example site as user guide and end-to-end test
 F-15 | requirements | active | 0.25.2 r4 | FEAT.2 | Annotations and overlays
 F-16 | requirements | active | 0.25.1 r2 | FEAT.3 | Shared language and packs for the Python and web variants
-F-17 | requirements | active | 0.10.0 r2 | FEAT.3 | Mockups embedded in web pages
+F-17 | requirements | active | 0.28.0 r3 | FEAT.3 | Mockups embedded in web pages
 F-18 | requirements | active | 0.25.2 r12 | FEAT.3 | Web pack gallery test page
 F-19 | requirements | active | 0.20.0 r7 | FEAT.3 | Visual mockup editing components
 F-2 | requirements | active | 0.9.0 r1 | FEAT.1 | SwiftUI-syntax notation

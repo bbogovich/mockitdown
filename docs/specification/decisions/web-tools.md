@@ -1,8 +1,8 @@
 ---
 title: "Decisions: web variant and design tools"
-spec_version: 0.12.12
+spec_version: 0.29.0
 status: draft
-updated: 2026-11-27
+updated: 2026-12-17
 page_id: ADR.3
 ---
 
@@ -102,21 +102,25 @@ the same workflow.
 | | Statement |
 |---|---|
 | D1 | The TypeScript package is released under its own tags `ts-vX.Y.Z`, with its own version line in `typescript/package.json`, by its own workflow, separate from the Python package's `vX.Y.Z` tags and PyPI workflow. |
-| D2 | A TypeScript release is published as the `npm pack` archive attached to a GitHub release; it is not published to the npm registry. |
+| D2 | A TypeScript release is published as the `npm pack` archive attached to a GitHub release and, from the same workflow run, to the npm registry as `mockitdown` through npm trusted publishing (OIDC from GitHub Actions, GitHub environment `npm`), never with a stored token (SRC-35). |
 | O1 | rejected: one tag and one GitHub release for both variants — the Python package is at 0.4.0 and the TypeScript package at 0.1.0, the Python workflow requires the tag to equal its own version, and a shared tag would force the two version lines into lockstep and tie a PyPI failure to the TypeScript release. |
-| O2 | rejected: publishing to the npm registry now — it adds an account, a token or trusted-publisher setup and a public name to maintain, while the request asks only for release builds on GitHub; it can follow without changing D1. |
+| O2 | rejected at first (specification 0.12), adopted at SRC-35: publishing to the npm registry — it adds an account, a token or trusted-publisher setup and a public name to maintain, while the request asks only for release builds on GitHub; it can follow without changing D1. |
 | C1 | A TypeScript release needs a version bump in `typescript/package.json` and a `ts-v` tag; it never moves or reuses a pushed tag, and a failed release after the GitHub release exists is followed by the next patch version. |
 | C2 | Projects install a release by the archive's URL (`npm install <url>`), which pins the exact build. |
+| O3 | rejected: a granular access token stored as a repository secret — it must be renewed, can leak, and npm recommends trusted publishing instead; once trusted publishing works the package's publishing access is set to require two-factor authentication and disallow tokens. |
+| C3 | The first version is published by a maintainer from their own machine, because a trusted publisher can only be added to a package that exists; the workflow then skips a version that is already on the registry, so the tag of that version still makes its GitHub release. |
 
 ## Revision history
 
 | Version | Date | Change |
 |---|---|---|
+| 0.29.0 | 2026-12-17 | TypeScript releases also published to the npm registry through trusted publishing (#238, SRC-35) |
 | 0.12.12 | 2026-11-27 | re-checked with the items it cites after the #81 audit: unaffected (#81) |
 | 0.11.0 | 2026-11-27 | re-checked against R-EDIT-001, R-EDIT-002, R-EDIT-003 (SRC-18): unaffected; re-checked against R-EDIT-004, R-REPO-004 (SRC-18): unaffected |
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
 | 0.10.3 | 2026-11-26 | re-stamped with the items it cites after the audit's prose clarifications; no obligation changes (audit #51) |
 | 0.10.0 | 2026-11-26 | Page created (ING-1) |
+| 0.12.12 | 2026-11-27 | re-checked with the items it cites after the #81 audit: unaffected (#81) |
 | 0.11.0 | 2026-11-27 | re-checked against R-EDIT-001, R-EDIT-002, R-EDIT-003 (SRC-18): unaffected; re-checked against R-EDIT-004, R-REPO-004 (SRC-18): unaffected |
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
 | 0.10.3 | 2026-11-26 | re-stamped with the items it cites after the audit's prose clarifications; no obligation changes (audit #51) |

@@ -1,8 +1,8 @@
 ---
 title: "Web components"
-spec_version: 0.26.18
+spec_version: 0.29.0
 status: draft
-updated: 2026-12-16
+updated: 2026-12-17
 page_id: WEB.1
 ---
 
@@ -241,7 +241,7 @@ C4 is automated by "the element renders into an open shadow root holding the sty
 
 ---
 
-### R-WEB-007 — TypeScript release builds on GitHub
+### R-WEB-007 — TypeScript release builds on GitHub and npm
 
 **Requires:** R-WEB-001, R-WEB-005
 
@@ -297,14 +297,16 @@ file of the manifest, and no path under `src/`, `tests/`, `test-build/`, `pages/
 | C4 | The workflow MUST build the package archive with `npm pack` in `typescript/`, giving `mockitdown-X.Y.Z.tgz`, which holds `package.json`, `README.md`, `LICENSE` and `dist/` with `dist/shared/` and its `manifest.json`, and no test, source or page file. |
 | C5 | The workflow MUST create a GitHub release for the tag, titled `mockitdown TypeScript X.Y.Z`, with the archive attached, using only the workflow's own `GITHUB_TOKEN` (permission `contents: write`). |
 | C6 | The release notes MUST give the install command `npm install https://github.com/bbogovich/mockitdown/releases/download/ts-vX.Y.Z/mockitdown-X.Y.Z.tgz` and list the commits since the previous `ts-v` tag (every earlier commit for the first release) that change `typescript/` or `shared/`. |
-| C7 | The workflow MUST NOT publish to the npm registry. |
-| C8 | `typescript/README.md` MUST describe installing a release from its GitHub release archive, with the install command of C6. |
-| V1 | A tag `ts-v0.1.0` on a commit whose `typescript/package.json` says 0.1.0 produces a release with `mockitdown-0.1.0.tgz`; installing that archive into an empty project and importing `mockitdown` works. |
+| C7 | After the GitHub release of C5, the workflow MUST publish the archive of C4 to the npm registry as `mockitdown` with `npm publish --provenance` through npm trusted publishing: in a job with the GitHub environment `npm` and the permission `id-token: write`, on a GitHub-hosted runner, with Node 22.14.0 or later and npm 11.5.1 or later, and with no npm token in any secret or variable; when the registry already has that version (`npm view mockitdown@X.Y.Z version`), it MUST skip the publish and say so in the log instead of failing. |
+| C8 | `typescript/README.md` and the example site's Installation page MUST give `npm install mockitdown` as the way to install a release, and keep installing from a GitHub release archive (the command of C6) and from the repository as alternatives; the release notes of C6 MUST give both install commands. |
+| C9 | The implementation's build-and-publish page MUST give a maintainer's one-time steps — the npm account with two-factor authentication, the first publish from their own machine (`npm publish`, or `npm stage publish` and `npm stage approve`), adding the trusted publisher (user `bbogovich`, repository `mockitdown`, workflow `release-ts.yml`, environment `npm`) no more than 2 days before the next tag, and then requiring two-factor authentication and disallowing tokens — and the steps of a release, with what to do when the npm publish fails after the GitHub release exists (the next patch version, ADR-23.C1). |
+| V1 | A tag `ts-v0.1.0` on a commit whose `typescript/package.json` says 0.1.0 produces a release with `mockitdown-0.1.0.tgz`; installing that archive into an empty project and importing `mockitdown` works; the workflow skips the npm publish for a version already on the registry and publishes a new one with provenance, and `npm install mockitdown@X.Y.Z` then installs the same files as the archive. |
 
 ## Revision history
 
 | Version | Date | Change |
 |---|---|---|
+| 0.29.0 | 2026-12-17 | TypeScript releases also published to the npm registry through trusted publishing (#238, SRC-35) |
 | 0.26.18 | 2026-12-16 | as built (#210): a test case names the tests that verify the clauses the audit (#199) found untested |
 | 0.26.13 | 2026-12-15 | as built (#193): platforms of a pack, the platform option, its diagnostic, and the reference data and menus per platform |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
@@ -324,6 +326,7 @@ file of the manifest, and no path under `src/`, `tests/`, `test-build/`, `pages/
 | 0.6.6 | 2026-11-25 | as built (#6): C2 drops the script's first and last blank lines before dedenting; C3 adds window; C6 bubbling composed event with detail.diagnostics; C8 rendered resolves at once when up to date and never rejects; C10 empty boolean attribute is true; C11 fence errors for invalid attributes, other attributes ignored; C12 error box of code element when the element cannot render; TCs name mockup.spec.mjs; reviewed against R-WEB-001@0.6.4 |
 | 0.6.4 | 2026-11-25 | as built (#4): C14 asset_base option joins local image paths; C15 no asset base reports the Python not-found warning and the placeholder; C16 RenderResult (html, diagnostics, packs, screen) and check; TC-4 |
 | 0.6.3 | 2026-11-25 | as built (#3): C8 includes <name>.diag.json (R-REPO-004.C7, 0.6.2 reviewed); C10 imports with no paths try the path as written; C11 imported diagnostics name the normalised path; C12 Python option names; C13 dist/shared/manifest.json |
+| 0.26.18 | 2026-12-16 | as built (#210): a test case names the tests that verify the clauses the audit (#199) found untested |
 | 0.26.13 | 2026-12-15 | as built (#193): platforms of a pack, the platform option, its diagnostic, and the reference data and menus per platform |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.23.3 | 2026-12-14 | as built (#63): TC-1 steps 3 and 4 run at the first TypeScript release, with the README's release procedure |

@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.29.0 | 2026-12-17 | `ADR.3`, `WEB.1` | TypeScript releases also published to the npm registry (SRC-35) |
 | 0.28.0 | 2026-12-17 | `PACK.1`, `PACK.5` | the final, colour release of NeXTSTEP as a new Retro pack openstep (SRC-34) |
 | 0.27.7 | 2026-12-16 | `PACK.5` | as built (#227): R-PACK-025 TC-1 follows the Retro menu's year order again |
 | 0.27.6 | 2026-12-16 | `PACK.5`, `WEB.4` | As built (#234): the designer's rendered waits for its gallery and inspector; the test of the pack index read before the packs |

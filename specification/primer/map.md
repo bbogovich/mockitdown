@@ -41,7 +41,7 @@ ADR-2 | decisions | active | 0.12.11 r2 | ADR.1 | The notation is a declarative 
 ADR-20 | decisions | active | 0.12.12 r6 | ADR.2 | Web development dependencies: typescript and Playwright only
 ADR-21 | decisions | active | 0.12.12 r4 | ADR.3 | The edit API is TypeScript-only, with a language-neutral edit corpus
 ADR-22 | decisions | active | 0.12.12 r4 | ADR.3 | The edit-mode rendering exists in both variants, with per-parse node ordinals
-ADR-23 | decisions | active | 0.12.12 r1 | ADR.3 | TypeScript releases under their own tags, as GitHub release assets
+ADR-23 | decisions | active | 0.29.0 r2 | ADR.3 | TypeScript releases under their own tags, as GitHub release assets
 ADR-24 | decisions | active | 0.12.12 r2 | ADR.2 | An import map of named libraries replaces import directories
 ADR-25 | decisions | active | 0.16.0 r0 | ADR.2 | System packs degrade shared examples by period rules, with per-pack variants
 ADR-26 | decisions | active | 0.24.0 r1 | ADR.2 | Vendor artwork follows each design system's licence
@@ -238,5 +238,5 @@ R-WEB-003 | requirements | active | 0.26.18 r9 | WEB.2 | Development server
 R-WEB-004 | requirements | active | 0.27.5 r25 | WEB.2 | Pack gallery test page
 R-WEB-005 | requirements | active | 0.26.27 r13 | WEB.2 | Web test suites
 R-WEB-006 | requirements | active | 0.26.28 r3 | WEB.2 | Gallery home page
-R-WEB-007 | requirements | active | 0.23.3 r4 | WEB.1 | TypeScript release builds on GitHub
+R-WEB-007 | requirements | active | 0.29.0 r5 | WEB.1 | TypeScript release builds on GitHub and npm
 R-WEB-008 | requirements | active | 0.23.11 r5 | WEB.2 | Designer demo and help pages

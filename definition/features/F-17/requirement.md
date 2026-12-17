@@ -2,14 +2,14 @@
 id: F-17
 title: Mockups embedded in web pages
 status: active
-version: 0.10.0
-rev: 2
+version: 0.28.0
+rev: 3
 page: FEAT.3
 slot: features
 order: 2
-hash: 656547104525
+hash: 48baef4030c8
 family: web
-source: [SRC-8, SRC-18]
+source: [SRC-8, SRC-18, SRC-35]
 requires: [F-16]
 pins: [definition@0.25.1]
 ---
@@ -28,3 +28,5 @@ AC4: An invalid mockup shows its diagnostics in place and does not break the res
 AC5: All tags of the TypeScript variant begin with `mockitdown-`.
 C7: Each release of the TypeScript variant is also published on the project's GitHub releases page as the packaged library (the NPM package archive), so that a project can install a released build without a package registry.
 AC6: A project installs the library from the archive attached to a GitHub release and renders a `mockitdown-mockup` with it.
+C8: Each release of the TypeScript variant is published to the npm registry under the name `mockitdown`, from the project's release workflow without a stored password or token, so that `npm install mockitdown` installs it.
+AC7: After a release, `npm install mockitdown@X.Y.Z` in an empty project installs the same files as the GitHub release archive of that version, and the npm package page shows that it was published from the project's GitHub workflow.
