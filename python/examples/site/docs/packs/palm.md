@@ -16,6 +16,9 @@ written on dotted grey lines. The **menu bar** drops over the title from the top
 stroke and letter at its right. **Alerts** are modal forms at the bottom of the screen with their title in a
 black bar.
 
+How Palm made a pocket computer that sold, and taught its owners Graffiti, is told on the History page
+[Handhelds](../history/handhelds.md#palm-os-and-graffiti).
+
 [Select it](../tour.md#choosing-a-pack) with `import PalmOS` (also `Palm`, `PalmPilot`) or `pack="palm"`. Every device is the whole 320 × 440
 face with no chrome, for a `PalmScreen` holding the open `Form` or the `Launcher` above the `SilkscreenArea`;
 an unpositioned `MenuBar` drops over the title and an `Alert` sits at the bottom of the screen. A form starts

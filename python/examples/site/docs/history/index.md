@@ -25,7 +25,7 @@ of them. Pages not written yet are listed without a link.
 - [Personal computers](personal-computers.md): the GUI reaches home and office computers.
 - [The mainstream desktop](mainstream-desktop.md): the desktops most people used at work and at home.
 - [The modern desktop](modern-desktop.md): today's desktops and the toolkits programs are built with.
-- **Handhelds**: pocket computers driven by a pen or a keypad, before the touch phone.
+- [Handhelds](handhelds.md): pocket computers driven by a pen or a keypad, before the touch phone.
 - **Touch**: phones, tablets, watches, televisions and headsets.
 - **Interaction**: how pointing, clicking, dragging and touching changed from era to era.
 - **Visual design**: how windows, buttons and colour changed from era to era.
@@ -64,10 +64,10 @@ page that tells the system's story, and the last column links to its pack.
 | 2001[^aqua] | Mac OS X and its Aqua interface | Apple | [The mainstream desktop](mainstream-desktop.md#mac-os-x-and-aqua) | [Mac OS X Aqua](../retro/aqua.md) |
 | 2001[^xp] | Windows XP | Microsoft | [The mainstream desktop](mainstream-desktop.md#windows-xp) | [Windows XP](../retro/winxp.md) |
 | 2007[^vista] | Windows Vista | Microsoft | [The mainstream desktop](mainstream-desktop.md#windows-vista) | [Windows Vista](../retro/vista.md) |
-| 1997[^newton] | Newton OS 2.1 on the MessagePad 2000 | Apple | Handhelds | [Apple Newton](../packs/newton.md) |
-| 2000[^palm] | Palm OS 3.5 | Palm | Handhelds | [Palm OS 3.5](../packs/palm.md) |
-| 2001[^pocketpc] | Pocket PC 2002, on Windows CE | Microsoft | Handhelds | [Windows CE](../packs/wince.md) |
-| 2009[^bb] | BlackBerry OS 5 | Research In Motion | Handhelds | [BlackBerry OS 5](../packs/blackberry.md) |
+| 1997[^newton] | Newton OS 2.1 on the MessagePad 2000 | Apple | [Handhelds](handhelds.md#the-apple-newton) | [Apple Newton](../packs/newton.md) |
+| 2000[^palm] | Palm OS 3.5 | Palm | [Handhelds](handhelds.md#palm-os-and-graffiti) | [Palm OS 3.5](../packs/palm.md) |
+| 2001[^pocketpc] | Pocket PC 2002, on Windows CE | Microsoft | [Handhelds](handhelds.md#windows-ce-and-pocket-pc) | [Windows CE](../packs/wince.md) |
+| 2009[^bb] | BlackBerry OS 5 | Research In Motion | [Handhelds](handhelds.md#blackberry) | [BlackBerry OS 5](../packs/blackberry.md) |
 | 2014[^plasma] | KDE Plasma 5 and its Breeze theme | KDE | [The modern desktop](modern-desktop.md#kde-plasma) | [KDE Plasma](../packs/kde-plasma.md) |
 | 2019[^swiftui] | SwiftUI for macOS | Apple | [The modern desktop](modern-desktop.md#swiftui-and-liquid-glass) | [SwiftUI for macOS](../packs/swiftui-macos.md) |
 | 2019[^swiftui] | Mac Catalyst: iPad apps on the Mac | Apple | [The modern desktop](modern-desktop.md#mac-catalyst) | [Mac Catalyst](../packs/catalyst.md) |
@@ -116,8 +116,12 @@ year.[^next] The date it shipped is not confirmed.
 its specification on 30 June 1993.[^cose] The Open Group says CDE was introduced in 1995 and was developed
 by Hewlett-Packard, IBM, Novell and SunSoft.[^cde] The timeline gives 1995.
 
-**Newton OS 2.1 and Mac Catalyst.** The MessagePad 2000 manual dates from 1997 but does not name the
-version 2.1.[^newton] Apple's announcement of 2019 describes iPad apps running on the Mac without
+**Newton OS 2.1.** The MessagePad 2000 manual dates from 1997 but does not name the version.[^newton]
+Apple's own guidelines of October 1996 do: "Newton OS 2.1" is Apple's name.[^newton21] TidBITS reported
+the same month that the MessagePad 2000 and the eMate 300 ran it and would ship in the first quarter of
+1997.[^tidbits-newton] The timeline gives 1997.
+
+**Mac Catalyst.** Apple's announcement of 2019 describes iPad apps running on the Mac without
 using the name Mac Catalyst.[^swiftui] The name appears when the technology shipped with macOS
 Catalina on 7 October 2019.[^catalina] Both are in 2019, the year the timeline gives.
 
@@ -159,6 +163,8 @@ Each source was opened, and the fact it supports checked, on the date given.
 [^xp]: "Windows XP Is Here!", Microsoft, 25 October 2001. <https://news.microsoft.com/source/2001/10/25/windows-xp-is-here/> (checked 2026-12-16).
 [^vista]: "Microsoft Launches Windows Vista and Microsoft Office 2007 to Consumers Worldwide", Microsoft, 29 January 2007: available from 30 January 2007. <https://news.microsoft.com/source/2007/01/29/microsoft-launches-windows-vista-and-microsoft-office-2007-to-consumers-worldwide/> (checked 2026-12-16).
 [^newton]: "MessagePad 2000 User's Manual", Apple, copyright 1997. Internet Archive. <https://archive.org/details/apple-messagepad-2000-users-manual> (checked 2026-12-16).
+[^newton21]: "User Interface Guidelines for Newton OS 2.1 Keyboard Enhancements", Apple, draft 2 of 2 October 1996: the keyboard features of Newton OS 2.1. Internet Archive. <https://archive.org/details/user-interface-guidelines-for-newton-os-2.1-keyboard-enhancements> (checked 2026-12-16).
+[^tidbits-newton]: Geoff Duncan, "Two New Newtons", TidBITS, 28 October 1996: the MessagePad 2000 and the eMate 300, both running the Newton 2.1 operating system, in the first quarter of 1997. Internet Archive copy. <https://web.archive.org/web/20220815074038/https://tidbits.com/1996/10/28/two-new-newtons/> (checked 2026-12-16).
 [^palm]: "Palm, Inc. Introduces the Palm IIIc", press release, Palm, 22 February 2000: one of the first handhelds with Palm OS 3.5. Internet Archive copy. <https://web.archive.org/web/20110725232735/http://investor.palm.com/releasedetail.cfm?ReleaseID=339196> (checked 2026-12-16).
 [^pocketpc]: "Signed, Sealed and Delivered: Pocket PC 2002 Devices Land in Stores Everywhere", Microsoft, 4 October 2001. <https://news.microsoft.com/source/2001/10/04/signed-sealed-and-delivered-pocket-pc-2002-devices-land-in-stores-everywhere/> (checked 2026-12-16).
 [^bb]: "RIM Introduces the New BlackBerry Bold 9700 Smartphone", press release, Research In Motion, 21 October 2009, with BlackBerry OS 5.0. Internet Archive copy. <https://web.archive.org/web/20120428065332/http://press.rim.com/release.jsp?id=2567> (checked 2026-12-16).

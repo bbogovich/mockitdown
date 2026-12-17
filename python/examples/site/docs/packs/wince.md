@@ -18,6 +18,9 @@ black frame, **combo boxes** and **date pickers** have the arrow button at their
 show their tabs at the bottom, above the command bar. **Message boxes** have their title in a blue bar;
 **notifications** are white bubbles pointing up at the navigation bar.
 
+How Windows CE went from the handheld PC to the Pocket PC is told on the History page
+[Handhelds](../history/handhelds.md#windows-ce-and-pocket-pc).
+
 [Select it](../tour.md#choosing-a-pack) with `import PocketPC` (also `WindowsCE`, `WinCE`, `WindowsMobile`) or `pack="wince"`. Every
 device is the whole 480 × 640 screen with no chrome, for a `PocketPC` holding the `NavigationBar`, the open
 program or the `TodayScreen` (of `TodayItem`s), an `InputPanel` when it is up and the `CommandBar` (`NewMenu`,

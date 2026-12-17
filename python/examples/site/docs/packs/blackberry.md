@@ -19,6 +19,9 @@ middle of the screen with their icon, the message and a vertical stack of button
 fields** show their value with a small down arrow, **check boxes** are small square boxes with a tick, and
 **edit fields** sit on a thin underline.
 
+How the BlackBerry grew from a two-way pager with a trackwheel into a phone with push e-mail is told on the
+History page [Handhelds](../history/handhelds.md#blackberry).
+
 [Select it](../tour.md#choosing-a-pack) with `import BlackBerry` (also `BlackBerryOS`, `RIM`) or `pack="blackberry"`. Every device is the
 whole 480 × 360 screen with no chrome, for a `HomeScreen` (the `Banner`, an `IconGrid` or a `Dock` of
 `AppIcon`s) or a `MainScreen` (the `Banner`, a `TitleBar` and the application's fields); an unpositioned
