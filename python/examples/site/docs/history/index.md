@@ -28,7 +28,7 @@ of them. Pages not written yet are listed without a link.
 - [Handhelds](handhelds.md): pocket computers driven by a pen or a keypad, before the touch phone.
 - [Touch](touch.md): phones, tablets, watches, televisions and headsets.
 - [Interaction](interaction.md): how pointing, clicking, dragging and touching changed from era to era.
-- **Visual design**: how windows, buttons and colour changed from era to era.
+- [Visual design](visual-design.md): how windows, buttons and colour changed from era to era.
 
 ## Timeline
 

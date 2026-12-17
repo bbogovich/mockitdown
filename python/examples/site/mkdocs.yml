@@ -144,6 +144,7 @@ nav:
     - Handhelds: history/handhelds.md
     - Touch: history/touch.md
     - Interaction: history/interaction.md
+    - Visual design: history/visual-design.md
   - Definition: https://bbogovich.github.io/mockitdown/definition/
   - Specification: https://bbogovich.github.io/mockitdown/specification/
   - Implementation: https://bbogovich.github.io/mockitdown/implementation/
