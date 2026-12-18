@@ -1,0 +1,61 @@
+/* mockitdown stylesheet partial: mono-handheld — the rules the greyscale handhelds drew alike, shared by the
+ * palm, psion and newton packs (R-PACK-018.C9, R-PACK-031). Each includes it at the top of its pack.css; the builds
+ * scope its rules to that pack. The colours are each pack's tokens (ink, paper, case, bar, imagery).
+ *
+ * Here: the screen inside the case, links and button carets, checked boxes and fields, the selected table row,
+ * the slider and progress fill, dialogs without scrim or close box, the chosen tab, and the shared example
+ * elements (charts, maps, pointers, players, terminal code, messages). What differs stays in each pack: the faces,
+ * frames and type, the one-pixel rules of the newton (palm and psion draw every pixel at two points and share
+ * those rules through mono-handheld-2x.css). A rule the packs share stays in each pack too where one of the pack's
+ * own earlier rules of the same specificity sets the same property, since the partial comes before every rule of
+ * the pack.
+ */
+
+/* ---------- the screen: the case drawn outside it, so the screen keeps its points (R-DEV-001.C4) ---------- */
+.mkd-scope .mkd-frame[data-chrome="none"] { border: 0; outline: 12px solid var(--mkd-case); }
+.mkd-scope .mkd-frame .mkd-screen { background: var(--mkd-paper); color: var(--mkd-ink); }
+.mkd-scope .mkd-text { color: inherit; }
+
+/* ---------- buttons and links ---------- */
+.mkd-scope .mkd-button__caret { display: none; }
+.mkd-scope .mkd-link { color: var(--mkd-ink); text-decoration: underline; }
+
+/* ---------- check boxes, radio buttons and fields ---------- */
+.mkd-scope .mkd-checkbox:where([data-checked="true"], [data-checked="mixed"]) .mkd-checkbox__box { background: var(--mkd-paper); color: var(--mkd-ink); }
+.mkd-scope .mkd-radio:where([data-checked="true"]) .mkd-radio__dot { border-color: var(--mkd-ink); background: var(--mkd-paper); }
+.mkd-scope .mkd-field__icon { color: var(--mkd-ink); }
+
+/* ---------- tables: the selection inverted ---------- */
+.mkd-scope .mkd-table tr[aria-selected="true"] td { background: var(--mkd-ink); color: var(--mkd-paper); }
+
+/* ---------- sliders and progress: a solid ink bar, no ticks ---------- */
+.mkd-scope .mkd-slider__fill { border-radius: 0; background: var(--mkd-ink); }
+.mkd-scope .mkd-slider__ticks { display: none; }
+.mkd-scope .mkd-progress__bar { border-radius: 0; background: var(--mkd-ink); }
+
+/* ---------- dialogs: no scrim, no close box ---------- */
+.mkd-scope .mkd-scrim { background: transparent; }
+.mkd-scope .mkd-dialog__close { display: none; }
+
+/* ---------- tabs and alerts: the chosen tab inverted ---------- */
+.mkd-scope .mkd-tabs__tab[aria-selected="true"] { background: var(--mkd-ink); color: var(--mkd-paper); font-weight: 700; }
+.mkd-scope .mkd-tabs__tab[aria-selected="true"] .mkd-tabs__label { color: var(--mkd-paper); }
+.mkd-scope .mkd-alert__icon { color: inherit; }
+
+/* ---------- the shared example elements: switches without a thumb, charts, maps, pointers and players in ink on the screen, messages inverted ---------- */
+.mkd-scope .mkd-toggle__thumb { display: none; }
+.mkd-scope .mkd-toast__description { opacity: 1; }
+.mkd-scope .mkd-chart line, .mkd-scope .mkd-chart__axis { fill: var(--mkd-ink); stroke: var(--mkd-ink); }
+.mkd-scope .mkd-chart rect[style*="color-mix"] { filter: var(--mkd-imagery); }
+.mkd-scope :is(.mkd-map__roads, .mkd-map__minor) { fill: var(--mkd-ink); }
+.mkd-scope .mkd-callout__badge { box-shadow: none; }
+.mkd-scope .mkd-pointer { filter: none; }
+.mkd-scope .mkd-pointer__svg { fill: var(--mkd-ink); stroke: var(--mkd-paper); }
+.mkd-scope .mkd-pointer:is([data-kind="hand"], [data-kind="grab"]) .mkd-pointer__svg { fill: var(--mkd-paper); stroke: var(--mkd-ink); }
+.mkd-scope .mkd-pointer:is([data-kind="ibeam"], [data-kind="crosshair"]) .mkd-pointer__svg { stroke: var(--mkd-ink); filter: none; }
+.mkd-scope .mkd-media { border-radius: 0; background: var(--mkd-ink); color: var(--mkd-paper); }
+.mkd-scope .mkd-media__fill { background: var(--mkd-paper); }
+.mkd-scope .mkd-code[data-kind="terminal"] { border-color: var(--mkd-ink); background: var(--mkd-paper); color: var(--mkd-ink); }
+.mkd-scope .mkd-code[data-kind="terminal"] .mkd-code__bar { display: none; }
+.mkd-scope .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-ink); color: var(--mkd-paper); }
+.mkd-scope .mkd-calendar__day { border-radius: 0; }

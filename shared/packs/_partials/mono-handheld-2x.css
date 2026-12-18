@@ -1,0 +1,63 @@
+/* mockitdown stylesheet partial: mono-handheld-2x — the rules Palm OS 3.5 and the Psion Series 3a drew alike on
+ * their greyscale screens drawn at two points a pixel (every one-pixel rule is 2px), shared by the palm and psion
+ * packs (R-PACK-018.C9, R-PACK-031). Both include it at the top of their pack.css, after mono-handheld.css, which
+ * holds what the newton draws alike too; the builds scope its rules to that pack. The colours are each pack's
+ * tokens.
+ *
+ * Here: button icons, check boxes and radio buttons, fields, lists and tables, framed slider, progress and
+ * stepper bars, the open menu title, dividers, tooltips and code, segmented controls, switches drawn as check
+ * boxes, toasts, Gantt bars and sticky notes. What differs stays in each pack: the faces, the button and menu
+ * frames, the scroll bars, alerts and dialogs. A rule both packs share stays in each pack too where one of the
+ * pack's own earlier rules of the same specificity sets the same property. Four of these rules the newton has too
+ * (the text icon button, fields, the caret in a menu and the toast's layer), kept in its own pack.css for that
+ * reason.
+ */
+
+/* ---------- buttons: 16-point icons, a text icon in the font ---------- */
+.mkd-scope .mkd-button .mkd-icon { width: 16px; height: 16px; }
+.mkd-scope .mkd-button:where([data-icon-only="true"]):has(.mkd-icon--text) { width: auto; padding: 0 6px; }
+.mkd-scope .mkd-button .mkd-icon--text { width: auto; height: auto; font: 400 14px/1 var(--mkd-font); }
+
+/* ---------- check boxes and fields: two-point frames, disabled in the light grey ---------- */
+.mkd-scope :is(.mkd-checkbox, .mkd-radio) { gap: 6px; color: var(--mkd-ink); font: 400 16px/22px var(--mkd-font); }
+.mkd-scope .mkd-checkbox__box { width: 18px; height: 18px; box-sizing: border-box; border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
+.mkd-scope .mkd-checkbox__box .mkd-icon { width: 14px; height: 14px; color: var(--mkd-ink); }
+.mkd-scope :where(.mkd-checkbox, .mkd-radio, .mkd-field):where([data-state="disabled"]) { opacity: 1; color: var(--mkd-lcd-1); }
+.mkd-scope .mkd-field { gap: 4px; min-width: 60px; }
+.mkd-scope .mkd-field:where([data-state="focused"]) .mkd-field__control { box-shadow: none; }
+.mkd-scope .mkd-field__input[data-placeholder="true"] { color: var(--mkd-lcd-1); }
+
+/* ---------- lists and tables: no grid, a two-point rule under the heading, dotted between rows ---------- */
+.mkd-scope :is(.mkd-list, .mkd-tree) { gap: 0; border: 0; border-radius: 0; background: var(--mkd-paper); box-shadow: none; }
+.mkd-scope .mkd-treeitem__row { min-height: 22px; color: var(--mkd-ink); }
+.mkd-scope .mkd-table-wrap { border: 0; border-radius: 0; background: var(--mkd-paper); box-shadow: none; overflow: hidden; }
+.mkd-scope .mkd-table { width: 100%; border-collapse: collapse; font: 400 16px/20px var(--mkd-font); }
+.mkd-scope .mkd-table th { padding: 0 4px; border: 0; border-bottom: 2px solid var(--mkd-ink); background: var(--mkd-paper); color: var(--mkd-ink); font-weight: 700; text-align: left; }
+.mkd-scope .mkd-table td { height: 22px; padding: 0 4px; box-sizing: border-box; border: 0; border-bottom: 2px dotted var(--mkd-lcd-1); background: var(--mkd-paper); color: var(--mkd-ink); white-space: nowrap; }
+
+/* ---------- sliders and progress: framed bars ---------- */
+.mkd-scope .mkd-slider__track { height: 6px; border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); box-shadow: none; }
+.mkd-scope .mkd-slider__thumb { width: 8px; height: 16px; border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); box-shadow: none; }
+.mkd-scope .mkd-progress__track { height: 10px; border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); box-shadow: none; }
+
+/* ---------- menus: the open title inverted ---------- */
+.mkd-scope .mkd-menu[data-open="true"] > .mkd-menu__trigger { background: var(--mkd-ink); color: var(--mkd-paper); }
+.mkd-scope .mkd-menu .mkd-button__caret { display: none; }
+
+/* ---------- dividers, tooltips and code: two-point rules and frames ---------- */
+.mkd-scope .mkd-divider { height: 0; border: 0; border-top: 2px solid var(--mkd-ink); background: none; }
+.mkd-scope .mkd-tooltip__bubble { border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
+.mkd-scope .mkd-code { border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
+
+/* ---------- segmented controls, switches as check boxes, steppers as a pair of framed buttons, toasts in the middle of the screen, Gantt bars and sticky notes ---------- */
+.mkd-scope .mkd-segmented__item { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--mkd-ink); box-shadow: none; font-weight: 400; }
+.mkd-scope .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 6px; }
+.mkd-scope .mkd-toggle__track { position: relative; width: 18px; height: 18px; box-sizing: border-box; border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); box-shadow: none; }
+.mkd-scope .mkd-toggle:where([data-on="true"]) .mkd-toggle__track { background: var(--mkd-paper); }
+.mkd-scope .mkd-stepper__value { color: var(--mkd-ink); }
+.mkd-scope .mkd-stepper__buttons { gap: 2px; border-radius: 0; background: transparent; }
+.mkd-scope .mkd-stepper__button { width: 22px; height: 22px; box-sizing: border-box; border: 2px solid var(--mkd-ink); background: var(--mkd-paper); color: var(--mkd-ink); }
+.mkd-scope .mkd-stepper__divider { display: none; }
+.mkd-scope .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mkd-scope .mkd-gantt__bar { border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-bar); }
+.mkd-scope .mkd-stickynote { border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }

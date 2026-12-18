@@ -13,6 +13,12 @@ from mockitdown import RenderOptions, render
 from mockitdown.packs import PackRegistry
 
 
+def _stylesheet():
+    """The pack's stylesheet with the partials it shares with palm and psion (R-PACK-018.C9)."""
+    return "\n".join((SHARED / "packs" / path).read_text(encoding="utf-8")
+                     for path in ("newton/pack.css", "_partials/mono-handheld.css"))
+
+
 class NewtonPackTests(RetroPackChecks, unittest.TestCase):
     """R-PACK-026 TC-1: Newton OS 2.1 on the MessagePad 2000/2100 (1997), the greyscale 320 x 480 screen."""
 
@@ -141,7 +147,7 @@ class NewtonPackTests(RetroPackChecks, unittest.TestCase):
         self.assertGreaterEqual(len(keys), 40)
 
     def test_stylesheet_parts(self):  # C3-C7
-        css = (SHARED / "packs" / "newton" / "pack.css").read_text(encoding="utf-8")
+        css = _stylesheet()
         for needle in ("var(--mkd-paper)", "var(--mkd-ink)", "var(--mkd-case)", '[data-el="ButtonBar"]',
                        '[data-el="ButtonBarItem"]', '[data-el="Notepad"]', '[data-el="NoteRule"]', '[data-el="Ink"]',
                        '[data-el="FolderTab"]', '[data-el="ExtrasDrawer"]', '[data-el="AppIcon"]',

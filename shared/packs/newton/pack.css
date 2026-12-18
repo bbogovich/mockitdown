@@ -12,6 +12,8 @@
  * rectangles with a one-point border. Text is the Newton's system font (Espy Sans).
  */
 
+@import "../_partials/mono-handheld.css";
+
 /* ---------- frame, type and the small drawings ---------- */
 .mkd-pack-newton .mkd-frame {
   border-radius: 0;
@@ -24,10 +26,6 @@
   --nw-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1.5 0v8L7 4z'/%3E%3C/svg%3E");
   --nw-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm0 1.5a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13z'/%3E%3Cpath d='M4.6 5.7l1.1-1.1L8 6.9l2.3-2.3 1.1 1.1L9.1 8l2.3 2.3-1.1 1.1L8 9.1l-2.3 2.3-1.1-1.1L6.9 8z'/%3E%3C/svg%3E");
 }
-/* the whole screen keeps its 320 x 480 points: the MessagePad's case is drawn outside it (R-DEV-001.C4) */
-.mkd-pack-newton .mkd-frame[data-chrome="none"] { border: 0; outline: 12px solid var(--mkd-case); }
-.mkd-pack-newton .mkd-frame .mkd-screen { background: var(--mkd-paper); color: var(--mkd-ink); }
-.mkd-pack-newton .mkd-text { color: inherit; }
 .mkd-pack-newton svg[data-icon^="newton:"] .nw-p { fill: var(--mkd-paper); }
 
 /* ---------- the screen: the application above the button bar ---------- */
@@ -182,7 +180,6 @@
 .mkd-pack-newton .mkd-text[data-el="DateHeader"]::after { -webkit-mask: var(--nw-right) 50% 50% / 10px 10px no-repeat; mask: var(--nw-right) 50% 50% / 10px 10px no-repeat; }
 
 /* ---------- slips: a thick black border, rounded corners, the close box at the bottom right ---------- */
-.mkd-pack-newton .mkd-scrim { background: transparent; }
 .mkd-pack-newton .mkd-dialog {
   position: relative;
   gap: 6px;
@@ -197,7 +194,6 @@
 }
 .mkd-pack-newton .mkd-dialog::after { content: ""; position: absolute; right: 6px; bottom: 6px; width: 16px; height: 16px; background: var(--mkd-ink); -webkit-mask: var(--nw-x) 50% 50% / 16px 16px no-repeat; mask: var(--nw-x) 50% 50% / 16px 16px no-repeat; }
 .mkd-pack-newton .mkd-dialog__title { color: inherit; font: 700 12px/15px var(--mkd-font); }
-.mkd-pack-newton .mkd-dialog__close { display: none; }
 .mkd-pack-newton :is(.mkd-dialog__message, .mkd-dialog__body) { color: var(--mkd-ink); white-space: pre-line; }
 .mkd-pack-newton .mkd-dialog__actions { justify-content: flex-end; gap: 6px; padding-right: 22px; margin-bottom: -24px; }
 .mkd-pack-newton .mkd-dialog__icon { color: var(--mkd-ink); }
@@ -220,8 +216,6 @@
 .mkd-pack-newton .mkd-button .mkd-icon { width: 14px; height: 14px; }
 .mkd-pack-newton .mkd-button:where([data-icon-only="true"]):has(.mkd-icon--text) { width: auto; padding: 0 6px; }
 .mkd-pack-newton .mkd-button .mkd-icon--text { width: auto; height: auto; font: 400 11px/1 var(--mkd-font); }
-.mkd-pack-newton .mkd-button__caret { display: none; }
-.mkd-pack-newton .mkd-link { color: var(--mkd-ink); text-decoration: underline; }
 
 /* ---------- pickers: a diamond before the label, the list framed, the choice checked ---------- */
 .mkd-pack-newton .mkd-select { position: relative; flex-direction: row; align-items: center; gap: 4px; min-width: 0; }
@@ -248,10 +242,8 @@
 /* ---------- check boxes, radio buttons, input lines ---------- */
 .mkd-pack-newton :is(.mkd-checkbox, .mkd-radio) { gap: 5px; color: var(--mkd-ink); font: 400 11px/14px var(--mkd-font); }
 .mkd-pack-newton .mkd-checkbox__box { width: 11px; height: 11px; box-sizing: border-box; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
-.mkd-pack-newton .mkd-checkbox:where([data-checked="true"], [data-checked="mixed"]) .mkd-checkbox__box { background: var(--mkd-paper); color: var(--mkd-ink); }
 .mkd-pack-newton .mkd-checkbox__box .mkd-icon { width: 11px; height: 11px; color: var(--mkd-ink); }
 .mkd-pack-newton .mkd-radio__dot { position: relative; width: 11px; height: 11px; box-sizing: border-box; border: 1px solid var(--mkd-ink); border-radius: 50%; background: var(--mkd-paper); box-shadow: none; }
-.mkd-pack-newton .mkd-radio:where([data-checked="true"]) .mkd-radio__dot { border-color: var(--mkd-ink); background: var(--mkd-paper); }
 .mkd-pack-newton .mkd-radio:where([data-checked="true"]) .mkd-radio__dot::after { content: ""; position: absolute; inset: 2px; display: block; width: auto; height: auto; border-radius: 50%; background: var(--mkd-ink); transform: none; }
 .mkd-pack-newton :where(.mkd-checkbox, .mkd-radio, .mkd-field):where([data-state="disabled"]) { opacity: 1; color: var(--mkd-lcd-2); }
 .mkd-pack-newton .mkd-field { gap: 4px; min-width: 60px; }
@@ -260,7 +252,6 @@
 .mkd-pack-newton .mkd-field__control { flex: 1 1 auto; min-height: 18px; padding: 0 2px; border: 0; border-bottom: 1px dotted var(--mkd-ink); border-radius: 0; background: transparent; color: var(--mkd-ink); box-shadow: none; font: 400 12px/18px var(--mkd-font); }
 .mkd-pack-newton .mkd-field:where([data-state="focused"]) .mkd-field__control { border-bottom-style: solid; box-shadow: none; }
 .mkd-pack-newton .mkd-field__input[data-placeholder="true"] { color: var(--mkd-lcd-3); }
-.mkd-pack-newton .mkd-field__icon { color: var(--mkd-ink); }
 /* an input line: the label in bold, the words written on the dotted line after it */
 .mkd-pack-newton .mkd-field[data-el="InputLine"] .mkd-field__control { min-width: 40px; }
 /* a search field is a plain input line: Find is the button bar's */
@@ -297,20 +288,14 @@
 .mkd-pack-newton .mkd-table { border-collapse: collapse; font: 400 11px/16px var(--mkd-font); }
 .mkd-pack-newton .mkd-table th { padding: 0 4px; border: 0; border-bottom: 2px solid var(--mkd-ink); background: var(--mkd-paper); color: var(--mkd-ink); font-weight: 700; }
 .mkd-pack-newton .mkd-table td { padding: 0 4px; border: 0; border-bottom: 1px dotted var(--mkd-ink); background: var(--mkd-paper); color: var(--mkd-ink); }
-.mkd-pack-newton .mkd-table tr[aria-selected="true"] td { background: var(--mkd-ink); color: var(--mkd-paper); }
 .mkd-pack-newton .mkd-card { border: 1px solid var(--mkd-ink); border-radius: 6px; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
 .mkd-pack-newton .mkd-tabs__bar { gap: 0; padding: 0 4px; border: 0; border-bottom: 2px solid var(--mkd-ink); background: transparent; box-shadow: none; }
 .mkd-pack-newton .mkd-tabs__tab { margin: 0 -1px -2px 0; padding: 0 8px; border: 1px solid var(--mkd-ink); border-bottom: 0; border-radius: 6px 6px 0 0; background: var(--mkd-paper); color: var(--mkd-ink); font-weight: 400; }
-.mkd-pack-newton .mkd-tabs__tab[aria-selected="true"] { background: var(--mkd-ink); color: var(--mkd-paper); font-weight: 700; }
-.mkd-pack-newton .mkd-tabs__tab[aria-selected="true"] .mkd-tabs__label { color: var(--mkd-paper); }
 
 /* ---------- sliders and progress: a framed bar ---------- */
 .mkd-pack-newton .mkd-slider__track { height: 6px; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); box-shadow: none; }
-.mkd-pack-newton .mkd-slider__fill { border-radius: 0; background: var(--mkd-ink); }
 .mkd-pack-newton .mkd-slider__thumb { width: 8px; height: 14px; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); box-shadow: none; }
-.mkd-pack-newton .mkd-slider__ticks { display: none; }
 .mkd-pack-newton .mkd-progress__track { height: 8px; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); box-shadow: none; }
-.mkd-pack-newton .mkd-progress__bar { border-radius: 0; background: var(--mkd-ink); }
 
 /* ---------- the rest ---------- */
 .mkd-pack-newton .mkd-divider { height: 0; border: 0; border-top: 1px solid var(--mkd-ink); background: none; }
@@ -321,7 +306,6 @@
 .mkd-pack-newton .mkd-tooltip__bubble { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
 .mkd-pack-newton .mkd-code { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
 .mkd-pack-newton .mkd-alert { border: 1px solid var(--mkd-ink); border-radius: 6px; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
-.mkd-pack-newton .mkd-alert__icon { color: inherit; }
 .mkd-pack-newton .mkd-avatar { border: 1px solid var(--mkd-ink); background: var(--mkd-paper); color: var(--mkd-ink); }
 
 /* ---------- period rules (R-PACK-031): the controls Newton OS had ---------- */
@@ -335,31 +319,15 @@
 .mkd-pack-newton .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 5px; }
 .mkd-pack-newton .mkd-toggle__track { position: relative; width: 11px; height: 11px; box-sizing: border-box; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); box-shadow: none; }
 .mkd-pack-newton .mkd-toggle:where([data-on="true"]) .mkd-toggle__track::after { content: ""; position: absolute; inset: 0; background: var(--mkd-ink); -webkit-mask: var(--nw-check) 50% 50% / 9px 9px no-repeat; mask: var(--nw-check) 50% 50% / 9px 9px no-repeat; }
-.mkd-pack-newton .mkd-toggle__thumb { display: none; }
 /* a toast is a slip in the middle of the screen */
 .mkd-pack-newton .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
 .mkd-pack-newton .mkd-toast { padding: 10px 28px 10px 12px; border: 3px solid var(--mkd-ink); border-radius: 8px; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
 .mkd-pack-newton .mkd-toast__action { padding: 2px 8px; border: 1px solid var(--mkd-ink); border-radius: 6px; background: var(--mkd-paper); color: var(--mkd-ink); font-weight: 400; text-transform: none; }
-.mkd-pack-newton .mkd-toast__description { opacity: 1; }
 /* charts, maps, pointers and players in ink on the screen: no colour, a heat map's shades dithered */
-.mkd-pack-newton .mkd-chart line, .mkd-pack-newton .mkd-chart__axis { fill: var(--mkd-ink); stroke: var(--mkd-ink); }
-.mkd-pack-newton .mkd-chart rect[style*="color-mix"] { filter: var(--mkd-imagery); }
-.mkd-pack-newton :is(.mkd-map__roads, .mkd-map__minor) { fill: var(--mkd-ink); }
 .mkd-pack-newton .mkd-gantt__bar { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-bar); }
-.mkd-pack-newton .mkd-callout__badge { box-shadow: none; }
-.mkd-pack-newton .mkd-pointer { filter: none; }
-.mkd-pack-newton .mkd-pointer__svg { fill: var(--mkd-ink); stroke: var(--mkd-paper); }
-.mkd-pack-newton .mkd-pointer:is([data-kind="hand"], [data-kind="grab"]) .mkd-pointer__svg { fill: var(--mkd-paper); stroke: var(--mkd-ink); }
-.mkd-pack-newton .mkd-pointer:is([data-kind="ibeam"], [data-kind="crosshair"]) .mkd-pointer__svg { stroke: var(--mkd-ink); filter: none; }
-.mkd-pack-newton .mkd-media { border-radius: 0; background: var(--mkd-ink); color: var(--mkd-paper); }
-.mkd-pack-newton .mkd-media__fill { background: var(--mkd-paper); }
-.mkd-pack-newton .mkd-code[data-kind="terminal"] { border-color: var(--mkd-ink); background: var(--mkd-paper); color: var(--mkd-ink); }
-.mkd-pack-newton .mkd-code[data-kind="terminal"] .mkd-code__bar { display: none; }
 /* messages and sticky notes on the screen's own paper */
 .mkd-pack-newton .mkd-message__bubble { border: 1px solid var(--mkd-ink); border-radius: 6px; background: var(--mkd-paper); color: var(--mkd-ink); }
-.mkd-pack-newton .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-ink); color: var(--mkd-paper); }
 .mkd-pack-newton .mkd-stickynote { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
 .mkd-pack-newton .mkd-navitem[data-selected="true"] > .mkd-navitem__row { background: var(--mkd-ink); color: var(--mkd-paper); font-weight: 400; }
-.mkd-pack-newton .mkd-calendar__day { border-radius: 0; }
 .mkd-pack-newton .mkd-calendar__day[aria-selected="true"] { border-radius: 0; background: var(--mkd-ink); color: var(--mkd-paper); }
 .mkd-pack-newton .mkd-schedule__event { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); }

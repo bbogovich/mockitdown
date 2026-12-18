@@ -13,6 +13,12 @@ from mockitdown import RenderOptions, render
 from mockitdown.packs import PackRegistry
 
 
+def _stylesheet():
+    """The pack's stylesheet with the partials it shares with psion and newton (R-PACK-018.C9)."""
+    return "\n".join((SHARED / "packs" / path).read_text(encoding="utf-8")
+                     for path in ("palm/pack.css", "_partials/mono-handheld.css", "_partials/mono-handheld-2x.css"))
+
+
 class PalmPackTests(RetroPackChecks, unittest.TestCase):
     """R-PACK-027 TC-1: Palm OS 3.5 on the Palm V (1999), the 160 x 160 greyscale screen at two points a pixel."""
 
@@ -141,7 +147,7 @@ class PalmPackTests(RetroPackChecks, unittest.TestCase):
         self.assertGreaterEqual(len(keys), 40)
 
     def test_stylesheet_parts(self):  # C3-C7
-        css = (SHARED / "packs" / "palm" / "pack.css").read_text(encoding="utf-8")
+        css = _stylesheet()
         for needle in ("var(--mkd-paper)", "var(--mkd-ink)", "var(--mkd-case)", "var(--mkd-silk)",
                        "var(--mkd-silk-ink)", '[data-el="PalmScreen"]', '[data-el="FormTitle"]',
                        '[data-el="Launcher"]', '[data-el="AppIcon"]', '[data-el="SilkscreenArea"]',

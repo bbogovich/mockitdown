@@ -14,6 +14,12 @@ from tests.retro_helpers import SHARED, RetroPackChecks, _pack_json
 from mockitdown import RenderOptions, render
 from mockitdown.packs import PackRegistry
 
+
+def _stylesheet():
+    """The pack's stylesheet with the partials it shares with palm and newton (R-PACK-018.C9)."""
+    return "\n".join((SHARED / "packs" / path).read_text(encoding="utf-8")
+                     for path in ("psion/pack.css", "_partials/mono-handheld.css", "_partials/mono-handheld-2x.css"))
+
 DOCS = ROOT / "examples" / "site" / "docs"
 #: The eight application buttons between the Series 3a's screen and its keyboard, as the User Guide names them.
 KEYS = ("System", "Data", "Word", "Agenda", "Time", "World", "Calc", "Sheet")
@@ -48,7 +54,7 @@ class PsionPackTests(RetroPackChecks, unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.pack = _pack_json("psion")
-        cls.css = (SHARED / "packs" / "psion" / "pack.css").read_text(encoding="utf-8")
+        cls.css = _stylesheet()
 
     def render(self, src):
         res = render(src, RenderOptions(pack="psion", device="fit"))
