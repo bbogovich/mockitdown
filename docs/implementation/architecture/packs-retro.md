@@ -1,6 +1,6 @@
 ---
 title: "Packs: the period and retro packs"
-impl_version: 0.3.233
+impl_version: 0.3.235
 status: draft
 updated: 2026-12-18
 page_id: IMPL.PACKS.RETRO
@@ -546,6 +546,12 @@ Computer), `winxp-media-player.mockitdown`, `winxp-outlook-express.mockitdown` a
 `python/examples/site/docs/retro/winxp.md` opens with all five; its former desktop section is gone, its Welcome
 screen shows the flag. Tests: IT-75, IT-77, IT-78.
 
+`winxp/pack.css` includes `_partials/win-button.css` with `vista`: the push button and the 69 other rules the two
+draw alike (dialog screens, caption buttons, check boxes and option buttons, tabs, fields, progress and track
+bars, message boxes, balloons, switches, toasts, messages and the Windows logo's mask; #247). It keeps its Luna
+frames, faces and colours, and 17 rules identical to `vista`'s that one of its earlier rules ties with
+([Repository layout](../repository.md)); 1053 lines.
+
 ## Windows Vista, Aero — `shared/packs/vista/` (R-PACK-008.C36, C37)
 
 The pack has no requirement of its own; R-PACK-008 names its examples and period. Its system examples show Windows
@@ -589,6 +595,10 @@ Sidebar, windows placed with `.position`, the active window last, then the `Task
 `python/examples/site/docs/retro/vista.md` opens with all five; its former desktop section is gone, and its Quick
 Launch component (`mockups/vista/shell.mockitdown`) uses the pack's own icons. Tests: IT-75, IT-77, IT-78.
 
+`vista/pack.css` includes `_partials/win-button.css` with `winxp` (70 rules, #247; the mask `--mkd-windows-logo` is
+set there). It keeps its Aero glass, faces and colours, and the 17 identical rules one of its earlier rules ties
+with; 1105 lines.
+
 ## Revision history
 
 | Version | Date | Change |
@@ -597,3 +607,4 @@ Launch component (`mockups/vista/shell.mockitdown`) uses the pack's own icons. T
 | 0.3.228 | 2026-12-18 | Audit: `nextstep`'s Application Kit rules named as the shared partial `next-appkit.css`, `openstep` linked (#237) |
 | 0.3.229 | 2026-12-18 | `win1`'s dark inactive title, `xerox-star`'s sheet, `win31`'s icon names breaking between words, `win95`'s dark glyph black as `glyph-ink` (#235) |
 | 0.3.233 | 2026-12-18 | `win1` and `win2` share 94 rules through `_partials/win-ega.css` (#245) |
+| 0.3.235 | 2026-12-18 | `winxp` and `vista` share 69 more rules through `_partials/win-button.css` (now 70); renders unchanged (R-PACK-018.C9, #247) |
