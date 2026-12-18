@@ -4,7 +4,7 @@ title: Stylesheet partials
 status: implemented
 version: 0.24.6
 date: 2026-12-18
-issue: 245
+issue: 246
 ---
 
 # R-PACK-018 — Stylesheet partials
@@ -13,6 +13,7 @@ issue: 245
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.24.6 | 2026-12-18 | implemented | #246 | palm, psion and newton share 33 rules through mono-handheld.css (the screen in its case, links and carets, checked boxes and field icons, the selected table row, slider and progress fills, dialogs without scrim or close box, the chosen tab, the example elements in ink and paper); palm and psion share 35 more through mono-handheld-2x.css (button icons, check boxes, fields, lists and tables, framed bars, dividers, tooltips, code, segmented controls, switches, steppers, toasts, Gantt bars, sticky notes); 12 of palm and psion's 80 identical rules and 11 of newton's 44 kept in the packs, where an earlier rule of the pack ties; geos not included; 2162 renders (palm, psion, newton; light and dark; no pack extends them) pixel-identical with identical computed styles | [Repository layout and shared assets](../narrative/repository.md), [Packs: the later retro packs](../narrative/architecture/packs-retro-later.md) |
 | 0.24.6 | 2026-12-18 | implemented | #245 | win1 and win2 share 94 rules through the new partial win-ega.css (menu commands, check boxes, radio buttons, cards, edit controls, list boxes, sliders, message boxes, the MS-DOS Executive's drive icons and file names, Write's page, most shared example elements); 21 identical rules an earlier rule of a pack ties with stay in each pack for cascade order; 1542 renders (win1 and win2, light and dark; no pack extends either) pixel-identical with identical computed styles | [Repository layout and shared assets](../narrative/repository.md), [Packs: the period and retro packs](../narrative/architecture/packs-retro.md) |
 | 0.24.6 | 2026-12-18 | implemented | #244 | android and angular-material share 70 more rules through material3.css (now 73: screen, type, bottom bar, split panes, switch, checkbox, radio, segmented button, filled text fields, menus, avatars, cards, forms, dialogs and more); 40 identical rules an earlier rule of a pack ties with stay in each pack for cascade order; 2840 renders (android, angular-material and flutter, which extends android; light and dark) pixel-identical with identical computed styles | [Repository layout and shared assets](../narrative/repository.md), [Packs: the system shells and the shared examples](../narrative/architecture/packs-systems.md) |
 | 0.24.6 | 2026-12-18 | implemented | #242 | gsos and apple2-desktop share the partial apple2-1bit.css (204 rules); three short rules restated in each pack where cascade order requires it; 780 renders unchanged | [Repository layout and shared assets](../narrative/repository.md), [Packs: the later retro packs](../narrative/architecture/packs-retro-later.md) |

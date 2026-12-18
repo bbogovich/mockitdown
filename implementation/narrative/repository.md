@@ -1,6 +1,6 @@
 ---
 title: Repository layout and shared assets
-impl_version: 0.3.233
+impl_version: 0.3.234
 status: draft
 updated: 2026-12-18
 page_id: IMPL.REPO
@@ -167,6 +167,8 @@ in both.
 | `next-appkit.css` | `nextstep`, `openstep` | the Application Kit's drawing of every element; `openstep` adds only what colour changed (R-PACK-050) |
 | `apple2-1bit.css` | `gsos`, `apple2-desktop` | the rules the two Apple II desktops share (204): the 2 × 1-point frames, windows, dialogs and alerts in the double frame, menus, controls, the volumes and Trash down the right, the period rules; each pack keeps its type size, zoom box, menu-bar and button type, scroll tracks, icons and (`gsos`) colour (#242) |
 | `material3.css` | `android` (and `flutter`, which extends it), `angular-material` | the Material 3 rules the two packs share (73): the text button and its state layer; the screen, display type, code and dividers, the bottom bar and its tab indicator, split panes, button badges and spinners, the small floating button, switch, checkbox, radio and segmented button, filled text fields and the select's triangle, menus, dot badge, avatars, progress labels, cards, list leading, forms, dialogs, tooltips, the calendar's outside days and alert messages; each pack keeps its tokens and the identical rules an earlier rule of its own ties with (#244) |
+| `mono-handheld.css` | `palm`, `psion`, `newton` | the rules the three greyscale handhelds draw alike (33): the screen inside its case, links and button carets, checked boxes and radio dots, field icons, the selected table row, the slider and progress fill, dialogs without scrim or close box, the chosen tab, alert icons, and the shared example elements in ink and paper (charts, maps, pointers, players, terminal code, messages, calendar days); each pack keeps its face, frames, type and every rule with a line width, and the identical rules an earlier rule of its own ties with (#246) |
+| `mono-handheld-2x.css` | `palm`, `psion` (after `mono-handheld.css`) | the rules of the two handhelds that draw a pixel as two points (35): button icons, check boxes and radio buttons, fields, lists and tables, framed slider, progress and stepper bars, the open menu title, dividers, tooltips and code, segmented controls, switches drawn as check boxes, toasts, Gantt bars and sticky notes (#246) |
 | `win-button.css` | `winxp`, `vista` | the 75 × 23 px push button |
 | `win-ega.css` | `win1`, `win2` | the rules Windows 1.0 and 2.0 draw alike on the EGA screen (94): menu commands, check boxes and radio buttons, cards, edit controls and list boxes, sliders and the Write ruler, message boxes, the MS-DOS Executive's drive icons and file names, Write's page, and most of the shared example elements; each pack keeps its frames, captions, desktop and windows, menu bar, push buttons, group boxes, scroll-bar tracks and dialog frames, and the identical rules an earlier rule of its own ties with (#245) |
 | `own-palette.css` | `slds`, `atlassian` | the inks of packs whose colours are their own (ADR-26.D5) |
@@ -201,7 +203,12 @@ in detail without changing either's rendering:
   the button variants and states and the tool button, the group box, the vertical scroll bar and the ruler's
   track, a focused field's text, the dialog's buttons, the desktop screen, a filling child of a card's body,
   the toggle, message bubbles and rating stars)
-  and share the other 94 through `win-ega.css` (#245).
+  and share the other 94 through `win-ega.css` (#245). `palm` and `psion` keep 12 of their 80 identical
+  rules (the button variant, state, disabled and icon-only rules, selected list items, tree rows and menu items,
+  list subtitles and headers, a labelled field, a dialog's message and an hstack's divider), and `newton` 11 of
+  the 44 it shares with both (seven of those twelve, an icon-only text button, the caret in a menu and the
+  toast's layer, which tie with its close box, and fields, which tie with its select); the rest is in `mono-handheld.css` and `mono-handheld-2x.css`
+  (#246).
 
 The same techniques removed runs repeated inside one stylesheet: in `win95` the Start menu and message
 boxes share one rule for the raised window face, menu-bar items and menu-bar triggers one rule; in
@@ -295,3 +302,4 @@ generator); a group only platforms name has no `packs`. The default platform's p
 | 0.3.228 | 2026-12-18 | The partials `next-appkit.css` and `apple2-1bit.css` listed; a shared rule restated in each pack where cascade order requires it (#242) |
 | 0.3.232 | 2026-12-18 | `material3.css` holds the 73 rules `android` and `angular-material` share, 70 moved from the packs; the 40 identical rules kept in each pack for cascade order (#244) |
 | 0.3.233 | 2026-12-18 | `win-ega.css` holds the 94 rules `win1` and `win2` share, moved from the packs; the 21 identical rules kept in each pack for cascade order (#245) |
+| 0.3.234 | 2026-12-18 | `mono-handheld.css` (33 rules, `palm`, `psion`, `newton`) and `mono-handheld-2x.css` (35 rules, `palm`, `psion`), moved from the packs; the identical rules kept in each pack for cascade order (#246) |

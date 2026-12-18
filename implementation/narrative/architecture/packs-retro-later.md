@@ -1,6 +1,6 @@
 ---
 title: "Packs: the later retro packs"
-impl_version: 0.3.228
+impl_version: 0.3.234
 status: draft
 updated: 2026-12-18
 page_id: IMPL.PACKS.RETRO2
@@ -267,8 +267,7 @@ BeOS logo, so the pack declares its trademark notice. A pattern paints a picture
 
 ## Apple Newton — `shared/packs/newton/` (R-PACK-026)
 
-The first handheld pack: a pack of its own over existing roles, with no renderer change and no stylesheet
-partial, in the Mobile group after `android` (`tools/pack_groups.py`; its default device `phone` files it
+The first handheld pack: a pack of its own over existing roles, with no renderer change, in the Mobile group after `android` (`tools/pack_groups.py`; its default device `phone` files it
 there). `phone` is the MessagePad's upright 320 × 480 screen and `tablet`, `desktop` and `wide` the same screen on
 its side (480 × 320), all with chrome `none` and the case a 12px `outline` (`case`) outside the screen. The tokens
 are the LCD's tones (`paper`, `lcd-1` to `lcd-4`, `ink`; every colour token of `base` set to one of them), the
@@ -302,9 +301,15 @@ slip); the example-site page `python/examples/site/docs/packs/newton.md` shows a
 `NewtonInfo` draws the Newton logo, so the pack declares its trademark notice. A dialog's message is one line:
 a line break would emit a `<br>`, which the frame does not reset. Tests: IT-75, IT-77, IT-78.
 
+`newton/pack.css` includes `_partials/mono-handheld.css` with `palm` and `psion` (#246): the 33 rules the three
+draw alike (the screen inside its case, links, checked boxes, the selected table row, slider and progress fills,
+dialogs without scrim or close box, the chosen tab, and the example elements in ink and paper). It keeps its
+one-point rules and 11 rules identical to theirs that one of its earlier rules ties with ([Repository
+layout](../repository.md)).
+
 ## Palm OS — `shared/packs/palm/` (R-PACK-027)
 
-The second handheld pack, over existing roles with no renderer change and no stylesheet partial, in the Mobile
+The second handheld pack, over existing roles with no renderer change, in the Mobile
 group after `newton` (`tools/pack_groups.py`). Every device form is the Palm V's face, 320 × 440 points:
 the 160 × 160 screen at two points a pixel (320 × 320) above the 120-point silkscreen, chrome `none` and the
 aluminium case a 12px `outline` (`case`) outside the face. Every one-pixel rule is 2px. The tokens are the LCD's
@@ -339,6 +344,12 @@ and chrome `none`, are `shared/patterns/palm-desktop.mockitdown` (the Launcher, 
 Book's day); the example-site page `python/examples/site/docs/packs/palm.md` shows all three and the controls.
 `PalmInfo` draws the Palm logo and `hotsync` the HotSync logo, so the pack declares its trademark notice. Tests:
 IT-75, IT-77, IT-78.
+
+`palm/pack.css` includes `_partials/mono-handheld.css` (with `psion` and `newton`) and `_partials/mono-handheld-2x.css`
+(with `psion`, the rules of a pixel drawn as two points: check boxes, fields, lists and tables, framed bars,
+dividers, tooltips, segmented controls, switches, steppers, toasts and sticky notes), 68 rules in all (#246). The
+pack keeps its face, silkscreen, buttons, menus, alerts and scroll bars, and 12 rules identical to `psion`'s that
+one of its earlier rules ties with ([Repository layout](../repository.md)).
 
 ## Windows CE (Pocket PC) — `shared/packs/wince/` (R-PACK-028)
 
@@ -592,7 +603,7 @@ The Series 3a (Psion PLC, 1993) on SIBO hardware and EPOC16, the first pack of t
 | System screen | `SystemScreen`, `AppColumn`, `AppIcon`, `FileName`, `MoreArrow` | columns of icon, name and files, the running application and open file bold, the highlight bar a rounded black box |
 | Status window | `StatusWindow`, `StatusView`, `Drives`, `StatusClock`, `InfoMessage` | down the right edge behind a double rule: name, views with the current one marked, drives, clock and date |
 | Menus, dialogs | `MenuBar`, `MenuTitle`, `MenuItem`, `DialogButton`, `ChoiceList`, `TextEditor`, `NumberEditor`, `DateEditor`, `DataForm`, `DataField`, `DayView`, `DiaryPage`, `Slot` | double-framed bar at the top centre with Psion-key marks; dialogs of choice lists between arrow marks, editors and key-cap buttons |
-| Glyphs | 17 of the pack's own (the eight keys, `record`, `program`, `file`, `clock`, `diamond`, four arrows) | `period.icons` maps the core icons to them; the small marks are `--ps-*` SVG data URLs in `pack.css` (270 lines) |
+| Glyphs | 17 of the pack's own (the eight keys, `record`, `program`, `file`, `clock`, `diamond`, four arrows) | `period.icons` maps the core icons to them; the small marks are `--ps-*` SVG data URLs in `pack.css` (200 lines, with the partials `mono-handheld.css` and `mono-handheld-2x.css` it shares with `palm` and `newton`, #246) |
 
 The period: greyscale palette of three greys, `imagery: dither-palette`, `iconFallback: text`. Examples `psion-desktop`, `psion-running`, `psion-data`, and the shared `admin-console-short` variant; conformance cases `psion-screen` and `pack-psion` (953 cases); the pack page `python/examples/site/docs/packs/psion.md`; History's section "Psion and the Series 3". The trademark notice names Motorola Solutions (2012). Tests: IT-119 (`test_retro_psion.py`, `retro-psion.spec.mjs`), IT-115 (group place), IT-12 (the fetch limit, [Web development](web-dev.md#loading-assets-in-a-browser)).
 
@@ -633,3 +644,4 @@ The period: `truecolor` palette, `imagery: photo`, `iconFallback: text`. Example
 | 0.3.228 | 2026-12-18 | Audit: sections for `openstep`, `psion`, `apple2-desktop` and `qnx-photon` (R-PACK-050 to R-PACK-053, #237, #239 to #241) |
 | 0.3.228 | 2026-12-18 | `gsos` and `apple2-desktop` share the partial `apple2-1bit.css`; renders unchanged (R-PACK-018.C9, #242) |
 | 0.3.230 | 2026-12-18 | `riscos`: the bell its own glyph, without the red marks of `alarm` (R-PACK-024.C12, #233) |
+| 0.3.234 | 2026-12-18 | `palm`, `psion` and `newton` share 33 rules through `_partials/mono-handheld.css`, `palm` and `psion` 35 more through `_partials/mono-handheld-2x.css`; renders unchanged (R-PACK-018.C9, #246) |
