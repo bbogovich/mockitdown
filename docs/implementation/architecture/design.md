@@ -1,8 +1,8 @@
 ---
 title: Design documents and the design session
-impl_version: 0.3.196
+impl_version: 0.3.236
 status: draft
-updated: 2026-12-16
+updated: 2026-12-18
 page_id: IMPL.DESIGN
 ---
 
@@ -39,7 +39,7 @@ flowchart LR
 |---|---|
 | `typescript/src/design.ts` | the subpath entry `mockitdown/design` (`dist/design.js`, `package.json` `exports["./design"]`) |
 | `typescript/src/design/index.ts` | the module's exports |
-| `typescript/src/design/json.ts` | `parseOrdered` (JSON text to plain values, the read order of each object's keys kept in a `WeakMap`), `keysOf`, `stringify` and `writeObject` (the layout of `JSON.stringify(v, null, 2)`, known keys first), `JsonSyntaxError` |
+| `typescript/src/design/json.ts` | `parseOrdered` (JSON text to plain values over the reader skeleton `core/json-reader.ts`, the read order of each object's keys kept in a `WeakMap`), `keysOf`, `stringify` and `writeObject` (the layout of `JSON.stringify(v, null, 2)`, known keys first), `JsonSyntaxError` |
 | `typescript/src/design/document.ts` | `readDesign`, `writeDesign`, `newDesign`, `findMockup`, `mockupPack`, `mockupOptions`, the types `DesignDocument`, `DesignMockup`, `DesignSection`, `DesignView`, `DesignError`, and the key orders `DOCUMENT_KEYS`, `MOCKUP_KEYS`, `SECTION_KEYS`, `VIEW_KEYS` |
 | `typescript/src/design/session.ts` | `DesignSession`, `DesignNotification`, `DESIGN_EVENTS`, and the re-exports of the public types and constants of `session-types.ts`; the reading API, the selection, the hover, the edit operations (`apply`, `delete`, `insert`, `move`, `setText`, the private `applyOp`, `editable`, `commit`, `afterCodeChange`), the commands' methods, with `commands`, `commandChoices` and `run` delegating to `session-commands.ts`, and the hosts it hands to `session-commands.ts`, `mockup-ops.ts`, `section-ops.ts` and `history.ts`; it is the only caller of the modules below, so it stays the single owner of every editing rule (A-WEB-5.K2) |
 | `typescript/src/design/session-types.ts` | the session's types and constants: the public ones `session.ts` re-exports (`ChangeKind`, `DesignNotification`, `DesignNotificationKind`, `DesignListener`, `DESIGN_EVENTS`, `DragSource`, `DropPosition`, `DropZone`, `DropCheck`, `CutResult`, `CommandName`, `DesignCommand`, `CommandArgs`, `WRAP_DEFAULT`, `Refused`, `HistoryOptions`, `COALESCE_MS`, `HISTORY_LIMIT`, `DesignSessionOptions`, `FrameMeasure`) and the internal ones, not exported from `mockitdown/design` (`COMMANDS`, `ELEMENT_NAME`, `COMPONENT_NAME`, `TRANSPARENT`, the command plans `TextStep`, `OpOf`, `SelectAfter`, `CommandPlan`, and the history's `StepKind`, `Snapshot`, `Place`, `Step`, `MockupStep`, `SectionsSnapshot`, `SectionStep`, `Pending`, `MockupState`); type imports only, so it loads nothing at run time |
@@ -61,7 +61,7 @@ main process (A-WEB-4.K1, R-EDIT-005.C1).
 ## Reading and writing
 
 - **Key order.** `JSON.parse` loses the order of keys that look like array indices (`"2"` comes first
-  in a JavaScript object). `parseOrdered` is a small RFC 8259 parser (strings decoded by `JSON.parse` on
+  in a JavaScript object). `parseOrdered` is a small RFC 8259 parser (the skeleton `core/json-reader.ts` it shares with `parseJson`, with hooks of its own: messages and `JsonSyntaxError`, numbers, strings decoded by `JSON.parse` on
   their slice; `__proto__` defined as an own key; a repeated key keeps its first place and its last value,
   as `JSON.parse` does) that records each object's key order. `keysOf(obj)` gives the recorded keys still
   present, then keys a host added (R-EDIT-005.C15).
@@ -152,3 +152,4 @@ components dispatch to `mockitdown-select`, `-change`, `-insert`, `-rename` and 
 | 0.3.73 | 2026-11-28 | `session.ts` split, part 4 of 4: the mockup operations and each mockup's state in `mockup-ops.ts` (`MockupStates`, through `MockupHost`), the sections in `section-ops.ts` (`Sections`, through `SectionHost`, and `saveView`), the drag-and-drop checks in `drop-checks.ts`, the duplicate, paste and move planners and `selectionCommands` in `command-plans.ts`, the selection rules in `session-helpers.ts`; `session.ts` (795 lines, was 1365) keeps the public API and calls them; exports unchanged, and no module imports `session.ts` back; `impl_version` corrected (#94) |
 | 0.3.153 | 2026-12-14 | The command layer in `session-commands.ts` (`listCommands`, `commandChoices`, `runCommand`, `runPlan`, `applyOps`, through `CommandHost`); `session.ts` (729 lines, was 809) keeps every public method; exports and behaviour unchanged, and `session-commands.ts` does not import `session.ts` (#164) |
 | 0.3.196 | 2026-12-16 | `platforms.ts`: the platform of a mockup and the choice of a pack by platform (R-PACK-047.C9, C11, C12, #198) |
+| 0.3.236 | 2026-12-18 | `parseOrdered` reads through the reader skeleton `core/json-reader.ts` it shares with `parseJson`; its strings, numbers, key order, messages and `JsonSyntaxError` are its hooks; exports, messages and positions unchanged (#249) |

@@ -1,8 +1,8 @@
 ---
 title: TypeScript core
-impl_version: 0.3.194
+impl_version: 0.3.236
 status: draft
-updated: 2026-12-15
+updated: 2026-12-18
 page_id: IMPL.TS
 ---
 
@@ -21,7 +21,8 @@ module for module, held to the Python output by the conformance corpus.
 | TypeScript (`typescript/src/`) | Python (`python/src/mockitdown/`) | What |
 |---|---|---|
 | `core/values.ts` | (Python itself) | the Python value model: `int`/`float`/`tuple`/`dict`, `repr`, `str`, `==`, ordering, arithmetic |
-| `core/json.ts` | `json.loads` | JSON → Python values (ints and floats kept apart, key order kept) |
+| `core/json.ts` | `json.loads` | JSON → Python values (ints and floats kept apart, key order kept), `JsonError` with `json.loads`'s messages and positions; its strings, numbers and `PyDict`s are hooks of `core/json-reader.ts` |
+| `core/json-reader.ts` | — | the recursive-descent JSON reader `parseJson` and the design module's `parseOrdered` share (`readJson(text, hooks)`, internal): whitespace, objects, arrays, `true`, `false`, `null`, the error's line and column; each reader's hooks give its messages, error class, strings, other scalars (numbers; `NaN` and `±Infinity` in `parseJson`) and objects |
 | `core/diagnostics.ts` | `diagnostics.py` | `Location`, `Diagnostic`, `Diagnostics`, `MockitdownError`, `MockitdownSyntaxError` |
 | `core/options.ts` | `options.py` | `RenderOptions` (Python field names), `DEVICES`, `FENCE_OPTIONS`, `coerceFenceOptions` |
 | `core/syntax/lexer.ts`, `parser.ts`, `ast.ts` | `syntax/` | tokens, recursive-descent parser, syntax tree (plain objects with `kind`); offsets and comments for the editor |
@@ -241,3 +242,4 @@ messages are those of the Python registry; a cycle of `extends` is refused inste
 | 0.3.191 | 2026-12-15 | `Platform` and `Pack.availability` in `core/packs/registry.ts`, the option and the element's attribute `platform` (R-PACK-047, #193) |
 | 0.3.193 | 2026-12-15 | `core/render/roles/windows.ts`, the counterpart of `roles/windows.py` (#195) |
 | 0.3.194 | 2026-12-15 | `core/render/roles/watch.ts`, the counterpart of `roles/watch.py` (#196) |
+| 0.3.236 | 2026-12-18 | `core/json-reader.ts`: the JSON reader skeleton `core/json.ts` and `design/json.ts` share, each reader's strings, numbers, objects, messages and error class as hooks; exports, messages and positions unchanged (#249) |

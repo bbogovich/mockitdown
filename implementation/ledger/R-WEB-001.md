@@ -3,8 +3,8 @@ requirement: R-WEB-001
 title: TypeScript package and core
 status: implemented
 version: 0.26.18
-date: 2026-12-16
-issue: 210
+date: 2026-12-18
+issue: 249
 ---
 
 # R-WEB-001 — TypeScript package and core
@@ -13,6 +13,7 @@ issue: 210
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.26.18 | 2026-12-18 | implemented | #249 | refactor (#249): core/json.ts parseJson reads through the shared reader skeleton core/json-reader.ts (readJson with hooks: messages, JsonError, strings, numbers, NaN and Infinity, PyDict); exports, messages and positions unchanged; json-readers.test.ts characterises both readers | [TypeScript core](../narrative/architecture/typescript.md) |
 | 0.26.18 | 2026-12-16 | implemented | #210 | as built (#210): tests and test cases for the clauses the audit found untested; python/tests/test_clause_gaps.py, typescript/tests/unit/clause-gaps.test.ts, the new conformance cases (IT-108) | [Testing](../narrative/testing.md) |
 | 0.13.8 | 2026-11-29 | implemented | #75 | typescript/src/core/imports.ts: the Python candidates through the render option imports (replacing import_paths), registered components first for paths not beginning with ./ or ../, URL candidates kept as URLs, the path as written with neither map nor source path; Evaluator.loadImports over resolveImport; conformance and tree tests on {"": "."} | [TypeScript core](../narrative/architecture/typescript.md), [Testing](../narrative/testing.md) |
 | 0.13.8 | 2026-11-28 | implemented | #29 | scripts/copy-shared.mjs copies shared/reference/index.json and every <pack>.json into dist/shared/reference/, listed under the manifest's reference and not under files (C13, C17), --check covers them; SharedManifest.reference; reference.test.ts (TC-5) | [TypeScript core](../narrative/architecture/typescript.md), [The gallery element](../narrative/architecture/gallery-element.md), [Testing](../narrative/testing.md) |
