@@ -229,7 +229,9 @@ class GsosPackTests(RetroPackChecks, unittest.TestCase):
         # the dither desktop: blue and light blue in light, black and dark blue in dark
         self.assertEqual((self.light["desktop"].lower(), self.light["desktop-2"].lower()), ("#2222ff", "#66aaff"))
         self.assertEqual((self.dark["desktop"].lower(), self.dark["desktop-2"].lower()), ("#000000", "#000099"))
-        css = (SHARED / "packs" / "gsos" / "pack.css").read_text(encoding="utf-8")
+        # the dither filter comes from the partial gsos shares with apple2-desktop (R-PACK-018.C9)
+        css = "\n".join((SHARED / "packs" / path).read_text(encoding="utf-8")
+                         for path in ("gsos/pack.css", "_partials/apple2-1bit.css"))
         self.assertIn("filter: var(--mkd-imagery)", css)
 
     def test_apple_logo_and_trademarks(self):  # C3, C4, C8, R-PACK-008.C11, ADR-16.D1: the real rainbow Apple logo

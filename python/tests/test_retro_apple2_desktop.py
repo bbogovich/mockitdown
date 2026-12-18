@@ -50,7 +50,9 @@ class AppleIIDeskTopPackTests(RetroPackChecks, unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.pack = _pack_json("apple2-desktop")
-        cls.css = (SHARED / "packs" / "apple2-desktop" / "pack.css").read_text(encoding="utf-8")
+        # the pack's stylesheet with the partial it shares with gsos (R-PACK-018.C9)
+        cls.css = "\n".join((SHARED / "packs" / path).read_text(encoding="utf-8")
+                             for path in ("apple2-desktop/pack.css", "_partials/apple2-1bit.css"))
 
     def render(self, src, **options):
         res = render(src, RenderOptions(pack="apple2-desktop", device=options.pop("device", "fit"), **options))
@@ -160,6 +162,15 @@ class AppleIIDeskTopPackTests(RetroPackChecks, unittest.TestCase):
         self.assertRegex(html, r'data-el="TrashIcon"[^>]*data-kind="trash"|data-kind="trash"[^>]*data-el="TrashIcon"')
         self.assertIn('.mkd-label[data-el="TrashIcon"]:not([data-positioned]) { margin-top: auto; }', self.css)
         self.assertIn("right edge", self.pack["elements"]["Desktop"]["doc"])
+
+    def test_shared_partial(self):  # R-PACK-018.C2, C3, C9: the rules shared with gsos come from one partial
+        for pid in ("apple2-desktop", "gsos"):
+            css = (SHARED / "packs" / pid / "pack.css").read_text(encoding="utf-8")
+            self.assertIn('@import "../_partials/apple2-1bit.css";', css, pid)
+        partial = (SHARED / "packs" / "_partials" / "apple2-1bit.css").read_text(encoding="utf-8")
+        for rule in ("border-width: 2px 1px", '[data-variant="nda"], [data-variant="da"]', ".mkd-scope .mkd-toast"):
+            self.assertIn(rule, partial, rule)
+        self.assertNotIn(".mkd-pack-", partial)
 
     def test_three_columns_fit(self):  # C5 as built: a split of three columns keeps its last column on screen
         self.assertIn('[data-col="sidebar"]:not([style]) { flex-basis: 150px; }', self.css)

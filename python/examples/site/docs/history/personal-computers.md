@@ -527,11 +527,10 @@ invented.
 
 ## GS/OS on the Apple IIgs
 
-Apple's older line, the Apple II, got a graphical desktop too. Byte's preview of the Apple IIgs in
-October 1986 described new "super hi-res" screens of 320 by 200 dots in 16 colours or 640 by 200 in
-4, chosen from 4,096, with up to 16 palettes on one screen; a Finder for working with disks and files
-through windows, icons and a mouse, as on the Macintosh; and desk accessories, among them a Control
-Panel open from any program.[^byte-iigs]
+Byte's preview of the Apple IIgs in October 1986 described new "super hi-res" screens of 320 by 200
+dots in 16 colours or 640 by 200 in 4, chosen from 4,096, with up to 16 palettes on one screen; a
+Finder for working with disks and files through windows, icons and a mouse, as on the Macintosh; and
+desk accessories, among them a Control Panel open from any program.[^byte-iigs]
 
 At its AppleFest show in September 1988 Apple announced GS/OS, a new operating system written for the
 IIgs that replaced the older ProDOS 16. COMPUTE! reported that it reached the Finder in about half the

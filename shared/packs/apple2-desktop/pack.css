@@ -7,242 +7,53 @@
  * box; buttons are plain rectangles. The glyphs are the pack's own, drawn dot by dot (ADR-16).
  */
 
+@import "../_partials/apple2-1bit.css";
+
 /* ---------- frame and type ---------- */
 .mkd-pack-apple2-desktop .mkd-frame { border-radius: 0; font-size: 14px; }
-/* the whole screen (C2): the bezel is drawn outside it, so the screen keeps all 560 x 384 points (R-DEV-001.C4) */
-.mkd-pack-apple2-desktop .mkd-frame[data-chrome="none"] { border: 0; outline: 6px solid #000000; box-shadow: 0 2px 10px 6px rgb(0 0 0 / .25); }
-.mkd-pack-apple2-desktop .mkd-frame[data-chrome="window"] {
-  border: solid var(--mkd-ink);
-  border-width: 2px 1px;
-  background: var(--mkd-paper);
-  box-shadow: 0 2px 10px rgb(0 0 0 / .22);
-}
-.mkd-pack-apple2-desktop .mkd-frame .mkd-screen { background: var(--mkd-paper); }
-.mkd-pack-apple2-desktop .mkd-code { border-radius: 0; background: transparent; }
 
 /* ---------- title bars (window chrome, Window elements, modal dialogs with a title) ---------- */
-.mkd-pack-apple2-desktop .mkd-chrome--window,
-.mkd-pack-apple2-desktop .mkd-card:where([data-variant="document"], [data-variant="da"]) > .mkd-card__header {
-  position: relative; height: 24px; padding: 0; gap: 0; border: 0; border-bottom: 2px solid var(--mkd-ink);
-  background: repeating-linear-gradient(180deg, var(--mkd-ink) 0 2px, var(--mkd-paper) 2px 4px) center / calc(100% - 16px) 14px no-repeat, var(--mkd-paper);
-  color: var(--mkd-ink);
-}
-.mkd-pack-apple2-desktop .mkd-chrome--window .mkd-chrome__title { justify-content: center; }
 .mkd-pack-apple2-desktop .mkd-chrome--window .mkd-chrome__title-text,
 .mkd-pack-apple2-desktop .mkd-card > .mkd-card__header .mkd-card__title {
-  padding: 0 8px;
-  background: var(--mkd-paper);
   font: 400 14px/22px var(--mkd-font);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.mkd-pack-apple2-desktop .mkd-chrome--window .mkd-chrome__lead,
-.mkd-pack-apple2-desktop .mkd-chrome--window .mkd-chrome__trail { position: absolute; top: 0; bottom: 0; padding: 0 4px; background: var(--mkd-paper); }
-.mkd-pack-apple2-desktop .mkd-chrome--window .mkd-chrome__lead { left: 8px; }
-.mkd-pack-apple2-desktop .mkd-chrome--window .mkd-chrome__trail { right: 8px; }
-.mkd-pack-apple2-desktop .mkd-chrome--window .mkd-chrome__lead i[data-btn="close"],
-.mkd-pack-apple2-desktop .mkd-chrome--window .mkd-chrome__trail i[data-btn="zoom"],
-.mkd-pack-apple2-desktop .mkd-card:where([data-variant="document"], [data-variant="da"]) > .mkd-card__header::before,
-.mkd-pack-apple2-desktop .mkd-card:where([data-variant="document"], [data-variant="da"]) > .mkd-card__header::after {
-  display: block; box-sizing: border-box; width: 16px; height: 14px; border: solid var(--mkd-ink);
-  border-width: 2px 1px; background-color: var(--mkd-paper);
 }
 .mkd-pack-apple2-desktop .mkd-chrome--window .mkd-chrome__trail i[data-btn="zoom"],
 .mkd-pack-apple2-desktop .mkd-card:where([data-variant="document"], [data-variant="da"]) > .mkd-card__header::after { display: none; }
 /* DeskTop's windows have no zoom box: a trail holding only one is not drawn */
 .mkd-pack-apple2-desktop .mkd-chrome--window .mkd-chrome__trail:not(:has(> :not(i[data-btn="zoom"]))) { display: none; }
-.mkd-pack-apple2-desktop .mkd-card > .mkd-card__header::before,
-.mkd-pack-apple2-desktop .mkd-card > .mkd-card__header::after { content: ""; position: absolute; top: 5px; outline: 4px solid var(--mkd-paper); }
-.mkd-pack-apple2-desktop .mkd-card > .mkd-card__header::before { left: 12px; }
-.mkd-pack-apple2-desktop .mkd-card > .mkd-card__header::after { right: 12px; }
-.mkd-pack-apple2-desktop .mkd-chrome--statusbar { display: none; }
-.mkd-pack-apple2-desktop .mkd-card[data-state="inactive"] > .mkd-card__header { background: var(--mkd-paper); }
-.mkd-pack-apple2-desktop .mkd-card[data-state="inactive"] > .mkd-card__header::before,
-.mkd-pack-apple2-desktop .mkd-card[data-state="inactive"] > .mkd-card__header::after { visibility: hidden; }
-
-/* ---------- windows ---------- */
-.mkd-pack-apple2-desktop .mkd-card:where([data-variant="document"], [data-variant="da"], [data-variant="dialog"], [data-variant="alert"], [data-variant="plain"]) {
-  padding: 0; border: solid var(--mkd-ink); border-width: 2px 1px; border-radius: 0; background: var(--mkd-paper);
-  color: var(--mkd-ink); overflow: hidden;
-}
-.mkd-pack-apple2-desktop .mkd-card:where([data-variant="document"], [data-variant="da"]) > .mkd-card__header { flex: none; }
-.mkd-pack-apple2-desktop .mkd-card:where([data-variant="document"], [data-variant="da"]) > .mkd-card__header > .mkd-card__titles { flex: 1 1 auto; align-items: center; min-width: 0; padding: 0 40px; }
-.mkd-pack-apple2-desktop .mkd-card:where([data-variant="document"], [data-variant="da"]) > .mkd-card__header .mkd-card__subtitle { display: none; }
-.mkd-pack-apple2-desktop .mkd-card:where([data-variant="document"], [data-variant="da"], [data-variant="dialog"], [data-variant="alert"], [data-variant="plain"]) > .mkd-card__header:last-child { padding-bottom: 0; }
-.mkd-pack-apple2-desktop .mkd-card:where([data-variant="document"], [data-variant="da"], [data-variant="dialog"], [data-variant="alert"], [data-variant="plain"]) > .mkd-card__body {
-  flex: 1 1 auto;
-  min-height: 0;
-  gap: 0;
-  padding: 0;
-  background: var(--mkd-paper);
-}
-.mkd-pack-apple2-desktop .mkd-card:where([data-variant="document"], [data-variant="da"], [data-variant="dialog"], [data-variant="alert"], [data-variant="plain"]) > .mkd-card__body:last-child { padding-bottom: 0; }
-.mkd-pack-apple2-desktop .mkd-card:where([data-variant="da"]) > .mkd-card__body { gap: 10px; padding: 10px 12px; }
-/* modal dialogs: double frame, no title bar */
-.mkd-pack-apple2-desktop .mkd-card:where([data-variant="dialog"], [data-variant="alert"]) { padding: 4px; border-width: 2px 1px; }
-.mkd-pack-apple2-desktop .mkd-card:where([data-variant="dialog"], [data-variant="alert"]) > .mkd-card__header { display: none; }
-.mkd-pack-apple2-desktop .mkd-card:where([data-variant="dialog"], [data-variant="alert"]) > .mkd-card__body { gap: 10px; padding: 10px 14px; border: solid var(--mkd-ink); border-width: 4px 3px; }
 
 /* ---------- desktop, menu bar, menus ---------- */
-.mkd-pack-apple2-desktop .mkd-canvas[data-el="Desktop"] {
-  display: flex; flex-direction: column; align-items: flex-end; gap: 4px; padding-bottom: 6px; min-height: 0;
-  background: var(--mkd-desktop); color: var(--mkd-ink);
-}
-.mkd-pack-apple2-desktop .mkd-canvas[data-el="Desktop"] > .mkd-toolbar[data-el="MenuBar"] { position: relative; z-index: 40; flex: none; margin-bottom: 4px; }
-/* unpositioned volume icons stack down the right edge, the Trash at the bottom right */
-.mkd-pack-apple2-desktop .mkd-canvas[data-el="Desktop"] > .mkd-label:not([data-positioned]) { flex: none; margin-right: 6px; }
-.mkd-pack-apple2-desktop .mkd-canvas[data-el="Desktop"] > .mkd-label[data-el="TrashIcon"]:not([data-positioned]) { margin-top: auto; }
-.mkd-pack-apple2-desktop .mkd-canvas[data-el="Desktop"] .mkd-label .mkd-label__title { white-space: nowrap; }
-.mkd-pack-apple2-desktop .mkd-toolbar[data-el="MenuBar"] {
-  height: 22px; min-height: 0; padding: 0 8px; gap: 0; border-bottom: 2px solid var(--mkd-ink);
-  background: var(--mkd-paper); color: var(--mkd-ink); align-self: stretch;
-}
-.mkd-pack-apple2-desktop .mkd-toolbar[data-el="MenuBar"] > .mkd-text { padding: 0 8px; font-weight: 400; white-space: nowrap; }
-.mkd-pack-apple2-desktop .mkd-toolbar[data-el="MenuBar"] .mkd-menu__trigger {
-  height: 20px; min-width: 0; padding: 0 9px; border: 0; border-radius: 0; background: none; box-shadow: none;
-  color: var(--mkd-ink); font: 400 14px/1 var(--mkd-font);
-}
-.mkd-pack-apple2-desktop .mkd-toolbar[data-el="MenuBar"] .mkd-menu[data-open="true"] > .mkd-menu__trigger { background: var(--mkd-sel); color: var(--mkd-on-sel); }
-.mkd-pack-apple2-desktop .mkd-toolbar[data-el="MenuBar"] .mkd-button__caret { display: none; }
-.mkd-pack-apple2-desktop .mkd-toolbar[data-el="MenuBar"] .mkd-menu__popup { margin-top: 2px; }
+.mkd-pack-apple2-desktop .mkd-canvas[data-el="Desktop"] { background: var(--mkd-desktop); }
+.mkd-pack-apple2-desktop .mkd-toolbar[data-el="MenuBar"] > .mkd-text { font-weight: 400; }
+.mkd-pack-apple2-desktop .mkd-toolbar[data-el="MenuBar"] .mkd-menu__trigger { font: 400 14px/1 var(--mkd-font); }
 /* the Apple menu's title: the pack's own one-bit apple glyph (ADR-16), in ink, inverted when open */
 .mkd-pack-apple2-desktop .mkd-menu[data-el="AppleMenu"] > .mkd-menu__trigger { padding: 0 8px; }
 .mkd-pack-apple2-desktop .mkd-menu[data-el="AppleMenu"] .mkd-button__icon .mkd-icon { width: 16px; height: 16px; }
-.mkd-pack-apple2-desktop .mkd-menu__popup,
-.mkd-pack-apple2-desktop .mkd-select__popup {
-  min-width: 150px; margin-top: 0; padding: 0; border: solid var(--mkd-ink); border-width: 2px 1px; border-radius: 0;
-  background: var(--mkd-paper); box-shadow: 1px 2px 0 var(--mkd-ink);
-}
 .mkd-pack-apple2-desktop .mkd-menuitem {
-  position: relative;
   min-height: 22px;
   padding: 0 12px 0 20px;
   gap: 24px;
-  border-radius: 0;
-  color: var(--mkd-ink);
   font: 400 14px/1 var(--mkd-font);
 }
-.mkd-pack-apple2-desktop .mkd-menuitem:where([data-selected="true"], [data-state="hover"]) { background: var(--mkd-sel); color: var(--mkd-on-sel); }
-.mkd-pack-apple2-desktop .mkd-menuitem:where([data-state="disabled"]) { opacity: 1; color: var(--mkd-fg-3); }
-.mkd-pack-apple2-desktop .mkd-menuitem__check { position: absolute; left: 4px; width: 12px; }
-.mkd-pack-apple2-desktop .mkd-menuitem__check .mkd-icon { width: 11px; height: 11px; stroke-width: 3; }
-.mkd-pack-apple2-desktop .mkd-menuitem__icon { color: inherit; }
-.mkd-pack-apple2-desktop .mkd-menuitem__shortcut { margin-left: auto; color: inherit; font-size: 14px; white-space: nowrap; }
-/* DeskTop separates a menu's groups with an empty line, not a rule */
-.mkd-pack-apple2-desktop .mkd-menu__popup > .mkd-divider { margin: 0; height: 10px; border: 0; background: transparent; }
-
-/* ---------- divider ---------- */
-.mkd-pack-apple2-desktop .mkd-divider { height: 2px; background: var(--mkd-ink); }
-.mkd-pack-apple2-desktop .mkd-hstack > .mkd-divider { width: 1px; height: auto; }
+.mkd-pack-apple2-desktop .mkd-menuitem__shortcut { font-size: 14px; white-space: nowrap; }
+.mkd-pack-apple2-desktop .mkd-menu__popup > .mkd-divider { margin: 0; height: 10px; background: transparent; }
 
 /* ---------- buttons ---------- */
 .mkd-pack-apple2-desktop .mkd-button {
-  height: 22px;
-  min-width: 64px;
-  padding: 0 14px;
-  border: solid var(--mkd-ink);
-  border-width: 2px 1px;
   border-radius: 0;
-  background: var(--mkd-paper);
-  box-shadow: none;
-  color: var(--mkd-ink);
   font: 400 14px/1 var(--mkd-font);
   white-space: nowrap;
 }
-.mkd-pack-apple2-desktop .mkd-button:where([data-variant="default"], [data-variant="primary"], [data-variant="borderedProminent"]) {
-  margin: 0 4px;
-  background: var(--mkd-paper);
-  color: var(--mkd-ink);
-  box-shadow: 0 0 0 2px var(--mkd-paper), 0 0 0 4px var(--mkd-ink);
-}
-.mkd-pack-apple2-desktop .mkd-button:where([data-variant="secondary"], [data-variant="bordered"], [data-variant="plain"], [data-variant="outlined"], [data-variant="text"], [data-role="destructive"]) { background: var(--mkd-paper); color: var(--mkd-ink); border-color: var(--mkd-ink); }
-.mkd-pack-apple2-desktop .mkd-button:where([data-selected="true"], [data-pressed="true"], [data-state="pressed"]) { background: var(--mkd-sel); color: var(--mkd-on-sel); }
-.mkd-pack-apple2-desktop .mkd-button:where([data-state="disabled"]) { opacity: 1; color: var(--mkd-fg-3); }
-.mkd-pack-apple2-desktop .mkd-button:where([data-icon-only="true"]) { width: auto; min-width: 0; padding: 0 6px; }
-.mkd-pack-apple2-desktop .mkd-button .mkd-icon { width: 14px; height: 14px; }
 .mkd-pack-apple2-desktop .mkd-button__shortcut { margin-left: 12px; color: inherit; font-size: 14px; }
 /* the Calculator's keys: framed squares with a shadow */
-.mkd-pack-apple2-desktop .mkd-button[data-variant="key"] { width: 28px; min-width: 0; height: 20px; padding: 0; margin: 0 1px 2px 0; box-shadow: 1px 2px 0 var(--mkd-ink); }
-
-/* ---------- check boxes, radio buttons ---------- */
-.mkd-pack-apple2-desktop .mkd-checkbox, .mkd-pack-apple2-desktop .mkd-radio { gap: 7px; }
-.mkd-pack-apple2-desktop .mkd-checkbox__box { width: 13px; height: 14px; border: solid var(--mkd-ink); border-width: 2px 1px; border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
-.mkd-pack-apple2-desktop .mkd-checkbox:where([data-checked="true"], [data-checked="mixed"]) .mkd-checkbox__box {
-  border-color: var(--mkd-ink);
-  background:
-    linear-gradient(to top right, transparent calc(50% - 1px), var(--mkd-ink) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
-    linear-gradient(to bottom right, transparent calc(50% - 1px), var(--mkd-ink) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
-    var(--mkd-paper);
+.mkd-pack-apple2-desktop .mkd-button[data-variant="key"] {
+  width: 28px;
+  min-width: 0;
+  height: 20px;
+  padding: 0;
+  margin: 0 1px 2px 0;
+  box-shadow: 1px 2px 0 var(--mkd-ink);
 }
-.mkd-pack-apple2-desktop .mkd-checkbox[data-checked="mixed"] .mkd-checkbox__box { background: linear-gradient(var(--mkd-ink), var(--mkd-ink)) center / 7px 2px no-repeat, var(--mkd-paper); }
-.mkd-pack-apple2-desktop .mkd-checkbox__box .mkd-icon { display: none; }
-.mkd-pack-apple2-desktop .mkd-radio__dot { width: 14px; height: 14px; border: solid var(--mkd-ink); border-width: 2px 1px; background: var(--mkd-paper); }
-.mkd-pack-apple2-desktop .mkd-radio:where([data-checked="true"]) .mkd-radio__dot { border-color: var(--mkd-ink); }
-.mkd-pack-apple2-desktop .mkd-radio:where([data-checked="true"]) .mkd-radio__dot::after { inset: 2px 2px; background: var(--mkd-ink); }
-.mkd-pack-apple2-desktop :where(.mkd-checkbox, .mkd-radio):where([data-state="disabled"]) { opacity: 1; color: var(--mkd-fg-3); }
-.mkd-pack-apple2-desktop .mkd-radiogroup, .mkd-pack-apple2-desktop .mkd-radiogroup__items { gap: 4px; }
-.mkd-pack-apple2-desktop .mkd-radiogroup__label { font-size: 13px; font-weight: 400; }
-
-/* ---------- LineEdit, pop-up menus ---------- */
-.mkd-pack-apple2-desktop .mkd-field { min-width: 80px; gap: 3px; }
-.mkd-pack-apple2-desktop .mkd-field[data-labeled="true"] { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 3px 8px; }
-.mkd-pack-apple2-desktop .mkd-field[data-labeled="true"] > .mkd-field__control { flex: 1 1 auto; }
-.mkd-pack-apple2-desktop .mkd-field[data-labeled="true"] > .mkd-field__helper { flex-basis: 100%; }
-.mkd-pack-apple2-desktop .mkd-field[data-kind="multiline"][data-labeled="true"] { flex-direction: column; align-items: stretch; }
-.mkd-pack-apple2-desktop .mkd-field__label { font-size: 13px; font-weight: 400; white-space: nowrap; color: var(--mkd-ink); }
-.mkd-pack-apple2-desktop .mkd-field__helper { font-size: 11px; color: var(--mkd-ink); }
-.mkd-pack-apple2-desktop .mkd-field__control {
-  min-height: 22px; padding: 0 4px; gap: 4px; border: solid var(--mkd-ink); border-width: 2px 1px; border-radius: 0;
-  background: var(--mkd-paper); color: var(--mkd-ink);
-}
-.mkd-pack-apple2-desktop .mkd-field[data-state="focused"] .mkd-field__control { border-color: var(--mkd-ink); box-shadow: none; }
-.mkd-pack-apple2-desktop .mkd-field[data-state="focused"] .mkd-field__input::after { content: ""; display: inline-block; width: 1px; height: 14px; margin-left: 1px; vertical-align: middle; background: var(--mkd-ink); }
-.mkd-pack-apple2-desktop .mkd-field:where([data-kind="search"]) .mkd-field__control { border-radius: 0; }
-.mkd-pack-apple2-desktop .mkd-field__icon { color: var(--mkd-ink); }
-.mkd-pack-apple2-desktop .mkd-field__input[data-placeholder="true"] { color: var(--mkd-fg-3); }
-.mkd-pack-apple2-desktop .mkd-select { flex-direction: row; align-items: center; gap: 8px; min-width: 0; align-self: auto; }
-.mkd-pack-apple2-desktop .mkd-select > .mkd-field__control { min-width: 60px; padding: 0 4px 0 8px; box-shadow: 1px 2px 0 var(--mkd-ink); margin: 0 1px 2px 0; }
-.mkd-pack-apple2-desktop .mkd-select .mkd-field__icon--end { width: 12px; align-self: stretch; background: conic-gradient(from -41deg at 50% 100%, var(--mkd-ink) 0 82deg, transparent 0) center / 9px 6px no-repeat; }
-.mkd-pack-apple2-desktop .mkd-select .mkd-field__icon--end .mkd-icon { display: none; }
-.mkd-pack-apple2-desktop .mkd-select__popup { top: -2px; left: auto; right: 0; min-width: 110px; }
-.mkd-pack-apple2-desktop .mkd-select__option { position: relative; min-height: 20px; padding: 0 14px 0 18px; border-radius: 0; }
-.mkd-pack-apple2-desktop .mkd-select__option[aria-selected="true"] { background: none; color: var(--mkd-ink); }
-.mkd-pack-apple2-desktop .mkd-select__option[aria-selected="true"]::before { content: "\2713"; position: absolute; left: 5px; }
-.mkd-pack-apple2-desktop .mkd-select__option[data-state="hover"] { background: var(--mkd-sel); color: var(--mkd-on-sel); }
-
-/* ---------- slider (a scroll bar used as a value control) ---------- */
-.mkd-pack-apple2-desktop .mkd-slider { gap: 4px; min-width: 100px; }
-.mkd-pack-apple2-desktop .mkd-slider__label { font-size: 13px; }
-.mkd-pack-apple2-desktop .mkd-slider__track {
-  height: 16px;
-  border: solid var(--mkd-ink);
-  border-width: 2px 1px;
-  border-radius: 0;
-  background: repeating-conic-gradient(var(--mkd-dither-a) 0 25%, var(--mkd-dither-b) 0 50%) 0 0 / calc(1px * 2) calc(1px * 4);
-}
-.mkd-pack-apple2-desktop .mkd-slider__fill { display: none; }
-.mkd-pack-apple2-desktop .mkd-slider__thumb { width: 18px; height: 16px; margin: -8px 0 0 -9px; border: solid var(--mkd-ink); border-width: 2px 1px; border-radius: 0; background: var(--mkd-paper); box-shadow: none; }
-.mkd-pack-apple2-desktop .mkd-slider__ticks { display: none; }
-.mkd-pack-apple2-desktop .mkd-slider__min, .mkd-pack-apple2-desktop .mkd-slider__max, .mkd-pack-apple2-desktop .mkd-slider__value { color: var(--mkd-ink); font-size: 11px; }
-
-/* ---------- thermometer ---------- */
-.mkd-pack-apple2-desktop .mkd-progress { gap: 4px; }
-.mkd-pack-apple2-desktop .mkd-progress__label { font-size: 13px; }
-.mkd-pack-apple2-desktop .mkd-progress__value { color: var(--mkd-ink); font-size: 11px; }
-.mkd-pack-apple2-desktop .mkd-progress__track { height: 16px; border: solid var(--mkd-ink); border-width: 2px 1px; border-radius: 0; background: var(--mkd-paper); }
-.mkd-pack-apple2-desktop .mkd-progress__bar { border-radius: 0; background: var(--mkd-thermo); }
-.mkd-pack-apple2-desktop .mkd-progress[data-indeterminate="true"] .mkd-progress__bar { width: 100% !important; margin: 0; background: repeating-linear-gradient(90deg, var(--mkd-thermo) 0 8px, var(--mkd-paper) 8px 16px); }
-
-/* ---------- frames ---------- */
-.mkd-pack-apple2-desktop .mkd-card:where([data-variant="group"]) {
-  position: relative; margin-top: 9px; overflow: visible; border: solid var(--mkd-ink); border-width: 2px 1px;
-  border-radius: 0; background: transparent;
-}
-.mkd-pack-apple2-desktop .mkd-card:where([data-variant="group"]) > .mkd-card__header { position: absolute; top: -10px; left: 8px; padding: 0 4px; background: var(--mkd-paper); }
-.mkd-pack-apple2-desktop .mkd-card:where([data-variant="group"]) .mkd-card__title { font: 400 13px/18px var(--mkd-font); padding: 0; }
-.mkd-pack-apple2-desktop .mkd-card:where([data-variant="group"]) > .mkd-card__body { padding: 14px 12px 10px; gap: 6px; }
-.mkd-pack-apple2-desktop .mkd-card:not([data-variant]) { border-radius: 0; border: solid var(--mkd-ink); border-width: 2px 1px; background: var(--mkd-paper); }
 
 /* ---------- Finder: info bar, icons ---------- */
 .mkd-pack-apple2-desktop .mkd-hstack[data-el="InfoBar"] {
@@ -257,7 +68,13 @@
   white-space: nowrap;
   overflow: hidden;
 }
-.mkd-pack-apple2-desktop .mkd-hstack[data-el="InfoBar"] > .mkd-text { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--mkd-ink); }
+.mkd-pack-apple2-desktop .mkd-hstack[data-el="InfoBar"] > .mkd-text {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--mkd-ink);
+}
 .mkd-pack-apple2-desktop .mkd-label:where([data-kind="volume"], [data-kind="file"], [data-kind="trash"]) {
   flex-direction: column;
   gap: 2px;
@@ -267,174 +84,56 @@
   color: var(--mkd-ink);
 }
 /* the icon: the pack's own glyph at two points a dot down and one across (32 x 32) */
-.mkd-pack-apple2-desktop .mkd-label:where([data-kind="volume"], [data-kind="file"], [data-kind="trash"]) .mkd-label__icon { width: 32px; height: 32px; justify-content: center; align-items: center; color: var(--mkd-ink); }
-.mkd-pack-apple2-desktop .mkd-label:where([data-kind="volume"], [data-kind="file"], [data-kind="trash"]) .mkd-label__icon .mkd-icon { width: 32px; height: 32px; }
+.mkd-pack-apple2-desktop .mkd-label:where([data-kind="volume"], [data-kind="file"], [data-kind="trash"]) .mkd-label__icon {
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+  align-items: center;
+  color: var(--mkd-ink);
+}
+.mkd-pack-apple2-desktop .mkd-label:where([data-kind="volume"], [data-kind="file"], [data-kind="trash"]) .mkd-label__icon .mkd-icon {
+  width: 32px;
+  height: 32px;
+}
 /* the name in a white box; a selected icon, or an open volume, has its name inverted */
-.mkd-pack-apple2-desktop .mkd-label:where([data-kind="volume"], [data-kind="file"], [data-kind="trash"]) .mkd-label__title { padding: 0 3px; background: var(--mkd-paper); color: var(--mkd-ink); white-space: nowrap; }
+.mkd-pack-apple2-desktop .mkd-label:where([data-kind="volume"], [data-kind="file"], [data-kind="trash"]) .mkd-label__title {
+  padding: 0 3px;
+  background: var(--mkd-paper);
+  color: var(--mkd-ink);
+  white-space: nowrap;
+}
+/* in the pack, not in apple2-1bit.css: it must come after the name's white box above to invert it */
 .mkd-pack-apple2-desktop .mkd-label:where([data-selected="true"]) .mkd-label__title { background: var(--mkd-sel); color: var(--mkd-on-sel); }
 .mkd-pack-apple2-desktop .mkd-label:where([data-selected="true"]) .mkd-label__icon { background: var(--mkd-paper); }
 /* icons in a window sit in rows across it */
 .mkd-pack-apple2-desktop .mkd-scroll[data-el="ScrollArea"] > .mkd-hstack { flex-wrap: wrap; align-items: flex-start; gap: 6px 4px; }
 
-/* ---------- lists ---------- */
-.mkd-pack-apple2-desktop .mkd-list { border: solid var(--mkd-ink); border-width: 2px 1px; background: var(--mkd-paper); }
-.mkd-pack-apple2-desktop .mkd-listitem { min-height: 20px; padding: 1px 6px; gap: 6px; border-bottom: 0; color: var(--mkd-ink); }
-.mkd-pack-apple2-desktop .mkd-listitem:where([data-selected="true"]) { background: var(--mkd-sel); color: var(--mkd-on-sel); }
-.mkd-pack-apple2-desktop .mkd-listitem__subtitle, .mkd-pack-apple2-desktop .mkd-listitem__trailing { font-size: 11px; color: inherit; }
-.mkd-pack-apple2-desktop .mkd-listitem__leading .mkd-icon { width: 16px; height: 16px; color: inherit; }
-.mkd-pack-apple2-desktop .mkd-leading-icon { color: inherit; }
-.mkd-pack-apple2-desktop .mkd-list__header, .mkd-pack-apple2-desktop .mkd-section__header { padding: 4px 6px 2px; color: var(--mkd-ink); font-weight: 700; font-size: 13px; }
-.mkd-pack-apple2-desktop .mkd-table-wrap { border: 0; border-radius: 0; background: var(--mkd-paper); }
-.mkd-pack-apple2-desktop .mkd-table { font-size: 12px; }
-.mkd-pack-apple2-desktop .mkd-table th { height: 20px; padding: 0 6px; border-bottom: 2px solid var(--mkd-ink); background: var(--mkd-paper); color: var(--mkd-ink); font-weight: 400; text-decoration: none; }
-.mkd-pack-apple2-desktop .mkd-table th:has(.mkd-table__sort) { text-decoration: underline; }
-.mkd-pack-apple2-desktop .mkd-table__sort { display: none; }
-.mkd-pack-apple2-desktop .mkd-table td { height: 20px; padding: 0 6px; border-bottom: 0; color: var(--mkd-ink); }
-.mkd-pack-apple2-desktop .mkd-table tr[aria-selected="true"] td { background: var(--mkd-sel); color: var(--mkd-on-sel); }
-.mkd-pack-apple2-desktop .mkd-table td .mkd-label { gap: 4px; }
-.mkd-pack-apple2-desktop .mkd-table td .mkd-label__icon { color: inherit; }
-.mkd-pack-apple2-desktop .mkd-table td .mkd-label__icon .mkd-icon { width: 14px; height: 14px; }
-
 /* ---------- scroll bars: white tracks, arrow boxes at each end, a white thumb, the grow box ---------- */
-.mkd-pack-apple2-desktop .mkd-scroll[data-el="ScrollArea"] {
-  position: relative; flex: 1 1 auto; padding: 6px 26px 22px 6px;
-  background: linear-gradient(var(--mkd-paper), var(--mkd-paper)) right 10px bottom 9px / 4px 4px no-repeat, linear-gradient(var(--mkd-ink), var(--mkd-ink)) right 9px bottom 7px / 6px 8px no-repeat, linear-gradient(var(--mkd-paper), var(--mkd-paper)) right 5px bottom 4px / 8px 6px no-repeat, linear-gradient(var(--mkd-ink), var(--mkd-ink)) right 4px bottom 2px / 10px 10px no-repeat, linear-gradient(var(--mkd-paper), var(--mkd-paper)) right 0 bottom 0 / 20px 16px no-repeat, var(--mkd-paper);
-}
-.mkd-pack-apple2-desktop .mkd-scroll[data-el="ScrollArea"]::before,
-.mkd-pack-apple2-desktop .mkd-scroll[data-el="ScrollArea"]::after { content: ""; position: absolute; z-index: 2; }
 .mkd-pack-apple2-desktop .mkd-scroll[data-el="ScrollArea"]::before {
-  top: 0; right: 0; bottom: 16px; width: 20px; border-left: 1px solid var(--mkd-ink);
-  border-bottom: 2px solid var(--mkd-ink);
   background: conic-gradient(from 139deg at 50% 0, var(--mkd-ink) 0 82deg, transparent 0) 50% 4px / 10px 8px no-repeat, conic-gradient(from -41deg at 50% 100%, var(--mkd-ink) 0 82deg, transparent 0) 50% calc(100% - 4px) / 10px 8px no-repeat, linear-gradient(var(--mkd-ink), var(--mkd-ink)) 0 16px / 100% 2px no-repeat, linear-gradient(var(--mkd-ink), var(--mkd-ink)) 0 calc(100% - 16px) / 100% 2px no-repeat, linear-gradient(var(--mkd-paper), var(--mkd-paper)) 0 0 / 100% 16px no-repeat, linear-gradient(var(--mkd-paper), var(--mkd-paper)) 0 100% / 100% 16px no-repeat, linear-gradient(var(--mkd-paper), var(--mkd-paper)) 1px 36px / calc(100% - 2px) 12px no-repeat, linear-gradient(var(--mkd-ink), var(--mkd-ink)) 0 34px / 100% 16px no-repeat, var(--mkd-paper);
 }
 .mkd-pack-apple2-desktop .mkd-scroll[data-el="ScrollArea"]::after {
-  left: 0; right: 20px; bottom: 0; height: 16px; border-top: 2px solid var(--mkd-ink);
-  border-right: 1px solid var(--mkd-ink);
   background: conic-gradient(from 229deg at 100% 50%, var(--mkd-ink) 0 82deg, transparent 0) 5px 50% / 6px 9px no-repeat, conic-gradient(from 49deg at 0 50%, var(--mkd-ink) 0 82deg, transparent 0) calc(100% - 5px) 50% / 6px 9px no-repeat, linear-gradient(var(--mkd-ink), var(--mkd-ink)) 16px 0 / 1px 100% no-repeat, linear-gradient(var(--mkd-ink), var(--mkd-ink)) calc(100% - 16px) 0 / 1px 100% no-repeat, linear-gradient(var(--mkd-paper), var(--mkd-paper)) 0 0 / 16px 100% no-repeat, linear-gradient(var(--mkd-paper), var(--mkd-paper)) 100% 0 / 16px 100% no-repeat, var(--mkd-paper);
 }
-.mkd-pack-apple2-desktop .mkd-scroll[data-el="ScrollArea"][data-variant="vertical"] { padding-bottom: 6px; }
-.mkd-pack-apple2-desktop .mkd-scroll[data-el="ScrollArea"][data-variant="vertical"]::after { display: none; }
-.mkd-pack-apple2-desktop .mkd-scroll[data-el="ScrollArea"][data-variant="vertical"]::before { bottom: 0; border-bottom: 0; }
-.mkd-pack-apple2-desktop .mkd-scroll[data-el="ScrollArea"][data-variant="horizontal"] { padding-right: 6px; }
-.mkd-pack-apple2-desktop .mkd-scroll[data-el="ScrollArea"][data-variant="horizontal"]::before { display: none; }
-.mkd-pack-apple2-desktop .mkd-scroll[data-el="ScrollArea"][data-variant="horizontal"]::after { right: 0; border-right: 0; }
-.mkd-pack-apple2-desktop .mkd-scroll[data-el="ScrollArea"]:where([data-variant="vertical"], [data-variant="horizontal"], [data-variant="none"]) { background: var(--mkd-paper); }
-.mkd-pack-apple2-desktop .mkd-scroll[data-el="ScrollArea"][data-variant="none"] { padding: 6px; }
-.mkd-pack-apple2-desktop .mkd-scroll[data-el="ScrollArea"][data-variant="none"]::before,
-.mkd-pack-apple2-desktop .mkd-scroll[data-el="ScrollArea"][data-variant="none"]::after { display: none; }
-.mkd-pack-apple2-desktop .mkd-scroll[data-el="ScrollArea"] > .mkd-table-wrap:first-child { margin: -6px 0 0 -6px; }
 
 /* ---------- dialogs and alerts: the double frame ---------- */
-.mkd-pack-apple2-desktop .mkd-dialog {
-  gap: 10px; width: min(420px, 100%); padding: 16px 18px 14px; border: solid var(--mkd-ink); border-width: 2px 1px;
-  border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink);
-  box-shadow: inset 0 0 0 3px var(--mkd-paper), inset 0 0 0 6px var(--mkd-ink), 0 2px 10px rgb(0 0 0 / .25);
-}
 .mkd-pack-apple2-desktop .mkd-dialog__title { font-size: 14px; font-weight: 400; text-align: center; }
 .mkd-pack-apple2-desktop .mkd-dialog__header { justify-content: center; text-align: center; }
-.mkd-pack-apple2-desktop .mkd-dialog__message { color: var(--mkd-ink); }
-.mkd-pack-apple2-desktop .mkd-dialog__actions { gap: 14px; padding-top: 6px; align-items: center; }
+/* in the pack, not in apple2-1bit.css: it must come after the pack's own button rules */
 .mkd-pack-apple2-desktop .mkd-dialog__actions > .mkd-button { min-width: 76px; }
-.mkd-pack-apple2-desktop .mkd-dialog__actions > :first-child:nth-last-child(3) { margin-right: auto; }
-.mkd-pack-apple2-desktop .mkd-dialog__body { gap: 8px; overflow: visible; }
-.mkd-pack-apple2-desktop .mkd-dialog[data-variant="alert"] { display: grid; grid-template-columns: 36px 1fr; column-gap: 16px; row-gap: 6px; align-items: start; }
-.mkd-pack-apple2-desktop .mkd-dialog[data-variant="alert"] > * { grid-column: 2; }
-.mkd-pack-apple2-desktop .mkd-dialog[data-variant="alert"] > .mkd-dialog__icon { grid-column: 1; grid-row: 1 / span 3; position: relative; width: 36px; height: 34px; }
-.mkd-pack-apple2-desktop .mkd-dialog[data-variant="alert"] > .mkd-dialog__actions { grid-column: 1 / -1; padding-top: 10px; }
-.mkd-pack-apple2-desktop .mkd-dialog__icon .mkd-icon { display: none; }
-.mkd-pack-apple2-desktop .mkd-dialog__icon::before,
-.mkd-pack-apple2-desktop .mkd-dialog__icon::after { content: ""; position: absolute; box-sizing: border-box; }
-/* caution: a black triangle outline with "!" */
-.mkd-pack-apple2-desktop .mkd-dialog__icon::before { inset: 0; background: var(--mkd-ink); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.mkd-pack-apple2-desktop .mkd-dialog__icon::after {
-  inset: 5px 4px 2px; padding-top: 9px;
-  background: var(--mkd-paper); clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  content: "!"; color: var(--mkd-ink); font: 700 17px/1 var(--mkd-font); text-align: center;
-}
-/* stop: an octagon (a hand would be the original) */
-.mkd-pack-apple2-desktop .mkd-dialog[data-severity="stop"] .mkd-dialog__icon::before,
-.mkd-pack-apple2-desktop .mkd-dialog[data-severity="error"] .mkd-dialog__icon::before { clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
 .mkd-pack-apple2-desktop .mkd-dialog[data-severity="stop"] .mkd-dialog__icon::after,
-.mkd-pack-apple2-desktop .mkd-dialog[data-severity="error"] .mkd-dialog__icon::after { inset: 4px 3px; padding-top: 5px; background: var(--mkd-paper); color: var(--mkd-ink); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
-/* note: a speech balloon */
-.mkd-pack-apple2-desktop .mkd-dialog[data-severity="note"] .mkd-dialog__icon::before,
-.mkd-pack-apple2-desktop .mkd-dialog[data-severity="info"] .mkd-dialog__icon::before { inset: 0 0 8px; clip-path: none; border-radius: 50%; }
-.mkd-pack-apple2-desktop .mkd-dialog[data-severity="note"] .mkd-dialog__icon::after,
-.mkd-pack-apple2-desktop .mkd-dialog[data-severity="info"] .mkd-dialog__icon::after { inset: 2px 1px 10px; padding-top: 4px; clip-path: none; border-radius: 50%; content: "i"; }
-.mkd-pack-apple2-desktop .mkd-dialog[data-severity="note"] .mkd-dialog__icon,
-.mkd-pack-apple2-desktop .mkd-dialog[data-severity="info"] .mkd-dialog__icon { background: conic-gradient(from 200deg at 30% 100%, var(--mkd-ink) 0 30deg, transparent 0); }
-
-/* ---------- tooltips, notes, charts ---------- */
-.mkd-pack-apple2-desktop .mkd-tooltip__bubble { border: solid var(--mkd-ink); border-width: 2px 1px; border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: 1px 2px 0 var(--mkd-ink); font-size: 12px; }
-.mkd-pack-apple2-desktop .mkd-stickynote { border-radius: 0; border: solid var(--mkd-ink); border-width: 2px 1px; box-shadow: 1px 2px 0 var(--mkd-ink); color: var(--mkd-ink); }
-.mkd-pack-apple2-desktop .mkd-chart__title { font-size: 13px; font-weight: 700; }
-.mkd-pack-apple2-desktop .mkd-chart__legend, .mkd-pack-apple2-desktop .mkd-chart__subtitle { font-size: 11px; color: var(--mkd-ink); }
-.mkd-pack-apple2-desktop .mkd-chart__slice { stroke: var(--mkd-ink); stroke-width: 1; }
-.mkd-pack-apple2-desktop .mkd-chart__swatch { border-radius: 0; outline: 1px solid var(--mkd-ink); }
-.mkd-pack-apple2-desktop .mkd-badge { border-radius: 0; background: var(--mkd-sel); color: var(--mkd-on-sel); }
-.mkd-pack-apple2-desktop .mkd-link { color: var(--mkd-ink); text-decoration: underline; }
-.mkd-pack-apple2-desktop .mkd-swatches__items { gap: 2px; }
-.mkd-pack-apple2-desktop .mkd-swatches__swatch { width: 20px; height: 18px; border-radius: 0; box-shadow: inset 0 0 0 1px var(--mkd-ink); }
-.mkd-pack-apple2-desktop .mkd-swatches__swatch[aria-selected="true"] { box-shadow: inset 0 0 0 1px var(--mkd-ink), 0 0 0 2px var(--mkd-paper), 0 0 0 3px var(--mkd-ink); }
-.mkd-pack-apple2-desktop .mkd-toolbar > .mkd-select { flex: none; }
-.mkd-pack-apple2-desktop .mkd-card__body > .mkd-tabs { flex: 1 1 auto; }
-.mkd-pack-apple2-desktop .mkd-hstack > .mkd-select { flex: none; }
+.mkd-pack-apple2-desktop .mkd-dialog[data-severity="error"] .mkd-dialog__icon::after {
+  background: var(--mkd-paper);
+  color: var(--mkd-ink);
+}
 
 /* ---------- period rules (R-PACK-031, R-PACK-052): black and white only, DeskTop's own controls ---------- */
-/* a heat map's shades and a reaction's emoji are dithered to black and white */
-.mkd-pack-apple2-desktop .mkd-chart rect[style*="color-mix"], .mkd-pack-apple2-desktop .mkd-message__reactions { filter: var(--mkd-imagery); }
-.mkd-pack-apple2-desktop :is(.mkd-chart__area, .mkd-chart[data-kind="area"] .mkd-chart__area) { opacity: 1; }
-/* avatars and tags: framed boxes with initials, no pastel hues */
-.mkd-pack-apple2-desktop :is(.mkd-avatar, .mkd-kanbancard__tag, .mkd-kanbancard__tag[data-hue]) { --mkd-avatar-bg: var(--mkd-paper); --mkd-avatar-fg: var(--mkd-ink); border: solid var(--mkd-ink); border-width: 2px 1px; border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
-/* calendar events and Gantt bars: framed paper boxes */
-.mkd-pack-apple2-desktop .mkd-schedule__event { padding: 0 3px; border: solid var(--mkd-ink); border-width: 2px 1px 2px 4px; border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); line-height: 1.15; }
-.mkd-pack-apple2-desktop .mkd-schedule__event > * { flex: none; color: var(--mkd-ink); font-size: 10px; }
-.mkd-pack-apple2-desktop .mkd-gantt__bar { border: solid var(--mkd-ink); border-width: 2px 1px; border-radius: 0; background: var(--mkd-paper); }
-.mkd-pack-apple2-desktop .mkd-gantt__bar > * { background: transparent; }
+.mkd-pack-apple2-desktop .mkd-gantt__bar { background: var(--mkd-paper); }
 /* a sticky note is a framed white box */
 .mkd-pack-apple2-desktop .mkd-stickynote { background: var(--mkd-paper); }
-.mkd-pack-apple2-desktop .mkd-map__me { border: 2px solid var(--mkd-ink); box-shadow: none; }
-/* a segmented control is a row of radio buttons, no track */
-.mkd-pack-apple2-desktop .mkd-segmented .mkd-segmented__items { gap: 14px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-.mkd-pack-apple2-desktop .mkd-segmented .mkd-segmented__item { display: inline-flex; align-items: center; gap: 5px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--mkd-ink); box-shadow: none; }
-.mkd-pack-apple2-desktop .mkd-segmented .mkd-segmented__item::before { content: ""; flex: none; width: 12px; height: 12px; box-sizing: border-box; border: 1px solid var(--mkd-ink); border-radius: 50%; background: var(--mkd-paper); }
-.mkd-pack-apple2-desktop .mkd-segmented .mkd-segmented__item[aria-selected="true"] { background: transparent; color: var(--mkd-ink); }
-.mkd-pack-apple2-desktop .mkd-segmented .mkd-segmented__item[aria-selected="true"]::before { background: var(--mkd-ink); box-shadow: inset 0 0 0 2px var(--mkd-paper); }
-/* a switch is a check box before its label, crossed with an X when on */
-.mkd-pack-apple2-desktop .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 6px; }
-.mkd-pack-apple2-desktop .mkd-toggle__track { width: 12px; height: 12px; box-sizing: border-box; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); }
-.mkd-pack-apple2-desktop .mkd-toggle[data-on="true"] .mkd-toggle__track {
-  background:
-    linear-gradient(45deg, transparent calc(50% - .7px), var(--mkd-ink) calc(50% - .7px) calc(50% + .7px), transparent calc(50% + .7px)),
-    linear-gradient(-45deg, transparent calc(50% - .7px), var(--mkd-ink) calc(50% - .7px) calc(50% + .7px), transparent calc(50% + .7px)),
-    var(--mkd-paper);
-}
-.mkd-pack-apple2-desktop .mkd-toggle__thumb { display: none; }
-/* a toast is a message box with the alert's double frame in the middle of the screen, without a shadow */
-.mkd-pack-apple2-desktop .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
-.mkd-pack-apple2-desktop .mkd-toast { padding: 10px 16px; border: double var(--mkd-ink); border-width: 6px 3px; border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
-/* messages are framed boxes, mine reversed; rating stars ink */
-.mkd-pack-apple2-desktop .mkd-message__bubble { border: solid var(--mkd-ink); border-width: 2px 1px; border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
-.mkd-pack-apple2-desktop .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-sel); color: var(--mkd-on-sel); }
-.mkd-pack-apple2-desktop .mkd-rating__star { color: var(--mkd-ink); }
-/* a selected navigation item or day is inverted like a selected list item */
-.mkd-pack-apple2-desktop .mkd-navitem[data-selected="true"] > .mkd-navitem__row { background: var(--mkd-sel); color: var(--mkd-on-sel); }
-.mkd-pack-apple2-desktop .mkd-calendar__day { border-radius: 0; }
-.mkd-pack-apple2-desktop .mkd-calendar__day[aria-selected="true"] { border-radius: 0; background: var(--mkd-sel); color: var(--mkd-on-sel); }
-/* banners are framed boxes; a terminal has no window bar of its own (DeskTop had none) */
-.mkd-pack-apple2-desktop .mkd-alert { border: solid var(--mkd-ink); border-width: 2px 1px; border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
-.mkd-pack-apple2-desktop .mkd-code[data-kind="terminal"] .mkd-code__bar { display: none; }
-/* an icon-only button whose icon is written as its word is a button wide enough for the word */
+/* an icon-only button whose icon is written as its word is a button wide enough for the word (in the pack,
+   not in apple2-1bit.css: it must come after the pack's own button rules) */
 .mkd-pack-apple2-desktop .mkd-button[data-icon-only="true"]:has(.mkd-icon--text) { width: auto; min-width: 0; padding: 0 8px; }
-.mkd-pack-apple2-desktop .mkd-button[data-icon-only="true"] :is(.mkd-button__icon:has(> .mkd-icon--text), .mkd-icon--text) { width: auto; height: auto; }
-/* a search field is a plain framed box; a picture without an image a framed box holding its label */
-.mkd-pack-apple2-desktop .mkd-field[data-el="SearchField"] .mkd-field__control { border-radius: 0; }
-.mkd-pack-apple2-desktop .mkd-image--placeholder { box-sizing: border-box; border: solid var(--mkd-ink); border-width: 2px 1px; background: var(--mkd-paper); }
-/* a stepper is a pair of framed buttons */
-.mkd-pack-apple2-desktop .mkd-stepper__buttons { gap: 2px; border-radius: 0; background: transparent; }
-.mkd-pack-apple2-desktop .mkd-stepper__button { width: 22px; height: 20px; box-sizing: border-box; border: solid var(--mkd-ink); border-width: 2px 1px; border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
-.mkd-pack-apple2-desktop .mkd-stepper__divider { display: none; }
-
 /* Three columns on DeskTop's 560 points: a narrower sidebar and list, so the detail column keeps a share of the screen
    and the list's own figures (a time, a date) stay on it. Columns with widths of the author's stay as they are. */
 .mkd-pack-apple2-desktop .mkd-split__col[data-col="sidebar"]:not([style]) { flex-basis: 150px; }
