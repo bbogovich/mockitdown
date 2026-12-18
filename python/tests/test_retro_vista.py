@@ -12,6 +12,12 @@ from tests.retro_helpers import SHARED, RetroPackChecks, _pack_json
 from mockitdown import RenderOptions, render
 
 
+def _stylesheet():
+    """The pack's stylesheet with the partial it shares with winxp (R-PACK-018.C9)."""
+    return "\n".join((SHARED / "packs" / path).read_text(encoding="utf-8")
+                     for path in ("vista/pack.css", "_partials/win-button.css"))
+
+
 class VistaPackTests(RetroPackChecks, unittest.TestCase):
     """R-PACK-008 TC-2 (C10, C36, C37) and TC-3 (C11) for Windows Vista, which has no requirement of its own: Aero
     on the 1024 x 768 screen of toastytech's Windows Vista screenshots in 32-bit colour (SRC-18#refs)."""
@@ -67,7 +73,7 @@ class VistaPackTests(RetroPackChecks, unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.pack = _pack_json("vista")
-        cls.css = (SHARED / "packs" / "vista" / "pack.css").read_text(encoding="utf-8")
+        cls.css = _stylesheet()
 
     def test_screen_size(self):  # C36: the 1024 x 768 screen of toastytech's Windows Vista screenshots
         self.assertEqual(self.pack["sizes"]["desktop"], [1024, 768])

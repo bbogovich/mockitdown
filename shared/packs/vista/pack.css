@@ -20,7 +20,6 @@
   box-shadow: inset 0 0 0 1px var(--mkd-glass-inner), 0 8px 28px rgb(0 0 0 / 0.45);
 }
 .mkd-pack-vista .mkd-frame[data-chrome="window"] > .mkd-screen { border: 1px solid rgb(0 0 0 / 0.5); box-shadow: 0 0 0 1px var(--mkd-glass-inner); }
-.mkd-pack-vista .mkd-screen { background: var(--mkd-bg); }
 .mkd-pack-vista .mkd-chrome--window {
   height: 30px;
   margin: 0 -7px;
@@ -112,13 +111,8 @@
   text-align: center;
   text-shadow: 0 0 2px #000000;
 }
-.mkd-pack-vista .mkd-chrome--window .mkd-chrome__trail i[data-btn="help"]::before { content: "?"; }
-.mkd-pack-vista .mkd-frame:has(> .mkd-screen > [data-el="DialogBody"]) .mkd-chrome__trail i:is([data-btn="min"], [data-btn="max"]),
-.mkd-pack-vista .mkd-frame:has(> .mkd-screen > [data-el="DialogBody"]) .mkd-chrome__lead i[data-btn="menu"] { display: none; }
 .mkd-pack-vista .mkd-frame:has(> .mkd-screen > [data-el="DialogBody"]) .mkd-chrome__trail i[data-btn="close"] { border-radius: 0 0 5px 5px; }
-.mkd-pack-vista .mkd-frame:has(> .mkd-screen > [data-el="DialogBody"][data-variant="help"]) .mkd-chrome__trail i[data-btn="help"] { display: block; }
 .mkd-pack-vista .mkd-frame:has(> .mkd-screen > [data-el="DialogBody"][data-variant="help"]) .mkd-chrome__trail i[data-btn="close"] { border-radius: 0 0 5px 0; }
-.mkd-pack-vista .mkd-vstack[data-el="DialogBody"] { flex: 1 1 auto; align-items: stretch; gap: 8px; padding: 10px 12px 12px; }
 
 /* ---------- inline windows ---------- */
 .mkd-pack-vista .mkd-card[data-el="Window"] {
@@ -141,9 +135,6 @@
 .mkd-pack-vista .mkd-card[data-el="Window"] > .mkd-card__header .mkd-card__icon { align-self: center; color: var(--mkd-title-fg); filter: drop-shadow(0 0 2px var(--mkd-glass-inner)); }
 .mkd-pack-vista .mkd-card[data-el="Window"] > .mkd-card__header .mkd-card__titles { flex-direction: row; align-items: flex-start; align-self: stretch; gap: 0; }
 .mkd-pack-vista .mkd-card[data-el="Window"] > .mkd-card__header .mkd-card__title { flex: 1 1 auto; min-width: 0; align-self: center; }
-.mkd-pack-vista .mkd-card[data-el="Window"] > .mkd-card__header .mkd-card__titles::before { order: 2; }
-.mkd-pack-vista .mkd-card[data-el="Window"] > .mkd-card__header .mkd-card__titles::after { order: 3; }
-.mkd-pack-vista .mkd-card[data-el="Window"] > .mkd-card__header .mkd-card__subtitle { display: none; }
 .mkd-pack-vista .mkd-card[data-el="Window"] > .mkd-card__body {
   flex: 1 1 auto;
   min-height: 0;
@@ -160,8 +151,6 @@
     linear-gradient(45deg, transparent calc(50% - 1.3px), #ffffff calc(50% - 1.3px) calc(50% + 1.3px), transparent calc(50% + 1.3px)) no-repeat center / 10px 10px,
     linear-gradient(-45deg, transparent calc(50% - 1.3px), #ffffff calc(50% - 1.3px) calc(50% + 1.3px), transparent calc(50% + 1.3px)) no-repeat center / 10px 10px,
     var(--mkd-cap-glass); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35); }
-.mkd-pack-vista .mkd-card[data-el="Window"]:is([data-variant="dialog"], [data-variant="tool"]) > .mkd-card__header .mkd-card__titles::before,
-.mkd-pack-vista .mkd-card[data-el="Window"]:is([data-variant="dialog"], [data-variant="tool"]) > .mkd-card__header .mkd-card__titles::after { display: none; }
 .mkd-pack-vista .mkd-card[data-el="Window"]:is([data-variant="dialog"], [data-variant="tool"]) > .mkd-card__header::after { border-radius: 0 0 5px 5px; }
 
 /* ---------- desktop, taskbar, Start ---------- */
@@ -234,12 +223,9 @@
   color: #ffffff;
   overflow: hidden;
 }
-.mkd-pack-vista .mkd-button[data-el="TaskbarButton"] .mkd-button__label { overflow: hidden; text-overflow: ellipsis; }
 .mkd-pack-vista .mkd-button[data-el="TaskbarButton"][data-selected="true"] { background: var(--mkd-taskbtn-active); box-shadow: inset 0 0 0 1px rgb(190 225 255 / 0.5), 0 0 4px rgb(120 190 255 / 0.5); }
 .mkd-pack-vista .mkd-hstack[data-el="NotificationArea"] { align-self: stretch; gap: 6px; margin-left: auto; padding: 0 10px 0 12px; border-left: 1px solid rgb(0 0 0 / 0.6); box-shadow: inset 1px 0 rgb(255 255 255 / 0.15); color: #ffffff; }
-.mkd-pack-vista .mkd-symbol[data-el="TrayIcon"] { color: #ffffff; }
 .mkd-pack-vista .mkd-symbol[data-el="TrayIcon"] > .mkd-icon { width: 16px; height: 16px; }
-.mkd-pack-vista .mkd-text[data-el="Clock"] { padding-left: 4px; color: #ffffff; white-space: nowrap; }
 
 /* the Start menu */
 .mkd-pack-vista .mkd-card[data-el="StartMenu"] {
@@ -281,9 +267,7 @@
 .mkd-pack-vista .mkd-vstack:is([data-el="StartMenuPrograms"], [data-el="StartMenuPlaces"]) > .mkd-divider { margin: 4px 6px; background: linear-gradient(90deg, transparent, var(--mkd-divider), transparent); box-shadow: none; }
 .mkd-pack-vista .mkd-vstack[data-el="StartMenuPlaces"] > .mkd-divider { background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent); }
 .mkd-pack-vista .mkd-listitem[data-el="StartMenuItem"] { min-height: 0; padding: 3px 6px; gap: 8px; border: 1px solid transparent; border-radius: 3px; color: var(--mkd-fg); }
-.mkd-pack-vista .mkd-listitem[data-el="StartMenuItem"] .mkd-leading-icon { color: var(--mkd-accent); }
 .mkd-pack-vista .mkd-listitem[data-el="StartMenuItem"] .mkd-leading-icon .mkd-icon { width: 26px; height: 26px; stroke-width: 1.3; fill: color-mix(in srgb, currentColor 16%, transparent); }
-.mkd-pack-vista .mkd-listitem[data-el="StartMenuItem"] .mkd-listitem__subtitle { font-size: 11px; color: var(--mkd-fg-3); }
 .mkd-pack-vista .mkd-listitem[data-el="StartMenuItem"]:is([data-selected="true"], [data-state="hover"]) { border-color: var(--mkd-hot-border); background: var(--mkd-sel-bg); }
 .mkd-pack-vista [data-el="StartMenuPlaces"] .mkd-listitem[data-el="StartMenuItem"] { padding: 4px 8px; color: #ffffff; text-shadow: 0 0 3px rgb(0 0 0 / 0.8); }
 .mkd-pack-vista [data-el="StartMenuPlaces"] .mkd-listitem[data-el="StartMenuItem"] .mkd-leading-icon { display: none; }
@@ -515,7 +499,6 @@
   font-weight: 400;
 }
 .mkd-pack-vista .mkd-table th:has(.mkd-table__sort) { background: var(--mkd-header-sorted); }
-.mkd-pack-vista .mkd-table__sort .mkd-icon { width: 9px; height: 9px; stroke-width: 3; color: var(--mkd-fg-3); }
 .mkd-pack-vista .mkd-table td { height: 20px; padding: 1px 7px; border-top: 1px solid transparent; border-bottom: 1px solid transparent; }
 .mkd-pack-vista .mkd-table tr[aria-selected="true"] td { background: var(--mkd-sel-bg); border-color: var(--mkd-sel-border); color: var(--mkd-fg); }
 .mkd-pack-vista .mkd-table tr[aria-selected="true"] td:first-child { border-left: 1px solid var(--mkd-sel-border); border-radius: 3px 0 0 3px; }
@@ -526,7 +509,6 @@
 .mkd-pack-vista .mkd-table__toolbar { min-height: 0; padding: 4px 8px; }
 .mkd-pack-vista .mkd-table__title { font-size: 12px; }
 
-.mkd-pack-vista .mkd-list { border: 1px solid var(--mkd-field-border); border-radius: 0; background: var(--mkd-surface); }
 .mkd-pack-vista .mkd-listitem { min-height: 20px; padding: 1px 5px; gap: 6px; border-bottom: 0; }
 .mkd-pack-vista .mkd-listitem .mkd-leading-icon .mkd-icon { width: 16px; height: 16px; }
 .mkd-pack-vista .mkd-list .mkd-listitem[data-selected="true"] { background: var(--mkd-sel-bg); box-shadow: inset 0 0 0 1px var(--mkd-sel-border); border-radius: 3px; }
@@ -543,7 +525,6 @@
 .mkd-pack-vista .mkd-tree { font-size: 12px; }
 .mkd-pack-vista .mkd-treeitem__row { min-height: 20px; padding: 0 4px 0 2px; gap: 4px; border: 1px solid transparent; border-radius: 3px; }
 .mkd-pack-vista .mkd-treeitem__chevron { width: 10px; justify-content: center; }
-.mkd-pack-vista .mkd-treeitem__chevron svg { display: none; }
 .mkd-pack-vista .mkd-treeitem__chevron:has(svg)::before { content: ""; border: 4px solid transparent; border-left: 5px solid #a0a0a0; border-right: 0; }
 .mkd-pack-vista .mkd-treeitem[data-expanded="true"] > .mkd-treeitem__row > .mkd-treeitem__chevron:has(svg)::before { border: 0; width: 6px; height: 6px; background: linear-gradient(135deg, transparent 50%, #262626 50%); }
 .mkd-pack-vista .mkd-treeitem[data-selected="true"] > .mkd-treeitem__row { border-color: var(--mkd-sel-border); background: var(--mkd-sel-bg); color: var(--mkd-fg); }
@@ -556,30 +537,20 @@
 .mkd-pack-vista .mkd-button {
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55);
 }
-.mkd-pack-vista .mkd-button .mkd-icon { width: 16px; height: 16px; }
 .mkd-pack-vista .mkd-button:is([data-variant="default"], [data-variant="primary"], [data-variant="borderedProminent"], [data-variant="filled"], [data-variant="accent"]) { border-color: var(--mkd-btn-default-border); background: var(--mkd-btn-default-bg); color: var(--mkd-btn-fg); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55), 0 0 3px rgb(60 160 240 / 0.45); }
 .mkd-pack-vista .mkd-button:is([data-variant="plain"], [data-variant="borderless"], [data-variant="link"]) { min-width: 0; border-color: transparent; background: none; box-shadow: none; color: var(--mkd-link); }
 .mkd-pack-vista .mkd-button[data-state="hover"] { border-color: var(--mkd-btn-hover-border); background: var(--mkd-btn-hover-bg); }
 .mkd-pack-vista .mkd-button:is([data-state="pressed"], [data-pressed="true"]) { border-color: var(--mkd-btn-pressed-border); background: var(--mkd-btn-pressed-bg); color: var(--mkd-btn-fg); box-shadow: inset 1px 1px 2px rgb(0 0 0 / 0.25); }
-.mkd-pack-vista .mkd-button[data-state="focused"] { outline: 1px dotted var(--mkd-fg); outline-offset: -4px; }
 .mkd-pack-vista .mkd-button[data-state="disabled"] { opacity: 1; border-color: var(--mkd-btn-disabled-border); background: var(--mkd-btn-disabled-bg); box-shadow: none; color: var(--mkd-fg-disabled); }
 .mkd-pack-vista .mkd-button[data-icon-only="true"] { min-width: 0; width: 23px; }
 .mkd-pack-vista .mkd-button:is([data-role="destructive"], [data-color="danger"]) { color: var(--mkd-btn-fg); }
-.mkd-pack-vista .mkd-button__caret .mkd-icon { width: 9px; height: 9px; stroke-width: 3; }
 
 /* ---------- check boxes, radios, group boxes ---------- */
-.mkd-pack-vista .mkd-checkbox, .mkd-pack-vista .mkd-radio { gap: 5px; }
 .mkd-pack-vista .mkd-checkbox__box { position: relative; width: 13px; height: 13px; border: 1px solid var(--mkd-check-border); border-radius: 0; background: var(--mkd-check-bg); box-shadow: inset 0 0 0 2px var(--mkd-surface); color: var(--mkd-check-mark); }
-.mkd-pack-vista .mkd-checkbox:is([data-checked="true"], [data-checked="mixed"]) .mkd-checkbox__box { border-color: var(--mkd-check-border); background: var(--mkd-check-bg); }
 .mkd-pack-vista .mkd-checkbox__box .mkd-icon { width: 11px; height: 11px; stroke-width: 3.4; color: var(--mkd-check-mark); }
-.mkd-pack-vista .mkd-checkbox[data-checked="mixed"] .mkd-checkbox__box .mkd-icon { display: none; }
 .mkd-pack-vista .mkd-checkbox[data-checked="mixed"] .mkd-checkbox__box::after { content: ""; width: 7px; height: 7px; background: var(--mkd-radio-dot); }
-.mkd-pack-vista .mkd-radio__dot { width: 13px; height: 13px; border: 1px solid var(--mkd-check-border); background: var(--mkd-check-bg); }
-.mkd-pack-vista .mkd-radio[data-checked="true"] .mkd-radio__dot { border-color: var(--mkd-check-border); }
 .mkd-pack-vista .mkd-radio[data-checked="true"] .mkd-radio__dot::after { inset: 2px; background: var(--mkd-radio-dot); }
-.mkd-pack-vista :is(.mkd-checkbox, .mkd-radio)[data-state="disabled"] { opacity: 1; color: var(--mkd-fg-disabled); }
 .mkd-pack-vista :is(.mkd-checkbox, .mkd-radio)[data-state="hover"] :is(.mkd-checkbox__box, .mkd-radio__dot) { border-color: var(--mkd-btn-hover-border); }
-.mkd-pack-vista .mkd-radiogroup, .mkd-pack-vista .mkd-radiogroup__items { gap: 6px; }
 .mkd-pack-vista .mkd-radiogroup__label { font-weight: 400; font-size: 12px; }
 .mkd-pack-vista .mkd-card:is([data-el="GroupBox"], [data-el="Frame"]) {
   position: relative;
@@ -596,7 +567,6 @@
 .mkd-pack-vista .mkd-card__title { font-size: 12px; }
 
 /* ---------- tabs ---------- */
-.mkd-pack-vista .mkd-tabs[data-placement="top"] > .mkd-tabs__bar { gap: 0; padding: 0 2px; border-bottom: 0; position: relative; z-index: 1; align-items: flex-end; }
 .mkd-pack-vista .mkd-tabs[data-placement="top"] .mkd-tabs__tab {
   height: 21px;
   padding: 0 8px;
@@ -623,29 +593,21 @@
 .mkd-pack-vista .mkd-tabs[data-placement="top"] > .mkd-tabs__panel { --mkd-group-bg: var(--mkd-tab-panel); border: 1px solid var(--mkd-tab-border); background: var(--mkd-tab-panel); padding: 10px; gap: 8px; }
 
 /* ---------- fields ---------- */
-.mkd-pack-vista .mkd-field { gap: 3px; min-width: 120px; }
 .mkd-pack-vista .mkd-field__label { font-size: 12px; font-weight: 400; }
 .mkd-pack-vista .mkd-field__control { min-height: 23px; padding: 0 4px; gap: 4px; border: 1px solid var(--mkd-field-border); border-top-color: color-mix(in srgb, var(--mkd-field-border) 80%, #000000); border-radius: 2px; background: var(--mkd-field-bg); }
 .mkd-pack-vista .mkd-field[data-state="focused"] .mkd-field__control { border-color: var(--mkd-field-focus); box-shadow: none; }
 .mkd-pack-vista .mkd-field[data-state="focused"] .mkd-field__input::after { content: ""; display: inline-block; width: 1px; height: 14px; margin-left: 1px; vertical-align: -2px; background: var(--mkd-fg); }
-.mkd-pack-vista .mkd-field[data-state="disabled"] { opacity: 1; }
 .mkd-pack-vista .mkd-field[data-state="disabled"] .mkd-field__control { background: var(--mkd-bg); border-color: var(--mkd-btn-disabled-border); color: var(--mkd-fg-disabled); }
 .mkd-pack-vista .mkd-field[data-kind="search"] .mkd-field__control { border-radius: 2px; }
 .mkd-pack-vista .mkd-field[data-kind="multiline"] .mkd-field__control { padding: 3px 4px; }
 .mkd-pack-vista .mkd-field__icon .mkd-icon { width: 15px; height: 15px; }
-.mkd-pack-vista .mkd-field__helper { font-size: 11px; }
 .mkd-pack-vista :is(.mkd-select, .mkd-datepicker) .mkd-field__icon--end { align-self: stretch; align-items: center; justify-content: center; width: 15px; }
-.mkd-pack-vista :is(.mkd-select, .mkd-datepicker) .mkd-field__icon--end svg { display: none; }
 .mkd-pack-vista :is(.mkd-select, .mkd-datepicker) .mkd-field__icon--end::before { content: ""; border: 4px solid transparent; border-top: 4px solid var(--mkd-fg); border-bottom: 0; margin-top: 2px; }
 .mkd-pack-vista .mkd-select[data-variant="dropdown"] .mkd-field__control { border-color: var(--mkd-btn-border); border-radius: 3px; background: var(--mkd-btn-bg); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55); }
 .mkd-pack-vista .mkd-select__popup { margin-top: 0; padding: 0; border: 1px solid #646464; border-radius: 0; background: var(--mkd-field-bg); box-shadow: 2px 2px 4px rgb(0 0 0 / 0.3); }
 .mkd-pack-vista .mkd-select__option { padding: 2px 4px; border-radius: 0; }
-.mkd-pack-vista .mkd-select__option[aria-selected="true"] { background: var(--mkd-accent); color: var(--mkd-on-accent); }
 
-.mkd-pack-vista .mkd-stepper { gap: 6px; }
 .mkd-pack-vista .mkd-stepper__value { display: inline-flex; align-items: center; min-width: 50px; height: 23px; padding: 0 4px; border: 1px solid var(--mkd-field-border); border-right: 0; border-radius: 2px 0 0 2px; background: var(--mkd-field-bg); color: var(--mkd-fg); }
-.mkd-pack-vista .mkd-stepper__label + .mkd-stepper__value { margin-left: auto; }
-.mkd-pack-vista .mkd-stepper__value + .mkd-stepper__buttons { margin-left: -6px; }
 .mkd-pack-vista .mkd-stepper__buttons { flex-direction: column; height: 23px; gap: 0; border-radius: 0; background: none; }
 .mkd-pack-vista .mkd-stepper__button { width: 17px; height: auto; flex: 1 1 0; border: 1px solid var(--mkd-btn-border); background: var(--mkd-btn-bg); }
 .mkd-pack-vista .mkd-stepper__button[data-step="up"] { order: -1; border-radius: 0 2px 0 0; border-bottom: 0; }
@@ -655,7 +617,6 @@
 .mkd-pack-vista .mkd-stepper__button[data-step="up"]::before { border-top: 0; border-bottom: 3px solid var(--mkd-fg); }
 
 /* ---------- progress and track bars ---------- */
-.mkd-pack-vista .mkd-progress { gap: 4px; }
 .mkd-pack-vista .mkd-progress__label, .mkd-pack-vista .mkd-progress__value { font-size: 12px; color: var(--mkd-fg); }
 .mkd-pack-vista .mkd-progress:not([data-kind="circular"]) .mkd-progress__track {
   height: 15px;
@@ -673,7 +634,6 @@
 .mkd-pack-vista .mkd-progress[data-variant="paused"] .mkd-progress__bar { background: linear-gradient(180deg, #fff6c4 0%, #f2dd6a 40%, #d6b40e 50%, #c9a400 75%, #eed24a 100%); }
 .mkd-pack-vista .mkd-progress[data-variant="error"] .mkd-progress__bar { background: linear-gradient(180deg, #ffd2cc 0%, #f08a7c 40%, #d23a28 50%, #bc2a18 75%, #e66a58 100%); }
 .mkd-pack-vista .mkd-slider__track { height: 4px; border: 1px solid #b0b0b0; border-radius: 1px; background: var(--mkd-surface-3); }
-.mkd-pack-vista .mkd-slider__fill { display: none; }
 .mkd-pack-vista .mkd-slider__thumb {
   width: 11px;
   height: 20px;
@@ -684,16 +644,13 @@
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6);
 }
 .mkd-pack-vista .mkd-slider[data-state="hover"] .mkd-slider__thumb { border-color: var(--mkd-btn-hover-border); background: var(--mkd-btn-hover-bg); }
-.mkd-pack-vista .mkd-slider__ticks { top: 14px; bottom: auto; height: 5px; align-items: flex-start; }
 .mkd-pack-vista .mkd-slider__ticks i { width: 1px; height: 4px; background: var(--mkd-fg-2); opacity: 1; }
-.mkd-pack-vista .mkd-slider__control { min-height: 26px; }
 .mkd-pack-vista :is(.mkd-slider__label, .mkd-slider__min, .mkd-slider__max, .mkd-slider__value) { font-size: 12px; color: var(--mkd-fg); }
 
 /* ---------- calendar ---------- */
 .mkd-pack-vista .mkd-calendar { gap: 2px; padding: 4px 6px 6px; min-width: 200px; border: 1px solid var(--mkd-field-border); background: var(--mkd-surface); }
 .mkd-pack-vista .mkd-calendar__header { position: relative; justify-content: center; height: 22px; }
 .mkd-pack-vista .mkd-calendar__title { font-weight: 400; }
-.mkd-pack-vista .mkd-calendar__title-chevron { display: none; }
 .mkd-pack-vista .mkd-calendar__nav { position: absolute; left: 2px; right: 2px; justify-content: space-between; color: var(--mkd-fg); }
 .mkd-pack-vista .mkd-calendar__nav .mkd-icon { width: 11px; height: 11px; stroke-width: 3; }
 .mkd-pack-vista .mkd-calendar__grid { gap: 0; }
@@ -713,7 +670,6 @@
 }
 .mkd-pack-vista .mkd-menuitem { min-height: 22px; padding: 0 20px 0 4px; gap: 10px; border: 1px solid transparent; border-radius: 3px; }
 .mkd-pack-vista .mkd-menuitem__check, .mkd-pack-vista .mkd-menuitem__icon { width: 16px; }
-.mkd-pack-vista .mkd-menuitem__icon { color: var(--mkd-accent); }
 .mkd-pack-vista .mkd-menuitem:is([data-selected="true"], [data-state="hover"]) { border-color: var(--mkd-hot-border); background: var(--mkd-sel-bg); color: var(--mkd-fg); }
 .mkd-pack-vista .mkd-menuitem__shortcut { font-size: 12px; color: var(--mkd-fg); padding-left: 16px; }
 .mkd-pack-vista .mkd-menuitem[data-state="disabled"] { opacity: 1; color: var(--mkd-fg-disabled); }
@@ -728,7 +684,6 @@
   font-size: 12px;
   box-shadow: 1px 2px 4px rgb(0 0 0 / 0.3);
 }
-.mkd-pack-vista .mkd-tooltip__title { font-weight: 400; }
 .mkd-pack-vista .mkd-tooltip[data-el="Balloon"] .mkd-tooltip__bubble {
   left: auto;
   right: -18px;
@@ -744,8 +699,6 @@
   box-shadow: 2px 4px 10px rgb(0 0 0 / 0.45);
   white-space: normal;
 }
-.mkd-pack-vista .mkd-tooltip[data-el="Balloon"] .mkd-tooltip__bubble::before,
-.mkd-pack-vista .mkd-tooltip[data-el="Balloon"] .mkd-tooltip__bubble::after { content: ""; position: absolute; top: 100%; border-style: solid; border-color: transparent; }
 .mkd-pack-vista .mkd-tooltip[data-el="Balloon"] .mkd-tooltip__bubble::before { right: 24px; border-width: 16px 0 0 16px; border-top-color: var(--mkd-tooltip-border); }
 .mkd-pack-vista .mkd-tooltip[data-el="Balloon"] .mkd-tooltip__bubble::after { right: 25px; margin-top: -2px; border-width: 14px 0 0 14px; border-top-color: var(--mkd-tooltip-tail); }
 .mkd-pack-vista .mkd-tooltip[data-el="Balloon"] .mkd-tooltip__title { display: flex; align-items: center; gap: 7px; font-weight: 700; color: var(--mkd-fg); }
@@ -777,7 +730,6 @@
 .mkd-pack-vista .mkd-tooltip[data-el="Balloon"][data-severity="error"] .mkd-tooltip__title::before { content: "×"; background: radial-gradient(circle at 50% 30%, #ffa99c, #d7362b 65%, #9e1a10); font-family: var(--mkd-font); font-size: 13px; }
 
 /* ---------- dialogs: message boxes and task dialogs ---------- */
-.mkd-pack-vista .mkd-layer { padding: 20px; }
 .mkd-pack-vista .mkd-dialog {
   display: grid;
   grid-template-columns: 10px auto 1fr 10px;
@@ -798,7 +750,6 @@
 .mkd-pack-vista .mkd-dialog__header { grid-area: head; height: 30px; margin: 0 -4px 0 0; padding: 0 0 0 4px; align-items: flex-start; }
 .mkd-pack-vista .mkd-dialog__title { align-self: center; }
 .mkd-pack-vista .mkd-dialog__header::after { border-radius: 0 0 5px 5px; }
-.mkd-pack-vista .mkd-dialog__close { display: none; }
 .mkd-pack-vista .mkd-dialog__icon { grid-area: icon; align-self: start; padding: 14px 12px 0 4px; justify-content: flex-start; }
 .mkd-pack-vista .mkd-dialog__icon .mkd-icon { width: 32px; height: 32px; color: var(--mkd-accent); stroke-width: 1.8; }
 .mkd-pack-vista .mkd-dialog:is([data-severity="error"], [data-severity="info"]) .mkd-dialog__icon .mkd-icon {
@@ -812,9 +763,7 @@
 .mkd-pack-vista .mkd-dialog[data-severity="error"] .mkd-dialog__icon .mkd-icon { background: radial-gradient(circle at 50% 28%, #ffb6a8 0%, #dc3a28 60%, #9a170c 100%); }
 .mkd-pack-vista .mkd-dialog[data-severity="warning"] .mkd-dialog__icon .mkd-icon { color: #3a2a00; fill: #ffd02a; stroke-width: 1.5; filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.3)); }
 .mkd-pack-vista .mkd-dialog[data-severity="shield"] .mkd-dialog__icon .mkd-icon { color: #ffffff; fill: #2f7ad4; stroke: #174e98; }
-.mkd-pack-vista .mkd-dialog__message { grid-area: msg; align-self: center; padding: 16px 0 6px; color: var(--mkd-fg); }
 .mkd-pack-vista .mkd-dialog__body { grid-area: body; gap: 8px; padding: 6px 0 14px; }
-.mkd-pack-vista .mkd-dialog:not(:has(> .mkd-dialog__icon)) > :is(.mkd-dialog__message, .mkd-dialog__body) { grid-column: 2 / 4; }
 .mkd-pack-vista .mkd-dialog__actions { grid-area: act; justify-content: flex-end; gap: 8px; padding: 10px 10px; background: var(--mkd-footer-bg); border-top: 1px solid var(--mkd-footer-line); }
 .mkd-pack-vista .mkd-dialog__actions .mkd-button[data-variant="primary"] { border-color: var(--mkd-btn-default-border); background: var(--mkd-btn-default-bg); }
 .mkd-pack-vista .mkd-text[data-el="MainInstruction"] { font-size: 16px; line-height: 1.3; color: var(--mkd-main-instruction); }
@@ -856,28 +805,20 @@
 .mkd-pack-vista .mkd-link[data-el="CategoryLink"] { gap: 10px; align-items: flex-start; font-size: 15px; color: var(--mkd-category-link); }
 .mkd-pack-vista .mkd-link[data-el="CategoryLink"] .mkd-link__icon { display: inline-flex; color: var(--mkd-accent); }
 .mkd-pack-vista .mkd-link[data-el="CategoryLink"] .mkd-icon { width: 36px; height: 36px; stroke-width: 1.2; fill: color-mix(in srgb, currentColor 14%, transparent); }
-.mkd-pack-vista .mkd-labeled { gap: 8px; }
-.mkd-pack-vista .mkd-labeled__value { color: var(--mkd-fg); }
 .mkd-pack-vista .mkd-divider { background: var(--mkd-divider); }
 .mkd-pack-vista .mkd-toast { border-radius: 5px; border: 1px solid var(--mkd-tooltip-border); background: var(--mkd-tooltip-bg); color: var(--mkd-fg); box-shadow: 2px 4px 10px rgb(0 0 0 / 0.45); }
-.mkd-pack-vista .mkd-segmented__items { padding: 0; gap: 0; border-radius: 3px; background: none; }
 .mkd-pack-vista .mkd-segmented__item { padding: 2px 10px; border: 1px solid var(--mkd-btn-border); border-radius: 0; background: var(--mkd-btn-bg); font-weight: 400; font-size: 12px; }
-.mkd-pack-vista .mkd-segmented__item + .mkd-segmented__item { margin-left: -1px; }
 .mkd-pack-vista .mkd-segmented__item[aria-selected="true"] { background: var(--mkd-btn-pressed-bg); border-color: var(--mkd-btn-pressed-border); box-shadow: none; }
 .mkd-pack-vista .mkd-toggle__track { border-radius: 3px; border: 1px solid var(--mkd-btn-border); background: var(--mkd-progress-track); }
-.mkd-pack-vista .mkd-toggle__thumb { border-radius: 2px; background: var(--mkd-btn-bg); border: 1px solid var(--mkd-btn-border); top: 1px; left: 1px; }
 .mkd-pack-vista .mkd-toggle[data-on="true"] .mkd-toggle__track { background: var(--mkd-progress-bar); }
 .mkd-pack-vista .mkd-avatar { border-radius: 4px; }
 .mkd-pack-vista .mkd-chart__title { font-size: 12px; font-weight: 700; }
 .mkd-pack-vista :is(.mkd-chart__legend, .mkd-chart__subtitle) { font-size: 11px; }
 .mkd-pack-vista .mkd-stat { border-radius: 3px; padding: 8px 10px; }
-.mkd-pack-vista .mkd-code { border-radius: 0; border-color: var(--mkd-field-border); font-size: 12px; }
 .mkd-pack-vista .mkd-code[data-kind="terminal"] { border: 1px solid var(--mkd-glass-edge); border-radius: 8px 8px 6px 6px; padding: 0 7px 7px; background: linear-gradient(var(--mkd-term-bg), var(--mkd-term-bg)) no-repeat 7px 28px / calc(100% - 14px) calc(100% - 35px), var(--mkd-glass); }
 .mkd-pack-vista .mkd-code[data-kind="terminal"] .mkd-code__bar { height: 28px; padding: 0; align-items: flex-start; justify-content: flex-start; border: 0; background: none; }
-.mkd-pack-vista .mkd-code[data-kind="terminal"] .mkd-code__bar .mkd-chrome__lights { display: none; }
 .mkd-pack-vista .mkd-code[data-kind="terminal"] .mkd-code__bar::after { margin-left: auto; border-radius: 0 0 5px 5px; }
 .mkd-pack-vista .mkd-code[data-kind="terminal"] .mkd-code__title { align-self: center; padding-left: 4px; font: 12px var(--mkd-font); color: var(--mkd-title-fg); text-shadow: var(--mkd-title-glow); }
-.mkd-pack-vista .mkd-code[data-kind="terminal"] .mkd-code__cmd { color: var(--mkd-term-fg); }
 .mkd-pack-vista .mkd-kbd__key { border-radius: 3px; font-size: 11px; }
 
 /* ---------- dialog footer and the details expander ---------- */
@@ -888,9 +829,6 @@
 .mkd-pack-vista .mkd-button[data-variant="expando"] .mkd-button__icon { align-items: center; justify-content: center; width: 19px; height: 19px; border: 1px solid #8f9aa6; border-radius: 50%; background: var(--mkd-btn-bg); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6); }
 .mkd-pack-vista .mkd-button[data-variant="expando"] .mkd-icon { width: 10px; height: 10px; stroke-width: 3; color: var(--mkd-fg-2); }
 .mkd-pack-vista .mkd-vstack[data-el="DialogBody"] > .mkd-alert[data-el="ConsentBanner"]:first-child { flex: none; align-self: stretch; margin: -10px -12px 0; }
-
-/* The Balloon draws its own tail, so the base arrow is hidden there. */
-.mkd-pack-vista .mkd-tooltip[data-el="Balloon"] .mkd-tooltip__arrow { display: none; }
 
 /* ---------- the pack's own icons (R-PACK-031.C8, R-PACK-008.C37): drawn in colour, never recoloured ---------- */
 .mkd-pack-vista .mkd-frame svg[data-icon^="vista:"][viewBox][aria-hidden] { shape-rendering: geometricPrecision; stroke: none; stroke-width: 0; fill: currentColor; filter: none; }
@@ -909,11 +847,8 @@
 .mkd-pack-vista .mkd-alert[data-el="ConsentBanner"] .mkd-alert__icon .mkd-icon[data-icon^="vista:"] { width: 32px; height: 32px; }
 
 /* ---------- the Windows logo (ADR-16.D1, R-PACK-008.C36): the flag on the Start orb ---------- */
-/* Drawn here as SVG (ADR-16.D4): the four waving panes mask the glyph windowsLogo, which paints them in red, green,
+/* Drawn here as SVG (ADR-16.D4): the four waving panes (--mkd-windows-logo, _partials/win-button.css) mask the glyph windowsLogo, which paints them in red, green,
  * blue and yellow under a light sheen; the glyph keeps the silhouette for a page without this stylesheet. */
-.mkd-pack-vista .mkd-frame {
-  --mkd-windows-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 28'%3E%3Cpath d='M3 3.2C6.6 1.6 10 1.6 14.2 3.2L12.8 12.8C9 11.4 5.6 11.4 1.6 12.8Z'/%3E%3Cpath d='M16.4 3.6C19.8 5 23.2 5 28.4 3L27 12.8C22.2 14.6 19 13.6 15.2 12.8Z'/%3E%3Cpath d='M1.6 15.4C5.4 14.4 9 14.4 12.6 15.6L11.2 25.4C7.4 24 4 24 .2 25.4Z'/%3E%3Cpath d='M16.6 15.8C20 17.2 23.4 17.2 28 15.4L26.6 25.4C22 27.2 18.6 26.4 15.2 25.2Z'/%3E%3C/svg%3E");
-}
 .mkd-pack-vista .mkd-frame svg[data-icon="vista:windowsLogo"][viewBox][aria-hidden] {
   flex: none; width: 19px; height: 17px; fill: none; stroke: none; filter: none;
   background:
@@ -1136,8 +1071,6 @@
 .mkd-pack-vista .mkd-vstack[data-el="PreviewPane"] { align-items: stretch; gap: 0; border-top: 4px solid var(--mkd-bg); background: var(--mkd-surface); overflow: hidden; }
 .mkd-pack-vista .mkd-vstack[data-el="PreviewPane"] > .mkd-labeled { justify-content: flex-start; gap: 6px; padding: 1px 10px; background: var(--mkd-preview-head); }
 .mkd-pack-vista .mkd-vstack[data-el="PreviewPane"] > .mkd-labeled:first-child { padding-top: 6px; }
-.mkd-pack-vista .mkd-vstack[data-el="PreviewPane"] > .mkd-labeled .mkd-labeled__label { min-width: 52px; font-weight: 700; color: var(--mkd-fg); }
-.mkd-pack-vista .mkd-vstack[data-el="PreviewPane"] > .mkd-labeled .mkd-labeled__value { margin-left: 0; text-align: left; }
 .mkd-pack-vista .mkd-vstack[data-el="PreviewPane"] > .mkd-labeled:has(+ :not(.mkd-labeled)) { padding-bottom: 6px; border-bottom: 1px solid var(--mkd-details-line); }
 .mkd-pack-vista .mkd-vstack[data-el="PreviewPane"] > .mkd-text { max-width: none; padding: 10px; text-align: left; }
 
@@ -1149,40 +1082,24 @@
 .mkd-pack-vista .mkd-segmented .mkd-segmented__item + .mkd-segmented__item {
   display: inline-flex; flex: none; align-items: center; gap: 5px; height: auto; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--mkd-fg);
 }
-.mkd-pack-vista .mkd-segmented .mkd-segmented__item::before {
-  content: ""; flex: none; width: 13px; height: 13px; box-sizing: border-box; border: 1px solid var(--mkd-check-border); border-radius: 50%; background: var(--mkd-check-bg);
-}
 .mkd-pack-vista .mkd-segmented .mkd-segmented__item[aria-selected="true"]::before {
   background: radial-gradient(circle at 45% 40%, #b8ecff 0, #46b0ea 2.5px, #126ab3 3.5px, transparent 4px), var(--mkd-check-bg);
 }
 /* a switch is an Aero check box before its label, the dark check when on (never base's switch colour) */
-.mkd-pack-vista .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 5px; }
 .mkd-pack-vista .mkd-toggle__track,
 .mkd-pack-vista .mkd-toggle[data-on="true"] .mkd-toggle__track {
   position: relative; width: 13px; height: 13px; box-sizing: border-box; overflow: visible;
   border: 1px solid var(--mkd-check-border); border-radius: 0; background: var(--mkd-check-bg); box-shadow: inset 0 0 0 2px var(--mkd-surface);
 }
-.mkd-pack-vista .mkd-toggle[data-on="true"] .mkd-toggle__track::after {
-  content: ""; position: absolute; inset: 1px;
-  background: var(--mkd-check-mark);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5 4.8 6.3 7 8.6 12 3.3 14 5.3 7 12.6z'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5 4.8 6.3 7 8.6 12 3.3 14 5.3 7 12.6z'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-.mkd-pack-vista .mkd-toggle__thumb { display: none; }
 /* a shared search field is a plain edit control; the shell's own search boxes (SearchBox, StartSearch) draw the magnifier */
 .mkd-pack-vista .mkd-field[data-kind="search"]:not([data-el="SearchBox"], [data-el="StartSearch"]) .mkd-field__icon { display: none; }
 /* a toast is a notification balloon in the middle of the screen, framed on every side, without a shadow */
-.mkd-pack-vista .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
 .mkd-pack-vista .mkd-toast { padding: 9px 12px; border: 1px solid var(--mkd-tooltip-border); border-radius: 5px; background: var(--mkd-tooltip-bg); color: var(--mkd-fg); box-shadow: none; }
-.mkd-pack-vista .mkd-toast__description { opacity: 1; }
 /* an icon-only button whose icon is written as its word is as wide as the word */
 .mkd-pack-vista .mkd-button[data-icon-only="true"]:has(.mkd-icon--text) { width: auto; min-width: 0; padding: 0 6px; }
 .mkd-pack-vista .mkd-button .mkd-button__icon:has(> .mkd-icon--text), .mkd-pack-vista .mkd-frame .mkd-icon.mkd-icon--text { width: auto; height: auto; }
 /* messages as Windows Live Messenger wrote them: framed lines, never rounded bubbles; avatars as framed user pictures */
-.mkd-pack-vista .mkd-message__bubble { border: 1px solid var(--mkd-field-border); border-radius: 0; background: var(--mkd-surface); color: var(--mkd-fg); }
-.mkd-pack-vista .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-accent-soft); color: var(--mkd-fg); }
 .mkd-pack-vista .mkd-avatar { border-radius: 4px; box-shadow: inset 0 0 0 1px var(--mkd-field-border), 0 1px 2px rgb(0 0 0 / .3); }
 .mkd-pack-vista .mkd-button__caret .mkd-icon[data-icon^="vista:"] { width: 8px; height: 8px; }
 .mkd-pack-vista .mkd-toolbar[data-el="ToolBar"] .mkd-field[data-el="SearchBox"] { width: 130px; flex: 0 1 auto; }
-.mkd-pack-vista .mkd-card[data-el="Window"] .mkd-vstack:has(> .mkd-text[data-el="GroupHeader"]) { background: var(--mkd-surface); }
 .mkd-pack-vista .mkd-card[data-el="MediaPlayer"] .mkd-table-wrap .mkd-table { width: 100%; }

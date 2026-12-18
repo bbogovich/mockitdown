@@ -1,6 +1,14 @@
-/* mockitdown stylesheet partial: win-button — the push button of Windows XP and Windows Vista, shared by
- * the winxp and vista packs (R-PACK-018). Each includes it at the top of its pack.css; the builds scope
- * its rules to that pack. The face, border and text colours are each pack's --mkd-btn-* tokens.
+/* mockitdown stylesheet partial: win-button — the controls Windows XP and Windows Vista drew alike, shared by
+ * the winxp and vista packs (R-PACK-018.C9). Each includes it at the top of its pack.css; the builds scope its
+ * rules to that pack. The face, border and text colours are each pack's tokens (--mkd-btn-*, --mkd-check-*,
+ * --mkd-field-*, the accent).
+ *
+ * Here: the push button, dialog screens and their caption buttons, inline windows' caption buttons, taskbar and
+ * Start menu items, list boxes, button icons and focus, check boxes and option buttons, tabs, fields, selects and
+ * up-down controls, progress and track bars, menus, balloons, message boxes, segmented controls, switches, code,
+ * toasts and messages, and the Windows logo's shape. What differs stays in each pack: the Luna and Aero frames,
+ * faces and colours. A rule both packs share stays in each pack too where one of the pack's own earlier rules of
+ * the same specificity sets the same property, since the partial comes before every rule of the pack.
  */
 
 /* push buttons: 75 × 23 px, 3 px corners */
@@ -15,3 +23,120 @@
   color: var(--mkd-btn-fg);
   font-weight: 400;
 }
+
+/* ---------- the screen and dialog screens: a dialog screen (DialogBody at its root) keeps only Close, and ? with .variant(.help) ---------- */
+.mkd-scope .mkd-screen { background: var(--mkd-bg); }
+.mkd-scope .mkd-chrome--window .mkd-chrome__trail i[data-btn="help"]::before { content: "?"; }
+.mkd-scope .mkd-frame:has(> .mkd-screen > [data-el="DialogBody"]) .mkd-chrome__trail i:is([data-btn="min"], [data-btn="max"]),
+.mkd-scope .mkd-frame:has(> .mkd-screen > [data-el="DialogBody"]) .mkd-chrome__lead i[data-btn="menu"] { display: none; }
+.mkd-scope .mkd-frame:has(> .mkd-screen > [data-el="DialogBody"][data-variant="help"]) .mkd-chrome__trail i[data-btn="help"] { display: block; }
+.mkd-scope .mkd-vstack[data-el="DialogBody"] { flex: 1 1 auto; align-items: stretch; gap: 8px; padding: 10px 12px 12px; }
+
+/* ---------- inline windows (Window): the caption buttons in order, no subtitle, none on dialog and tool windows ---------- */
+.mkd-scope .mkd-card[data-el="Window"] > .mkd-card__header .mkd-card__titles::before { order: 2; }
+.mkd-scope .mkd-card[data-el="Window"] > .mkd-card__header .mkd-card__titles::after { order: 3; }
+.mkd-scope .mkd-card[data-el="Window"] > .mkd-card__header .mkd-card__subtitle { display: none; }
+.mkd-scope .mkd-card[data-el="Window"]:is([data-variant="dialog"], [data-variant="tool"]) > .mkd-card__header .mkd-card__titles::before,
+.mkd-scope .mkd-card[data-el="Window"]:is([data-variant="dialog"], [data-variant="tool"]) > .mkd-card__header .mkd-card__titles::after { display: none; }
+
+/* ---------- taskbar, notification area and Start menu items ---------- */
+.mkd-scope .mkd-button[data-el="TaskbarButton"] .mkd-button__label { overflow: hidden; text-overflow: ellipsis; }
+.mkd-scope .mkd-symbol[data-el="TrayIcon"] { color: #ffffff; }
+.mkd-scope .mkd-text[data-el="Clock"] { padding-left: 4px; color: #ffffff; white-space: nowrap; }
+.mkd-scope .mkd-listitem[data-el="StartMenuItem"] .mkd-leading-icon { color: var(--mkd-accent); }
+.mkd-scope .mkd-listitem[data-el="StartMenuItem"] .mkd-listitem__subtitle { font-size: 11px; color: var(--mkd-fg-3); }
+
+/* ---------- views: list box, sort arrows, tree ---------- */
+.mkd-scope .mkd-table__sort .mkd-icon { width: 9px; height: 9px; color: var(--mkd-fg-3); stroke-width: 3; }
+.mkd-scope .mkd-list { border: 1px solid var(--mkd-field-border); border-radius: 0; background: var(--mkd-surface); }
+.mkd-scope .mkd-treeitem__chevron svg { display: none; }
+
+/* ---------- push buttons: icons, focus and carets ---------- */
+.mkd-scope .mkd-button .mkd-icon { width: 16px; height: 16px; }
+.mkd-scope .mkd-button[data-state="focused"] { outline: 1px dotted var(--mkd-fg); outline-offset: -4px; }
+.mkd-scope .mkd-button__caret .mkd-icon { width: 9px; height: 9px; stroke-width: 3; }
+
+/* ---------- check boxes and option buttons ---------- */
+.mkd-scope .mkd-checkbox, .mkd-scope .mkd-radio { gap: 5px; }
+.mkd-scope .mkd-checkbox:is([data-checked="true"], [data-checked="mixed"]) .mkd-checkbox__box { background: var(--mkd-check-bg); border-color: var(--mkd-check-border); }
+.mkd-scope .mkd-checkbox[data-checked="mixed"] .mkd-checkbox__box .mkd-icon { display: none; }
+.mkd-scope .mkd-radio__dot { width: 13px; height: 13px; border: 1px solid var(--mkd-check-border); background: var(--mkd-check-bg); }
+.mkd-scope .mkd-radio[data-checked="true"] .mkd-radio__dot { border-color: var(--mkd-check-border); }
+.mkd-scope :is(.mkd-checkbox, .mkd-radio)[data-state="disabled"] { opacity: 1; color: var(--mkd-fg-disabled); }
+.mkd-scope .mkd-radiogroup, .mkd-scope .mkd-radiogroup__items { gap: 6px; }
+
+/* ---------- tabs ---------- */
+.mkd-scope .mkd-tabs[data-placement="top"] > .mkd-tabs__bar { gap: 0; padding: 0 2px; border-bottom: 0; position: relative; z-index: 1; align-items: flex-end; }
+
+/* ---------- fields, selects and up-down controls ---------- */
+.mkd-scope .mkd-field { gap: 3px; min-width: 120px; }
+.mkd-scope .mkd-field[data-state="disabled"] { opacity: 1; }
+.mkd-scope .mkd-field__helper { font-size: 11px; }
+.mkd-scope :is(.mkd-select, .mkd-datepicker) .mkd-field__icon--end svg { display: none; }
+.mkd-scope .mkd-select__option[aria-selected="true"] { background: var(--mkd-accent); color: var(--mkd-on-accent); }
+.mkd-scope .mkd-stepper { gap: 6px; }
+.mkd-scope .mkd-stepper__label + .mkd-stepper__value { margin-left: auto; }
+.mkd-scope .mkd-stepper__value + .mkd-stepper__buttons { margin-left: -6px; }
+
+/* ---------- progress and track bars ---------- */
+.mkd-scope .mkd-progress { gap: 4px; }
+.mkd-scope .mkd-slider__fill { display: none; }
+.mkd-scope .mkd-slider__ticks { top: 14px; bottom: auto; height: 5px; align-items: flex-start; }
+.mkd-scope .mkd-slider__control { min-height: 26px; }
+
+/* ---------- calendar (MonthCalendar) ---------- */
+.mkd-scope .mkd-calendar__title-chevron { display: none; }
+
+/* ---------- menus and tooltips ---------- */
+.mkd-scope .mkd-menuitem__icon { color: var(--mkd-accent); }
+.mkd-scope .mkd-tooltip__title { font-weight: 400; }
+.mkd-scope .mkd-tooltip[data-el="Balloon"] .mkd-tooltip__bubble::before,
+.mkd-scope .mkd-tooltip[data-el="Balloon"] .mkd-tooltip__bubble::after { content: ""; position: absolute; top: 100%; border-style: solid; border-color: transparent; }
+
+/* ---------- message boxes and dialogs ---------- */
+.mkd-scope .mkd-layer { padding: 20px; }
+.mkd-scope .mkd-dialog__close { display: none; }
+.mkd-scope .mkd-dialog__message { grid-area: msg; align-self: center; padding: 16px 0 6px; color: var(--mkd-fg); }
+.mkd-scope .mkd-dialog:not(:has(> .mkd-dialog__icon)) > :is(.mkd-dialog__message, .mkd-dialog__body) { grid-column: 2 / 4; }
+
+/* ---------- labels, segmented controls, switch thumbs and code ---------- */
+.mkd-scope .mkd-labeled { gap: 8px; }
+.mkd-scope .mkd-labeled__value { color: var(--mkd-fg); }
+.mkd-scope .mkd-segmented__items { padding: 0; gap: 0; border-radius: 3px; background: none; }
+.mkd-scope .mkd-segmented__item + .mkd-segmented__item { margin-left: -1px; }
+.mkd-scope .mkd-toggle__thumb { border-radius: 2px; background: var(--mkd-btn-bg); border: 1px solid var(--mkd-btn-border); top: 1px; left: 1px; }
+.mkd-scope .mkd-code { border-radius: 0; border-color: var(--mkd-field-border); font-size: 12px; }
+.mkd-scope .mkd-code[data-kind="terminal"] .mkd-code__bar .mkd-chrome__lights { display: none; }
+.mkd-scope .mkd-code[data-kind="terminal"] .mkd-code__cmd { color: var(--mkd-term-fg); }
+
+/* ---------- balloons: the Balloon draws its own tail, so the base arrow is hidden there ---------- */
+.mkd-scope .mkd-tooltip[data-el="Balloon"] .mkd-tooltip__arrow { display: none; }
+
+/* ---------- the Windows logo (ADR-16.D1): the four waving panes each pack's flag masks ---------- */
+.mkd-scope .mkd-frame {
+  --mkd-windows-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 28'%3E%3Cpath d='M3 3.2C6.6 1.6 10 1.6 14.2 3.2L12.8 12.8C9 11.4 5.6 11.4 1.6 12.8Z'/%3E%3Cpath d='M16.4 3.6C19.8 5 23.2 5 28.4 3L27 12.8C22.2 14.6 19 13.6 15.2 12.8Z'/%3E%3Cpath d='M1.6 15.4C5.4 14.4 9 14.4 12.6 15.6L11.2 25.4C7.4 24 4 24 .2 25.4Z'/%3E%3Cpath d='M16.6 15.8C20 17.2 23.4 17.2 28 15.4L26.6 25.4C22 27.2 18.6 26.4 15.2 25.2Z'/%3E%3C/svg%3E");
+}
+
+/* ---------- Explorer's icon views: group headers on white ---------- */
+.mkd-scope .mkd-card[data-el="Window"] .mkd-vstack:has(> .mkd-text[data-el="GroupHeader"]) { background: var(--mkd-surface); }
+
+/* ---------- preview panes: field names and values ---------- */
+.mkd-scope .mkd-vstack[data-el="PreviewPane"] > .mkd-labeled .mkd-labeled__label { min-width: 52px; font-weight: 700; color: var(--mkd-fg); }
+.mkd-scope .mkd-vstack[data-el="PreviewPane"] > .mkd-labeled .mkd-labeled__value { margin-left: 0; text-align: left; }
+
+/* ---------- period rules (R-PACK-031.C5): segmented controls as option buttons, switches as check boxes, toasts as balloons, messages as framed lines ---------- */
+.mkd-scope .mkd-segmented .mkd-segmented__item::before {
+  content: ""; flex: none; width: 13px; height: 13px; box-sizing: border-box; border: 1px solid var(--mkd-check-border); border-radius: 50%; background: var(--mkd-check-bg);
+}
+.mkd-scope .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 5px; }
+.mkd-scope .mkd-toggle[data-on="true"] .mkd-toggle__track::after {
+  content: ""; position: absolute; inset: 1px;
+  background: var(--mkd-check-mark);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5 4.8 6.3 7 8.6 12 3.3 14 5.3 7 12.6z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5 4.8 6.3 7 8.6 12 3.3 14 5.3 7 12.6z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.mkd-scope .mkd-toggle__thumb { display: none; }
+.mkd-scope .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mkd-scope .mkd-toast__description { opacity: 1; }
+.mkd-scope .mkd-message__bubble { border: 1px solid var(--mkd-field-border); border-radius: 0; background: var(--mkd-surface); color: var(--mkd-fg); }
+.mkd-scope .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-accent-soft); color: var(--mkd-fg); }

@@ -12,6 +12,12 @@ from tests.retro_helpers import SHARED, RetroPackChecks, _pack_json
 from mockitdown import RenderOptions, render
 
 
+def _stylesheet():
+    """The pack's stylesheet with the partial it shares with vista (R-PACK-018.C9)."""
+    return "\n".join((SHARED / "packs" / path).read_text(encoding="utf-8")
+                     for path in ("winxp/pack.css", "_partials/win-button.css"))
+
+
 class WinXPPackTests(RetroPackChecks, unittest.TestCase):
     """R-PACK-008 TC-2 (C10, C34, C35) and TC-3 (C11) for Windows XP, which has no requirement of its own: the Luna
     Blue visual style on the 800 x 600 screen of toastytech's Windows XP screenshots in 32-bit colour (SRC-18#refs)."""
@@ -71,7 +77,7 @@ class WinXPPackTests(RetroPackChecks, unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.pack = _pack_json("winxp")
-        cls.css = (SHARED / "packs" / "winxp" / "pack.css").read_text(encoding="utf-8")
+        cls.css = _stylesheet()
 
     def test_screen_size(self):  # C34: the 800 x 600 screen of toastytech's Windows XP screenshots
         self.assertEqual(self.pack["sizes"]["desktop"], [800, 600])
