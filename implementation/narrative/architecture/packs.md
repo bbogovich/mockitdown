@@ -1,8 +1,8 @@
 ---
 title: Packs
-impl_version: 0.3.205
+impl_version: 0.3.228
 status: draft
-updated: 2026-12-16
+updated: 2026-12-18
 page_id: IMPL.PACKS
 ---
 
@@ -53,7 +53,7 @@ Most of this page's sections moved to four pages by audit (0.3.205), unchanged; 
 | [Packs: SwiftUI, AppKit and Catalyst](packs-apple.md) | the stylesheet of `swiftui` and its partials, control styles, presentations, chrome, the Mac, watch, Vision Pro and TV forms, platforms of a pack, the macOS menu bar, `appkit-classic`, `catalyst` |
 | [Packs: the system shells and the shared examples](packs-systems.md) | `fluent`, Apple's systems, `android` (readable text and sheets), the shared examples and their content in its card, GNOME, KDE Plasma |
 | [Packs: the period and retro packs](packs-retro.md) | `win1`, the period rules, then `nls` to `vista` |
-| [Packs: the later retro packs](packs-retro-later.md) | `gsos`, `amiga`, `gem`, `geos`, `riscos`, `beos`, the handhelds, `irix`, `xerox-alto`, `perq`, `visi-on`, `news` |
+| [Packs: the later retro packs](packs-retro-later.md) | `gsos`, `amiga`, `gem`, `geos`, `riscos`, `beos`, the handhelds, `irix`, `xerox-alto`, `perq`, `visi-on`, `news`, `openstep`, `psion`, `apple2-desktop`, `qnx-photon` |
 | [Salesforce Lightning](slds.md) · [Atlassian](atlassian.md) · [Fluent UI React](fluent-web.md) · [Ionic](ionic.md) · [Chakra UI](chakra.md) · [Mantine](mantine.md) · [Flutter](flutter.md) | one page per toolkit pack |
 
 ## Trademark notices — `trademarks` in `pack.json` (R-PACK-008.C11, ADR-16)
@@ -229,3 +229,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.203 | 2026-12-16 | `android`, `flutter`: inks for text in named colours, label colours on charts and callouts, grey disabled buttons; `vuetify`: the current page's number (R-PACK-008.C44, C48, #201) |
 | 0.3.204 | 2026-12-16 | `swiftui`: the circular indicator, a `ColorPicker`'s chosen colour, `PointMark`, an alert's text fields, the drop; `UIStepper` in `catalyst`'s Mac idiom; the badge of a picture button in `riscos` (R-PACK-014.C18 to C20, R-PACK-015.C12, R-PACK-041.C3, R-PACK-024.C14, #213) |
 | 0.3.205 | 2026-12-16 | Audit: split into [SwiftUI, AppKit and Catalyst](packs-apple.md), [the system shells](packs-systems.md) and [the period and retro packs](packs-retro.md); the toolkit packs keep their pages |
+| 0.3.228 | 2026-12-18 | Audit: the later retro packs page lists `openstep`, `psion`, `apple2-desktop` and `qnx-photon` |

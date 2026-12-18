@@ -1,8 +1,8 @@
 ---
 title: Build and publish
-impl_version: 0.3.224
+impl_version: 0.3.228
 status: draft
-updated: 2026-12-17
+updated: 2026-12-18
 page_id: IMPL.BUILD
 ---
 
@@ -21,8 +21,8 @@ cd mockitdown
 python3 -m venv .venv                                              # or python3.11+ explicitly
 .venv/bin/pip install -e 'python[markdown]'                        # also copies shared/ into the package
 .venv/bin/pip install -r python/examples/site/requirements.txt     # zensical, for the site build
-cd python && ../.venv/bin/python -m unittest discover -s tests -t .      # 1660 tests, 3 skipped (the Zensical builds)
-cd python && ZENSICAL=$PWD/../.venv/bin/zensical ../.venv/bin/python -m unittest discover -s tests -t .   # also those: 1660, none skipped
+cd python && ../.venv/bin/python -m unittest discover -s tests -t .      # 1795 tests, 3 skipped (the Zensical builds)
+cd python && ZENSICAL=$PWD/../.venv/bin/zensical ../.venv/bin/python -m unittest discover -s tests -t .   # also those: 1795, none skipped
 ```
 
 A checkout is also checked for generated files that went stale; each of these exits 1 when one differs, from `python/`:
@@ -504,3 +504,4 @@ something not in any menu: [a starship console](../demos/eggs/lcars/),
 | 0.3.221 | 2026-12-17 | The History's Visual design page, `visual-design.md`, the second theme page and the last of the nine, with two comparisons in four packs of different eras (R-PACK-049, #231) |
 | 0.3.222 | 2026-12-17 | The Installation page and the Python README no longer name a PyPI version; the note on features not yet released keeps the repository install (R-REPO-003, #232) |
 | 0.3.224 | 2026-12-17 | TypeScript releases also on the npm registry: `release-ts.yml`'s `publish` job (trusted publishing, `npm publish --provenance`, a version already there skipped), the maintainer's one-time npm steps and the release steps (R-WEB-007.C7 to C9, #238); the Installation page's TypeScript install from npm |
+| 0.3.228 | 2026-12-18 | Audit: the build-and-run steps followed in a fresh clone (Python 3.14; 1795 Python tests, 3 skipped without `ZENSICAL`, none with it; the six `--check` generators; `npm ci`, `npm run build`, `npm test` 632 browser tests passed); the TypeScript releases section checked against `release-ts.yml` |

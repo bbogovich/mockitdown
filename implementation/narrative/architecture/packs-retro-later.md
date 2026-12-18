@@ -1,14 +1,14 @@
 ---
 title: "Packs: the later retro packs"
-impl_version: 0.3.209
+impl_version: 0.3.228
 status: draft
-updated: 2026-12-16
+updated: 2026-12-18
 page_id: IMPL.PACKS.RETRO2
 ---
 
 # Packs: the later retro packs
 
-Part of [Packs](packs.md) (A-PACK-2), continuing [the period and retro packs](packs-retro.md) (which holds the period rules these packs use): one section per pack, from `gsos` and `amiga` through `gem`, `geos`, `riscos`, `beos`, the handhelds, `irix`, `xerox-alto`, `perq`, `visi-on` and `news`. Realizes R-PACK-019 and R-PACK-021 to R-PACK-029, R-PACK-033 and R-PACK-036 to R-PACK-039.
+Part of [Packs](packs.md) (A-PACK-2), continuing [the period and retro packs](packs-retro.md) (which holds the period rules these packs use): one section per pack, from `gsos` and `amiga` through `gem`, `geos`, `riscos`, `beos`, the handhelds, `irix`, `xerox-alto`, `perq`, `visi-on` and `news`, then `openstep`, `psion`, `apple2-desktop` and `qnx-photon`. Realizes R-PACK-019 and R-PACK-021 to R-PACK-029, R-PACK-033, R-PACK-036 to R-PACK-039 and R-PACK-050 to R-PACK-053.
 
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
 
@@ -554,9 +554,68 @@ Compared in Chromium, light and dark, with the capture and the manuals; the diff
 `python/examples/site/docs/retro/news.md` shows the desktop and the running applications. The gallery shows `news-desktop` (also the
 conformance case `news-screen`), `news-running`, `news-backgammon` and `news-terminal`. Tests: IT-91.
 
+## OPENSTEP 4.2 — `shared/packs/openstep/` (R-PACK-050)
+
+The colour release of the Application Kit, beside the greyscale `nextstep` ([the period and retro packs](packs-retro.md)). The drawing of every element is one shared partial, `shared/packs/_partials/next-appkit.css` (the Application Kit rules moved out of `nextstep/pack.css`), which both packs `@import`; the 456 example and sample renders of `nextstep` are identical before and after (C1, C4). `openstep/pack.css` (24 lines) adds only what colour changed.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| Pack | module `OpenStep` (any case, so `OPENSTEP` too; moved from `nextstep`, which keeps `NeXTSTEP` and `AppKitNeXT`), device `desktop` 640 × 480, `wide` 832 × 624, `screen` 1120 × 832 | label "OPENSTEP 4.2 (1997)"; Retro group, after `cde` and before `macos9` |
+| Colour | tokens | Application Kit greys (NSColor lightGray, darkGray), the named colours from NSColor's fractions, the workspace `#555577`; the dark scheme turns the greys round and keeps the colours (C5), by tokens alone |
+| The NeXT logo | `DockTile(icon: "Workspace")`, glyph `nextLogo` | the cube with coloured letters, masked, 54 points on a Dock tile (C8) |
+| Dock tiles | `DockTile`, `AppIcon` | shaded from `--mkd-tile-top` to `--mkd-tile-bottom`; a selected tile `--mkd-sel` |
+| Workspace icons | 28 glyphs of the pack's own, colour SVG, `crispEdges` | every `nextstep` icon but six black button glyphs; no Apple or NeXT artwork |
+| File icon | `FileIcon` selected | a white rounded cell with the name on white below |
+
+The period: `palette: truecolor`, `imagery: photo` (no dither), `iconFallback: text`, `period.icons` the same mapping as `nextstep`. Examples `openstep-desktop` (also the conformance case `openstep-screen`), `openstep-running` and `openstep-project-builder`, all device `screen`, chrome `none`; the pack page `python/examples/site/docs/retro/openstep.md` and History's section "OPENSTEP and the purchase of NeXT". Tests: IT-117 (`test_retro_openstep.py`, `retro-openstep.spec.mjs`), IT-75 for `nextstep` reading the partial.
+
+## Psion Series 3a — `shared/packs/psion/` (R-PACK-051)
+
+The Series 3a (Psion PLC, 1993) on SIBO hardware and EPOC16, the first pack of the Retro Mobile group (R-PACK-026.C1, from #239; `newton` is second). Modules `Psion`, `SIBO`, `EPOC16`; device `phone`, every device form 960 × 320 (the 480 × 160 screen at two points a pixel), chrome `none`.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| Palette | tokens | `#000000`, `#595959` (the grey plane, the pack's own) and `#b2b2b2` (the LCD's paper); the dark scheme swaps them (the Series 3a had no dark mode); every one-pixel rule is 2px |
+| Case and keys | `PsionScreen` | the case an outline outside the screen; below the screen, outside the device size, the eight application keys System, Data, Word, Agenda, Time, World, Calc, Sheet as icons |
+| System screen | `SystemScreen`, `AppColumn`, `AppIcon`, `FileName`, `MoreArrow` | columns of icon, name and files, the running application and open file bold, the highlight bar a rounded black box |
+| Status window | `StatusWindow`, `StatusView`, `Drives`, `StatusClock`, `InfoMessage` | down the right edge behind a double rule: name, views with the current one marked, drives, clock and date |
+| Menus, dialogs | `MenuBar`, `MenuTitle`, `MenuItem`, `DialogButton`, `ChoiceList`, `TextEditor`, `NumberEditor`, `DateEditor`, `DataForm`, `DataField`, `DayView`, `DiaryPage`, `Slot` | double-framed bar at the top centre with Psion-key marks; dialogs of choice lists between arrow marks, editors and key-cap buttons |
+| Glyphs | 17 of the pack's own (the eight keys, `record`, `program`, `file`, `clock`, `diamond`, four arrows) | `period.icons` maps the core icons to them; the small marks are `--ps-*` SVG data URLs in `pack.css` (270 lines) |
+
+The period: greyscale palette of three greys, `imagery: dither-palette`, `iconFallback: text`. Examples `psion-desktop`, `psion-running`, `psion-data`, and the shared `admin-console-short` variant; conformance cases `psion-screen` and `pack-psion` (953 cases); the pack page `python/examples/site/docs/packs/psion.md`; History's section "Psion and the Series 3". The trademark notice names Motorola Solutions (2012). Tests: IT-119 (`test_retro_psion.py`, `retro-psion.spec.mjs`), IT-115 (group place), IT-12 (the fetch limit, [Web development](web-dev.md#loading-assets-in-a-browser)).
+
+## Apple II DeskTop 1.1 — `shared/packs/apple2-desktop/` (R-PACK-052)
+
+Apple's release (1986) of MouseDesk by Version Soft for the enhanced Apple IIe and the IIc; modules `AppleIIDeskTop`, `MouseDesk`, `A2Desktop`. Retro group, after `news`. The 560 × 192 double high resolution screen in black and white is drawn as 560 × 384 with each row doubled (as GUIdebook's screenshots show it), for every device form, chrome `none`: horizontal rules are 2px, vertical 1px (`border-width: 2px 1px`). `pack.css` is 441 lines.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| Colour | tokens `--mkd-ink`, `--mkd-paper` | black on white, swapped in dark, no other colour; selection inverts; the desktop a pattern of dots (`--mkd-desktop`); the bezel an `outline` outside the screen so it keeps all 560 × 384 points |
+| Menu bar | `MenuBar`, `AppleMenu`, `Menu`, `MenuItem`, `MenuSeparator` | Apple, File, View, Special, Startup, Selector, with open-apple letters |
+| Windows | `Window`, `DiskWindow`, `DeskAccessory`, `InfoBar`, `ScrollArea`, `FileList` | the active title bar striped with the close box at the left and no zoom box; the line of items and K |
+| Dialogs, controls | `Dialog`, `Alert`, `Button`, `DefaultButton`, `CheckBox`, `RadioButton`, `TextField`, `ListBox`, `ListItem`, `ProgressBar`, `Separator`, `CalcKey` | the double frame; plain rectangles for buttons; the Calculator's keys |
+| Volumes and files | `HardDisk`, `Disk525`, `Disk35`, `RamDisk` down the right, `TrashIcon` bottom right, `Folder`, `SystemFile`, `BasicFile`, `BinaryFile`, `TextFile`, `ApplicationIcon` | 15 glyphs of the pack's own drawn dot by dot, including `appleLogo` |
+
+The period: palette `#000000`, `#ffffff`, `imagery: dither-1bit`, `iconFallback: text`; a narrow sans-serif stands in for DeskTop's letters. Examples `apple2-desktop-desktop`, `apple2-desktop-running`, `apple2-desktop-calculator`; the shared `admin-console` compact variant and narrower three-column splits; conformance cases `apple2-desktop-screen` and `pack-apple2-desktop` (958 cases); the pack page `python/examples/site/docs/retro/apple2-desktop.md` (menus, colours, every source); History's section "Apple II DeskTop and MouseDesk". Tests: IT-120 (`test_retro_apple2_desktop.py`, `retro-apple2-desktop.spec.mjs`; `NewsPackTests` places the pack after `news`).
+
+## QNX 6.2.1 Photon — `shared/packs/qnx-photon/` (R-PACK-053)
+
+The Photon microGUI of QNX Momentics 6.2.1 (QNX Software Systems, 2003); modules `Photon`, `QNX`, `PhotonMicroGUI`; Retro group, after `winxp` and before `vista`. Sizes: `desktop` 800 × 600, `wide`, `tablet` and `screen` 1024 × 768, `phone` 640 × 480 (phgrafx's default); chrome `none`. `pack.css` is 282 lines.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| Colour | tokens | measured in GUIdebook's screenshots: focused title bar `#6695e9` to `#4776ca`, edge `#2a59ad`, text `#000065`; unfocused `#bbcbe3`/`#a4b4cc`; desktop `#b0b2d9`; panels `#d9d9d9`; buttons `#ebebeb` to `#c3c3c3`; outline `#4b4b4b`; selection `#0000a0`; dark turns the greys round and keeps the blue title bars, with own success `#40c040` and danger `#ff6060` |
+| Shelf, taskbar | `Desktop`, `Shelf`, `ShelfSection`, `ShelfItem`, `Taskbar`, `LaunchMenu`, `TaskButton`, `TaskbarClock` | the shelf down the right edge, the taskbar along the bottom with its sunken clock |
+| Windows | `Window` (pwm), `StatusBar`, `PtWindow` | dark outline round a grey border; window-menu button at the left, minimise and maximise together and close apart (`--ph-btn-*` SVG data URLs) |
+| Widgets | `PtMenuBar`, `PtMenuButton`, `PtMenu`, `PtButton`, `PtToggleButton`, `PtText`, `PtList`, `PtComboBox`, `PtScrollbar`, `PtSlider`, `PtProgress`, `PtTree`, `PtDivider`, `PtPanelGroup`, `PtToolbar`, `PtLabel`, `PtSeparator`, `PtAlert`, `PtTerminal` | named as the Photon Widget Reference names them; slanted tabs, crossed check boxes |
+| Glyphs | 44 of the pack's own | applications, toolbar actions, alert kinds, arrows; a sans-serif stand-in for the font, no QNX artwork |
+
+The period: `truecolor` palette, `imagery: photo`, `iconFallback: text`. Examples `qnx-photon-desktop`, `qnx-photon-running`, `qnx-photon-file-manager`; conformance cases `qnx-photon-screen`, `pack-qnx-photon` and `pack-qnx-photon-own-1` to `-3` (963 cases); the pack page `python/examples/site/docs/retro/qnx-photon.md`; History's section "QNX and Photon". The trademark notice names BlackBerry Limited. Tests: IT-121 (`test_retro_qnx_photon.py`, `retro-qnx-photon.spec.mjs`), `period.spec.mjs`.
+
 ## Revision history
 
 | Version | Date | Change |
 |---|---|---|
 | 0.3.205 | 2026-12-16 | Split from [Packs](packs.md) by audit: its sections kept as they were; the history of their changes is in the revision history of that page |
 | 0.3.209 | 2026-12-16 | `riscos`: a button's badge inside the button, beside a word as beside a picture (R-PACK-024.C14, #216) |
+| 0.3.228 | 2026-12-18 | Audit: sections for `openstep`, `psion`, `apple2-desktop` and `qnx-photon` (R-PACK-050 to R-PACK-053, #237, #239 to #241) |

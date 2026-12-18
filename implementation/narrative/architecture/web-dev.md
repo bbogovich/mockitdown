@@ -1,8 +1,8 @@
 ---
 title: Web development server, test pages and browser tests
-impl_version: 0.3.91
+impl_version: 0.3.228
 status: draft
-updated: 2026-11-29
+updated: 2026-12-18
 page_id: IMPL.WEBDEV
 ---
 
@@ -57,6 +57,7 @@ listed `pack.css` in parallel, and calls `loadAssets` once. Calls with the same 
 promise; a failed load is dropped from the cache so a later call retries; an error names the URL
 and HTTP status. With no argument it loads the `shared/` folder beside the module, i.e. the
 package's own `dist/shared/`. A `fetch` option replaces the global one (and bypasses the cache).
+At most 16 requests of one load are in flight at once (`MAX_REQUESTS`; the others wait and take the place of a finishing request), because a server's listen queue is 128 on macOS and the 63rd pack's files overran it (`ECONNRESET`, #239; A-WEB-2.K2; tested in IT-12).
 
 ```js
 import { loadAssetsFromUrl, render, stylesheet } from "../dist/mockitdown.js";
@@ -102,3 +103,4 @@ report. It publishes nothing; `pages.yml` and `release.yml` keep their own Pytho
 | 0.3.44 | 2026-11-28 | `loadAssetsFromUrl` fetches `roles.json` too (#28) |
 | 0.3.63 | 2026-11-28 | `pages/chrome.css` listed (#86) |
 | 0.3.91 | 2026-11-29 | `assemble-gallery.mjs --designer` (`assembleDesigner`) for `/designer/` (#131) |
+| 0.3.228 | 2026-12-18 | Audit: `loadAssetsFromUrl` keeps at most 16 requests in flight (#239) |
