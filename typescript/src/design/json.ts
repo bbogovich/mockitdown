@@ -9,6 +9,8 @@
  * goes after the keys that were read, a key it deletes is dropped.
  */
 
+import { readJson, type JsonCursor, type JsonReaderHooks } from "../core/json-reader.js";
+
 /** The order in which each parsed object's keys were read. */
 const ORDER = new WeakMap<object, string[]>();
 
@@ -25,136 +27,73 @@ export class JsonSyntaxError extends Error {
 
 const NUMBER = /-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/y;
 
+/** A string: scanned to its closing quote, then decoded by `JSON.parse`. */
+function string(c: JsonCursor): string {
+  const { text, n } = c;
+  const start = c.i;
+  c.i++; // the opening quote
+  while (c.i < n) {
+    const ch = text.charCodeAt(c.i);
+    if (ch === 34) {
+      c.i++;
+      try {
+        return JSON.parse(text.slice(start, c.i)) as string;
+      } catch {
+        return c.fail("invalid string", start);
+      }
+    }
+    if (ch === 92) c.i += 2;
+    else if (ch < 32) return c.fail("control character in a string");
+    else c.i++;
+  }
+  return c.fail("unterminated string", start);
+}
+
+/** A number, as a JavaScript number. */
+function scalar(c: JsonCursor): unknown {
+  NUMBER.lastIndex = c.i;
+  const m = NUMBER.exec(c.text);
+  if (m) {
+    c.i += m[0].length;
+    return Number(m[0]);
+  }
+  return c.fail("expected a value");
+}
+
+/** An object being read, with its keys in read order. */
+interface Reading {
+  readonly out: Record<string, unknown>;
+  readonly keys: string[];
+}
+
+const HOOKS: JsonReaderHooks<Reading> = {
+  messages: {
+    value: "expected a value",
+    key: "expected a string key",
+    colon: "expected ':'",
+    objectEnd: "expected ',' or '}'",
+    arrayEnd: "expected ',' or ']'",
+    extra: "unexpected text after the document",
+  },
+  error: (reason, line, column) => new JsonSyntaxError(reason, line, column),
+  string,
+  scalar,
+  object: () => ({ out: {}, keys: [] }),
+  set: ({ out, keys }, key, v) => {
+    // As JSON.parse: a repeated key keeps its first place and takes the last value; `__proto__` is
+    // an ordinary own key.
+    if (!Object.hasOwn(out, key)) keys.push(key);
+    Object.defineProperty(out, key, { value: v, enumerable: true, writable: true, configurable: true });
+  },
+  done: ({ out, keys }) => {
+    ORDER.set(out, keys);
+    return out;
+  },
+};
+
 /** Parse JSON text (RFC 8259) into plain values, recording the key order of every object. */
 export function parseOrdered(text: string): unknown {
-  let i = 0;
-  const n = text.length;
-
-  const fail = (reason: string, at = i): never => {
-    let line = 1;
-    let col = 1;
-    for (let k = 0; k < at && k < n; k++) {
-      if (text.charCodeAt(k) === 10) {
-        line++;
-        col = 1;
-      } else col++;
-    }
-    throw new JsonSyntaxError(reason, line, col);
-  };
-
-  const ws = (): void => {
-    while (i < n) {
-      const c = text.charCodeAt(i);
-      if (c === 32 || c === 9 || c === 10 || c === 13) i++;
-      else break;
-    }
-  };
-
-  const string = (): string => {
-    const start = i;
-    i++; // the opening quote
-    while (i < n) {
-      const c = text.charCodeAt(i);
-      if (c === 34) {
-        i++;
-        try {
-          return JSON.parse(text.slice(start, i)) as string;
-        } catch {
-          return fail("invalid string", start);
-        }
-      }
-      if (c === 92) i += 2;
-      else if (c < 32) return fail("control character in a string");
-      else i++;
-    }
-    return fail("unterminated string", start);
-  };
-
-  const value = (): unknown => {
-    ws();
-    if (i >= n) return fail("expected a value");
-    const c = text[i];
-    if (c === "{") return object();
-    if (c === "[") return array();
-    if (c === '"') return string();
-    for (const [word, v] of [["true", true], ["false", false], ["null", null]] as const) {
-      if (text.startsWith(word, i)) {
-        i += word.length;
-        return v;
-      }
-    }
-    NUMBER.lastIndex = i;
-    const m = NUMBER.exec(text);
-    if (m) {
-      i += m[0].length;
-      return Number(m[0]);
-    }
-    return fail("expected a value");
-  };
-
-  const object = (): Record<string, unknown> => {
-    const out: Record<string, unknown> = {};
-    const keys: string[] = [];
-    i++;
-    ws();
-    if (text[i] === "}") {
-      i++;
-      ORDER.set(out, keys);
-      return out;
-    }
-    for (;;) {
-      ws();
-      if (text[i] !== '"') return fail("expected a string key");
-      const key = string();
-      ws();
-      if (text[i] !== ":") return fail("expected ':'");
-      i++;
-      const v = value();
-      // As JSON.parse: a repeated key keeps its first place and takes the last value; `__proto__` is
-      // an ordinary own key.
-      if (!Object.hasOwn(out, key)) keys.push(key);
-      Object.defineProperty(out, key, { value: v, enumerable: true, writable: true, configurable: true });
-      ws();
-      if (text[i] === ",") {
-        i++;
-        continue;
-      }
-      if (text[i] === "}") {
-        i++;
-        ORDER.set(out, keys);
-        return out;
-      }
-      return fail("expected ',' or '}'");
-    }
-  };
-
-  const array = (): unknown[] => {
-    const out: unknown[] = [];
-    i++;
-    ws();
-    if (text[i] === "]") {
-      i++;
-      return out;
-    }
-    for (;;) {
-      out.push(value());
-      ws();
-      if (text[i] === ",") {
-        i++;
-        continue;
-      }
-      if (text[i] === "]") {
-        i++;
-        return out;
-      }
-      return fail("expected ',' or ']'");
-    }
-  };
-
-  const result = value();
-  ws();
-  if (i < n) fail("unexpected text after the document");
-  return result;
+  return readJson(text, HOOKS);
 }
 
 /** An object's keys: those read by {@link parseOrdered} in their order, then any others. */
