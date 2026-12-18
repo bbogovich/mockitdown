@@ -12,7 +12,6 @@
 /* ---------- frame, chrome and type ---------- */
 .mkd-pack-android .mkd-frame { letter-spacing: .031em; --mkd-notch-bg: var(--mkd-surface); }
 .mkd-pack-android .mkd-frame[data-chrome="android"] { border-color: var(--mkd-device-frame); border-radius: 40px; }
-.mkd-pack-android .mkd-screen { background: var(--mkd-surface); }
 .mkd-pack-android .mkd-chrome--status[data-chrome="android"] { position: relative; height: 44px; padding: 4px 28px 0 30px; background: var(--mkd-surface); color: var(--mkd-on-surface); font-size: 14px; font-weight: 500; letter-spacing: .01em; }
 .mkd-pack-android .mkd-chrome--status[data-chrome="android"]::after { content: ""; position: absolute; left: 50%; top: 13px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: #0b0b0d; }
 .mkd-pack-android .mkd-chrome--status[data-chrome="android"] .mkd-chrome__icons { gap: 4px; }
@@ -23,7 +22,6 @@
 .mkd-pack-android .mkd-frame:has(.mkd-screen > .mkd-vstack > .mkd-tabs[data-el$="NavigationBar"]:last-child) .mkd-chrome--home,
 .mkd-pack-android .mkd-frame:has(.mkd-screen > .mkd-vstack > .mkd-toolbar[data-el="BottomAppBar"]:last-child) .mkd-chrome--home { background: var(--mkd-surface-container); }
 
-.mkd-pack-android :where([data-font="display"]) { line-height: 1.16; letter-spacing: 0; }
 .mkd-pack-android :where([data-font="largeTitle"]) { line-height: 1.25; letter-spacing: 0; }
 .mkd-pack-android :where([data-font="title"]) { line-height: 1.29; letter-spacing: 0; }
 .mkd-pack-android :where([data-font="title2"]) { line-height: 1.33; letter-spacing: 0; }
@@ -37,9 +35,6 @@
 .mkd-pack-android :where([data-font="caption2"]) { line-height: 1.45; letter-spacing: .045em; }
 .mkd-pack-android :where([data-font="overline"]) { letter-spacing: .09em; }
 .mkd-pack-android .mkd-link { color: var(--mkd-primary); font-weight: 500; }
-.mkd-pack-android .mkd-label__icon { color: var(--mkd-on-surface-variant); }
-.mkd-pack-android .mkd-code { background: var(--mkd-surface-container-high); }
-.mkd-pack-android .mkd-divider { background: var(--mkd-outline-variant); }
 .mkd-pack-android .mkd-divider[data-variant="inset"] { margin-left: 16px; margin-right: 16px; }
 .mkd-pack-android .mkd-divider[data-variant="middleInset"] { margin-left: 72px; }
 .mkd-pack-android .mkd-divider__label { background: var(--mkd-surface); color: var(--mkd-on-surface-variant); font-size: 14px; }
@@ -101,16 +96,12 @@
 .mkd-pack-android .mkd-toolbar[data-variant="floating"] { align-self: center; min-height: 64px; padding: 0 8px; gap: 4px; border-radius: 32px; background: var(--mkd-surface-container); box-shadow: var(--mkd-shadow-3); }
 .mkd-pack-android .mkd-toolbar[data-variant="floating"] > .mkd-button[data-icon-only="true"] { width: 48px; height: 48px; }
 .mkd-pack-android .mkd-toolbar[data-variant="floating"] > .mkd-button[data-selected="true"] { background: var(--mkd-secondary-container); color: var(--mkd-on-secondary-container); }
-.mkd-pack-android .mkd-toolbar__title { font-size: 22px; font-weight: 400; }
-.mkd-pack-android .mkd-bottombar { min-height: 80px; border-top: 0; background: var(--mkd-surface-container); }
 
 /* ---------- navigation bar (bottom) ---------- */
 .mkd-pack-android .mkd-tabs[data-placement="bottom"] > .mkd-tabs__bar { gap: 8px; min-height: 80px; padding: 12px 0 16px; border-top: 0; background: var(--mkd-surface-container); justify-content: space-around; }
 .mkd-pack-android .mkd-tabs[data-placement="bottom"] .mkd-tabs__tab { gap: 4px; padding: 0; font-size: 12px; font-weight: 500; line-height: 16px; letter-spacing: .042em; color: var(--mkd-on-surface-variant); box-shadow: none; }
-.mkd-pack-android .mkd-tabs[data-placement="bottom"] .mkd-tabs__icon { width: 64px; height: 32px; align-items: center; justify-content: center; border-radius: 16px; }
 .mkd-pack-android .mkd-tabs[data-placement="bottom"] .mkd-tabs__tab .mkd-icon { width: 24px; height: 24px; }
 .mkd-pack-android .mkd-tabs[data-placement="bottom"] .mkd-tabs__tab[aria-selected="true"] { color: var(--mkd-on-surface); }
-.mkd-pack-android .mkd-tabs[data-placement="bottom"] .mkd-tabs__tab[aria-selected="true"] .mkd-tabs__icon { background: var(--mkd-secondary-container); color: var(--mkd-on-secondary-container); }
 .mkd-pack-android .mkd-tabs[data-placement="bottom"] .mkd-tabs__badge { position: absolute; top: -2px; left: calc(50% + 4px); }
 .mkd-pack-android .mkd-tabs[data-placement="bottom"] .mkd-tabs__badge[data-dot="true"] { top: 2px; left: calc(50% + 8px); }
 .mkd-pack-android .mkd-tabs[data-variant="short"] > .mkd-tabs__bar { min-height: 64px; padding: 6px 0; }
@@ -132,8 +123,6 @@
 .mkd-pack-android .mkd-tabs[data-variant="secondary"] .mkd-tabs__tab[aria-selected="true"] { color: var(--mkd-on-surface); box-shadow: inset 0 -2px 0 var(--mkd-primary); }
 .mkd-pack-android .mkd-tabs[data-variant="scrollable"] .mkd-tabs__tab { flex: none; padding-left: 16px; padding-right: 16px; }
 .mkd-pack-android .mkd-tabs[data-variant="scrollable"] > .mkd-tabs__bar { padding-left: 36px; overflow: hidden; }
-.mkd-pack-android .mkd-tabs__tab[data-state="disabled"] { opacity: .38; }
-.mkd-pack-android .mkd-tabs__badge { margin-left: 2px; }
 
 /* ---------- navigation rail and drawers ---------- */
 .mkd-pack-android .mkd-sidebar { border-right: 0; background: var(--mkd-surface); color: var(--mkd-on-surface); }
@@ -166,7 +155,6 @@
 
 /* ---------- split / adaptive panes ---------- */
 .mkd-pack-android .mkd-split { background: var(--mkd-surface); }
-.mkd-pack-android .mkd-split__col + .mkd-split__col { border-left: 0; }
 .mkd-pack-android .mkd-split__col[data-col="sidebar"] { background: var(--mkd-surface); }
 .mkd-pack-android .mkd-split[data-el="ListDetailPaneScaffold"] { gap: 24px; padding: 0 24px 24px 0; background: var(--mkd-surface-container); }
 .mkd-pack-android .mkd-split[data-el="ListDetailPaneScaffold"] > .mkd-split__col[data-col="sidebar"] { flex: 0 0 380px; background: var(--mkd-surface-container); }
@@ -243,10 +231,8 @@
 .mkd-pack-android .mkd-button[data-icon-only="true"][data-variant="standard"][data-selected="true"] { color: var(--mkd-primary); }
 .mkd-pack-android .mkd-button[data-icon-only="true"][data-variant="standard"][data-selected="true"] .mkd-icon { fill: currentColor; }
 .mkd-pack-android .mkd-button[data-icon-only="true"][data-variant="outlined"][data-selected="true"] { background: var(--mkd-inverse-surface); color: var(--mkd-inverse-on-surface); box-shadow: none; }
-.mkd-pack-android .mkd-button__badge { top: -4px; right: -6px; }
 .mkd-pack-android .mkd-button[data-icon-only="true"] .mkd-button__badge { top: 2px; right: 0; }
 .mkd-pack-android .mkd-button[data-icon-only="true"] .mkd-button__badge[data-dot="true"] { top: 7px; right: 7px; }
-.mkd-pack-android .mkd-button__spinner { border-width: 2px; }
 .mkd-pack-android :where(.mkd-vstack, .mkd-form, .mkd-card__body, .mkd-dialog__body) > .mkd-button:where([data-fill~="x"]) { width: 100%; }
 
 /* ---------- floating action buttons ---------- */
@@ -255,7 +241,6 @@
 .mkd-pack-android .mkd-screen:has(.mkd-tabs[data-variant="short"]) > .mkd-layer[data-kind="fab"] { padding-bottom: 80px; }
 .mkd-pack-android .mkd-fab { position: relative; width: 56px; height: 56px; border-radius: 16px; background: var(--mkd-primary-container); color: var(--mkd-on-primary-container); box-shadow: var(--mkd-shadow-3); }
 .mkd-pack-android .mkd-fab .mkd-icon { width: 24px; height: 24px; }
-.mkd-pack-android .mkd-fab[data-size="small"] { width: 40px; height: 40px; border-radius: 12px; }
 .mkd-pack-android .mkd-fab[data-size="medium"] { width: 80px; height: 80px; border-radius: 20px; }
 .mkd-pack-android .mkd-fab[data-size="medium"] .mkd-icon { width: 28px; height: 28px; }
 .mkd-pack-android .mkd-fab[data-size="large"] { width: 96px; height: 96px; border-radius: 28px; }
@@ -268,26 +253,19 @@
 
 /* ---------- switch (52×32, thumb icon when on) ---------- */
 .mkd-pack-android .mkd-toggle { gap: 16px; color: var(--mkd-on-surface); }
-.mkd-pack-android .mkd-toggle__track { width: 52px; height: 32px; border-radius: 16px; background: var(--mkd-surface-container-highest); box-shadow: inset 0 0 0 2px var(--mkd-outline); }
 .mkd-pack-android .mkd-toggle__thumb { top: 8px; left: 8px; width: 16px; height: 16px; background: var(--mkd-outline); box-shadow: none; }
-.mkd-pack-android .mkd-toggle[data-on="true"] .mkd-toggle__track { background: var(--mkd-primary); box-shadow: none; }
 .mkd-pack-android .mkd-toggle[data-on="true"] .mkd-toggle__thumb { top: 4px; left: auto; right: 4px; width: 24px; height: 24px; background: var(--mkd-on-primary); }
 .mkd-pack-android .mkd-toggle[data-on="true"] .mkd-toggle__thumb::before { content: ""; position: absolute; left: 7px; top: 6.5px; width: 10px; height: 5px; border-left: 2px solid var(--mkd-on-primary-container); border-bottom: 2px solid var(--mkd-on-primary-container); transform: rotate(-45deg); }
-.mkd-pack-android .mkd-toggle[data-state="disabled"] { opacity: .38; }
 .mkd-pack-android .mkd-toggle__label { font-size: 16px; }
 .mkd-pack-android .mkd-toggle__description { font-size: 14px; line-height: 20px; color: var(--mkd-on-surface-variant); }
 
 /* ---------- checkbox and radio ---------- */
 .mkd-pack-android .mkd-checkbox,
 .mkd-pack-android .mkd-radio { gap: 12px; color: var(--mkd-on-surface); }
-.mkd-pack-android .mkd-checkbox__box { width: 18px; height: 18px; margin: 3px; border-radius: 2px; border: 2px solid var(--mkd-on-surface-variant); background: transparent; color: var(--mkd-on-primary); }
 .mkd-pack-android .mkd-checkbox__box .mkd-icon { width: 14px; height: 14px; stroke-width: 3.2; }
 .mkd-pack-android .mkd-checkbox:is([data-checked="true"], [data-checked="mixed"]) .mkd-checkbox__box { background: var(--mkd-primary); border-color: var(--mkd-primary); }
 .mkd-pack-android .mkd-checkbox[data-state="error"] .mkd-checkbox__box { border-color: var(--mkd-error); }
 .mkd-pack-android .mkd-checkbox[data-state="error"]:is([data-checked="true"]) .mkd-checkbox__box { background: var(--mkd-error); }
-.mkd-pack-android .mkd-radio__dot { width: 20px; height: 20px; margin: 2px; border: 2px solid var(--mkd-on-surface-variant); background: transparent; }
-.mkd-pack-android .mkd-radio[data-checked="true"] .mkd-radio__dot { border-color: var(--mkd-primary); }
-.mkd-pack-android .mkd-radio[data-checked="true"] .mkd-radio__dot::after { inset: 3px; background: var(--mkd-primary); }
 .mkd-pack-android :is(.mkd-checkbox, .mkd-radio)[data-state="disabled"] { opacity: .38; }
 .mkd-pack-android .mkd-radiogroup__label { font-size: 14px; font-weight: 500; color: var(--mkd-on-surface-variant); }
 .mkd-pack-android .mkd-radiogroup__items { gap: 4px; }
@@ -329,12 +307,7 @@
 .mkd-pack-android .mkd-radiogroup[data-variant="dial"] .mkd-radiogroup__items:has(> :nth-child(12)[data-checked="true"]) { --mkd-dial: 330deg; }
 
 /* ---------- segmented buttons ---------- */
-.mkd-pack-android .mkd-segmented__label { font-size: 14px; color: var(--mkd-on-surface-variant); }
-.mkd-pack-android .mkd-segmented__items { padding: 0; height: 40px; border-radius: 20px; background: transparent; box-shadow: inset 0 0 0 1px var(--mkd-outline); overflow: hidden; }
 .mkd-pack-android .mkd-segmented__item { position: relative; gap: 8px; padding: 0 12px; min-width: 48px; border-radius: 0; color: var(--mkd-on-surface); font-size: 14px; font-weight: 500; letter-spacing: .007em; }
-.mkd-pack-android .mkd-segmented__item + .mkd-segmented__item { border-left: 1px solid var(--mkd-outline); }
-.mkd-pack-android .mkd-segmented__item[aria-selected="true"] { background: var(--mkd-secondary-container); color: var(--mkd-on-secondary-container); box-shadow: none; }
-.mkd-pack-android .mkd-segmented__item[aria-selected="true"]::before { content: ""; flex: none; width: 10px; height: 5px; margin: -4px 2px 0 0; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
 .mkd-pack-android .mkd-segmented__item .mkd-icon { width: 18px; height: 18px; }
 
 /* ---------- sliders (M3 Expressive: 16dp track, 4×44 bar handle, gaps, stop indicator) ---------- */
@@ -354,7 +327,6 @@
 .mkd-pack-android .mkd-slider__value { color: var(--mkd-on-surface-variant); font-size: 14px; }
 .mkd-pack-android .mkd-slider__min .mkd-icon,
 .mkd-pack-android .mkd-slider__max .mkd-icon { width: 24px; height: 24px; }
-.mkd-pack-android .mkd-slider[data-state="disabled"] { opacity: .38; }
 
 /* ---------- text fields (filled | outlined) ---------- */
 .mkd-pack-android .mkd-field { gap: 0; min-width: 160px; }
@@ -373,29 +345,12 @@
 }
 .mkd-pack-android .mkd-field:has(.mkd-field__control > .mkd-field__icon:first-child) .mkd-field__control { padding-left: 12px; }
 .mkd-pack-android .mkd-field:has(.mkd-field__icon--end) .mkd-field__control { padding-right: 12px; }
-.mkd-pack-android .mkd-field__input[data-placeholder="true"] { color: var(--mkd-on-surface-variant); }
-.mkd-pack-android .mkd-field__icon { color: var(--mkd-on-surface-variant); }
 .mkd-pack-android .mkd-field__icon .mkd-icon { width: 24px; height: 24px; }
-.mkd-pack-android .mkd-field__prefix,
-.mkd-pack-android .mkd-field__suffix { color: var(--mkd-on-surface-variant); }
-.mkd-pack-android .mkd-field__label { position: absolute; z-index: 1; top: 8px; left: 16px; max-width: calc(100% - 32px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; font-weight: 400; line-height: 16px; letter-spacing: .033em; color: var(--mkd-on-surface-variant); pointer-events: none; }
-.mkd-pack-android .mkd-field__required { color: inherit; }
 .mkd-pack-android .mkd-field[data-labeled="true"] .mkd-field__control { padding-top: 22px; padding-bottom: 6px; }
-.mkd-pack-android .mkd-field[data-labeled="true"] .mkd-field__control > .mkd-field__icon { margin-top: -16px; }
-.mkd-pack-android .mkd-field[data-labeled="true"]:has(.mkd-field__control > .mkd-field__icon:first-child) .mkd-field__label { left: 52px; }
-.mkd-pack-android .mkd-field[data-labeled="true"][data-filled="false"]:not([data-state="focused"]) .mkd-field__label { top: 18px; font-size: 16px; line-height: 20px; letter-spacing: .031em; }
-.mkd-pack-android .mkd-field[data-labeled="true"][data-filled="false"]:not([data-state="focused"]) .mkd-field__input { visibility: hidden; }
-.mkd-pack-android .mkd-field__helper { padding: 4px 16px 0; font-size: 12px; line-height: 16px; letter-spacing: .033em; color: var(--mkd-on-surface-variant); }
-.mkd-pack-android .mkd-field__counter { right: 16px; bottom: 0; font-size: 12px; line-height: 16px; color: var(--mkd-on-surface-variant); }
-.mkd-pack-android .mkd-field[data-state="focused"] .mkd-field__control { box-shadow: inset 0 -2px 0 var(--mkd-primary); }
-.mkd-pack-android .mkd-field[data-state="focused"] .mkd-field__label { color: var(--mkd-primary); }
 .mkd-pack-android .mkd-field[data-state="focused"] .mkd-field__input::after { content: ""; display: inline-block; width: 2px; height: 20px; margin-left: 1px; vertical-align: -4px; background: var(--mkd-primary); }
 .mkd-pack-android .mkd-field[data-state="error"] .mkd-field__control { box-shadow: inset 0 -1px 0 var(--mkd-error); }
 .mkd-pack-android .mkd-field[data-state="error"] :is(.mkd-field__label, .mkd-field__helper, .mkd-field__icon--end) { color: var(--mkd-error); }
-.mkd-pack-android .mkd-field[data-state="disabled"] { opacity: .38; }
 .mkd-pack-android .mkd-field[data-kind="multiline"] .mkd-field__control { min-height: calc(var(--mkd-rows, 3) * 24px + 32px); padding-top: 16px; }
-.mkd-pack-android .mkd-field[data-kind="multiline"][data-labeled="true"] .mkd-field__control { padding-top: 26px; }
-.mkd-pack-android .mkd-field[data-kind="multiline"] .mkd-field__input { line-height: 24px; }
 /* outlined */
 .mkd-pack-android .mkd-field[data-variant="outlined"] .mkd-field__control { border-radius: 4px; background: transparent; box-shadow: inset 0 0 0 1px var(--mkd-outline); padding-top: 0; padding-bottom: 0; }
 .mkd-pack-android .mkd-field[data-variant="outlined"] .mkd-field__control > .mkd-field__icon { margin-top: 0; }
@@ -413,9 +368,6 @@
 .mkd-pack-android .mkd-field[data-kind="search"][data-state="focused"] .mkd-field__control { border-radius: 28px 28px 0 0; background: var(--mkd-surface-container-high); box-shadow: inset 0 -1px 0 var(--mkd-outline); }
 .mkd-pack-android .mkd-navbar__search .mkd-field__control { border-radius: 28px; background: var(--mkd-surface-container-high); box-shadow: none; }
 /* exposed dropdown: arrow_drop_down triangle */
-.mkd-pack-android .mkd-select .mkd-field__icon--end:last-child .mkd-icon { display: none; }
-.mkd-pack-android .mkd-select .mkd-field__icon--end:last-child { width: 24px; height: 24px; align-items: center; justify-content: center; }
-.mkd-pack-android .mkd-select .mkd-field__icon--end:last-child::before { content: ""; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid currentColor; }
 .mkd-pack-android .mkd-select:has(.mkd-select__popup) .mkd-field__icon--end:last-child::before { transform: rotate(180deg); }
 .mkd-pack-android .mkd-select[data-labeled="true"]:not([data-variant="outlined"]) .mkd-field__icon--end:last-child { margin-top: -16px; }
 .mkd-pack-android .mkd-select:has(.mkd-select__popup):not([data-variant="outlined"]) .mkd-field__control { box-shadow: inset 0 -2px 0 var(--mkd-primary); }
@@ -429,11 +381,8 @@
 .mkd-pack-android .mkd-select__popup { max-width: none; }
 .mkd-pack-android .mkd-select__option { min-height: 48px; padding: 0 12px; border-radius: 0; color: var(--mkd-on-surface); font-size: 14px; font-weight: 500; letter-spacing: .007em; }
 .mkd-pack-android .mkd-select__option[aria-selected="true"] { background: color-mix(in srgb, var(--mkd-on-surface) 10%, transparent); color: var(--mkd-on-surface); }
-.mkd-pack-android .mkd-menuitem { gap: 12px; min-height: 48px; padding: 0 12px; border-radius: 0; color: var(--mkd-on-surface); font-size: 14px; font-weight: 500; letter-spacing: .007em; }
 .mkd-pack-android .mkd-menuitem:is([data-selected="true"], [data-state="hover"], [data-state="focused"]) { background: color-mix(in srgb, var(--mkd-on-surface) 10%, transparent); }
 .mkd-pack-android .mkd-menuitem[data-role="destructive"] { color: var(--mkd-error); }
-.mkd-pack-android .mkd-menuitem[data-state="disabled"] { opacity: .38; }
-.mkd-pack-android .mkd-menuitem__icon { color: var(--mkd-on-surface-variant); }
 .mkd-pack-android .mkd-menuitem__check .mkd-icon,
 .mkd-pack-android .mkd-menuitem__icon .mkd-icon { width: 24px; height: 24px; }
 .mkd-pack-android .mkd-menuitem__shortcut { color: var(--mkd-on-surface-variant); font-size: 14px; font-weight: 500; }
@@ -458,11 +407,9 @@
 .mkd-pack-android .mkd-chip__remove { margin-right: 0; opacity: 1; color: var(--mkd-on-surface-variant); }
 .mkd-pack-android .mkd-chip__remove .mkd-icon { width: 18px; height: 18px; }
 .mkd-pack-android .mkd-chip[data-size="small"] { height: 24px; padding: 0 8px; font-size: 12px; }
-.mkd-pack-android .mkd-chip[data-state="disabled"] { opacity: .38; }
 
 /* ---------- badges ---------- */
 .mkd-pack-android .mkd-badge { --mkd-badge-c: var(--mkd-error); --mkd-badge-on: var(--mkd-on-error); min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; font-size: 11px; font-weight: 500; letter-spacing: .045em; }
-.mkd-pack-android .mkd-badge[data-dot="true"] { min-width: 6px; width: 6px; height: 6px; padding: 0; }
 .mkd-pack-android .mkd-badge:is([data-color="primary"]) { --mkd-badge-c: var(--mkd-primary); --mkd-badge-on: var(--mkd-on-primary); }
 .mkd-pack-android .mkd-badge:is([data-color="secondary"]) { --mkd-badge-c: var(--mkd-secondary-container); --mkd-badge-on: var(--mkd-on-secondary-container); }
 .mkd-pack-android .mkd-label[data-el="BadgedBox"] { position: relative; gap: 0; }
@@ -471,7 +418,6 @@
 .mkd-pack-android .mkd-avatar > .mkd-badge { top: -2px; right: -2px; }
 
 /* ---------- avatars ---------- */
-.mkd-pack-android .mkd-avatar { width: 40px; height: 40px; font-size: 16px; font-weight: 500; }
 .mkd-pack-android .mkd-avatar[data-size="small"] { width: 24px; height: 24px; font-size: 11px; }
 .mkd-pack-android .mkd-avatar[data-size="large"] { width: 56px; height: 56px; font-size: 22px; }
 .mkd-pack-android .mkd-avatar[data-size="xlarge"] { width: 96px; height: 96px; font-size: 36px; }
@@ -483,11 +429,8 @@
 .mkd-pack-android .mkd-avatar[data-hue="6"] { --mkd-avatar-bg: var(--mkd-avatar-bg-6); --mkd-avatar-fg: var(--mkd-avatar-fg-6); }
 .mkd-pack-android .mkd-avatar[data-hue="7"] { --mkd-avatar-bg: var(--mkd-avatar-bg-7); --mkd-avatar-fg: var(--mkd-avatar-fg-7); }
 .mkd-pack-android .mkd-avatar[data-hue="8"] { --mkd-avatar-bg: var(--mkd-avatar-bg-8); --mkd-avatar-fg: var(--mkd-avatar-fg-8); }
-.mkd-pack-android .mkd-avatar__status { border-color: var(--mkd-surface); }
 
 /* ---------- progress indicators (with track gap and stop indicator) ---------- */
-.mkd-pack-android .mkd-progress__label { font-size: 14px; color: var(--mkd-on-surface); }
-.mkd-pack-android .mkd-progress__value { font-size: 12px; color: var(--mkd-on-surface-variant); }
 .mkd-pack-android .mkd-progress__track { height: 4px; border-radius: 2px; background: var(--mkd-secondary-container); }
 .mkd-pack-android .mkd-progress:not([data-kind="circular"]) .mkd-progress__track::after { content: ""; position: absolute; right: 0; top: 0; width: 4px; height: 4px; border-radius: 50%; background: var(--mkd-primary); }
 .mkd-pack-android .mkd-progress__bar { position: relative; z-index: 1; background: var(--mkd-primary); box-shadow: 4px 0 0 var(--mkd-surface); }
@@ -506,12 +449,9 @@
 .mkd-pack-android .mkd-card[data-variant="elevated"] { --mkd-notch-bg: var(--mkd-surface-container-low); background: var(--mkd-surface-container-low); box-shadow: var(--mkd-shadow-1); }
 .mkd-pack-android .mkd-card[data-variant="outlined"] { --mkd-notch-bg: var(--mkd-surface); background: var(--mkd-surface); box-shadow: inset 0 0 0 1px var(--mkd-outline-variant); }
 .mkd-pack-android .mkd-card__media { border-radius: 12px; }
-.mkd-pack-android .mkd-card__header { gap: 16px; padding: 16px 16px 0; }
-.mkd-pack-android .mkd-card__header:last-child { padding-bottom: 16px; }
 .mkd-pack-android .mkd-card__title { font-size: 16px; font-weight: 500; line-height: 24px; letter-spacing: .009em; }
 .mkd-pack-android .mkd-card__subtitle { font-size: 14px; line-height: 20px; letter-spacing: .018em; color: var(--mkd-on-surface-variant); }
 .mkd-pack-android .mkd-card__status { font-size: 12px; color: var(--mkd-on-surface-variant); }
-.mkd-pack-android .mkd-card__icon { color: var(--mkd-primary); }
 .mkd-pack-android .mkd-card__band { border-bottom: 0; background: transparent; }
 .mkd-pack-android .mkd-card__body { gap: 8px; padding: 12px 16px 16px; font-size: 14px; line-height: 20px; letter-spacing: .018em; color: var(--mkd-on-surface-variant); }
 .mkd-pack-android .mkd-card__body :where(.mkd-text[data-font="headline"], .mkd-text[data-font="title3"], .mkd-text[data-font="title2"], .mkd-text[data-font="display"], .mkd-text[data-font="largeTitle"], .mkd-text[data-font="title"]) { color: var(--mkd-on-surface); }
@@ -524,7 +464,6 @@
 .mkd-pack-android .mkd-listitem[data-lines="2"] { min-height: 72px; }
 .mkd-pack-android .mkd-listitem:has(.mkd-listitem__overline)[data-lines="2"] { min-height: 88px; }
 .mkd-pack-android .mkd-listitem[data-selected="true"] { background: var(--mkd-secondary-container); }
-.mkd-pack-android .mkd-listitem__leading { color: var(--mkd-on-surface-variant); }
 .mkd-pack-android .mkd-listitem__leading .mkd-icon { width: 24px; height: 24px; }
 .mkd-pack-android .mkd-listitem__leading > .mkd-thumb { width: 56px; height: 56px; border-radius: 4px; }
 .mkd-pack-android .mkd-listitem__text { gap: 0; }
@@ -542,11 +481,8 @@
 .mkd-pack-android .mkd-section__footer { padding: 4px 16px 12px; font-size: 12px; color: var(--mkd-on-surface-variant); }
 .mkd-pack-android .mkd-list > .mkd-labeled,
 .mkd-pack-android .mkd-section__body > .mkd-labeled { padding: 12px 16px; border-bottom: 0; }
-.mkd-pack-android .mkd-labeled__value { color: var(--mkd-on-surface-variant); }
 
 /* ---------- form, accordion, toolbar ---------- */
-.mkd-pack-android .mkd-form { gap: 16px; }
-.mkd-pack-android .mkd-form__title { font-size: 22px; font-weight: 400; }
 .mkd-pack-android .mkd-form .mkd-section__header { padding: 8px 0 0; font-size: 14px; color: var(--mkd-primary); }
 .mkd-pack-android .mkd-accordion { border-bottom: 1px solid var(--mkd-outline-variant); }
 .mkd-pack-android .mkd-accordion__header { min-height: 56px; padding: 8px 16px; }
@@ -557,16 +493,12 @@
 
 /* ---------- dialogs, sheets, snackbars, tooltips ---------- */
 .mkd-pack-android .mkd-layer { padding: 24px; }
-.mkd-pack-android .mkd-dialog { --mkd-notch-bg: var(--mkd-surface-container-high); gap: 16px; width: min(560px, 100%); min-width: 280px; padding: 24px; border-radius: 28px; background: var(--mkd-surface-container-high); color: var(--mkd-on-surface); box-shadow: var(--mkd-shadow-3); }
 .mkd-pack-android .mkd-dialog[data-variant="alert"] { width: min(312px, 100%); }
-.mkd-pack-android .mkd-dialog__icon { color: var(--mkd-secondary); }
 .mkd-pack-android .mkd-dialog__icon .mkd-icon { width: 24px; height: 24px; }
-.mkd-pack-android .mkd-dialog__icon + .mkd-dialog__header { justify-content: center; text-align: center; }
 .mkd-pack-android .mkd-dialog__title { font-size: 24px; font-weight: 400; line-height: 32px; letter-spacing: 0; }
 .mkd-pack-android .mkd-dialog__close { color: var(--mkd-on-surface-variant); }
 .mkd-pack-android .mkd-dialog__message { font-size: 14px; line-height: 20px; letter-spacing: .018em; color: var(--mkd-on-surface-variant); }
 .mkd-pack-android .mkd-dialog__body { gap: 8px; color: var(--mkd-on-surface-variant); font-size: 14px; }
-.mkd-pack-android .mkd-dialog__actions { gap: 8px; padding-top: 8px; }
 .mkd-pack-android .mkd-dialog__actions > .mkd-button:is([data-variant="primary"], [data-variant="secondary"]) { padding: 0 12px; background: transparent; color: var(--mkd-primary); box-shadow: none; }
 .mkd-pack-android .mkd-dialog__actions > .mkd-button[data-role="destructive"]:not([data-variant="filled"], [data-variant="tonal"], [data-variant="contained"], [data-variant="borderedProminent"]) { color: var(--mkd-error); }
 .mkd-pack-android .mkd-dialog__actions > .mkd-text { color: var(--mkd-primary); font-size: 14px; font-weight: 500; }
@@ -603,7 +535,6 @@
 .mkd-pack-android .mkd-toast__description { font-size: 14px; }
 /* tooltips */
 .mkd-pack-android .mkd-tooltip__bubble { min-height: 24px; padding: 4px 8px; border-radius: 4px; background: var(--mkd-inverse-surface); color: var(--mkd-inverse-on-surface); font-size: 12px; line-height: 16px; letter-spacing: .033em; box-shadow: none; }
-.mkd-pack-android .mkd-tooltip__title { font-weight: 400; }
 .mkd-pack-android .mkd-tooltip[data-variant="rich"] .mkd-tooltip__bubble { gap: 4px; max-width: 312px; padding: 12px 16px 8px; border-radius: 12px; background: var(--mkd-surface-container); color: var(--mkd-on-surface-variant); box-shadow: var(--mkd-shadow-2); font-size: 14px; line-height: 20px; }
 .mkd-pack-android .mkd-tooltip[data-variant="rich"] .mkd-tooltip__title { font-weight: 500; letter-spacing: .007em; }
 .mkd-pack-android .mkd-tooltip[data-variant="rich"] .mkd-tooltip__bubble > .mkd-button { align-self: flex-start; margin: 4px 0 0 -12px; padding: 0 12px; }
@@ -620,7 +551,6 @@
 .mkd-pack-android .mkd-calendar__weekday { display: block; text-align: center; line-height: 40px; height: 40px; padding: 0; font-size: 0; text-transform: none; color: var(--mkd-on-surface); }
 .mkd-pack-android .mkd-calendar__weekday::first-letter { font-size: 16px; font-weight: 400; }
 .mkd-pack-android .mkd-calendar__day { justify-self: center; width: 40px; height: 40px; max-height: none; aspect-ratio: auto; font-size: 16px; letter-spacing: .031em; color: var(--mkd-on-surface); }
-.mkd-pack-android .mkd-calendar__day[data-outside="true"] { visibility: hidden; }
 .mkd-pack-android .mkd-calendar__day[data-today="true"] { box-shadow: inset 0 0 0 1px var(--mkd-primary); color: var(--mkd-primary); font-weight: 400; }
 .mkd-pack-android .mkd-calendar__day[data-in-range="true"] { justify-self: stretch; width: auto; border-radius: 0; background: var(--mkd-secondary-container); color: var(--mkd-on-secondary-container); }
 .mkd-pack-android .mkd-calendar__day[aria-selected="true"] { justify-self: center; width: 40px; border-radius: 50%; background: var(--mkd-primary); color: var(--mkd-on-primary); font-weight: 400; box-shadow: none; }
@@ -702,7 +632,6 @@
 .mkd-pack-android .mkd-alert[data-severity="warning"] { background: var(--mkd-warning-container); color: var(--mkd-on-warning-container); }
 .mkd-pack-android .mkd-alert[data-severity="info"] { background: var(--mkd-secondary-container); color: var(--mkd-on-secondary-container); }
 .mkd-pack-android .mkd-alert__icon { color: inherit; }
-.mkd-pack-android .mkd-alert__message { color: inherit; }
 /* tonal buttons used as time-selector boxes (TimeDisplay): primary → primaryContainer, surface → highest */
 .mkd-pack-android .mkd-button[data-variant="tonal"][data-color="primary"] { background: var(--mkd-primary-container); color: var(--mkd-on-primary-container); }
 .mkd-pack-android .mkd-button[data-variant="tonal"][data-color="surface"] { background: var(--mkd-surface-container-highest); color: var(--mkd-on-surface); }

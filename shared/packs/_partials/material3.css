@@ -1,6 +1,7 @@
 /* mockitdown stylesheet partial: material3 — rules of Material 3 that the android (Jetpack Compose) and
  * angular-material packs share (R-PACK-018). Each includes it at the top of its pack.css; the builds
- * scope its rules to that pack.
+ * scope its rules to that pack. Only rules that no earlier rule of either pack overrides are here, so
+ * that their place at the top keeps each pack's cascade: a pack's own rules come after them.
  */
 
 /* buttons: the full-pill text button and its state layer; each pack sets its own height and padding */
@@ -17,3 +18,119 @@
 }
 .mkd-scope .mkd-button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; pointer-events: none; }
 .mkd-scope .mkd-button[data-state="hover"]::after { opacity: .08; }
+
+/* screen, type, labels, code and dividers */
+.mkd-scope .mkd-screen { background: var(--mkd-surface); }
+.mkd-scope :where([data-font="display"]) { line-height: 1.16; letter-spacing: 0; }
+.mkd-scope .mkd-label__icon { color: var(--mkd-on-surface-variant); }
+.mkd-scope .mkd-code { background: var(--mkd-surface-container-high); }
+.mkd-scope .mkd-divider { background: var(--mkd-outline-variant); }
+
+/* toolbars and the bottom bar */
+.mkd-scope .mkd-toolbar__title { font-size: 22px; font-weight: 400; }
+.mkd-scope .mkd-bottombar { min-height: 80px; border-top: 0; background: var(--mkd-surface-container); }
+
+/* tabs: the bottom navigation bar's indicator, disabled tabs, tab badges */
+.mkd-scope .mkd-tabs[data-placement="bottom"] .mkd-tabs__icon { width: 64px; height: 32px; align-items: center; justify-content: center; border-radius: 16px; }
+.mkd-scope .mkd-tabs[data-placement="bottom"] .mkd-tabs__tab[aria-selected="true"] .mkd-tabs__icon { background: var(--mkd-secondary-container); color: var(--mkd-on-secondary-container); }
+.mkd-scope .mkd-tabs__tab[data-state="disabled"] { opacity: .38; }
+.mkd-scope .mkd-tabs__badge { margin-left: 2px; }
+
+/* split panes */
+.mkd-scope .mkd-split__col + .mkd-split__col { border-left: 0; }
+
+/* button badges and spinners */
+.mkd-scope .mkd-button__badge { top: -4px; right: -6px; }
+.mkd-scope .mkd-button__spinner { border-width: 2px; }
+
+/* the small floating action button */
+.mkd-scope .mkd-fab[data-size="small"] { width: 40px; height: 40px; border-radius: 12px; }
+
+/* switch track (52×32), disabled switch */
+.mkd-scope .mkd-toggle__track { width: 52px; height: 32px; border-radius: 16px; background: var(--mkd-surface-container-highest); box-shadow: inset 0 0 0 2px var(--mkd-outline); }
+.mkd-scope .mkd-toggle[data-on="true"] .mkd-toggle__track { background: var(--mkd-primary); box-shadow: none; }
+.mkd-scope .mkd-toggle[data-state="disabled"] { opacity: .38; }
+
+/* checkbox and radio */
+.mkd-scope .mkd-checkbox__box { width: 18px; height: 18px; margin: 3px; border-radius: 2px; border: 2px solid var(--mkd-on-surface-variant); background: transparent; color: var(--mkd-on-primary); }
+.mkd-scope .mkd-radio__dot { width: 20px; height: 20px; margin: 2px; border: 2px solid var(--mkd-on-surface-variant); background: transparent; }
+.mkd-scope .mkd-radio[data-checked="true"] .mkd-radio__dot { border-color: var(--mkd-primary); }
+.mkd-scope .mkd-radio[data-checked="true"] .mkd-radio__dot::after { inset: 3px; background: var(--mkd-primary); }
+
+/* segmented buttons */
+.mkd-scope .mkd-segmented__label { font-size: 14px; color: var(--mkd-on-surface-variant); }
+.mkd-scope .mkd-segmented__items { padding: 0; height: 40px; border-radius: 20px; background: transparent; box-shadow: inset 0 0 0 1px var(--mkd-outline); overflow: hidden; }
+.mkd-scope .mkd-segmented__item + .mkd-segmented__item { border-left: 1px solid var(--mkd-outline); }
+.mkd-scope .mkd-segmented__item[aria-selected="true"] { background: var(--mkd-secondary-container); color: var(--mkd-on-secondary-container); box-shadow: none; }
+.mkd-scope .mkd-segmented__item[aria-selected="true"]::before { content: ""; flex: none; width: 10px; height: 5px; margin: -4px 2px 0 0; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
+
+/* disabled slider */
+.mkd-scope .mkd-slider[data-state="disabled"] { opacity: .38; }
+
+/* text fields (filled), the select's arrow_drop_down triangle */
+.mkd-scope .mkd-field__input[data-placeholder="true"] { color: var(--mkd-on-surface-variant); }
+.mkd-scope .mkd-field__icon { color: var(--mkd-on-surface-variant); }
+.mkd-scope .mkd-field__prefix,
+.mkd-scope .mkd-field__suffix { color: var(--mkd-on-surface-variant); }
+.mkd-scope .mkd-field__label { position: absolute; z-index: 1; top: 8px; left: 16px; max-width: calc(100% - 32px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; font-weight: 400; line-height: 16px; letter-spacing: .033em; color: var(--mkd-on-surface-variant); pointer-events: none; }
+.mkd-scope .mkd-field__required { color: inherit; }
+.mkd-scope .mkd-field[data-labeled="true"] .mkd-field__control > .mkd-field__icon { margin-top: -16px; }
+.mkd-scope .mkd-field[data-labeled="true"]:has(.mkd-field__control > .mkd-field__icon:first-child) .mkd-field__label { left: 52px; }
+/* resting label (no value): the label sits where the value would, the placeholder is hidden */
+.mkd-scope .mkd-field[data-labeled="true"][data-filled="false"]:not([data-state="focused"]) .mkd-field__label { top: 18px; font-size: 16px; line-height: 20px; letter-spacing: .031em; }
+.mkd-scope .mkd-field[data-labeled="true"][data-filled="false"]:not([data-state="focused"]) .mkd-field__input { visibility: hidden; }
+.mkd-scope .mkd-field__helper { padding: 4px 16px 0; font-size: 12px; line-height: 16px; letter-spacing: .033em; color: var(--mkd-on-surface-variant); }
+.mkd-scope .mkd-field__counter { right: 16px; bottom: 0; font-size: 12px; line-height: 16px; color: var(--mkd-on-surface-variant); }
+.mkd-scope .mkd-field[data-state="focused"] .mkd-field__control { box-shadow: inset 0 -2px 0 var(--mkd-primary); }
+.mkd-scope .mkd-field[data-state="focused"] .mkd-field__label { color: var(--mkd-primary); }
+.mkd-scope .mkd-field[data-state="disabled"] { opacity: .38; }
+.mkd-scope .mkd-field[data-kind="multiline"][data-labeled="true"] .mkd-field__control { padding-top: 26px; }
+.mkd-scope .mkd-field[data-kind="multiline"] .mkd-field__input { line-height: 24px; }
+.mkd-scope .mkd-select .mkd-field__icon--end:last-child .mkd-icon { display: none; }
+.mkd-scope .mkd-select .mkd-field__icon--end:last-child { width: 24px; height: 24px; align-items: center; justify-content: center; }
+.mkd-scope .mkd-select .mkd-field__icon--end:last-child::before { content: ""; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid currentColor; }
+
+/* menus */
+.mkd-scope .mkd-menuitem { gap: 12px; min-height: 48px; padding: 0 12px; border-radius: 0; color: var(--mkd-on-surface); font-size: 14px; font-weight: 500; letter-spacing: .007em; }
+.mkd-scope .mkd-menuitem[data-state="disabled"] { opacity: .38; }
+.mkd-scope .mkd-menuitem__icon { color: var(--mkd-on-surface-variant); }
+
+/* disabled chip */
+.mkd-scope .mkd-chip[data-state="disabled"] { opacity: .38; }
+
+/* dot badge */
+.mkd-scope .mkd-badge[data-dot="true"] { min-width: 6px; width: 6px; height: 6px; padding: 0; }
+
+/* avatars */
+.mkd-scope .mkd-avatar { width: 40px; height: 40px; font-size: 16px; font-weight: 500; }
+.mkd-scope .mkd-avatar__status { border-color: var(--mkd-surface); }
+
+/* progress labels */
+.mkd-scope .mkd-progress__label { font-size: 14px; color: var(--mkd-on-surface); }
+.mkd-scope .mkd-progress__value { font-size: 12px; color: var(--mkd-on-surface-variant); }
+
+/* cards */
+.mkd-scope .mkd-card__header { gap: 16px; padding: 16px 16px 0; }
+.mkd-scope .mkd-card__header:last-child { padding-bottom: 16px; }
+.mkd-scope .mkd-card__icon { color: var(--mkd-primary); }
+
+/* lists */
+.mkd-scope .mkd-listitem__leading { color: var(--mkd-on-surface-variant); }
+.mkd-scope .mkd-labeled__value { color: var(--mkd-on-surface-variant); }
+
+/* forms */
+.mkd-scope .mkd-form { gap: 16px; }
+.mkd-scope .mkd-form__title { font-size: 22px; font-weight: 400; }
+
+/* dialogs and tooltips */
+.mkd-scope .mkd-dialog { --mkd-notch-bg: var(--mkd-surface-container-high); gap: 16px; width: min(560px, 100%); min-width: 280px; padding: 24px; border-radius: 28px; background: var(--mkd-surface-container-high); color: var(--mkd-on-surface); box-shadow: var(--mkd-shadow-3); }
+.mkd-scope .mkd-dialog__icon { color: var(--mkd-secondary); }
+.mkd-scope .mkd-dialog__icon + .mkd-dialog__header { justify-content: center; text-align: center; }
+.mkd-scope .mkd-dialog__actions { gap: 8px; padding-top: 8px; }
+.mkd-scope .mkd-tooltip__title { font-weight: 400; }
+
+/* calendar */
+.mkd-scope .mkd-calendar__day[data-outside="true"] { visibility: hidden; }
+
+/* alerts */
+.mkd-scope .mkd-alert__message { color: inherit; }
