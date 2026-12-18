@@ -1,6 +1,6 @@
 ---
 title: "Packs: the period and retro packs"
-impl_version: 0.3.228
+impl_version: 0.3.233
 status: draft
 updated: 2026-12-18
 page_id: IMPL.PACKS.RETRO
@@ -87,6 +87,13 @@ lacked as its own: a segmented picker as radio buttons (a round `::before` mark,
 a check box before its label (the knob hidden), a toast as a message box centred in the screen. A search
 field's magnifier is left out by the renderer (the text fallback beside a label, C9), and the base
 stylesheet hides an empty icon slot in a period figure. Tests: IT-77.
+
+`win1/pack.css` includes `_partials/win-ega.css`, the 94 rules it shares with `win2` (menu commands, check
+boxes and radio buttons, cards, edit controls and list boxes, sliders and the Write ruler, message boxes, the
+MS-DOS Executive's drive icons and file names, Write's page, most of the period rules above); the pack keeps
+its tiled windows, captions, desktop and icon area, yellow menu bar, push buttons, group boxes, scroll-bar
+tracks and dialog frame, and 21 rules identical to `win2`'s that one of its earlier rules ties with (#245,
+[Repository layout](../repository.md)).
 
 ## The 1968 oN-Line System — `shared/packs/nls/` (R-PACK-032)
 
@@ -248,6 +255,10 @@ MS-DOS Executive in front of the Clock; also the conformance case `win2-screen`)
 its Toolbox); each places its windows and icons in the `Desktop` with `.offset`, the active window last.
 `python/examples/site/docs/retro/win2.md` opens with all three in place of its former desktop section.
 Windows 2 showed no logo, so the pack has no notice. Tests: IT-75, IT-77, IT-78.
+
+`win2/pack.css` includes `_partials/win-ega.css` with `win1` (#245): the controls both draw alike are
+there, and the table's frames, captions, desktop, menu bar, buttons, dialog frames and scroll-bar tracks stay
+in the pack.
 
 ## NeXTSTEP 3.3 — `shared/packs/nextstep/` (R-PACK-008.C22, C23)
 
@@ -585,3 +596,4 @@ Launch component (`mockups/vista/shell.mockitdown`) uses the pack's own icons. T
 | 0.3.205 | 2026-12-16 | Split from [Packs](packs.md) by audit: its sections kept as they were; the history of their changes is in the revision history of that page |
 | 0.3.228 | 2026-12-18 | Audit: `nextstep`'s Application Kit rules named as the shared partial `next-appkit.css`, `openstep` linked (#237) |
 | 0.3.229 | 2026-12-18 | `win1`'s dark inactive title, `xerox-star`'s sheet, `win31`'s icon names breaking between words, `win95`'s dark glyph black as `glyph-ink` (#235) |
+| 0.3.233 | 2026-12-18 | `win1` and `win2` share 94 rules through `_partials/win-ega.css` (#245) |
