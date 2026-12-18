@@ -11,6 +11,7 @@ hash: a8f0c771e23a
 family: design-tools
 source: [SRC-8, SRC-12, SRC-13, SRC-21]
 requires: [F-17, F-21]
+pins: [definition@0.29.0]
 ---
 
 G1: UX designers are not comfortable writing mockups as code, so they need to build and edit mockups in a familiar visual editor whose element hierarchy is easy to navigate.

@@ -11,6 +11,7 @@ family: rendering
 source: [SRC-2, SRC-3, SRC-9]
 requires: [F-3]
 hash: 219320dcb35d
+pins: [definition@0.29.0]
 ---
 
 G1: A rendered mockup must be a convincing picture of the screen in the chosen framework, not a box diagram.

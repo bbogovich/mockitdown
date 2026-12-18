@@ -11,7 +11,7 @@ hash: 886c8296eab4
 family: design-tools
 source: [SRC-24, SRC-25]
 requires: [F-14, F-18, F-19, F-20]
-pins: [definition@0.25.2]
+pins: [definition@0.29.1]
 ---
 
 G1: People deciding whether to use the design tools need to try them without installing anything, and need to learn how to use them.

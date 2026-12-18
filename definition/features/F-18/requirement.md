@@ -12,7 +12,7 @@ family: web
 source: [SRC-8, SRC-9, SRC-10, SRC-11, SRC-17, SRC-18, SRC-24, SRC-32]
 requires: [F-17, F-3]
 refs: [F-14, F-17, F-22, F-3, UC-5]
-pins: [definition@0.25.1]
+pins: [definition@0.29.0]
 ---
 
 G1: Developers and reviewers need to see every pack and every element rendered by the web components, both by eye and in automated tests.

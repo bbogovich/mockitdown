@@ -11,7 +11,7 @@ hash: 81f79d03f82b
 family: platform
 source: [SRC-8, SRC-12]
 requires: [F-3, F-10]
-pins: [definition@0.25.2]
+pins: [definition@0.29.0]
 ---
 
 G1: Mockups must look and mean the same whether a Markdown site or a web application renders them, so the language and the packs are maintained once for both.

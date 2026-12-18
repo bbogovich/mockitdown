@@ -11,7 +11,7 @@ family: authoring
 source: [SRC-2]
 hash: 0e889aad5b9f
 requires: [F-3]
-pins: [definition@0.25.1]
+pins: [definition@0.29.0]
 ---
 
 G1: An organisation with its own design system must be able to mock up screens in that system without changing mockitdown.

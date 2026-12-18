@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.29.1 | 2026-12-18 | `FEAT.2` | definition audit: Retro Mobile lists Psion; History's nine pages named |
 | 0.29.0 | 2026-12-17 | `FEAT.1` | Psion, Apple II DeskTop and QNX Photon packs (SRC-36) |
 | 0.28.0 | 2026-12-17 | `FEAT.3` | TypeScript releases also published to the npm registry (SRC-35) |
 | 0.27.0 | 2026-12-17 | `FEAT.1` | the final, colour release of NeXTSTEP as a new Retro pack openstep (SRC-34) |
