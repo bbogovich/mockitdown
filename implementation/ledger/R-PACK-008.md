@@ -2,9 +2,9 @@
 requirement: R-PACK-008
 title: Shipped packs
 status: implemented
-version: 0.30.6
+version: 0.3.237
 date: 2026-12-18
-issue: 236
+issue: 250
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,6 +13,7 @@ issue: 236
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.3.237 | 2026-12-18 | implemented | #250 | C1: sections for angular-material, antd, bootstrap, carbon, mui, prime, primer, shadcn, tailwind, vuetify (new page packs-web.md), qt (packs-systems.md) and sketch (packs-themed.md), from their pack.json, pack.css and tests; documents only | [Packs: the web component libraries](../narrative/architecture/packs-web.md), [Packs: the system shells and the shared examples](../narrative/architecture/packs-systems.md), [Packs: the themed and fictional packs](../narrative/architecture/packs-themed.md), [Packs](../narrative/architecture/packs.md) |
 | 0.30.6 | 2026-12-18 | implemented | #236 | as built (#236): C1 avalonia follows Avalonia UI 12 (12.2) with FluentTheme: version, framework, PlaceholderText and 12's placeholder brushes (TextBox 0.3, ComboBox 0.5), TabItem icon gap, the new GroupBox, PipsPager, CommandBar, TableView and FlexPanel; TitleBar and watermark kept; selected: on DataGrid and TableView maps to selectedRows; test_pack_avalonia.py, avalonia.spec.mjs, conformance pack-avalonia-own-9 | [Packs: the system shells and the shared examples](../narrative/architecture/packs-systems.md), [Testing](../narrative/testing.md) |
 | 0.30.4 | 2026-12-18 | implemented | #235 | C14 xerox-star's property sheet whole (labeled value min-width 0, segmented rows wrap); C24 win31 icon names break between words; C27 win95 dark glyph black as glyph-ink #808080; C45 list-detail inside each pack's own screen; nls drops the (2b) link; nextstep's dark alert panel checked as specified (#235) | [Packs: the period and retro packs](../narrative/architecture/packs-retro.md), [Testing](../narrative/testing.md) |
 | 0.30.0 | 2026-12-17 | implemented | #241 | C8, C9, C13 for qnx-photon: shipped as a Retro pack after winxp (2001) and before vista (2007) by its year 2003, in pack_groups.py, the example site's menu and Reference menu, with its trademark notice naming BlackBerry Limited (test_pack_registry.py); with psion (#239) and apple2-desktop (#240) all three packs of 0.30.0 are shipped | [Testing](../narrative/testing.md), [Conformance corpus](../narrative/conformance.md) |

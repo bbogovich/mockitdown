@@ -1,6 +1,6 @@
 ---
 title: "Packs: the system shells and the shared examples"
-impl_version: 0.3.232
+impl_version: 0.3.237
 status: draft
 updated: 2026-12-18
 page_id: IMPL.PACKS.SYSTEMS
@@ -249,6 +249,16 @@ lists each change with its source in "What changed in Avalonia 12" and draws the
 `python/tests/test_pack_avalonia.py`, `typescript/tests/browser/avalonia.spec.mjs` (light, dark, the wide letters),
 the conformance cases `pack-avalonia` and `pack-avalonia-own-1` to `-9`.
 
+## Qt 6 Widgets, Fusion — `shared/packs/qt/` (R-PACK-008.C1)
+
+`qt` imitates Qt 6 Widgets in the Fusion style with its default palette (`framework` "Qt 6 Widgets · Fusion style (cross-platform default palette)", `version` "Qt 6.8"); `import Qt`, `QtWidgets`, `Qt6`, `PySide` or `PyQt`. It has no `extends` and imports no partial. Chrome is a window on `desktop`, `wide` and `tablet`; `phone` has none.
+
+- **Tokens.** 162 light and 116 dark, named after the palette roles and the Fusion parts (`window`, `base`, `alt-base`, `outline`, `button-*`, `header-*`, `tab-*`, `menu-*`, `highlight-*`): highlight #308cc6, window #efefef (dark #323232), a Segoe UI stack at 12 px, control height 24, radii 2, 2 and 3, icon stroke 1.6. 18 `fonts` (`h1` to `h6`, `generalFont`, `titleFont`, `smallestReadableFont`, `bold`, `small` and others).
+- **Arguments.** `attrs` map `placeholderText` onto `placeholder`, `currentText` and `currentIndex` onto `selection`, `checkState` onto `checked`, `windowTitle` onto `title`, `clearButtonEnabled` onto `clearButton`, `selectedDate` onto `selection`. Modifiers `toolButtonStyle`, `frameShape`, `frameShadow`, `flat`, `setDefault`, `checkable`, `alternatingRowColors`, `documentMode`, `orientation`, `tabPosition`. 147 icon aliases (freedesktop names such as `document-new` onto `doc`).
+- **Elements.** 76, 8 with variants: `MainWindow`, the layouts, `Splitter`, `GroupBox`, `TabWidget`, `DockWidget`, `MdiArea`, the menus, buttons and item views, the dialogs, `Wizard`, `ChartView`, `SizeGrip`. Only `StackedLayout` has no `doc` line.
+- **pack.css** (604 lines): Fusion's button, a vertical gradient from `button-top` to `button-bottom` under a 1px outline with 2px corners; sections for form layouts, the calendar, dialogs with their own title bar, names that are not Qt's drawn in its look, and charts (Qt Charts, light and dark).
+- **Page and tests.** `packs/qt.md` (9 fences: Widgets gallery, Document editor, Text Editor 4.2 and others); the Reference group is "Desktop". 7 own conformance cases (`pack-qt-own-1` to `-7`). `test_component_roles.py` and `test_group_order.py` (with `group-order.spec.mjs`) read it among the packs; it has no test file of its own.
+
 ## Revision history
 
 | Version | Date | Change |
@@ -258,3 +268,4 @@ the conformance cases `pack-avalonia` and `pack-avalonia-own-1` to `-9`.
 | 0.3.210 | 2026-12-16 | `fg-3` at AA on every surface, light and dark, in `android` and `flutter`; a tinted chart's labels from `base` (R-PACK-008.C44, #217) |
 | 0.3.231 | 2026-12-18 | Section Avalonia UI 12: the pack follows Avalonia 12.2, the changes and the new controls (R-PACK-008.C1, #236) |
 | 0.3.232 | 2026-12-18 | Android itself: the Material 3 rules shared with `angular-material` are in `material3.css` (R-PACK-018.C9, #244) |
+| 0.3.237 | 2026-12-18 | Section Qt 6 Widgets, Fusion (R-PACK-008.C1, #250) |

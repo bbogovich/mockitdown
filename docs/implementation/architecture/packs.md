@@ -61,9 +61,11 @@ Most of this page's sections moved to four pages by audit (0.3.205), unchanged; 
 | Page | Holds |
 |---|---|
 | [Packs: SwiftUI, AppKit and Catalyst](packs-apple.md) | the stylesheet of `swiftui` and its partials, control styles, presentations, chrome, the Mac, watch, Vision Pro and TV forms, platforms of a pack, the macOS menu bar, `appkit-classic`, `catalyst` |
-| [Packs: the system shells and the shared examples](packs-systems.md) | `fluent`, Apple's systems, `android` (readable text and sheets), the shared examples and their content in its card, GNOME, KDE Plasma |
+| [Packs: the system shells and the shared examples](packs-systems.md) | `fluent`, Apple's systems, `android` (readable text and sheets), the shared examples and their content in its card, GNOME, KDE Plasma, Avalonia, Qt |
 | [Packs: the period and retro packs](packs-retro.md) | `win1`, the period rules, then `nls` to `vista` |
 | [Packs: the later retro packs](packs-retro-later.md) | `gsos`, `amiga`, `gem`, `geos`, `riscos`, `beos`, the handhelds, `irix`, `xerox-alto`, `perq`, `visi-on`, `news`, `openstep`, `psion`, `apple2-desktop`, `qnx-photon` |
+| [Packs: the web component libraries](packs-web.md) | `angular-material`, `antd`, `bootstrap`, `carbon`, `mui`, `prime`, `primer`, `shadcn`, `tailwind`, `vuetify` |
+| [Packs: the themed and fictional packs](packs-themed.md) | `sketch`, and the hidden `hologram`, `lcars`, `phosphor` |
 | [Salesforce Lightning](slds.md) · [Atlassian](atlassian.md) · [Fluent UI React](fluent-web.md) · [Ionic](ionic.md) · [Chakra UI](chakra.md) · [Mantine](mantine.md) · [Flutter](flutter.md) | one page per toolkit pack |
 
 ## Trademark notices — `trademarks` in `pack.json` (R-PACK-008.C11, ADR-16)
@@ -241,3 +243,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.205 | 2026-12-16 | Audit: split into [SwiftUI, AppKit and Catalyst](packs-apple.md), [the system shells](packs-systems.md) and [the period and retro packs](packs-retro.md); the toolkit packs keep their pages |
 | 0.3.228 | 2026-12-18 | Audit: the later retro packs page lists `openstep`, `psion`, `apple2-desktop` and `qnx-photon` |
 | 0.3.229 | 2026-12-18 | base: the badge over the corner with a ring, list-detail's columns giving way on a small screen, the dialog's action row wrapping; `carbon`'s buttons in one row (R-PACK-009.C6, C7, R-DEV-008.C11, #235) |
+| 0.3.237 | 2026-12-18 | Pages for [the web component libraries](packs-web.md) and [the themed and fictional packs](packs-themed.md); Qt in [the system shells](packs-systems.md) (R-PACK-008.C1, R-PACK-010, #250) |

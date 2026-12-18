@@ -131,6 +131,8 @@ nav:
           - "Packs: the system shells and the shared examples": implementation/architecture/packs-systems.md
           - "Packs: the period and retro packs": implementation/architecture/packs-retro.md
           - "Packs: the later retro packs": implementation/architecture/packs-retro-later.md
+          - "Packs: the web component libraries": implementation/architecture/packs-web.md
+          - "Packs: the themed and fictional packs": implementation/architecture/packs-themed.md
           - Salesforce Lightning (slds): implementation/architecture/slds.md
           - Atlassian (atlassian): implementation/architecture/atlassian.md
           - Fluent UI React (fluent-web): implementation/architecture/fluent-web.md
