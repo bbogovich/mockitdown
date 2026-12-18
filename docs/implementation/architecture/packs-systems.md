@@ -1,6 +1,6 @@
 ---
 title: "Packs: the system shells and the shared examples"
-impl_version: 0.3.231
+impl_version: 0.3.232
 status: draft
 updated: 2026-12-18
 page_id: IMPL.PACKS.SYSTEMS
@@ -92,6 +92,10 @@ The gallery examples, all with `packs: ["android"]` and device `phone`: `android
 `android-screen`), `android-running`, `android-gmail`, `android-maps` and `android-messages`.
 `python/examples/site/docs/packs/android.md` shows the home screen and the overview after its introduction. Tests: IT-75,
 IT-78.
+
+The Compose controls' rules that `angular-material` draws the same way (switch, checkbox, radio, segmented button,
+filled text field, menus, cards, dialogs and 62 more) are in the partial `shared/packs/_partials/material3.css`, included
+before `android-system.css`; both packs keep their tokens and the rules that differ (R-PACK-018.C9, #244).
 
 ### Readable text and sheets (R-PACK-008.C44, #187, #201)
 
@@ -253,3 +257,4 @@ the conformance cases `pack-avalonia` and `pack-avalonia-own-1` to `-9`.
 | 0.3.207 | 2026-12-16 | Three key figures in a phone's row, `data-columns` on a grid, `win31`'s figures and `mantine`'s steps on a phone (R-PACK-008.C49, #220) |
 | 0.3.210 | 2026-12-16 | `fg-3` at AA on every surface, light and dark, in `android` and `flutter`; a tinted chart's labels from `base` (R-PACK-008.C44, #217) |
 | 0.3.231 | 2026-12-18 | Section Avalonia UI 12: the pack follows Avalonia 12.2, the changes and the new controls (R-PACK-008.C1, #236) |
+| 0.3.232 | 2026-12-18 | Android itself: the Material 3 rules shared with `angular-material` are in `material3.css` (R-PACK-018.C9, #244) |

@@ -1,8 +1,8 @@
 ---
 title: Repository layout and shared assets
-impl_version: 0.3.205
+impl_version: 0.3.232
 status: draft
-updated: 2026-12-16
+updated: 2026-12-18
 page_id: IMPL.REPO
 ---
 
@@ -166,7 +166,7 @@ in both.
 | `mac-1bit.css` | `lisa`, `mac-classic` | the whole common 1-bit stylesheet: dither patterns, windows, scroll bars, controls, icons, paint tools |
 | `next-appkit.css` | `nextstep`, `openstep` | the Application Kit's drawing of every element; `openstep` adds only what colour changed (R-PACK-050) |
 | `apple2-1bit.css` | `gsos`, `apple2-desktop` | the rules the two Apple II desktops share (204): the 2 × 1-point frames, windows, dialogs and alerts in the double frame, menus, controls, the volumes and Trash down the right, the period rules; each pack keeps its type size, zoom box, menu-bar and button type, scroll tracks, icons and (`gsos`) colour (#242) |
-| `material3.css` | `android`, `angular-material` | the M3 text button and its state layer |
+| `material3.css` | `android` (and `flutter`, which extends it), `angular-material` | the Material 3 rules the two packs share (73): the text button and its state layer; the screen, display type, code and dividers, the bottom bar and its tab indicator, split panes, button badges and spinners, the small floating button, switch, checkbox, radio and segmented button, filled text fields and the select's triangle, menus, dot badge, avatars, progress labels, cards, list leading, forms, dialogs, tooltips, the calendar's outside days and alert messages; each pack keeps its tokens and the identical rules an earlier rule of its own ties with (#244) |
 | `win-button.css` | `winxp`, `vista` | the 75 × 23 px push button |
 | `own-palette.css` | `slds`, `atlassian` | the inks of packs whose colours are their own (ADR-26.D5) |
 | `crt.css` | `nls`, `phosphor` | the layer over the screen that the scan lines and vignette are painted on |
@@ -193,6 +193,10 @@ in detail without changing either's rendering:
   specificity and must come after it, it stays in both packs, below the rule it follows, marked
   `/* in the pack, not in <partial>: it must come after … */` (three in `gsos` and `apple2-desktop`).
   The include line is at the top, so moving such a rule into the partial would let the pack's own rule win.
+  `android` and `angular-material` keep 40 identical rules this way without the marker (font tokens,
+  icons in their parents, button states, the floating button's colours and sizes, chip and avatar sizes):
+  only rules that no earlier rule of either pack, nor `android-system.css`, could override moved into
+  `material3.css` (#244).
 
 The same techniques removed runs repeated inside one stylesheet: in `win95` the Start menu and message
 boxes share one rule for the raised window face, menu-bar items and menu-bar triggers one rule; in
@@ -284,3 +288,4 @@ generator); a group only platforms name has no `packs`. The default platform's p
 | 0.3.191 | 2026-12-15 | The reference data of a pack with platforms, `entries` in `index.json` (R-PACK-047.C5, #193) |
 | 0.3.205 | 2026-12-16 | Audit: the ten `swiftui-*.css` partials, `shared/conformance/`, the gallery's `platforms.js` and the pages of the designer, the split browser specs and `forms-helpers.mjs` in the layout |
 | 0.3.228 | 2026-12-18 | The partials `next-appkit.css` and `apple2-1bit.css` listed; a shared rule restated in each pack where cascade order requires it (#242) |
+| 0.3.232 | 2026-12-18 | `material3.css` holds the 73 rules `android` and `angular-material` share, 70 moved from the packs; the 40 identical rules kept in each pack for cascade order (#244) |
