@@ -1,8 +1,8 @@
 ---
 title: "Packs: the period and retro packs"
-impl_version: 0.3.205
+impl_version: 0.3.228
 status: draft
-updated: 2026-12-16
+updated: 2026-12-18
 page_id: IMPL.PACKS.RETRO
 ---
 
@@ -280,7 +280,7 @@ examples, all with `packs: ["nextstep"]`, device `screen` and chrome `none`:
 `nextstep-improv.mockitdown` (Lotus Improv beside its chart); each places the main menu at the top-left
 corner, its windows and miniwindows and the Dock in the `Workspace` with `.position`, the key window
 last. `python/examples/site/docs/retro/nextstep.md` opens with all three in place of its former Workspace
-section. Tests: IT-75, IT-77, IT-78.
+section. Since #237 its Application Kit rules are the partial `shared/packs/_partials/next-appkit.css`, which [`openstep`](packs-retro-later.md#openstep-42-sharedpacksopenstep-r-pack-050) imports too; the module `OpenStep` moved to that pack. Tests: IT-75, IT-77, IT-78.
 
 ## Windows 3.1 — `shared/packs/win31/` (R-PACK-008.C24, C25)
 
@@ -316,7 +316,7 @@ omission. The gallery examples, all with `packs: ["win31"]`, device `desktop` an
 `win31-screen`), `win31-running.mockitdown` (File Manager and Paintbrush behind Solitaire) and
 `win31-write.mockitdown` (Write behind its About box with the logo); each places its windows on the `Desktop`
 with `.offset`, the active one last. `python/examples/site/docs/retro/win31.md` opens with all three in place of the stylesheet.
-former Program Manager section. Tests: IT-75, IT-77, IT-78.
+former Program Manager section. Since #237 its Application Kit rules are the partial `shared/packs/_partials/next-appkit.css`, which [`openstep`](packs-retro-later.md#openstep-42-sharedpacksopenstep-r-pack-050) imports too; the module `OpenStep` moved to that pack. Tests: IT-75, IT-77, IT-78.
 
 ## Windows 95 — `shared/packs/win95/` (R-PACK-008.C26, C27)
 
@@ -575,3 +575,4 @@ Launch component (`mockups/vista/shell.mockitdown`) uses the pack's own icons. T
 | Version | Date | Change |
 |---|---|---|
 | 0.3.205 | 2026-12-16 | Split from [Packs](packs.md) by audit: its sections kept as they were; the history of their changes is in the revision history of that page |
+| 0.3.228 | 2026-12-18 | Audit: `nextstep`'s Application Kit rules named as the shared partial `next-appkit.css`, `openstep` linked (#237) |

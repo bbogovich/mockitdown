@@ -1,8 +1,8 @@
 ---
 title: Testing
-impl_version: 0.3.224
+impl_version: 0.3.228
 status: draft
-updated: 2026-12-17
+updated: 2026-12-18
 page_id: IMPL.TEST
 ---
 
@@ -405,3 +405,4 @@ test suite then covers it without new test code.
 | 0.3.225 | 2026-12-17 | IT-119: the `psion` pack, the Psion Series 3a (R-PACK-051.TC-1, #239); IT-12: `loadAssetsFromUrl` keeps at most 16 requests in flight (A-WEB-2.K2); IT-115: Retro Mobile from `psion` |
 | 0.3.226 | 2026-12-17 | IT-120: the `apple2-desktop` pack, Apple II DeskTop 1.1 (R-PACK-052.TC-1, #240); `NewsPackTests` places `apple2-desktop` between `news` and `win2` |
 | 0.3.227 | 2026-12-17 | IT-121: the `qnx-photon` pack, the Photon microGUI of QNX 6.2.1 (R-PACK-053.TC-1, #241) |
+| 0.3.228 | 2026-12-18 | Audit: the suites run in a fresh clone: 1795 Python (3 skipped without `ZENSICAL`) and 632 browser tests passed |
