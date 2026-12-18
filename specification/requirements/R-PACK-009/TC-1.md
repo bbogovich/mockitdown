@@ -1,7 +1,7 @@
 ---
 id: TC-1
 title: The core vocabulary of base
-verifies: [C1, C2, C3, C4, C5]
+verifies: [C1, C2, C3, C4, C5, C7]
 ---
 
 Python unit tests `python/tests/test_pack_registry.py` `CoreVocabularyTests`: the 90 core elements of C1 by family, plus the elements other
@@ -20,3 +20,6 @@ the texts shown at `phone` (also in Mac Catalyst's Mac idiom), `phone-landscape`
 `python/tests/test_swiftui_mac_details.py` `StyleOnAContainer` and the conformance case `swiftui-colours-styles`, which both variants
 render alike: `.datePickerStyle(.graphical)` on a `VStack` or a `Form` styles the `DatePicker`s inside it and not the container, a picker's
 own `.datePickerStyle(.compact)` wins, and android's `DatePicker`, of another role, keeps the style written on it (C2).
+
+`typescript/tests/browser/shared-examples.spec.mjs`, "TC-2: list-detail and wizard fit a phone": `list-detail` drawn on every pack's
+own device, in its letters and in wider ones, keeps each of its three columns inside the screen (C7).

@@ -20,7 +20,7 @@ so the dark appearance keeps the CGA-style monochrome inversion by giving the ne
 |---|---|---|
 | Desktop | `Desktop`'s background `repeating-conic-gradient(desktop 0 25%, desktop-dither 0 50%) 0 0 / 2px 2px`, a one-pixel checkerboard | `desktop` `#5555ff`, `desktop-dither` `#55ffff` |
 | Icon area | the same checkerboard on `IconArea` | `icon-area` `#55ffff`, `icon-area-dither` `#55ff55` |
-| Captions | `Window` headers and the frame's `window` chrome: `caption-bg` under two `conic-gradient(at 1px 1px, …)` layers tiled at 2 × 2 px (positions `0 0` and `1px 1px`), one black and one white dot per tile, so the rows alternate; `.variant(.inactive)` resets the image (plain blue); `.mkd-card__titles` and `.mkd-chrome__title` on `caption-title-bg` | `caption-bg`, `caption-inactive-bg` `#5555ff`; `caption-fg` white; `caption-title-bg` black; `caption-dot-dark` black, `caption-dot-light` white |
+| Captions | `Window` headers and the frame's `window` chrome (in dark an inactive window's title is black in its white field, `caption-inactive-fg` `#000000`, #235): `caption-bg` under two `conic-gradient(at 1px 1px, …)` layers tiled at 2 × 2 px (positions `0 0` and `1px 1px`), one black and one white dot per tile, so the rows alternate; `.variant(.inactive)` resets the image (plain blue); `.mkd-card__titles` and `.mkd-chrome__title` on `caption-title-bg` | `caption-bg`, `caption-inactive-bg` `#5555ff`; `caption-fg` white; `caption-title-bg` black; `caption-dot-dark` black, `caption-dot-light` white |
 | Menus | `MenuBar` yellow and `flex: none`, so a full client area never squeezes it; `.mkd-menu__popup` and `.mkd-select__popup` white with a black border; selected items inverted | `menu-bg` `#ffff55`, `menu-popup-bg` `#ffffff`, `hilite-bg` black |
 | Scroll bars | the shaft on `scroll-bg`, thumb and arrow boxes on `box-bg` outlined in `frame-line` | `scroll-bg` `#ff5555`, `box-bg` `#ffffff` |
 | Cardfile | `CardStack` on the application workspace | `workspace` `#5555ff` |
@@ -144,6 +144,8 @@ shared example needed a variant or an omission. The gallery examples, all with `
 over them) and `xerox-star-records.mockitdown` (records processing); each lays out an `HStack` of the tiled
 windows (fixed width 636, as the 8010 opened them left of the icons) and the `IconColumn`s inside the `Desktop`,
 and places a sheet over it with padding. `python/examples/site/docs/retro/xerox-star.md` opens with the first two.
+A labeled value may shrink (`min-width: 0`) and a segmented row wraps, so the Paragraph Properties sheet is whole
+in wide letters too (R-PACK-008.C14, #235).
 No logo, so no trademark notice. Tests: IT-75, IT-77.
 
 ## Apple Lisa Office System — `shared/packs/lisa/` (R-PACK-008.C16, C17)
@@ -318,6 +320,9 @@ omission. The gallery examples, all with `packs: ["win31"]`, device `desktop` an
 with `.offset`, the active one last. `python/examples/site/docs/retro/win31.md` opens with all three in place of the stylesheet.
 former Program Manager section. Since #237 its Application Kit rules are the partial `shared/packs/_partials/next-appkit.css`, which [`openstep`](packs-retro-later.md#openstep-42-sharedpacksopenstep-r-pack-050) imports too; the module `OpenStep` moved to that pack. Tests: IT-75, IT-77, IT-78.
 
+An icon's name breaks only between words (`word-break: normal`), its box at least 76 points and as wide as its longest
+word (R-PACK-008.C24, #235).
+
 ## Windows 95 — `shared/packs/win95/` (R-PACK-008.C26, C27)
 
 The pack has no requirement of its own; R-PACK-008 names its examples and period. It draws Windows 95 in the
@@ -361,6 +366,9 @@ above the `Taskbar`, windows placed with `.position`, the active one last:
 `win95-screen`), `win95-running.mockitdown` (Explorer and WordPad behind Minesweeper) and `win95-paint.mockitdown`.
 `python/examples/site/docs/retro/win95.md` opens with all three in place of its former desktop section. Tests: IT-75,
 IT-77, IT-78.
+
+In dark the glyphs' black (`path[fill="#000000"]`) is drawn in the token `glyph-ink`, `#808080`, so the
+outlines still show on the black faces (R-PACK-008.C27, #235).
 
 ## Mac OS 9 — `shared/packs/macos9/` (R-PACK-008.C28, C29)
 
@@ -576,3 +584,4 @@ Launch component (`mockups/vista/shell.mockitdown`) uses the pack's own icons. T
 |---|---|---|
 | 0.3.205 | 2026-12-16 | Split from [Packs](packs.md) by audit: its sections kept as they were; the history of their changes is in the revision history of that page |
 | 0.3.228 | 2026-12-18 | Audit: `nextstep`'s Application Kit rules named as the shared partial `next-appkit.css`, `openstep` linked (#237) |
+| 0.3.229 | 2026-12-18 | `win1`'s dark inactive title, `xerox-star`'s sheet, `win31`'s icon names breaking between words, `win95`'s dark glyph black as `glyph-ink` (#235) |

@@ -44,6 +44,16 @@ data (`python/pyproject.toml` `[tool.setuptools.package-data]`: `packs/*/pack.js
 `pack.css` may include stylesheet partials from `shared/packs/_partials/`; its package copy has them
 resolved (see [Repository layout and shared assets](../repository.md#stylesheet-partials-r-pack-018)).
 
+Two of base's rules every pack inherits unless it overrides them (R-PACK-009.C6, C7, #235). An `IconButton`'s
+badge hangs over the button's top right corner (`top` and `right` −8 px) with `box-shadow: 0 0 0 2px var(--mkd-bg)`,
+a ring of the background; a badge beside a text icon is static and has no ring, and so are `primer`'s and `riscos`'s.
+On a screen (not at `fit`), a split's sidebar and a three-column split's content column may shrink, and the detail
+column of a split without author widths keeps `min(200px, 40%)`, so that list-detail stays inside a small own screen
+(`mac-classic`, `gsos`, `apple2-desktop`, `gem` …); the rules are scoped with `:where(:not([data-fit="true"]))`
+because a fit frame takes its content's max-content width and would come out narrower than it. A dialog's action row
+wraps (`flex-wrap`), so three buttons in a 320-point alert stay in the panel (R-DEV-008.C11); `carbon` keeps its
+buttons in one row, each `flex: 0 1 50%`.
+
 ## Where the sections are
 
 Most of this page's sections moved to four pages by audit (0.3.205), unchanged; the revision history below keeps every row.
@@ -230,3 +240,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.204 | 2026-12-16 | `swiftui`: the circular indicator, a `ColorPicker`'s chosen colour, `PointMark`, an alert's text fields, the drop; `UIStepper` in `catalyst`'s Mac idiom; the badge of a picture button in `riscos` (R-PACK-014.C18 to C20, R-PACK-015.C12, R-PACK-041.C3, R-PACK-024.C14, #213) |
 | 0.3.205 | 2026-12-16 | Audit: split into [SwiftUI, AppKit and Catalyst](packs-apple.md), [the system shells](packs-systems.md) and [the period and retro packs](packs-retro.md); the toolkit packs keep their pages |
 | 0.3.228 | 2026-12-18 | Audit: the later retro packs page lists `openstep`, `psion`, `apple2-desktop` and `qnx-photon` |
+| 0.3.229 | 2026-12-18 | base: the badge over the corner with a ring, list-detail's columns giving way on a small screen, the dialog's action row wrapping; `carbon`'s buttons in one row (R-PACK-009.C6, C7, R-DEV-008.C11, #235) |

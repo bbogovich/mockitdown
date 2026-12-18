@@ -1,8 +1,8 @@
 ---
 title: "Appearance and devices"
-spec_version: 0.27.3
+spec_version: 0.30.4
 status: draft
-updated: 2026-12-16
+updated: 2026-12-18
 page_id: REND.2
 ---
 
@@ -345,6 +345,13 @@ Python and TypeScript: render `Alert`, `Dialog`, `Sheet`, `Popover`, `Toast`, `T
 
 Browser test: a lone `Sheet` at `fit` is ≥ 240 points tall with a grabber and ≥ 48 points of scrim above, and the Mac's sheet of `swiftui` and `catalyst` a card without a grabber with ≥ 16 points of scrim on every side, and the watch's the whole display with its close button (`geometry.mjs`, `swiftui-mac.spec.mjs`, `swiftui-watch.spec.mjs`); a lone `Tooltip` shows anchor and bubble, the bubble's box not clipped by the frame and the arrow on the anchor's side.
 
+**R-DEV-008.TC-3 — A three-button alert in a narrow frame**
+
+Browser test (`typescript/tests/browser/gallery-render.spec.mjs`, "R-DEV-008 TC-3"): `Alert` with a title, a message, an
+icon and the three buttons "Don't Save", "Cancel" and "Save" in a 320 × 400 frame without chrome, in every shipped pack:
+`geometry.mjs` finds the title, the message and every button inside the dialog's panel. The check is part of every
+`inspectMockups` run, so the gallery's samples and examples are held to it too.
+
 **Realizes.** F-8, F-10
 
 | | Statement |
@@ -359,6 +366,7 @@ Browser test: a lone `Sheet` at `fit` is ≥ 240 points tall with a grabber and 
 | C8 | At device `fit`, a dialog surface MUST be at least 240 points wide and 80 points tall. |
 | C9 | At device `fit`, a sheet MUST reach the frame's sides and bottom, the Mac's card (C4) excepted; the watch's MUST be the whole display. |
 | C10 | A toast in a pack that sets no toast width MUST be drawn at its text's natural width; a pack MAY keep its framework's minimum or fixed toast width. |
+| C11 | A dialog or alert MUST hold its parts in every frame, whatever its width: its title, its message, its fields and every one of its buttons MUST lie inside its panel, the buttons wrapping onto a further row, or giving way, when one row is too narrow for them. |
 | V1 | In every shipped pack whose `Alert` presents a dialog (a pack's own `Alert` that is its framework's inline banner, as in antd, bootstrap, mui and shadcn, is an `alert` role and exempt), `Alert("Title") { Text("Content"); Button("Action") }` at `fit` renders a dialog at least 200 × 80 points containing the title and the action; a `fit` HStack of eight `Toggle("Label")` in a 300-pixel host keeps its natural width and the host scrolls. |
 
 ---
@@ -845,6 +853,7 @@ fills over the ground behind them, the glass over the room in visionOS, and leav
 
 | Version | Date | Change |
 |---|---|---|
+| 0.30.4 | 2026-12-18 | as built (#235): a dialog's buttons inside its panel at any width; a button's badge over its corner with a ring; list-detail's last column kept on small screens; Star's property sheet whole; win31 names broken between words; win95's dark icon outlines; win1's dark inactive title; one source per History footnote label |
 | 0.27.3 | 2026-12-16 | as built (#217): names and values on a chart's colours read in every pack, light and dark, tinted or not, in the design system's pairing or white or black; android's third text colour reads on every surface, light and dark |
 | 0.27.2 | 2026-12-16 | as built (#216): the conformance case of a CommandMenu's shortcuts is named swiftui-mac-menu-keys, as a case naming a platform must be |
 | 0.27.1 | 2026-12-16 | as built (#216): page dots at the bottom of the pages, a date picker style on a container, a CommandMenu's shortcuts, a Mac ControlGroup, Accordion, List selection, grouped-form rows and GroupBox button, catalyst's colour well and spinner, scatter points by x, a Color view by its parts, the badge of a text button in riscos |
@@ -883,6 +892,7 @@ fills over the ground behind them, the glass over the room in visionOS, and leav
 | 0.7.0 | 2026-11-25 | SRC-9: scatter, bubble, heatmap and candlestick derive marks from values; no silent empty chart |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.27.3 | 2026-12-16 | as built (#217): names and values on a chart's colours read in every pack, light and dark, tinted or not, in the design system's pairing or white or black; android's third text colour reads on every surface, light and dark |
 | 0.27.2 | 2026-12-16 | as built (#216): the conformance case of a CommandMenu's shortcuts is named swiftui-mac-menu-keys, as a case naming a platform must be |
 | 0.27.1 | 2026-12-16 | as built (#216): page dots at the bottom of the pages, a date picker style on a container, a CommandMenu's shortcuts, a Mac ControlGroup, Accordion, List selection, grouped-form rows and GroupBox button, catalyst's colour well and spinner, scatter points by x, a Color view by its parts, the badge of a text button in riscos |
 | 0.26.25 | 2026-12-16 | as built (#213): the circular activity indicator, a colour picker's chosen colour, points without a line and with their labels, an alert's text fields, the stepper of catalyst's Mac idiom, the badge of a picture button in riscos |

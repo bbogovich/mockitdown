@@ -2,8 +2,8 @@
 id: R-PACK-009
 title: The core vocabulary
 status: active
-version: 0.27.1
-rev: 5
+version: 0.30.4
+rev: 6
 page: PACK.1
 slot: reqs
 order: 9
@@ -12,7 +12,7 @@ realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-4]
 reverse_engineered: true
-hash: 1dd0e393609c
+hash: b3a3287fd422
 refs: [R-ANN-001, R-ANN-002, R-REND-011, R-REND-012]
 pins: [specification@0.26.26]
 ---
@@ -22,4 +22,6 @@ C2: The `base` pack MUST map the SwiftUI style modifiers `buttonStyle`, `listSty
 C3: The `base` pack MUST declare the modules `Wireframe` and `Mockitdown`, default to the `desktop` device and draw no chrome.
 C4: `TableColumn`, and a pack's element of the same role, MUST accept `minDevice` (`tablet` or `desktop`), the smallest device that shows the column: one with `tablet` MUST be hidden, head and cells, on an upright `phone` and on a `watch`, one with `desktop` also on an upright `tablet`, by the device of the figure whatever idiom it is drawn in, and both MUST be shown on every other device and in a `fit` figure; the markup holds every cell.
 C5: A column of an adaptive grid (`GridItem(.adaptive(minimum:))`) MUST NOT be wider than the grid: in a narrower one it takes the grid's width.
+C6: The badge of a button whose icon stands for it (an `IconButton`, or a `Button` with an icon) MUST hang over the button's top right corner, set off from the button by a ring of the background, and a one-figure badge MUST cover no more than a corner of the icon; a pack MAY place it as its framework does, and a pack that stands it inside the button MUST keep it clear of the icon.
+C7: On a screen too narrow for its columns, a split view of three columns without widths of the author's MUST let its first two columns give way, in proportion to their widths, so that the last column keeps 200 points, or 40 % of the split when that is less.
 V1: `mockitdown elements base` lists the 90 core elements of C1 and the 44 that R-REND-011.C1, R-ANN-001.C5, R-ANN-002 and R-REND-012.C1 add to `base`, 134 in all.

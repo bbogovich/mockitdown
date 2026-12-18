@@ -1,8 +1,8 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.30.3
+spec_version: 0.30.4
 status: draft
-updated: 2026-12-17
+updated: 2026-12-18
 page_id: PACK.5
 ---
 
@@ -243,7 +243,7 @@ clause).
 |---|---|
 | C1 | The pack `win1` (R-PACK-008.C7) MUST keep its identity, modules, elements and tiled-window layout, and MUST change its light appearance to the Windows 1.0 default EGA colour scheme of SRC-18#image1; its `framework` key MUST say "EGA 16 colours, default colour scheme". |
 | C2 | Its default device, sizes and chrome MUST stay as they are (desktop 640 × 350, chrome `window`). |
-| C3 | Its light tokens MUST be the image's colours at the standard EGA levels (R-PACK-031.C1): menu bar `#FFFF55` with black text; caption bar `#5555FF`; title text white on a black field; window frames and rules `#000000`; client areas `#FFFFFF`; scroll bar track `#FF5555`; scroll thumb and arrow boxes `#FFFFFF` outlined in black; selection inverted (white on black); application workspace `#5555FF`; its dark tokens MUST keep the existing CGA-style monochrome inversion. |
+| C3 | Its light tokens MUST be the image's colours at the standard EGA levels (R-PACK-031.C1): menu bar `#FFFF55` with black text; caption bar `#5555FF`; title text white on a black field; window frames and rules `#000000`; client areas `#FFFFFF`; scroll bar track `#FF5555`; scroll thumb and arrow boxes `#FFFFFF` outlined in black; selection inverted (white on black); application workspace `#5555FF`; its dark tokens MUST keep the existing CGA-style monochrome inversion, an inactive window's title black in its white field. |
 | C4 | The desktop behind the tiled windows MUST be a one-pixel checkerboard of `#5555FF` and `#55FFFF`, and the icon area along the bottom a one-pixel checkerboard of `#55FFFF` and `#55FF55`. |
 | C5 | The active window's caption, and the caption of the frame's `window` chrome, MUST carry a fine dot texture of black and white over the blue (alternate rows of blue-black and blue-white dots, as in the image) with the title centred in white on a black field; an inactive window's caption MUST be plain blue with the title in the same field. |
 | C6 | Menu bars MUST span each window under its caption in yellow, items in black separated by spaces, an open menu as a white box with a black border whose highlighted item is inverted. |
@@ -3163,6 +3163,7 @@ difference on the issue as a finding (fixed in the same issue, or a follow-up bu
 
 | Version | Date | Change |
 |---|---|---|
+| 0.30.4 | 2026-12-18 | as built (#235): a dialog's buttons inside its panel at any width; a button's badge over its corner with a ring; list-detail's last column kept on small screens; Star's property sheet whole; win31 names broken between words; win95's dark icon outlines; win1's dark inactive title; one source per History footnote label |
 | 0.30.3 | 2026-12-17 | R-PACK-053 as built (#241): label QNX 6.2.1 Photon (2003) from the press release of 18 February 2003; screen 1024 x 768, desktop 800 x 600, phone 640 x 480; shelf and taskbar elements and the Pt widgets named; no desktop icons; examples qnx-photon-desktop, -running and -file-manager; History section QNX and Photon; TC-1 and TC-M1 |
 | 0.30.2 | 2026-12-17 | as built (#240): apple2-desktop pack, Apple II DeskTop 1.1 (1986, About box and the Apple IIgs System Disk User's Guide; MouseDesk 1985 apart), after news; 560 x 192 drawn at 560 x 384, every device form; black on white, swapped in dark; menus Apple, File, View, Special, Startup, Selector with open-apple letters; striped active title bar, size box, counts in K; font stand-in, not a bitmap face; admin-console-compact, narrower three-column splits; Calculator mimic; History section in personal computers; TC-1, TC-M1 |
 | 0.30.1 | 2026-12-17 | As built (#239): newton stands in the Retro Mobile group right after psion, which R-PACK-051.C1 puts first (C1, TC-1 step 1); as built (#239): psion pack, Psion Series 3a (1993, User Guide v1.0 July 1993); 480 x 160 at 960 x 320 with the key row in the case below; greys #b2b2b2, #000000 and the pack's #595959, case and key row in the same greys; menu bar dropped at the top centre; InfoMessage at the bottom right, the shared toast centred and segmented as round marks per R-PACK-031.C5; admin-console-short, tall examples continue below the screen; psion-data; trademark notice naming Motorola Solutions (2012), psion.com names no owner; History section Psion and the Series 3 |
@@ -3247,6 +3248,7 @@ difference on the issue as a finding (fixed in the same issue, or a follow-up bu
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.30.3 | 2026-12-17 | R-PACK-053 as built (#241): label QNX 6.2.1 Photon (2003) from the press release of 18 February 2003; screen 1024 x 768, desktop 800 x 600, phone 640 x 480; shelf and taskbar elements and the Pt widgets named; no desktop icons; examples qnx-photon-desktop, -running and -file-manager; History section QNX and Photon; TC-1 and TC-M1 |
 | 0.30.2 | 2026-12-17 | as built (#240): apple2-desktop pack, Apple II DeskTop 1.1 (1986, About box and the Apple IIgs System Disk User's Guide; MouseDesk 1985 apart), after news; 560 x 192 drawn at 560 x 384, every device form; black on white, swapped in dark; menus Apple, File, View, Special, Startup, Selector with open-apple letters; striped active title bar, size box, counts in K; font stand-in, not a bitmap face; admin-console-compact, narrower three-column splits; Calculator mimic; History section in personal computers; TC-1, TC-M1 |
 | 0.30.1 | 2026-12-17 | As built (#239): newton stands in the Retro Mobile group right after psion, which R-PACK-051.C1 puts first (C1, TC-1 step 1); as built (#239): psion pack, Psion Series 3a (1993, User Guide v1.0 July 1993); 480 x 160 at 960 x 320 with the key row in the case below; greys #b2b2b2, #000000 and the pack's #595959, case and key row in the same greys; menu bar dropped at the top centre; InfoMessage at the bottom right, the shared toast centred and segmented as round marks per R-PACK-031.C5; admin-console-short, tall examples continue below the screen; psion-data; trademark notice naming Motorola Solutions (2012), psion.com names no owner; History section Psion and the Series 3 |
 | 0.29.2 | 2026-12-17 | as built (#237): C1 names one import module, OpenStep, matched in any case so import OPENSTEP selects it too; two names differing only in case collide |

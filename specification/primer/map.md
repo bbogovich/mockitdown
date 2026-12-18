@@ -96,7 +96,7 @@ R-DEV-004 | requirements | active | 0.26.18 r1 | REND.2 | Length rewriting
 R-DEV-005 | requirements | active | 0.12.9 r2 | REND.2 | Device chrome
 R-DEV-006 | requirements | active | 0.26.18 r2 | REND.2 | Isolation from the host page
 R-DEV-007 | requirements | active | 0.12.9 r1 | REND.1 | Additional chrome kinds
-R-DEV-008 | requirements | active | 0.26.16 r5 | REND.2 | Fit frames: natural width and presentations
+R-DEV-008 | requirements | active | 0.30.4 r6 | REND.2 | Fit frames: natural width and presentations
 R-DEV-009 | requirements | active | 0.27.2 r5 | REND.2 | The macOS menu bar
 R-DEV-010 | requirements | active | 0.26.15 r5 | REND.2 | Multi-platform chrome for SwiftUI
 R-DEV-011 | requirements | active | 0.26.23 r11 | REND.2 | watchOS, visionOS and tvOS forms
@@ -156,8 +156,8 @@ R-PACK-004 | requirements | active | 0.26.13 r4 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.26.7 r2 | PACK.1 | Pack selection
 R-PACK-006 | requirements | active | 0.26.7 r2 | PACK.1 | Design tokens
 R-PACK-007 | requirements | active | 0.26.26 r4 | PACK.1 | Pack stylesheet rules
-R-PACK-008 | requirements | active | 0.30.0 r66 | PACK.1 | Shipped packs
-R-PACK-009 | requirements | active | 0.27.1 r5 | PACK.1 | The core vocabulary
+R-PACK-008 | requirements | active | 0.30.4 r67 | PACK.1 | Shipped packs
+R-PACK-009 | requirements | active | 0.30.4 r6 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.26.7 r2 | PACK.1 | Argument aliases
 R-PACK-012 | requirements | active | 0.30.0 r11 | PACK.1 | Pack reference gallery and site sections
@@ -168,7 +168,7 @@ R-PACK-016 | requirements | active | 0.23.4 r12 | PACK.3 | Role rules
 R-PACK-017 | requirements | active | 0.13.12 r6 | PACK.3 | Typed parameters and modifiers
 R-PACK-018 | requirements | active | 0.24.6 r7 | PACK.4 | Stylesheet partials
 R-PACK-019 | requirements | active | 0.26.22 r10 | PACK.5 | Amiga Workbench pack
-R-PACK-020 | requirements | active | 0.26.22 r11 | PACK.5 | Windows 1.0 in its default colours
+R-PACK-020 | requirements | active | 0.30.4 r12 | PACK.5 | Windows 1.0 in its default colours
 R-PACK-021 | requirements | active | 0.26.22 r11 | PACK.5 | Apple IIgs GS/OS beyond the Finder window
 R-PACK-022 | requirements | active | 0.26.22 r8 | PACK.5 | Atari ST GEM pack
 R-PACK-023 | requirements | active | 0.26.22 r8 | PACK.5 | GEOS pack
@@ -197,7 +197,7 @@ R-PACK-045 | requirements | active | 0.27.4 r3 | PACK.5 | Mantine pack
 R-PACK-046 | requirements | active | 0.25.28 r2 | PACK.5 | Flutter pack
 R-PACK-047 | requirements | active | 0.27.6 r8 | PACK.5 | Platforms of a pack
 R-PACK-048 | requirements | active | 0.27.1 r5 | PACK.5 | SwiftUI by platform
-R-PACK-049 | requirements | active | 0.27.5 r1 | PACK.1 | History section of the example site
+R-PACK-049 | requirements | active | 0.30.4 r2 | PACK.1 | History section of the example site
 R-PACK-050 | requirements | active | 0.29.2 r2 | PACK.5 | OPENSTEP pack
 R-PACK-051 | requirements | active | 0.30.1 r1 | PACK.5 | Psion Series 3a pack
 R-PACK-052 | requirements | active | 0.30.2 r1 | PACK.5 | Apple II DeskTop pack

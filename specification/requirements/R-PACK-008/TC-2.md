@@ -36,7 +36,9 @@ Automated, grown by each pack issue that builds a system's examples:
    running example Q3 Report above Customers with the Paragraph Properties sheet (`?`, Done, Cancel,
    Defaults) and a dithered chart, the records example Customers above its record with the Filter
    Options sheet. `period.spec.mjs` (R-PACK-031.TC-1 steps 2 and 3) checks the palette, icons, pictures
-   and controls of C15 for the pack (C14, C15).
+   and controls of C15 for the pack. `retro-xerox-star.spec.mjs` (test "TC-2: the Paragraph Properties sheet …"), in the
+   pack's letters and in wider ones: every field and choice of the running example's property sheet lies inside the
+   sheet (C14, C15).
 5. `lisa` (C16, C17): `python/tests/test_retro_lisa.py` (`LisaPackTests`): the pack's own examples are,
    in index order, `lisa-desktop`, `lisa-running` and `lisa-draw`, each with `packs: ["lisa"]`, device
    `desktop`, chrome `none`, a title starting "Lisa Office System: " (the mimics naming LisaWrite and
@@ -157,7 +159,8 @@ Automated, grown by each pack issue that builds a system's examples:
    28 palette colours, a face-down card, four empty foundations, at least seven face-up cards and the green table,
    Program Manager minimised; Write behind its About box, the box's texts and the Windows logo masked from SVG,
    32 points wide, painted red, green, blue and yellow. `period.spec.mjs` checks the palette, icons, pictures and
-   controls of C25 for the pack (C24, C25).
+   controls of C25 for the pack. Test "TC-2: win31 icon titles break between words only", in the pack's letters and
+   in wider ones: no icon's title breaks inside a word (C24, C25).
 
 12. `win95` (C26, C27): `python/tests/test_retro_win95.py` (`Win95PackTests`): the pack's own examples are, in index
    order, `win95-desktop`, `win95-running` and `win95-paint`, each with `packs: ["win95"]`, device `desktop`, chrome
@@ -187,7 +190,9 @@ Automated, grown by each pack issue that builds a system's examples:
    three-digit counters red on black and the `win95:smiley` face; Paint's one active window with its menus, sixteen
    `win95:` tools, 28 colours and the grey (black) workspace. `period.spec.mjs` checks the palette, icons, pictures
    and controls of C27 for the pack. The test runs a second time in a Linux reader's wider letters (R-WEB-005.C7), with the
-   same result (C26, C27).
+   same result. `test_glyph_black_shows_in_dark` and the test "TC-2: win95's glyphs keep their black outlines visible in
+   dark": the token `glyph-ink` is black in light and `#808080` in dark, and in dark no glyph's black is drawn black
+   (C26, C27).
 
 13. `macos9` (C28, C29): `python/tests/test_retro_macos9.py` (`MacOS9PackTests`): the pack's own examples are, in
    index order, `macos9-desktop`, `macos9-running` and `macos9-quicktime`, each with `packs: ["macos9"]`, device
@@ -473,7 +478,8 @@ Automated, grown by each pack issue that builds a system's examples:
    in every pack showing the example: no chart of `dashboard` and `admin-console` is drawn above 1.3 or below 0.45 times
    its size, and the charts of `dashboard` fill one row of a screen wider than 1100 points; no event of `calendar`
    draws its time over its title or cuts the title's height; at `phone`, `list-detail` shows one column and, like
-   `wizard`, neither reaches past the screen nor cuts its content, all four step titles shown; the card of `sign-in`
+   `wizard`, neither reaches past the screen nor cuts its content, all four step titles shown, and on the pack's own
+   device, in its letters and in wider ones, each column of `list-detail` lies inside the screen; the card of `sign-in`
    stands in the middle at its own device, `desktop` and `phone`. `calendar` and `wizard` also in wider letters.
    In `base`, a limited card follows a leading, trailing or default stack, and a chart with a frame height fills it.
 
