@@ -40,3 +40,8 @@ verifies: [C1, C2, C3, C4, C5, C6, C8, C9, C10, C11, C12, C13, C14, C15, C16, C1
     the selected row of a `List`, with and without a `Section`, filled and rounded 5 points, its title and icon white, the other row
     without a fill; the three rows of a `.grouped` form, a `NavigationLink` among them, of one height of at least 37 points, the
     link's separator inset 10 points at both ends; a `Button` in a `GroupBox` under half its width and centred (C18).
+
+`typescript/tests/browser/swiftui-small-faults.spec.mjs`, in both letters: a `NavigationLink` with a destination of words in a Mac form,
+automatic and `.grouped`, on `desktop`, at `fit` with `platform="macos"` and in `catalyst`, shows its title and none of its
+destination's text, while on a phone the destination stays the row's detail (C18); an `Alert` without an icon on `desktop` and at
+`fit` with `platform="macos"` draws its tile with an image, the generic application icon (C17).

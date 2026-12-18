@@ -2,9 +2,9 @@
 requirement: R-PACK-048
 title: SwiftUI by platform
 status: implemented
-version: 0.27.1
-date: 2026-12-16
-issue: 216
+version: 0.30.5
+date: 2026-12-18
+issue: 233
 ---
 
 # R-PACK-048 — SwiftUI by platform
@@ -13,6 +13,7 @@ issue: 216
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.30.5 | 2026-12-18 | implemented | #233 | C17: the Mac alert's generic app icon, a grey A on the tile (swiftui-mac-windows.css); C18: no destination text for a form's NavigationLink (swiftui-mac-controls.css); IT-122 (#233) | [Packs: SwiftUI, AppKit and Catalyst](../narrative/architecture/packs-apple.md), [Testing](../narrative/testing.md) |
 | 0.27.1 | 2026-12-16 | implemented | #216 | C16, C18: Accordion as DisclosureGroup; ControlGroup in a window's content, a list's selection, grouped-form plain rows, a GroupBox's button (swiftui-mac-controls.css); IT-113 (#216) | [Packs: SwiftUI, AppKit and Catalyst](../narrative/architecture/packs-apple.md), [Testing](../narrative/testing.md) |
 | 0.26.23 | 2026-12-16 | implemented | #215 | C8, C16, C18: at desktop and wide the ground and boxes of grouped forms and GroupBox, the graphical DatePicker as a month with a clock (monthAndClock), labels beside their controls without a colon, level bars, progress, NavigationLink, SignInWithAppleButton and the small parts, in _partials/swiftui-mac-controls.css; platforms.macos.samples for the entry; IT-109 (#215) | [Packs](../narrative/architecture/packs.md), [Rendering](../narrative/architecture/render.md), [Testing](../narrative/testing.md) |
 | 0.26.20 | 2026-12-16 | implemented | #212 | C5, C8, C11, C16, C17: at desktop and wide the date field with its stepper, the small month, radio buttons, the switch and every label of a .columns form, the alert and the confirmation dialog, Stepper, ColorPicker, DisclosureGroup, HelpLink and loose text fields, in _partials/swiftui-mac-windows.css, with swiftui-core, -containers and -controls leaving the Mac's forms out; samples of MenuBar and MenuBarClock in a Desktop; IT-104 (#212) | [Packs](../narrative/architecture/packs.md), [Rendering](../narrative/architecture/render.md), [Testing](../narrative/testing.md) |

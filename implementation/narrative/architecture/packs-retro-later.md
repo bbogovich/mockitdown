@@ -221,8 +221,8 @@ arrows and `--ro-arrow`, each an inline SVG in Wimp colours).
 | Controls | `ActionButton`, `DefaultActionButton` (`variant: default`), `BumpIcon` (`variant: bump`), `OptionIcon` (radio), `CheckIcon` (checkbox), `WritableIcon` (textfield), `Slider`, `Toolbox` (vstack) | buttons light grey with a black border, the default one ringed by a second black line (`box-shadow`); bump icons light blue with the white arrow glyph; option icons a rotated square with a green centre; check icons (and switches) a white square with a dark blue star of gradients; the focused field's red caret; sliders and progress a red bar in a white box; a stepper's minus and plus drawn as bump icons each side of its value; the badge of a picture button in the row beside its picture, not over it (C14, #213); Draw's toolbox a column of 34 × 30 buttons, the chosen one black with its tool in white |
 
 The period (R-PACK-031): `palette` the sixteen Wimp colours; 36 glyphs and the core icons for documents,
-folders, applications, discs, the printer, editing, painting, the palette, pictures, the calculator, the bell,
-settings, help, chevrons and arrows, minus and plus, the tick and the shapes mapped to them; `text` for the rest
+folders, applications, discs, the printer, editing, painting, the palette, pictures, the calculator, the bell
+(its own glyph `bell`, `alarm` without its red ringing marks, #233), settings, help, chevrons and arrows, minus and plus, the tick and the shapes mapped to them; `text` for the rest
 (a picture button grows to hold the word; a badge stands inside any button, beside its picture or its word, #216) and `dither-palette` pictures. The end of `pack.css` draws the shared
 examples' parts in the sixteen colours (cream framed avatars and tags, events marked by a coloured left bar, a
 heat map through the dither filter, solid chart areas, diamond option pickers, check-icon switches, a centred
@@ -632,3 +632,4 @@ The period: `truecolor` palette, `imagery: photo`, `iconFallback: text`. Example
 | 0.3.209 | 2026-12-16 | `riscos`: a button's badge inside the button, beside a word as beside a picture (R-PACK-024.C14, #216) |
 | 0.3.228 | 2026-12-18 | Audit: sections for `openstep`, `psion`, `apple2-desktop` and `qnx-photon` (R-PACK-050 to R-PACK-053, #237, #239 to #241) |
 | 0.3.228 | 2026-12-18 | `gsos` and `apple2-desktop` share the partial `apple2-1bit.css`; renders unchanged (R-PACK-018.C9, #242) |
+| 0.3.230 | 2026-12-18 | `riscos`: the bell its own glyph, without the red marks of `alarm` (R-PACK-024.C12, #233) |

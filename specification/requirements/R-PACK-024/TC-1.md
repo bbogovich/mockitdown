@@ -62,3 +62,5 @@ New tests, written by the issue that builds the pack:
 
 9. `typescript/tests/browser/swiftui-mac-details.spec.mjs`, in both letters: the badges of `Button("Alerts")` and `Button("Inbox messages")` stand after their word,
    inside the button, and the word is whole (C14).
+10. `python/tests/test_swiftui_small_faults.py` `PackRules.test_riscos_bell_has_no_red_marks`: the period's `bell` is the glyph `bell`,
+   without the red `#dd0000` of the glyph `alarm`, which keeps it (C12).

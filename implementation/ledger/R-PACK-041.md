@@ -2,9 +2,9 @@
 requirement: R-PACK-041
 title: Mac Catalyst pack
 status: implemented
-version: 0.27.1
-date: 2026-12-16
-issue: 216
+version: 0.30.5
+date: 2026-12-18
+issue: 233
 ---
 
 # R-PACK-041 — Mac Catalyst pack
@@ -13,6 +13,7 @@ issue: 216
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.30.5 | 2026-12-18 | implemented | #233 | C8: UIColorWell align-self: auto, centred in a centred stack (catalyst pack.css); IT-122 (#233) | [Packs: SwiftUI, AppKit and Catalyst](../narrative/architecture/packs-apple.md), [Testing](../narrative/testing.md) |
 | 0.27.1 | 2026-12-16 | implemented | #216 | C3: UIColorWell a 48 x 24 capsule in both idioms, UIActivityIndicatorView 16 / 26 points (catalyst pack.css); IT-113 (#216) | [Packs: SwiftUI, AppKit and Catalyst](../narrative/architecture/packs-apple.md), [Testing](../narrative/testing.md) |
 | 0.26.25 | 2026-12-16 | implemented | #213 | UIStepper in catalyst's Mac idiom is drawn with arrows, as Stepper is (#213) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.26.23 | 2026-12-16 | implemented | #215 | C3: the Mac idiom takes the looks of R-PACK-048.C18 from swiftui; catalyst's formVariants name monthAndClock at desktop; conformance case catalyst-mac-dates (#215) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |

@@ -1,7 +1,7 @@
 ---
 id: TC-1
 title: The pack, automated
-verifies: [C1, C2, C3, C4, C5, C7]
+verifies: [C1, C2, C3, C4, C5, C7, C8]
 ---
 
 1. `CatalystPackTests` (`python/tests/test_catalyst.py`): the pack's `pack.json` has the framework, version, modules, devices, chrome, tokens, elements with their roles
@@ -24,3 +24,5 @@ verifies: [C1, C2, C3, C4, C5, C7]
 
 8. `typescript/tests/browser/swiftui-mac-details.spec.mjs`, in both letters: the `UIColorWell` 48 × 24 points, rounded, its rim an inset shadow, and the
    `UIActivityIndicatorView` 16 points in the Mac idiom; 48 × 24 and 20 points on screen in the iPad idiom (C3).
+9. `typescript/tests/browser/swiftui-small-faults.spec.mjs`, in both letters: in a centred `VStack` the `UIColorWell`'s centre is within
+   1.5 points of the `UIActivityIndicatorView`'s, in the Mac and the iPad idiom (C8); `test_swiftui_small_faults.py` `PackRules` (its rule's `align-self: auto`).

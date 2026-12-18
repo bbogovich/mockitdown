@@ -2,8 +2,8 @@
 id: R-PACK-041
 title: Mac Catalyst pack
 status: active
-version: 0.27.1
-rev: 7
+version: 0.30.5
+rev: 8
 page: PACK.5
 slot: reqs
 order: 15
@@ -12,7 +12,7 @@ realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-16]
 requires: [R-PACK-008, R-PACK-013, R-PACK-003, R-DEV-010]
-hash: d283eabae6bc
+hash: 65e9e6e924ea
 refs: [R-EVAL-011, R-PACK-002, R-PACK-003, R-PACK-008, R-PACK-018, R-PACK-048]
 pins: [specification@0.30.3]
 ---
@@ -24,4 +24,5 @@ C4: The pack MUST add UIKit's names over existing roles (with `UIBarButtonItem` 
 C5: With `NSToolbar` in the window — `NSToolbar()` written first in the screen, before the root view (`pack.json` `windowToolbar`, R-PACK-002.C14), which the title bar consumes — the navigation bar's title and items MUST move to the Mac's unified toolbar; without it the navigation bar MUST stay inside the window below the title bar, as a Catalyst app without a toolbar shows it; an `NSToolbar` there with content MUST warn (code `chrome`) that its items come from the navigation bar; on its own `NSToolbar` MUST be drawn as a bar.
 C6: The gallery MUST show the pack's own examples before the shared ones, each a pattern with `"packs": ["catalyst"]`: `catalyst-mac-idiom` (a recipes app with a sidebar, a list and a detail in the Mac idiom), `catalyst-ipad-idiom` (the same app and data in the iPad idiom) and `catalyst-settings` (a Mac preferences window of a Catalyst app); content is invented, and the example-site page MUST show the first two one after the other and say how they differ.
 C7: The pack's rules MUST add to the inherited ones without repeating them (R-PACK-018.C9; its figures carry swiftui's class, R-PACK-003.C7, and swiftui's check box rules name the Mac idiom), it MUST extend the `trademarks` notice of `swiftui` with Mac Catalyst and UIKit, every new element whose generic sample would show nothing of its job MUST have a `sample`, the conformance corpus MUST hold the cases `catalyst-mac-idiom` and `catalyst-ipad-idiom`, and text in its examples MUST keep at least 3:1 contrast against its ground in light and dark (the tertiary text 45 % black, 42 % white in dark, the success colour light #248a3d).
+C8: A `UIColorWell` MUST take its stack's alignment as any control does, so that in a centred stack it stands in the middle as a `UIActivityIndicatorView` does, in both idioms.
 V1: The same screen carrying and not carrying `.userInterfaceIdiom(.pad)` shows a switch at 77 % in the first and a check box at 100 % in the second.

@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.30.5 | 2026-12-18 | `PACK.1`, `PACK.5` | As built (#233): pickerStyle on a container (R-PACK-009.C2); a symbol-only Button icon-only and the swiftui button badge clear of its content (R-PACK-014.C21, C22); the Mac alert's generic icon and a form link without its destination (R-PACK-048.C17, C18); catalyst's UIColorWell takes its stack's alignment (R-PACK-041.C8); riscos's bell (R-PACK-024.C12) |
 | 0.30.4 | 2026-12-18 | `PACK.1`, `PACK.5`, `REND.2` | As built (#235): dialogs hold their buttons at any width (R-DEV-008.C11), a button's badge and a narrow screen's split view in base (R-PACK-009.C6, C7), retro pack details (R-PACK-008.C14, C24, C27, C45; R-PACK-020.C3), one source per History footnote label (R-PACK-049.C5) |
 | 0.30.3 | 2026-12-17 | `PACK.5` | as built (#241): qnx-photon pack, QNX 6.2.1 Photon (2003, press release of 18 February 2003), after winxp; 800 x 600 desktop, 1024 x 768 screen, 640 x 480 phone; shelf and taskbar elements, the Pt widgets; no desktop icons; examples qnx-photon-desktop, -running and -file-manager; History section QNX and Photon; TC-1, TC-M1 |
 | 0.30.2 | 2026-12-17 | `PACK.5` | As built (#240): the apple2-desktop pack, R-PACK-052 C1, C2, C4, C5, C6, C8, TC-1 and TC-M1: Apple II DeskTop 1.1 (1986), after news; 560 x 192 drawn at 560 x 384; menus with open-apple letters; font stand-in |

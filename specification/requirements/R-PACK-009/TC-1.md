@@ -23,3 +23,6 @@ own `.datePickerStyle(.compact)` wins, and android's `DatePicker`, of another ro
 
 `typescript/tests/browser/shared-examples.spec.mjs`, "TC-2: list-detail and wizard fit a phone": `list-detail` drawn on every pack's
 own device, in its letters and in wider ones, keeps each of its three columns inside the screen (C7).
+
+`python/tests/test_swiftui_small_faults.py` `PickerStyleOnAContainer` and the conformance case `control-picker-style-container`:
+a `.pickerStyle` on a `Form` gives its `Picker` the style and leaves the `Form` its own, `.grouped` or automatic (C2).

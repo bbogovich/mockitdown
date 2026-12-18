@@ -1,7 +1,7 @@
 ---
 id: TC-1
 title: SwiftUI control variants
-verifies: [C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, C13, C15, C16, C17, C18, C19, C20]
+verifies: [C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, C13, C15, C16, C17, C18, C19, C20, C21, C22]
 ---
 
 Python and TypeScript render tests (conformance cases) per element and variant asserting the listed parts (e.g. graphical DatePicker has 7 weekday cells and one selected day; Picker .segmented has one segment per option; Gauge default is a linear track). Implemented as IT-19 (`python/tests/test_swiftui_controls.py` and the `control-*` conformance cases).
@@ -31,3 +31,12 @@ animation, the label under it on an iPhone.
 
 C20's x and dot: `python/tests/test_swiftui_mac_details.py` `ScatterByX` (each point at its own x, in proportion) and the
 conformance case `swiftui-colours-styles`; `typescript/tests/browser/swiftui-mac-details.spec.mjs`, in both letters: four points in the order of their x, each dot of radius 4.
+
+C21: `python/tests/test_swiftui_small_faults.py` `SymbolOnlyButton` (a `Button(action:)` holding only `Image(systemName:)` is
+icon-only, without an empty `aria-label`; with words beside the image it is not) and the conformance case `control-button-symbol-child`.
+
+C22: `typescript/tests/browser/swiftui-small-faults.spec.mjs`, in both letters and both appearances: a `.badge(3)` on a `Button` of
+every style and of every content (a word, a symbol and a word, `systemImage:` alone, an `Image` in its braces), and on the two
+toolbar buttons of a `NavigationStack`, on the forms `phone`, `tablet`, `desktop`, `watch`, `vision`, `tv`, at `fit` with and without
+`platform="macos"`, and in `catalyst` on `desktop` and `tablet`: the badge is shown, covers none of its button's symbol and words and
+none of another button, and lies inside the screen; `test_swiftui_small_faults.py` `PackRules` (the badge rule of `swiftui-core.css`).

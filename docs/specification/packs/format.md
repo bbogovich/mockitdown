@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.30.4
+spec_version: 0.30.5
 status: draft
 updated: 2026-12-18
 page_id: PACK.1
@@ -1152,6 +1152,9 @@ own `.datePickerStyle(.compact)` wins, and android's `DatePicker`, of another ro
 `typescript/tests/browser/shared-examples.spec.mjs`, "TC-2: list-detail and wizard fit a phone": `list-detail` drawn on every pack's
 own device, in its letters and in wider ones, keeps each of its three columns inside the screen (C7).
 
+`python/tests/test_swiftui_small_faults.py` `PickerStyleOnAContainer` and the conformance case `control-picker-style-container`:
+a `.pickerStyle` on a `Form` gives its `Picker` the style and leaves the `Form` its own, `.grouped` or automatic (C2).
+
 **R-PACK-009.TC-2 — A button's badge**
 
 Browser test (`typescript/tests/browser/gallery-render.spec.mjs`, "R-PACK-009 TC-2"): `IconButton("bell").badge(3)` and
@@ -1164,7 +1167,7 @@ every pack that stands the badge inside the button, it lies inside the button an
 | | Statement |
 |---|---|
 | C1 | The `base` pack MUST define the core vocabulary inherited by every pack: layout (`VStack`, `HStack`, `ZStack`, `LazyVStack`, `LazyHStack`, `Grid`, `GridRow`, `LazyVGrid`, `LazyHGrid`, `ScrollView`, `Group`, `Spacer`, `Divider`), shapes and colour (`Rectangle`, `RoundedRectangle`, `Circle`, `Capsule`, `Ellipse`, `Color`), content (`Text`, `Label`, `Image`, `AsyncImage`, `Icon`, `Avatar`, `Badge`, `Chip`, `Tag`, `Link`, `ProgressView`, `Gauge`, `Rating`, `Placeholder`, `Chart`), controls (`Button`, `IconButton`, `FloatingActionButton`, `Toggle`, `Checkbox`, `RadioButton`, `RadioGroup`, `TextField`, `SecureField`, `TextEditor`, `SearchField`, `Picker`, `SegmentedControl`, `Slider`, `Stepper`, `DatePicker`, `Calendar`, `Dropzone`), navigation (`NavigationStack`, `NavigationView`, `NavigationSplitView`, `TabView`, `Tab`, `Tabs`, `AppBar`, `Sidebar`, `NavItem`, `Breadcrumb`, `Pagination`, `Steps`), containers (`Card`, `GroupBox`, `Section`, `List`, `Row`, `ListItem`, `NavigationLink`, `LabeledContent`, `Form`, `Table`, `TableRow`, `TableColumn`, `Toolbar`, `ToolbarItem`, `ToolbarItemGroup`, `ControlGroup`, `DisclosureGroup`, `Accordion`) and overlays (`Dialog`, `Alert`, `Sheet`, `Menu`, `MenuItem`, `Tooltip`, `Toast`, `Banner`). |
-| C2 | The `base` pack MUST map the SwiftUI style modifiers `buttonStyle`, `listStyle`, `pickerStyle`, `toggleStyle`, `textFieldStyle`, `datePickerStyle`, `tabViewStyle`, `progressViewStyle`, `gaugeStyle`, `menuStyle`, `formStyle`, `groupBoxStyle` and `navigationSplitViewStyle` to the `variant` attribute (`datePickerStyle`, written on a container, on each `DatePicker` inside it that has no style of its own or from a nearer container), `controlSize` to `size`, `buttonBorderShape` to `shape`, `labelStyle` to `labelStyle`, and the generic modifiers `variant`, `size`, `severity`, `state`, `selected`, `disabled`, `badge`, `elevation`, `density`, `expanded`, `open` and `color` to the attribute of the same name. |
+| C2 | The `base` pack MUST map the SwiftUI style modifiers `buttonStyle`, `listStyle`, `pickerStyle`, `toggleStyle`, `textFieldStyle`, `datePickerStyle`, `tabViewStyle`, `progressViewStyle`, `gaugeStyle`, `menuStyle`, `formStyle`, `groupBoxStyle` and `navigationSplitViewStyle` to the `variant` attribute (`datePickerStyle` and `pickerStyle`, written on a container, on each `DatePicker` or `Picker` inside it that has no style of its own or from a nearer container, the container keeping its own style), `controlSize` to `size`, `buttonBorderShape` to `shape`, `labelStyle` to `labelStyle`, and the generic modifiers `variant`, `size`, `severity`, `state`, `selected`, `disabled`, `badge`, `elevation`, `density`, `expanded`, `open` and `color` to the attribute of the same name. |
 | C3 | The `base` pack MUST declare the modules `Wireframe` and `Mockitdown`, default to the `desktop` device and draw no chrome. |
 | C4 | `TableColumn`, and a pack's element of the same role, MUST accept `minDevice` (`tablet` or `desktop`), the smallest device that shows the column: one with `tablet` MUST be hidden, head and cells, on an upright `phone` and on a `watch`, one with `desktop` also on an upright `tablet`, by the device of the figure whatever idiom it is drawn in, and both MUST be shown on every other device and in a `fit` figure; the markup holds every cell. |
 | C5 | A column of an adaptive grid (`GridItem(.adaptive(minimum:))`) MUST NOT be wider than the grid: in a narrower one it takes the grid's width. |
@@ -1437,6 +1440,15 @@ animation, the label under it on an iPhone.
 C20's x and dot: `python/tests/test_swiftui_mac_details.py` `ScatterByX` (each point at its own x, in proportion) and the
 conformance case `swiftui-colours-styles`; `typescript/tests/browser/swiftui-mac-details.spec.mjs`, in both letters: four points in the order of their x, each dot of radius 4.
 
+C21: `python/tests/test_swiftui_small_faults.py` `SymbolOnlyButton` (a `Button(action:)` holding only `Image(systemName:)` is
+icon-only, without an empty `aria-label`; with words beside the image it is not) and the conformance case `control-button-symbol-child`.
+
+C22: `typescript/tests/browser/swiftui-small-faults.spec.mjs`, in both letters and both appearances: a `.badge(3)` on a `Button` of
+every style and of every content (a word, a symbol and a word, `systemImage:` alone, an `Image` in its braces), and on the two
+toolbar buttons of a `NavigationStack`, on the forms `phone`, `tablet`, `desktop`, `watch`, `vision`, `tv`, at `fit` with and without
+`platform="macos"`, and in `catalyst` on `desktop` and `tablet`: the badge is shown, covers none of its button's symbol and words and
+none of another button, and lies inside the screen; `test_swiftui_small_faults.py` `PackRules` (the badge rule of `swiftui-core.css`).
+
 **R-PACK-014.TC-2 — Selected table rows**
 
 Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
@@ -1471,6 +1483,8 @@ TC-M: open the gallery at `#pack=swiftui`, compare each card with the same contr
 | C18 | A `ColorPicker` MUST show the colour its `selection:` names, in the Mac's capsule on `desktop` and `wide` forms (R-PACK-048.C16) and in a ring of colours on the others, without a diagnostic; without a colour there it MUST show the accent colour. |
 | C19 | Outside the forms `desktop`, `wide` and `watch`, which have indicators of their own (R-PACK-048), a `ProgressView` without a value MUST be the same spoked activity indicator in the style `.circular` as in `.automatic`, drawn still, its label under it. |
 | C20 | A `PointMark` MUST draw its values as points without a line between them, on every platform of the pack, each at its own x when the x values are numbers, as an opaque dot of 8 points. |
+| C21 | A `Button` whose label is only symbols (`Image(systemName:)` views, in its braces or as its `label:`) MUST be icon-only as one with `systemImage:` and no title is, without an empty accessible name. |
+| C22 | A `Button`'s `.badge` MUST cover neither its symbol nor its words nor a button beside it, and the screen's edge MUST NOT cut it, on every platform of the pack: on a button without a drawn box it MUST stand after the content, raised to the content's top, the buttons beside it making room; on a drawn box (`.bordered`, `.borderedProminent`, `.glass`, `.glassProminent`, a push button of the forms `desktop`, `wide`, `vision` and `tv`, a watch button with words, a bar button) it MUST hang over the top right corner, set off by a 2-point ring of the background, further out over the edge of an icon-only button, and less far up in a bar at the top of the screen (R-PACK-009.C6). |
 | V1 | Each variant of each element above, built from its declared sample (R-PACK-013.C4), renders at `fit` with its listed parts present (checked by markup assertions) and, in the gallery, without overlapping boxes. |
 
 ---
@@ -1800,6 +1814,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.30.5 | 2026-12-18 | as built (#233): pickerStyle on a container styles its Pickers, the container keeps its style (R-PACK-009.C2); a Button labelled only by symbols is icon-only (R-PACK-014.C21); swiftui's button badge after its content or over a drawn box's corner, covering neither symbol nor words (C22); the Mac alert's generic app icon (R-PACK-048.C17) and no destination text for a form's NavigationLink (C18); catalyst's UIColorWell takes its stack's alignment (R-PACK-041.C8); riscos's bell without the alarm's red marks (R-PACK-024.C12) |
 | 0.30.4 | 2026-12-18 | as built (#235): a dialog's buttons inside its panel at any width; a button's badge over its corner with a ring; list-detail's last column kept on small screens; Star's property sheet whole; win31 names broken between words; win95's dark icon outlines; win1's dark inactive title; one source per History footnote label |
 | 0.30.0 | 2026-12-17 | Psion Series 3a (Retro Mobile), Apple II DeskTop 1.1 and QNX 6.2.1 Photon (Retro) as new packs (SRC-36) |
 | 0.28.0 | 2026-12-17 | the final, colour release of NeXTSTEP as a new Retro pack openstep (SRC-34) |
@@ -1902,6 +1917,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.28.0 | 2026-12-17 | the final, colour release of NeXTSTEP as a new Retro pack openstep (SRC-34) |
 | 0.27.5 | 2026-12-16 | as built (#223): the header tabs are eight, History after Gallery on both sites; the History's checks cover the pages written so far, the timeline leaves out the Core and Wireframe packs, which imitate no system, and links an era section once its page exists |
 | 0.27.4 | 2026-12-16 | as built (#222): the handheld packs stand in the Retro Mobile group and the Web packs where their names put them (R-PACK-012.C9, C10) |
 | 0.27.3 | 2026-12-16 | as built (#217): names and values on a chart's colours read in every pack, light and dark, tinted or not, in the design system's pairing or white or black; android's third text colour reads on every surface, light and dark |

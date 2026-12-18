@@ -2,8 +2,8 @@
 id: R-PACK-014
 title: SwiftUI control styles
 status: active
-version: 0.27.1
-rev: 19
+version: 0.30.5
+rev: 20
 page: PACK.1
 slot: reqs
 order: 999
@@ -11,8 +11,8 @@ source: [SRC-9]
 realizes: [F-3]
 constrained_by: [A-PACK-2]
 requires: [R-REND-013, R-PACK-013]
-hash: 8206f840deab
-refs: [R-DEV-010, R-PACK-013, R-PACK-048, R-REND-013]
+hash: 27ea19abcd71
+refs: [R-DEV-010, R-PACK-009, R-PACK-013, R-PACK-048, R-REND-013]
 pins: [specification@0.26.26]
 ---
 
@@ -36,4 +36,6 @@ C17: On `desktop` and `wide` forms a `Button` in a `Form`, in a `Section` of it 
 C18: A `ColorPicker` MUST show the colour its `selection:` names, in the Mac's capsule on `desktop` and `wide` forms (R-PACK-048.C16) and in a ring of colours on the others, without a diagnostic; without a colour there it MUST show the accent colour.
 C19: Outside the forms `desktop`, `wide` and `watch`, which have indicators of their own (R-PACK-048), a `ProgressView` without a value MUST be the same spoked activity indicator in the style `.circular` as in `.automatic`, drawn still, its label under it.
 C20: A `PointMark` MUST draw its values as points without a line between them, on every platform of the pack, each at its own x when the x values are numbers, as an opaque dot of 8 points.
+C21: A `Button` whose label is only symbols (`Image(systemName:)` views, in its braces or as its `label:`) MUST be icon-only as one with `systemImage:` and no title is, without an empty accessible name.
+C22: A `Button`'s `.badge` MUST cover neither its symbol nor its words nor a button beside it, and the screen's edge MUST NOT cut it, on every platform of the pack: on a button without a drawn box it MUST stand after the content, raised to the content's top, the buttons beside it making room; on a drawn box (`.bordered`, `.borderedProminent`, `.glass`, `.glassProminent`, a push button of the forms `desktop`, `wide`, `vision` and `tv`, a watch button with words, a bar button) it MUST hang over the top right corner, set off by a 2-point ring of the background, further out over the edge of an icon-only button, and less far up in a bar at the top of the screen (R-PACK-009.C6).
 V1: Each variant of each element above, built from its declared sample (R-PACK-013.C4), renders at `fit` with its listed parts present (checked by markup assertions) and, in the gallery, without overlapping boxes.
