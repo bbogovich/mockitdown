@@ -13,7 +13,7 @@ realizes: [F-19]
 requires: [R-TOOL-008, R-TOOL-003, R-EDIT-007]
 constrained_by: [A-WEB-5]
 refs: [A-WEB-5, F-19, R-EDIT-001]
-pins: [specification@0.26.25]
+pins: [specification@0.30.3]
 ---
 
 C1: A code view joined to the session MUST apply its text to the active mockup 300 ms after the last keystroke, or at once when the focus leaves the code view, as one change with the coalescing key `code` whose edits replace the range between the longest common prefix and suffix of the old and new text.

@@ -14,7 +14,7 @@ decisions: [ADR-25, ADR-16]
 requires: [R-PACK-008, R-WEB-004]
 hash: 90eb2c7ef390
 refs: [ADR-16, ADR-25, R-PACK-008]
-pins: [specification@0.26.26]
+pins: [specification@0.30.3]
 ---
 
 C1: Every operating-system pack of R-PACK-008.C12 other than `swiftui`, `appkit-classic`, `android`, `fluent`, `gtk` and `kde-plasma` MUST declare in its `pack.json` a `period` object with `palette` (the list of colours the system could show in the mode the pack imitates, as `#rrggbb`, or an object of `light` and `dark` lists when the pack's dark appearance uses other colours, or `"truecolor"` for a system with thousands of colours or more), `icons` (core icon name, as written or as the shared glyph it resolves to → the name of one of the pack's own icons, its `glyphs` of C8) with `iconFallback` (the pack icon, or `"text"`, used for a core icon the map does not name) and `imagery` (`"dither-1bit"`, `"dither-palette"`, `"placeholder"` or `"photo"`).

@@ -13,6 +13,7 @@ constrained_by: [A-PACK-2]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-PACK-049]
 hash: 164b0e605004
 refs: [ADR-16, F-3, R-PACK-008, R-PACK-012, R-PACK-018, R-PACK-031, R-PACK-049, R-REPO-004]
+pins: [specification@0.30.3]
 ---
 
 C1: The pack `openstep` MUST imitate OPENSTEP 4.2 for Mach, the final release of the NeXTSTEP line, on a colour display, with `framework` naming it, `version` "OPENSTEP 4.2", the import module `OpenStep`, which an import matches in any case, so that `import OPENSTEP` selects it too (the `nextstep` pack no longer accepts it; it keeps `NeXTSTEP` and `AppKitNeXT`), and the menu label "OPENSTEP 4.2 (<year>)" with the year of its release confirmed at a primary source; it MUST stand in the Retro group in its year's place (R-PACK-008.C9, R-PACK-012.C9).

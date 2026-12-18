@@ -14,7 +14,7 @@ decisions: [ADR-16, ADR-26]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018, R-DEV-009]
 hash: 2752f0b25205
 refs: [ADR-16, R-DEV-008, R-DEV-009, R-EVAL-011, R-PACK-008, R-PACK-012, R-PACK-018]
-pins: [specification@0.26.26]
+pins: [specification@0.30.3]
 ---
 
 C1: The pack `appkit-classic` MUST imitate macOS before Liquid Glass, as macOS 14 Sonoma draws it, with `framework` naming "AppKit · macOS 13 to 15", `version` "macOS 14", and the import modules `AppKit`, `Cocoa` and `AppKitClassic`, listed in the Desktop group (R-PACK-012.C5).

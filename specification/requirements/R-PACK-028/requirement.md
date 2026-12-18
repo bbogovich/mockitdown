@@ -13,7 +13,7 @@ constrained_by: [A-PACK-2]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
 hash: 8fce5b2b9a58
 refs: [ADR-16, R-DEV-001, R-PACK-008, R-PACK-012, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
-pins: [specification@0.26.26]
+pins: [specification@0.30.3]
 ---
 
 C1: The pack `wince` MUST imitate Pocket PC 2002 on Windows CE 3.0 (2001, 240 × 320 colour), with `framework` naming it, `version` "Pocket PC 2002", and the import modules `WindowsCE`, `PocketPC`, `WinCE` and `WindowsMobile`, listed in the Retro Mobile group after `palm` (R-PACK-008.C9, R-PACK-012.C10).

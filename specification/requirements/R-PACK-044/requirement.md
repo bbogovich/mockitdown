@@ -14,7 +14,7 @@ decisions: [ADR-16, ADR-26]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
 hash: 849a46978885
 refs: [ADR-16, R-PACK-008, R-PACK-018, R-WEB-004]
-pins: [specification@0.26.26]
+pins: [specification@0.30.3]
 ---
 
 C1: The pack `chakra` MUST imitate Chakra UI v3 (React), with `framework` naming it, `version` "3", and the import modules `Chakra`, `ChakraUI` and `ChakraReact`, listed in the Web group.

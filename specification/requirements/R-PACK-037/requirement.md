@@ -14,7 +14,7 @@ decisions: [ADR-16, ADR-25]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-DEV-001]
 hash: 1345e7a3c3bc
 refs: [ADR-16, R-DEV-001, R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
-pins: [specification@0.26.26]
+pins: [specification@0.30.3]
 ---
 
 C1: The pack `perq` MUST imitate the Three Rivers (ICL) PERQ (1980) running the PERQ Operating System, POS F.1, as the reference shows it under PERQemu (SRC-29#versions), with `framework` naming it, `version` "POS F.1", and the import modules `PERQ` and `POS` (an import ignores case, so `Perq` selects the pack too), listed in the Retro group after `xerox-alto` and before `xerox-star` (R-PACK-008.C9).

@@ -12,7 +12,7 @@ source: [SRC-32]
 realizes: [F-3, F-18]
 constrained_by: [A-PACK-2]
 requires: [R-PACK-002, R-PACK-008, R-PACK-012, R-WEB-004, R-DEV-001]
-pins: [specification@0.26.7]
+pins: [specification@0.30.3]
 refs: [R-TOOL-004]
 ---
 

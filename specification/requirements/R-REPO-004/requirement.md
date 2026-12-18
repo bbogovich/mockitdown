@@ -13,6 +13,7 @@ realizes: [F-16]
 requires: [R-REPO-003]
 constrained_by: [ADR-18, ADR-22]
 refs: [R-EDIT-002, R-IMP-007, R-IMP-008]
+pins: [specification@0.30.3]
 ---
 
 C1: `shared/conformance/` MUST hold conformance cases, each a mockitdown source `<name>.mockitdown` with its render options in `<name>.json` and its expected HTML in `<name>.html`.

@@ -13,7 +13,7 @@ realizes: [F-20]
 requires: [R-TOOL-012, R-TOOL-013, R-TOOL-003, R-WEB-004]
 constrained_by: [A-WEB-5]
 refs: [A-WEB-5, F-20, R-EDIT-007, R-EDIT-008, R-PACK-047, R-TOOL-002, R-TOOL-003, R-TOOL-012, R-WEB-004]
-pins: [specification@0.26.7]
+pins: [specification@0.30.3]
 ---
 
 C1: `mockitdown/design` MUST offer `templatesFor(entries, pack)`, using no DOM, that gives the entries of a patterns index (`shared/patterns/index.json`'s `patterns`) shown for `pack` as R-WEB-004.C14, C33 and C34 give them: the entries naming `pack` in `packs` first, then the shared ones without `packs`, each group in index order, those whose `omit` names `pack` left out, and each one's `file` its variant for `pack` when `variants` names one; the gallery page's `pages/patterns.js` MUST use it rather than a copy of the rule.

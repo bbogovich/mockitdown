@@ -14,7 +14,7 @@ decisions: [ADR-16, ADR-26]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
 hash: c9573ce65cf4
 refs: [ADR-16, ADR-26, R-PACK-008, R-PACK-012, R-PACK-013, R-PACK-018, R-REPO-004, R-WEB-004]
-pins: [specification@0.26.26]
+pins: [specification@0.30.3]
 ---
 
 C1: The pack `slds` MUST imitate the Salesforce Lightning Design System 2 (SLDS 2) with its Cosmos theme, as Lightning Experience shows it, with `framework` naming "Salesforce Lightning Design System 2 · Cosmos theme (approximated)", `version` "2", the import modules `SLDS` and `Lightning`, and MUST be listed in the Web group where its name puts it (R-PACK-008.C1, C9; R-PACK-012.C9).

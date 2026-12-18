@@ -12,7 +12,7 @@ source: [SRC-24, SRC-25]
 realizes: [F-22]
 requires: [R-TOOL-003, R-WEB-003, R-WEB-004]
 refs: [R-TOOL-003, R-TOOL-015, R-WEB-004]
-pins: [specification@0.26.25]
+pins: [specification@0.30.3]
 ---
 
 C1: The TypeScript project MUST include the designer demo page `pages/designer-demo.html`, which opens a `mockitdown-designer` on the sample design document `pages/designer-demo.mkdesign`, below a top bar using `pages/chrome.css`, the designer filling the rest of the window's height (`100dvh` less the bar) at every window width.

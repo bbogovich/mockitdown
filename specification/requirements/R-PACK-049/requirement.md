@@ -12,6 +12,7 @@ source: [SRC-33]
 realizes: [F-23]
 requires: [R-PACK-012]
 refs: [R-PACK-012]
+pins: [specification@0.30.3]
 ---
 
 C1: The example site MUST have a History section, reached by its own header tab (R-PACK-012.C6), with these pages under `docs/history/`: `index.md` (overview and timeline), `research.md` (1963 to 1983, the research systems and the first commercial interfaces), `personal-computers.md` (1984 to 1992), `mainstream-desktop.md` (1993 to 2007), `modern-desktop.md` (2007 to today), `handhelds.md` (mobile devices from 1993 to the iPhone), `touch.md` (2007 to today: phones, tablets, watch, TV and headset), `interaction.md` and `visual-design.md` (each change across the eras).
