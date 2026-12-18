@@ -1,16 +1,16 @@
-// avalonia own elements: SymbolIcon, TabControl, TabItem, TabStrip, TabStripItem, TextBlock, TextBox, TextEditor, TimePicker, TitleBar, ToggleButton, ToggleSplitButton
+// avalonia own elements: ScrollViewer, SelectableTextBlock, Separator, Slider, SplitButton, SplitView, StackPanel, SymbolIcon, TabControl, TabItem, TabStrip, TabStripItem
 VStack(alignment: .leading, spacing: 12) {
+  ScrollViewer() { Text("Content"); Button("Action") }
+  SelectableTextBlock("Content")
+  Separator()
+  Slider("Label")
+  SplitButton("Label")
+  SplitView() { Text("Content"); Button("Action") }
+  StackPanel() { Text("Content"); Button("Action") }
   SymbolIcon("star")
   TabControl() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
   TabView { TabItem("Inbox") { Text("Inbox content") }; TabItem("Archive") { Text("Archive content") } }
   TabStrip(["One", "Two", "Three"]) { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
   TabView { TabStripItem("Inbox") { Text("Inbox content") }; TabStripItem("Archive") { Text("Archive content") } }
-  TextBlock("Content")
-  TextBox("Text")
-  TextEditor("let total = items.count")
-  TimePicker("Label", selection: "2026-11-23")
-  TitleBar("Title") { Text("Content"); Button("Action") }
-  ToggleButton("Label")
-  ToggleSplitButton("Label")
 }
 .padding()

@@ -1,6 +1,6 @@
 # Avalonia UI
 
-The **avalonia** pack imitates cross-platform .NET desktop apps built with **Avalonia UI 11** and its
+The **avalonia** pack imitates cross-platform .NET desktop apps built with **Avalonia UI 12** (12.2) and its
 default **FluentTheme** (`Avalonia.Themes.Fluent`). Avalonia's Fluent theme is its own port of the
 UWP-era Fluent resources rather than WinUI 3: windows are plain `SystemAltHigh` (white, or black in the
 Dark theme variant), buttons are flat grey `SystemBaseLow` fills without a stroke, inputs are 1 px
@@ -19,11 +19,11 @@ desktop](../history/modern-desktop.md#avalonia).
 `Button` (`classes: "accent"`), `RepeatButton`, `ToggleButton`, `SplitButton`, `DropDownButton`,
 `HyperlinkButton`, `CheckBox`, `RadioButton`, `ToggleSwitch`, `Slider`, `ProgressBar`, `TextBox`,
 `MaskedTextBox`, `NumericUpDown`, `AutoCompleteBox`, `ComboBox`, `ListBox`, `TreeView`, `DataGrid`,
-`Calendar`, `CalendarDatePicker`, `DatePicker`, `TimePicker`, `Menu` / `MenuItem`, `ContextMenu`,
+`TableView`, `Calendar`, `CalendarDatePicker`, `DatePicker`, `TimePicker`, `GroupBox`, `PipsPager`, `CommandBar`, `Menu` / `MenuItem`, `ContextMenu`,
 `MenuFlyout`, `Flyout`, `ToolTip`, `NotificationCard` + `WindowNotificationManager`, `TextBlock`,
 `SelectableTextBlock`, `Label`, `PathIcon`, `ColorView` / `ColorPicker`, plus AvaloniaEdit's
 `TextEditor` and LiveCharts2's `CartesianChart` / `PieChart` — `mockitdown elements avalonia` lists
-them all. Arguments follow the XAML properties: `content:`, `header:`, `text:`, `watermark:`,
+them all. Arguments follow the XAML properties: `content:`, `header:`, `text:`, `placeholderText:` (11's `watermark:` is still accepted),
 `isChecked:`, `value:`, `minimum:` / `maximum:`, `selectedItem:`, `isDropDownOpen:`, `isExpanded:`,
 `onContent:` / `offContent:`, `inputGesture:` and `classes:`. `TextBlock(classes: "h2")` uses the
 `h1`…`h6` type ramp. Avalonia apps run on Windows, macOS and Linux, so the default chrome is the Windows
@@ -64,7 +64,7 @@ StackPanel(spacing: 18) {
   }
   StackPanel(spacing: 12, orientation: .horizontal) {
     TextBox("ana.lima", label: "User name").state(.focused).frame(width: 190)
-    TextBox(label: "Search", watermark: "Type to search…").frame(width: 170)
+    TextBox(label: "Search", placeholderText: "Type to search…").frame(width: 170)
     NumericUpDown(value: 3, label: "Copies").frame(width: 120)
     ComboBox(label: "Size", items: ["Small", "Medium", "Large"], selectedItem: "Medium").frame(width: 140)
   }
@@ -80,7 +80,7 @@ StackPanel(spacing: 18) {
 
 ## Sign-in
 
-A small `Window` with a `Grid`-centred form: `TextBox` with a watermark, a masked password
+A small `Window` with a `Grid`-centred form: `TextBox` with a placeholder, a masked password
 (`.passwordChar("•")`), a `CheckBox`, an accent `Button` and a `HyperlinkButton`, with the error state of
 `DataValidationErrors` on the password.
 
@@ -212,7 +212,7 @@ DockPanel {
       Button(icon: "Edit")
       ToolTip("Delete client (Del)", placement: .bottom) { Button(icon: "Delete") }
       Spacer()
-      AutoCompleteBox(watermark: "Filter clients").frame(width: 240)
+      AutoCompleteBox(placeholderText: "Filter clients").frame(width: 240)
     }
   }
   .padding(10)
@@ -562,6 +562,73 @@ StackPanel(spacing: 12) {
     Button("Cancel")
     Button("Add", classes: "accent")
   }
+}
+.padding(20)
+```
+
+## What changed in Avalonia 12
+
+Avalonia 12.0 came out on 7 April 2026 ([Avalonia 12 — Ready for What's Next](https://avaloniaui.net/blog/avalonia-12),
+[release notes](https://github.com/AvaloniaUI/Avalonia/releases/tag/12.0.0)), followed by 12.1 on 9 July
+([What's new in Avalonia 12.1](https://avaloniaui.net/blog/release-12-1)) and 12.2 on 23 November
+([What's new in Avalonia 12.2](https://avaloniaui.net/blog/release-12-2)). The pack follows `Avalonia.Themes.Fluent`
+as of 12.2.2, compared with 11.3.24, file by file. Most of the Fluent theme did not change: the
+palette (`BaseColorsPalette.xaml`), the accent, the 3 px and 8 px corner radii, Inter at 14 px and the size of
+every control drawn on this page before 12 are the same. 12.2 turned many fixed sizes into resources
+([#21403](https://github.com/AvaloniaUI/Avalonia/pull/21403)) without changing their values. What 12 changed in the look:
+
+| What | 11 | 12 | Source |
+|---|---|---|---|
+| Placeholder text in a `TextBox`, `AutoCompleteBox`, `CalendarDatePicker`, `MaskedTextBox`, `NumericUpDown` | the foreground at 50 % | `PlaceholderForeground`, `SystemBaseMediumColor` at 50 %: 30 % of the foreground | [#20303](https://github.com/AvaloniaUI/Avalonia/pull/20303) |
+| Placeholder text in a `ComboBox` | the full foreground | `SystemBaseHighColor` at 50 % | [#20303](https://github.com/AvaloniaUI/Avalonia/pull/20303) |
+| `Watermark` | the property | renamed `PlaceholderText`; `Watermark` stays as an obsolete alias | [#20303](https://github.com/AvaloniaUI/Avalonia/pull/20303) |
+| `TabItem` / `TabStripItem` | no icon | `Icon`, 8 px from the header, its margin −2,0 | [#22574](https://github.com/AvaloniaUI/Avalonia/pull/22574) |
+| Window title bar | `TitleBar` and `CaptionButtons` for a client-area title bar | removed: `WindowDrawnDecorations` draws them (30 px, 45 × 30 caption buttons), `SystemDecorations` renamed `WindowDecorations` | [#20770](https://github.com/AvaloniaUI/Avalonia/pull/20770), [#20796](https://github.com/AvaloniaUI/Avalonia/pull/20796) |
+| `ButtonSpinner` | square hover | the hover follows the corner radius | [#22699](https://github.com/AvaloniaUI/Avalonia/pull/22699) |
+| `GroupBox` (new, 12.0) | — | 1 px `SystemBaseMediumColor` frame at 3 px, the 16 px header in a gap of its top edge, padding 4 | [#19366](https://github.com/AvaloniaUI/Avalonia/pull/19366) |
+| `PipsPager` (new, 12.0) | — | 12 × 24 pips, dots 4 px (6 px for the current page), previous and next buttons 24 px | [#20660](https://github.com/AvaloniaUI/Avalonia/pull/20660) |
+| `CommandBar` (new, 12.0) | — | 48 px on `SystemChromeMediumColor`, commands on the right, 68 × 40 buttons with an 11 px label under the icon, 1 px separators | [12.0.0 notes](https://github.com/AvaloniaUI/Avalonia/releases/tag/12.0.0) |
+| `TableView` (new, 12.1) | — | a read-only table: header row on `SystemChromeMediumColor` in SemiBold, body on `SystemChromeMediumLowColor`, cells padded 12 | [#21511](https://github.com/AvaloniaUI/Avalonia/pull/21511) |
+| `FlexPanel` (new, 12.2) | — | a wrapping row | [#20263](https://github.com/AvaloniaUI/Avalonia/pull/20263) |
+
+`TitleBar(...)` still draws the 11 client-area title bar, so a mockup written for 11 renders as before.
+`DataGrid` is unchanged: in 12 it moved to its own repository and is in maintenance mode, with `TableView`
+as the new read-only table. Not drawn here: 12's navigation pages (`ContentPage`, `NavigationPage`, `TabbedPage`,
+`DrawerPage`, `CarouselPage`, [#20794](https://github.com/AvaloniaUI/Avalonia/pull/20794)) and the `Calendar`'s week
+numbers ([#21981](https://github.com/AvaloniaUI/Avalonia/pull/21981)). **Fluent2**, a new theme after WinUI 3's
+Fluent 2 design ([#21771](https://github.com/AvaloniaUI/Avalonia/pull/21771)), came with 12.2 as its own package
+(`Avalonia.Themes.Fluent2`). The project templates start with it, but `FluentTheme` is still the theme
+`Avalonia.Themes.Fluent` installs, and it is the theme this pack imitates.
+
+```mockitdown source="true" appearance="both" width="880" height="560" title="Ledgerly — New in 12"
+import Avalonia
+
+StackPanel(spacing: 16) {
+  CommandBar {
+    CommandBarButton("New", icon: "Add")
+    CommandBarButton("Edit", icon: "Edit")
+    CommandBarButton("Share", icon: "Share")
+    CommandBarSeparator()
+    CommandBarToggleButton("Starred", icon: "Star", isChecked: true)
+  }
+  HStack(alignment: .top, spacing: 16) {
+    GroupBox("Billing address") {
+      TextBox(label: "Street", placeholderText: "Street and number")
+      ComboBox(label: "Country", items: ["Belgium", "Germany", "Portugal"], placeholderText: "Choose a country")
+    }
+    .frame(maxWidth: .infinity)
+    TabControl(selectedIndex: 0) {
+      TabItem("Invoices", icon: "Document") { TextBlock("12 open") }
+      TabItem("Payments", icon: "Money") { TextBlock("3 this week") }
+    }
+    .frame(maxWidth: .infinity)
+  }
+  TableView(columns: ["Invoice", "Client", "Due", "Amount"],
+            rows: [["INV-2044", "Fennel Kitchen", "Nov 28", "€2,400.00"],
+                   ["INV-2043", "Amsel & Co.", "Nov 30", "€1,180.00"],
+                   ["INV-2040", "Driftwood Films", "Dec 4", "€3,050.00"]],
+            selected: [1])
+  PipsPager(numberOfPages: 5, page: 2)
 }
 .padding(20)
 ```

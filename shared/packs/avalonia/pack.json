@@ -1,8 +1,8 @@
 {
   "id": "avalonia",
   "name": "Avalonia UI",
-  "framework": "Avalonia UI 11 · FluentTheme (cross-platform .NET desktop apps)",
-  "version": "Avalonia 11.3",
+  "framework": "Avalonia UI 12 · FluentTheme (cross-platform .NET desktop apps)",
+  "version": "Avalonia 12.2",
   "modules": [
     "Avalonia",
     "AvaloniaUI",
@@ -40,7 +40,8 @@
     "displayMode": "variant",
     "showProgressText": "showValue",
     "isTodayHighlighted": "showToday",
-    "innerLeftContent": "systemImage"
+    "innerLeftContent": "systemImage",
+    "numberOfPages": "count"
   },
   "modifiers": {
     "classes": {
@@ -325,7 +326,11 @@
       "base-low": "#cccccc",
       "base-medium": "#666666",
       "base-high": "#000000",
-      "system-accent": "#0078d7"
+      "system-accent": "#0078d7",
+      "placeholder-fg": "rgb(0 0 0 / 0.3)",
+      "combo-placeholder-fg": "rgb(0 0 0 / 0.5)",
+      "base-medium-low": "#999999",
+      "pip-fg": "rgb(0 0 0 / 0.45)"
     },
     "dark": {
       "bg": "#000000",
@@ -426,7 +431,11 @@
       "base-low": "#333333",
       "base-medium": "#999999",
       "base-high": "#ffffff",
-      "system-accent": "#0078d7"
+      "system-accent": "#0078d7",
+      "placeholder-fg": "rgb(255 255 255 / 0.3)",
+      "combo-placeholder-fg": "rgb(255 255 255 / 0.5)",
+      "base-medium-low": "#666666",
+      "pip-fg": "rgb(255 255 255 / 0.55)"
     }
   },
   "elements": {
@@ -469,6 +478,19 @@
         "header": "title"
       },
       "doc": "HeaderedContentControl(\"Header\") { content }"
+    },
+    "GroupBox": {
+      "role": "section",
+      "params": [
+        "header"
+      ],
+      "attrs": {
+        "header": "title"
+      },
+      "defaults": {
+        "variant": "groupBox"
+      },
+      "doc": "GroupBox(\"Account\") { content } — 12: a 1px rounded frame with the 16px header set in a gap of its top edge"
     },
     "StackPanel": {
       "role": "vstack",
@@ -871,7 +893,7 @@
       "attrs": {
         "header": "label"
       },
-      "doc": "TextBox(\"text\", watermark: \"Hint\", label:) · .passwordChar(\"•\") · .acceptsReturn() (rows:) · classes: \"clearButton\" / \"revealPasswordButton\""
+      "doc": "TextBox(\"text\", placeholderText: \"Hint\", label:) · .passwordChar(\"•\") · .acceptsReturn() (rows:) · classes: \"clearButton\" / \"revealPasswordButton\" — watermark: is 11's name, still accepted"
     },
     "MaskedTextBox": {
       "role": "textfield",
@@ -920,7 +942,7 @@
         "text": "selection",
         "header": "label"
       },
-      "doc": "AutoCompleteBox(text: \"Lis\", items: [\"Lisbon\", \"Lismore\"], isDropDownOpen: true, watermark:)"
+      "doc": "AutoCompleteBox(text: \"Lis\", items: [\"Lisbon\", \"Lismore\"], isDropDownOpen: true, placeholderText:)"
     },
     "ComboBox": {
       "role": "select",
@@ -978,11 +1000,31 @@
         "variant": "dataGrid"
       },
       "attrs": {
-        "gridLinesVisibility": "density"
+        "gridLinesVisibility": "density",
+        "selected": "selectedRows"
       },
       "doc": "Avalonia.Controls.DataGrid(columns: [...], rows: [[...]], selected: [1]) or DataGrid*Column children"
     },
     "DataGridTextColumn": {
+      "role": "tablecolumn",
+      "params": [
+        "title"
+      ],
+      "attrs": {
+        "header": "title"
+      }
+    },
+    "TableView": {
+      "role": "table",
+      "defaults": {
+        "variant": "tableView"
+      },
+      "attrs": {
+        "selected": "selectedRows"
+      },
+      "doc": "TableView(columns: [...], rows: [[...]], selected: [1]) or TableViewColumn children — 12.1's read-only table"
+    },
+    "TableViewColumn": {
       "role": "tablecolumn",
       "params": [
         "title"
@@ -1071,7 +1113,7 @@
       "attrs": {
         "header": "label"
       },
-      "doc": "CalendarDatePicker(selectedDate: \"2026-11-23\", watermark:) — a TextBox with a calendar button"
+      "doc": "CalendarDatePicker(selectedDate: \"2026-11-23\", placeholderText:) — a TextBox with a calendar button"
     },
     "DatePicker": {
       "role": "datepicker",
@@ -1206,7 +1248,7 @@
       "params": [
         "title"
       ],
-      "doc": "A client-area title bar (ExtendClientAreaToDecorationsHint): TitleBar(\"App\", logo:) { trailing controls }"
+      "doc": "Avalonia 11's client-area TitleBar (ExtendClientAreaToDecorationsHint), removed in 12, kept so 11's mockups render: TitleBar(\"App\", logo:) { trailing controls }"
     },
     "Dialog": {
       "role": "dialog",
@@ -1277,6 +1319,53 @@
         "kind": "radar"
       },
       "doc": "LiveCharts2 PolarChart(series:, labels:)"
+    },
+    "FlexPanel": {
+      "role": "hstack",
+      "defaults": {
+        "wrap": true
+      },
+      "doc": "FlexPanel(columnSpacing: 8) { children } — 12.2's CSS-flexbox panel, laid out as a wrapping row"
+    },
+    "PipsPager": {
+      "role": "pagination",
+      "defaults": {
+        "variant": "pips"
+      },
+      "doc": "PipsPager(numberOfPages: 5, page: 2) — 12: 12 x 24 pips with 4px dots (6px current) between the previous and next buttons"
+    },
+    "CommandBar": {
+      "role": "toolbar",
+      "defaults": {
+        "variant": "commandBar"
+      },
+      "doc": "CommandBar { CommandBarButton(\"Save\", icon: \"Save\") · CommandBarSeparator() · CommandBarToggleButton(…) } — 12: 48px bar on ChromeMedium, labels below the icons"
+    },
+    "CommandBarButton": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "commandBar"
+      },
+      "doc": "CommandBarButton(\"Save\", icon: \"Save\") — 68 x 40, the 11px label below the icon"
+    },
+    "CommandBarToggleButton": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "commandBar"
+      },
+      "doc": "CommandBarToggleButton(\"Bold\", icon:, isChecked: true) — checked on the accent",
+      "attrs": {
+        "isChecked": "selected"
+      }
+    },
+    "CommandBarSeparator": {
+      "role": "divider"
     }
   }
 }

@@ -1,16 +1,16 @@
-// avalonia own elements: ToggleSwitch, ToolTip, TransitioningContentControl, TreeView, TreeViewItem, UniformGrid, UserControl, Viewbox, VirtualizingStackPanel, Window, WindowNotificationManager, WrapPanel
+// avalonia own elements: TableView, TableViewColumn, TextBlock, TextBox, TextEditor, TimePicker, TitleBar, ToggleButton, ToggleSplitButton, ToggleSwitch, ToolTip, TransitioningContentControl
 VStack(alignment: .leading, spacing: 12) {
+  TableView(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
+  TableViewColumn("Title")
+  TextBlock("Content")
+  TextBox("Text")
+  TextEditor("let total = items.count")
+  TimePicker("Label", selection: "2026-11-23")
+  TitleBar("Title") { Text("Content"); Button("Action") }
+  ToggleButton("Label")
+  ToggleSplitButton("Label")
   ToggleSwitch("Label")
   ToolTip("Text") { Text("Content"); Button("Action") }
   TransitioningContentControl() { Text("Content"); Button("Action") }
-  TreeView() { TreeItem("Folder") { TreeItem("File") } }
-  TreeViewItem("Label")
-  UniformGrid() { Text("Content"); Button("Action") }
-  UserControl() { Text("Content"); Button("Action") }
-  Viewbox() { Text("Content"); Button("Action") }
-  VirtualizingStackPanel() { Text("Content"); Button("Action") }
-  Window() { Text("Content"); Button("Action") }
-  WindowNotificationManager() { Text("Content"); Button("Action") }
-  WrapPanel() { Text("Content"); Button("Action") }
 }
 .padding()

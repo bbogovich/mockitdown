@@ -1,16 +1,16 @@
-// avalonia own elements: RefreshVisualizer, RelativePanel, RepeatButton, ReversibleStackPanel, Run, ScrollViewer, SelectableTextBlock, Separator, Slider, SplitButton, SplitView, StackPanel
+// avalonia own elements: PipsPager, PolarChart, Popup, ProgressBar, RadioButton, Rectangle, RefreshContainer, RefreshVisualizer, RelativePanel, RepeatButton, ReversibleStackPanel, Run
 VStack(alignment: .leading, spacing: 12) {
+  PipsPager()
+  PolarChart(values: [3, 5, 2, 6, 4])
+  Popup("Title") { Text("Content"); Button("Action") }
+  ProgressBar("Label")
+  RadioButton("Label")
+  Rectangle().frame(width: 160, height: 96)
+  RefreshContainer() { Text("Content"); Button("Action") }
   RefreshVisualizer()
   RelativePanel() { Text("Content"); Button("Action") }
   RepeatButton("Label")
   ReversibleStackPanel() { Text("Content"); Button("Action") }
   Run("Content")
-  ScrollViewer() { Text("Content"); Button("Action") }
-  SelectableTextBlock("Content")
-  Separator()
-  Slider("Label")
-  SplitButton("Label")
-  SplitView() { Text("Content"); Button("Action") }
-  StackPanel() { Text("Content"); Button("Action") }
 }
 .padding()

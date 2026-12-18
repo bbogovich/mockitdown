@@ -1,16 +1,16 @@
-// avalonia own elements: ColorSlider, ColorSpectrum, ColorView, ComboBox, ComboBoxItem, ContentControl, ContentPresenter, ContextMenu, DataGrid, DataGridCheckBoxColumn, DataGridTemplateColumn, DataGridTextColumn
+// avalonia own elements: ColorSlider, ColorSpectrum, ColorView, ComboBox, ComboBoxItem, CommandBar, CommandBarButton, CommandBarSeparator, CommandBarToggleButton, ContentControl, ContentPresenter, ContextMenu
 VStack(alignment: .leading, spacing: 12) {
   ColorSlider("Label")
   ColorSpectrum("Label").frame(width: 160, height: 96)
   ColorView("Label")
   ComboBox("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
   ComboBoxItem("Content")
+  CommandBar() { Button("Save"); Button("Share") }
+  CommandBarButton("Label")
+  CommandBarSeparator()
+  CommandBarToggleButton("Label")
   ContentControl() { Text("Content"); Button("Action") }
   ContentPresenter() { Text("Content"); Button("Action") }
   ContextMenu() { Button("Open"); Button("Save"); Divider(); Button("Close") }
-  DataGrid(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
-  DataGridCheckBoxColumn("Title")
-  DataGridTemplateColumn("Title")
-  DataGridTextColumn("Title")
 }
 .padding()

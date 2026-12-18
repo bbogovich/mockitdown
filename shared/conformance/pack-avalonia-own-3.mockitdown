@@ -1,5 +1,9 @@
-// avalonia own elements: DatePicker, Decorator, Dialog, DockPanel, DropDownButton, Ellipse, Expander, Flyout, Grid, GridSplitter, HeaderedContentControl, HyperlinkButton
+// avalonia own elements: DataGrid, DataGridCheckBoxColumn, DataGridTemplateColumn, DataGridTextColumn, DatePicker, Decorator, Dialog, DockPanel, DropDownButton, Ellipse, Expander, FlexPanel
 VStack(alignment: .leading, spacing: 12) {
+  DataGrid(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
+  DataGridCheckBoxColumn("Title")
+  DataGridTemplateColumn("Title")
+  DataGridTextColumn("Title")
   DatePicker("Label", selection: "2026-11-23")
   Decorator() { Text("Content"); Button("Action") }
   Dialog("Title") { Text("Content"); Button("Action") }
@@ -7,10 +11,6 @@ VStack(alignment: .leading, spacing: 12) {
   DropDownButton("Label")
   Ellipse().frame(width: 160, height: 96)
   Expander("Header") { Text("Content"); Button("Action") }
-  Flyout("Title") { Text("Content"); Button("Action") }
-  Grid() { Text("Content"); Button("Action") }
-  GridSplitter()
-  HeaderedContentControl("Header") { Text("First item"); Text("Second item") }
-  HyperlinkButton("Label")
+  FlexPanel() { Text("Content"); Button("Action") }
 }
 .padding()

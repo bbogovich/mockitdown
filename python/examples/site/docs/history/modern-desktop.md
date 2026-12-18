@@ -580,7 +580,8 @@ interface toolkit for .NET, Microsoft's programming platform, and has been free 
 from the start; its first commit is dated 5 December 2013.[^av-about][^av-commit] It ran on several
 systems from 2014, took the XAML language for describing screens in 2015, was renamed Avalonia in
 2016, and gained a company to back it, in Tallinn, in 2019.[^av-about][^av-ten] Avalonia 11 was
-released on 5 July 2023.[^av11] Unlike Qt's native styles, Avalonia draws every control with its own
+released on 5 July 2023,[^av11] and Avalonia 12, which kept 11's Fluent look and added a few
+controls, on 7 April 2026.[^av12] Unlike Qt's native styles, Avalonia draws every control with its own
 engine, so a program looks the same on every system; only the window's frame belongs to the
 system.[^av-docs]
 
@@ -743,6 +744,7 @@ Each source was opened, and the fact it supports checked, on the date given.
 [^av-commit]: Steven Kirk (grokys), "Initial commit", AvaloniaUI/Avalonia on GitHub, 5 December 2013. <https://github.com/AvaloniaUI/Avalonia/commit/cd2b7530f5e3e0cea2c45c39bdc9a433149c2200> (checked 2026-12-16).
 [^av-ten]: "10 years of Avalonia", Avalonia blog, AvaloniaUI: Perspex came from an earlier attempt at an open-source WPF; renamed Avalonia in 2016. <https://avaloniaui.net/blog/10-years-of-avalonia> (checked 2026-12-16).
 [^av11]: "Release 11.0.0", AvaloniaUI/Avalonia on GitHub, AvaloniaUI, 5 July 2023. <https://github.com/AvaloniaUI/Avalonia/releases/tag/11.0.0> (checked 2026-12-16).
+[^av12]: "Release 12.0.0", AvaloniaUI/Avalonia on GitHub, AvaloniaUI, 7 April 2026. <https://github.com/AvaloniaUI/Avalonia/releases/tag/12.0.0> (checked 2026-12-18).
 [^bootstrap3]: Mark Otto, "Bootstrap 3 released", Bootstrap Blog, 19 August 2013: mobile first, and "With v3, we've gone flat." <https://blog.getbootstrap.com/2013/08/19/bootstrap-3-released/> (checked 2026-12-16).
 [^electron]: "Electron 1.0", Electron Blog, 11 May 2016: cross-platform desktop apps with HTML, CSS and JavaScript. <https://www.electronjs.org/blog/electron-1-0> (checked 2026-12-16).
 [^statcounter]: "Desktop Operating System Market Share Worldwide", StatCounter Global Stats, November 2026: Windows 76 %, OS X 10.83 %, Linux 6.12 %, macOS 5.27 %, Chrome OS 1.78 %. <https://gs.statcounter.com/os-market-share/desktop/worldwide> (checked 2026-12-16).

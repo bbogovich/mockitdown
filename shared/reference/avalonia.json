@@ -1,8 +1,8 @@
 {
  "id": "avalonia",
  "name": "Avalonia UI",
- "framework": "Avalonia UI 11 · FluentTheme (cross-platform .NET desktop apps)",
- "version": "Avalonia 11.3",
+ "framework": "Avalonia UI 12 · FluentTheme (cross-platform .NET desktop apps)",
+ "version": "Avalonia 12.2",
  "modules": [
   "Avalonia",
   "AvaloniaUI",
@@ -87,7 +87,7 @@
     "variant": "autocomplete"
    },
    "variants": [],
-   "doc": "AutoCompleteBox(text: \"Lis\", items: [\"Lisbon\", \"Lismore\"], isDropDownOpen: true, watermark:)",
+   "doc": "AutoCompleteBox(text: \"Lis\", items: [\"Lisbon\", \"Lismore\"], isDropDownOpen: true, placeholderText:)",
    "own": true,
    "sample": "AutoCompleteBox(\"Label\", options: [\"Small\", \"Medium\", \"Large\"], selection: \"Medium\")",
    "variants_sample": null
@@ -163,7 +163,7 @@
     "format": "numeric"
    },
    "variants": [],
-   "doc": "CalendarDatePicker(selectedDate: \"2026-11-23\", watermark:) — a TextBox with a calendar button",
+   "doc": "CalendarDatePicker(selectedDate: \"2026-11-23\", placeholderText:) — a TextBox with a calendar button",
    "own": true,
    "sample": "CalendarDatePicker(\"Label\", selection: \"2026-11-23\")",
    "variants_sample": null
@@ -296,6 +296,60 @@
    "doc": "",
    "own": true,
    "sample": "ComboBoxItem(\"Content\")",
+   "variants_sample": null
+  },
+  {
+   "name": "CommandBar",
+   "role": "toolbar",
+   "params": [],
+   "defaults": {
+    "variant": "commandBar"
+   },
+   "variants": [],
+   "doc": "CommandBar { CommandBarButton(\"Save\", icon: \"Save\") · CommandBarSeparator() · CommandBarToggleButton(…) } — 12: 48px bar on ChromeMedium, labels below the icons",
+   "own": true,
+   "sample": "CommandBar() { Button(\"Save\"); Button(\"Share\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "CommandBarButton",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "commandBar"
+   },
+   "variants": [],
+   "doc": "CommandBarButton(\"Save\", icon: \"Save\") — 68 x 40, the 11px label below the icon",
+   "own": true,
+   "sample": "CommandBarButton(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "CommandBarSeparator",
+   "role": "divider",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": true,
+   "sample": "CommandBarSeparator()",
+   "variants_sample": null
+  },
+  {
+   "name": "CommandBarToggleButton",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "commandBar"
+   },
+   "variants": [],
+   "doc": "CommandBarToggleButton(\"Bold\", icon:, isChecked: true) — checked on the accent",
+   "own": true,
+   "sample": "CommandBarToggleButton(\"Label\")",
    "variants_sample": null
   },
   {
@@ -482,6 +536,19 @@
    "variants_sample": null
   },
   {
+   "name": "FlexPanel",
+   "role": "hstack",
+   "params": [],
+   "defaults": {
+    "wrap": true
+   },
+   "variants": [],
+   "doc": "FlexPanel(columnSpacing: 8) { children } — 12.2's CSS-flexbox panel, laid out as a wrapping row",
+   "own": true,
+   "sample": "FlexPanel() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
    "name": "Flyout",
    "role": "card",
    "params": [
@@ -516,6 +583,21 @@
    "doc": "A draggable divider between grid cells",
    "own": true,
    "sample": "GridSplitter()",
+   "variants_sample": null
+  },
+  {
+   "name": "GroupBox",
+   "role": "section",
+   "params": [
+    "header"
+   ],
+   "defaults": {
+    "variant": "groupBox"
+   },
+   "variants": [],
+   "doc": "GroupBox(\"Account\") { content } — 12: a 1px rounded frame with the 16px header set in a gap of its top edge",
+   "own": true,
+   "sample": "GroupBox(\"Header\") { Text(\"First item\"); Text(\"Second item\") }",
    "variants_sample": null
   },
   {
@@ -783,6 +865,19 @@
    "doc": "LiveCharts2 PieChart(values:, labels:)",
    "own": true,
    "sample": "PieChart(values: [3, 5, 2, 6, 4])",
+   "variants_sample": null
+  },
+  {
+   "name": "PipsPager",
+   "role": "pagination",
+   "params": [],
+   "defaults": {
+    "variant": "pips"
+   },
+   "variants": [],
+   "doc": "PipsPager(numberOfPages: 5, page: 2) — 12: 12 x 24 pips with 4px dots (6px current) between the previous and next buttons",
+   "own": true,
+   "sample": "PipsPager()",
    "variants_sample": null
   },
   {
@@ -1099,6 +1194,32 @@
    "variants_sample": null
   },
   {
+   "name": "TableView",
+   "role": "table",
+   "params": [],
+   "defaults": {
+    "variant": "tableView"
+   },
+   "variants": [],
+   "doc": "TableView(columns: [...], rows: [[...]], selected: [1]) or TableViewColumn children — 12.1's read-only table",
+   "own": true,
+   "sample": "TableView(columns: [\"Name\", \"Status\"], rows: [[\"Ana Lima\", \"Active\"], [\"Ben Okafor\", \"Away\"]])",
+   "variants_sample": null
+  },
+  {
+   "name": "TableViewColumn",
+   "role": "tablecolumn",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": true,
+   "sample": "TableViewColumn(\"Title\")",
+   "variants_sample": null
+  },
+  {
    "name": "TextBlock",
    "role": "text",
    "params": [
@@ -1119,7 +1240,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "TextBox(\"text\", watermark: \"Hint\", label:) · .passwordChar(\"•\") · .acceptsReturn() (rows:) · classes: \"clearButton\" / \"revealPasswordButton\"",
+   "doc": "TextBox(\"text\", placeholderText: \"Hint\", label:) · .passwordChar(\"•\") · .acceptsReturn() (rows:) · classes: \"clearButton\" / \"revealPasswordButton\" — watermark: is 11's name, still accepted",
    "own": true,
    "sample": "TextBox(\"Text\")",
    "variants_sample": null
@@ -1161,7 +1282,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "A client-area title bar (ExtendClientAreaToDecorationsHint): TitleBar(\"App\", logo:) { trailing controls }",
+   "doc": "Avalonia 11's client-area TitleBar (ExtendClientAreaToDecorationsHint), removed in 12, kept so 11's mockups render: TitleBar(\"App\", logo:) { trailing controls }",
    "own": true,
    "sample": "TitleBar(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -1876,19 +1997,6 @@
    "doc": "",
    "own": false,
    "sample": "Group() { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
-  },
-  {
-   "name": "GroupBox",
-   "role": "card",
-   "params": [
-    "title"
-   ],
-   "defaults": {},
-   "variants": [],
-   "doc": "",
-   "own": false,
-   "sample": "GroupBox(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
   },
   {

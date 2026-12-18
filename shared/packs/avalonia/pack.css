@@ -1,4 +1,5 @@
-/* mockitdown avalonia pack — Avalonia UI 11 with its default FluentTheme (Avalonia.Themes.Fluent).
+/* mockitdown avalonia pack — Avalonia UI 12 (12.2) with its default FluentTheme (Avalonia.Themes.Fluent).
+ * Avalonia 12 kept 11's palette, sizes and radii; what it changed is drawn below under "Avalonia 12".
  *
  * Avalonia's Fluent theme is its own port of the UWP-era Fluent resources, not WinUI 3: the window is
  * plain SystemAltHigh (white / black), buttons are flat SystemBaseLow fills (#ccc / #333) without a
@@ -141,6 +142,9 @@
   border: 1px solid var(--mkd-field-border); border-radius: var(--mkd-radius-s); background: var(--mkd-field-bg); color: var(--mkd-fg);
 }
 .mkd-pack-avalonia .mkd-field__input[data-placeholder="true"] { color: var(--mkd-fg-2); }
+/* 12 (PR #20303): PlaceholderForeground, BaseMedium at opacity 0.5 in text boxes; BaseHigh at 0.5 in ComboBox */
+.mkd-pack-avalonia :where(.mkd-textfield, .mkd-select[data-variant="autocomplete"], .mkd-datepicker:not([data-variant="fields"])) .mkd-field__input[data-placeholder="true"] { color: var(--mkd-placeholder-fg); }
+.mkd-pack-avalonia .mkd-select[data-el="ComboBox"] .mkd-field__input[data-placeholder="true"] { color: var(--mkd-combo-placeholder-fg); }
 .mkd-pack-avalonia .mkd-field__icon { color: var(--mkd-fg); }
 .mkd-pack-avalonia .mkd-field__helper { font-size: 12px; color: var(--mkd-fg-2); }
 .mkd-pack-avalonia .mkd-field:where([data-state="hover"]) .mkd-field__control { border-color: var(--mkd-field-border-hover); }
@@ -235,6 +239,9 @@
   content: ""; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; border-radius: 1px; background: var(--mkd-accent);
 }
 .mkd-pack-avalonia .mkd-tabs__tab .mkd-icon { width: 20px; height: 20px; }
+/* 12.2 (PR #22574): TabItem.Icon, TabItemHeaderSpacing 8 and TabItemIconVisualMargin -2,0 */
+.mkd-pack-avalonia .mkd-tabs__tab { gap: 8px; }
+.mkd-pack-avalonia .mkd-tabs__icon { margin: 0 -2px; }
 .mkd-pack-avalonia .mkd-tabs:where([data-size="small"]) .mkd-tabs__tab { min-height: 36px; font-size: 14px; font-weight: 400; }
 .mkd-pack-avalonia .mkd-tabs:where([data-placement="left"], [data-placement="leading"]) > .mkd-tabs__bar { border-right: 0; }
 .mkd-pack-avalonia .mkd-tabs:where([data-placement="left"], [data-placement="leading"]) .mkd-tabs__tab { justify-content: flex-start; }
@@ -382,3 +389,38 @@
 .mkd-pack-avalonia .mkd-timelineitem__dot { box-shadow: none; }
 .mkd-pack-avalonia .mkd-avatar { background: var(--mkd-avatar-bg, var(--mkd-surface-3)); }
 .mkd-pack-avalonia .mkd-scroll { gap: 8px; }
+
+/* ---------- Avalonia 12: the controls 12 added to FluentTheme ---------- */
+/* GroupBox (12.0, PR #19366): 1px BaseMedium frame at ControlCornerRadius, the 16px header in a gap of its top edge */
+.mkd-pack-avalonia .mkd-section:where([data-variant="groupBox"]) {
+  position: relative; margin-top: 11px; padding: 16px 10px 10px; border: 1px solid var(--mkd-base-medium); border-radius: var(--mkd-radius-s);
+}
+.mkd-pack-avalonia .mkd-section:where([data-variant="groupBox"]) > .mkd-section__header {
+  position: absolute; top: -12px; left: 6px; padding: 0 3px; font-size: 16px; font-weight: 400; line-height: 22px; color: var(--mkd-fg); background: var(--mkd-bg);
+}
+/* PipsPager (12.0, PR #20660): items 12 x 24, dots 4px (6px current), previous and next buttons 24px shown */
+.mkd-pack-avalonia .mkd-pagination:where([data-variant="pips"]) { gap: 0; align-items: center; }
+.mkd-pack-avalonia .mkd-pagination:where([data-variant="pips"]) :where(.mkd-pagination__gap, .mkd-pagination__summary) { display: none; }
+.mkd-pack-avalonia .mkd-pagination:where([data-variant="pips"]) .mkd-pagination__item {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 12px; width: 12px; height: 24px;
+  padding: 0; border: 0; border-radius: 0; font-size: 0; background: none; color: var(--mkd-pip-fg);
+}
+.mkd-pack-avalonia .mkd-pagination:where([data-variant="pips"]) .mkd-pagination__item:not([data-nav])::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.mkd-pack-avalonia .mkd-pagination:where([data-variant="pips"]) .mkd-pagination__item[aria-current="page"]::before { width: 6px; height: 6px; background: var(--mkd-fg); }
+.mkd-pack-avalonia .mkd-pagination:where([data-variant="pips"]) .mkd-pagination__item:where([data-nav]) { min-width: 24px; width: 24px; }
+.mkd-pack-avalonia .mkd-pagination:where([data-variant="pips"]) .mkd-pagination__item:where([data-nav]) svg { width: 12px; height: 12px; }
+/* CommandBar (12.0): 48px on ChromeMedium, commands to the right, 68 x 40 buttons with the 11px label under the icon */
+.mkd-pack-avalonia .mkd-toolbar[data-el="CommandBar"] { min-height: 48px; padding: 0 4px; gap: 2px; justify-content: flex-end; border-radius: 0; background: var(--mkd-chrome-medium); }
+.mkd-pack-avalonia .mkd-toolbar[data-el="CommandBar"] > .mkd-divider { width: 1px; min-height: 24px; height: auto; margin: 4px 8px; align-self: center; background: var(--mkd-base-medium-low); }
+.mkd-pack-avalonia .mkd-button:where([data-variant="commandBar"]) {
+  flex-direction: column; justify-content: center; gap: 4px; width: 68px; min-width: 0; min-height: 40px; height: auto; padding: 4px 8px;
+  border: 0; border-radius: 0; background: transparent; color: var(--mkd-fg); font-size: 11px;
+}
+.mkd-pack-avalonia .mkd-button:where([data-variant="commandBar"]) .mkd-button__label { font-size: 11px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mkd-pack-avalonia .mkd-button:where([data-variant="commandBar"]):where([data-selected="true"]) { background: var(--mkd-accent); }
+.mkd-pack-avalonia .mkd-button:where([data-variant="commandBar"]):where([data-icon-only="true"]) { width: 40px; }
+/* TableView (12.1, PR #21511): ChromeMediumLow body, header row on ChromeMedium in SemiBold, rows padded 6,9,6,12 with cells 6,0 */
+.mkd-pack-avalonia .mkd-table-wrap:where([data-variant="tableView"]) { border: 0; background: var(--mkd-chrome-medium-low); }
+.mkd-pack-avalonia .mkd-table-wrap:where([data-variant="tableView"]) th { height: 40px; padding: 0 12px; font-size: 14px; font-weight: 600; color: var(--mkd-fg); background: var(--mkd-chrome-medium); border-bottom: 0; }
+.mkd-pack-avalonia .mkd-table-wrap:where([data-variant="tableView"]) th + th { box-shadow: inset 1px 0 0 var(--mkd-base-low); }
+.mkd-pack-avalonia .mkd-table-wrap:where([data-variant="tableView"]) td { height: 40px; padding: 0 12px; }
