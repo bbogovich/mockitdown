@@ -34,6 +34,9 @@
 /* only a grouped form shows the chevron of a link */
 .mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-listitem[data-el="NavigationLink"]:not(.mkd-form[data-variant="grouped"] *) .mkd-listitem__chevron { display: none; }
 .mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-listitem[data-el="NavigationLink"]:not(.mkd-form[data-variant="grouped"] *) .mkd-listitem__trailing:not(:has(> :not(.mkd-listitem__chevron))) { display: none; }
+/* in a form a link's destination is not drawn in its row, in a grouped one only its chevron stays (#233) */
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form .mkd-listitem[data-el="NavigationLink"] .mkd-listitem__trailing > [data-el] { display: none; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form:not([data-variant="grouped"]) .mkd-listitem[data-el="NavigationLink"] .mkd-listitem__trailing:not(:has(> :not(.mkd-listitem__chevron, [data-el]))) { display: none; }
 .mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-listitem[data-el="NavigationLink"]:not(.mkd-listitem--wrap, :has(.mkd-listitem__subtitle), .mkd-form *, .mkd-list *, .mkd-section *, .mkd-menu *, .mkd-split__col[data-col="sidebar"] *) {
   align-self: flex-start; flex: none; width: max-content; max-width: 100%; min-height: 24px; height: 24px; padding: 0 12px; border-radius: 999px; background: var(--mkd-mac-control);
   box-shadow: 0 0 0 0.5px var(--mkd-mac-control-line), 0 1px 2px rgb(0 0 0 / 0.1);

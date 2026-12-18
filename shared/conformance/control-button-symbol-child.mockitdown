@@ -1,0 +1,3 @@
+// a Button whose label is only Image(systemName:) is icon-only (#233)
+HStack { Button(action: {}) { Image(systemName: "gear") }
+  Button(action: {}) { Image(systemName: "gear"); Text("Settings") } }

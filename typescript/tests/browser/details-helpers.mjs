@@ -20,7 +20,7 @@ export function measure(page, code, attrs, parts) {
         const b = e.getBoundingClientRect(), s = getComputedStyle(e), after = getComputedStyle(e, "::after"), before = getComputedStyle(e, "::before");
         return { left: b.left / scale, right: b.right / scale, top: b.top / scale, bottom: b.bottom / scale, width: b.width / scale, height: b.height / scale,
           shown: b.width > 0 && s.display !== "none", image: s.backgroundImage, background: s.backgroundColor, align: s.textAlign, radius: s.borderTopLeftRadius,
-          mask: s.maskImage, animation: s.animationName, after: `${after.backgroundImage} ${after.backgroundColor}`, before: before.content,
+          mask: s.maskImage, animation: s.animationName, after: `${after.backgroundImage} ${after.backgroundColor}`, before: before.content, beforeImage: before.backgroundImage,
           color: s.color, shadow: s.boxShadow, r: s.r, afterLeft: after.left, afterRight: after.right, order: s.order,
           cut: e.scrollWidth > e.clientWidth + 1 };
       });

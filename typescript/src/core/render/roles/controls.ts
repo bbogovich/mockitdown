@@ -30,7 +30,10 @@ export const ControlRoles: Record<string, RoleFn> = {
     let label = this.textOrSlot(v, "label", "title", "text");
     if (v.children.length) label = this.views(v.children);
     const icon = at(v, "systemImage", "icon", "startIcon", "leadingIcon");
-    const iconOnly = bool(at(v, "iconOnly")) || name(at(v, "labelStyle")) === "iconOnly" || (!label && pyBool(icon));
+    // a label of symbols alone (`Button(action:) { Image(systemName:) }`) is an icon-only button too
+    const shown = v.children.length ? v.children : (v.slots.get("label") ?? []);
+    const symbols = shown.length > 0 && shown.every((c) => c.role === "image" && pyBool(at(c, "systemName")));
+    const iconOnly = bool(at(v, "iconOnly")) || name(at(v, "labelStyle")) === "iconOnly" || (!label && pyBool(icon)) || symbols;
     const data: Record<string, unknown> = {};
     const role = at(v, "role");
     if (pyBool(role)) data.role = name(role);
@@ -47,7 +50,7 @@ export const ControlRoles: Record<string, RoleFn> = {
     if (bool(at(v, "loading"))) parts.unshift('<span class="mkd-button__spinner"></span>');
     parts.push(this.badgeHtml(at(v, "badge"), "mkd-badge mkd-button__badge"));
     const aria: Record<string, unknown> = { role: "button" };
-    if (iconOnly && label) aria["aria-label"] = stripTags(label);
+    if (iconOnly && label && !symbols) aria["aria-label"] = stripTags(label);
     return this.open(v, "button", "span", { data, attrs: aria }) + parts.join("") + "</span>";
   },
   fab(v) {

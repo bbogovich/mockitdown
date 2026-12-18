@@ -52,7 +52,8 @@
 .mkd-pack-catalyst .mkd-textfield[data-el="UITextView"] { align-items: flex-start; padding: 6px 8px; border-radius: 6px; background: var(--mkd-field-bg); box-shadow: inset 0 0 0 1px var(--mkd-field-border); }
 
 /* ---------- UIColorWell: a 48 x 24 capsule of the colour in a white rim, in both idioms (measured on macOS 27.2, #216) ---------- */
-.mkd-pack-catalyst .mkd-color[data-el="UIColorWell"] { flex: none; width: 48px; height: 24px; margin: 0; border-radius: 999px; background: var(--mkd-accent); box-shadow: inset 0 0 0 3px var(--mkd-mac-control), 0 0 0 0.5px var(--mkd-mac-control-line), 0 1px 2px rgb(0 0 0 / 0.1); }
+/* it takes its stack's alignment like any control, not base's stretch, which left it at the start of a centred stack (#233) */
+.mkd-pack-catalyst .mkd-color[data-el="UIColorWell"] { flex: none; align-self: auto; width: 48px; height: 24px; margin: 0; border-radius: 999px; background: var(--mkd-accent); box-shadow: inset 0 0 0 3px var(--mkd-mac-control), 0 0 0 0.5px var(--mkd-mac-control-line), 0 1px 2px rgb(0 0 0 / 0.1); }
 /* the rim is an inset shadow, so a colour written on the element (an inline background) stays inside it; the iPad idiom is drawn
  * at 77 %: 62.3 x 31.2 there is the same 48 x 24 on the screen */
 .mkd-pack-catalyst .mkd-frame[data-idiom="pad"] .mkd-color[data-el="UIColorWell"] { width: 62.3px; height: 31.2px; }

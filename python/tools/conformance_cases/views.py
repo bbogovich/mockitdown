@@ -215,6 +215,12 @@ def control_cases() -> list[Case]:
         Case("control-list-selection", "a List selection outside the sidebar style",
              'List(selection: "Drafts") { Label("Inbox", systemImage: "tray"); Label("Drafts", systemImage: "doc") }'
              '.listStyle(.bordered)', {"device": "desktop", "pack": "swiftui"}),
+        Case("control-picker-style-container", "a pickerStyle on a Form reaches its Picker, the Form keeps its style (#233)",
+             'Form { Picker("Theme", selection: "Light") { Text("Light"); Text("Dark") }\n'
+             '  Toggle("Sync", isOn: true) }.formStyle(.grouped).pickerStyle(.segmented)', {"device": "fit", "pack": "swiftui"}),
+        Case("control-button-symbol-child", "a Button whose label is only Image(systemName:) is icon-only (#233)",
+             'HStack { Button(action: {}) { Image(systemName: "gear") }\n'
+             '  Button(action: {}) { Image(systemName: "gear"); Text("Settings") } }', {"device": "fit", "pack": "swiftui"}),
     ]
     return out
 

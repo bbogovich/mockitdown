@@ -227,7 +227,23 @@
 .mkd-scope .mkd-button[data-role="destructive"]:is([data-variant="glassProminent"]),
 .mkd-scope .mkd-button[data-role="destructive"]:is([data-variant="primary"]) { background: var(--mkd-danger); color: #fff; }
 .mkd-scope .mkd-button[data-state="disabled"] { opacity: 0.35; }
-.mkd-scope .mkd-button__badge { top: -4px; right: -6px; }
+/* a badge on a button without a drawn box follows its content, raised to the top of it as iOS and macOS raise a count
+   beside a symbol, so it covers neither the symbol nor the words and the buttons beside it make room (#233) */
+.mkd-scope .mkd-button > .mkd-button__badge { position: relative; top: auto; right: auto; align-self: flex-start; flex: none; margin: -7px 0 0 2px; box-shadow: none; }
+/* on a drawn box (bordered, prominent, glass, a Mac, visionOS or tvOS push button, a watch button with words, an iOS bar
+   button) it hangs over the top right corner, clear of what the box holds, as on a toolbar item or an app icon */
+.mkd-scope .mkd-button:is([data-variant="bordered"], [data-variant="borderedProminent"], [data-variant="glass"], [data-variant="glassProminent"]) > .mkd-button__badge,
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"], [data-device="vision"], [data-device="tv"]) .mkd-button:not([data-variant]) > .mkd-button__badge,
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"], [data-device="vision"], [data-device="tv"]) .mkd-button[data-variant="automatic"] > .mkd-button__badge,
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-button:is(:not([data-variant]), [data-variant="automatic"]):not([data-icon-only="true"]) > .mkd-button__badge,
+.mkd-scope .mkd-frame:is([data-device^="phone"], [data-device^="tablet"]) :is(.mkd-navbar__leading, .mkd-navbar__trailing) > .mkd-button > .mkd-button__badge,
+.mkd-scope .mkd-frame:is([data-device="watch"], [data-device="vision"], [data-device="tv"]) :is(.mkd-navbar__leading, .mkd-navbar__trailing) > .mkd-button > .mkd-button__badge { position: absolute; top: -10px; right: auto; left: calc(100% - var(--mkd-badge-in, 8px)); margin: 0; box-shadow: 0 0 0 2px var(--mkd-bg); }
+/* a small symbol button has its badge further out, over its edge rather than its corner, so the symbol stays clear */
+.mkd-scope .mkd-button[data-icon-only="true"] { --mkd-badge-in: 4px; }
+/* a bar button with a badge leaves room for it before the next */
+.mkd-scope :is(.mkd-navbar__leading, .mkd-navbar__trailing) > .mkd-button:has(> .mkd-button__badge) { margin-inline-end: 12px; }
+/* in a bar at the top of the screen it hangs less far up, so the screen's edge does not cut it */
+.mkd-scope .mkd-frame :is(.mkd-navbar__leading, .mkd-navbar__trailing) > .mkd-button.mkd-button > .mkd-button__badge.mkd-badge { top: -4px; }
 .mkd-scope :where(.mkd-vstack) > .mkd-button[data-fill~="x"],
 .mkd-scope :where(.mkd-form) > .mkd-button[data-fill~="x"],
 .mkd-scope :where(.mkd-card__body) > .mkd-button[data-fill~="x"],

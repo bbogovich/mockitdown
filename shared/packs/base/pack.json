@@ -227,7 +227,8 @@
       "attr": "variant"
     },
     "pickerStyle": {
-      "attr": "variant"
+      "attr": "variant",
+      "roles": ["select"]
     },
     "toggleStyle": {
       "attr": "variant"

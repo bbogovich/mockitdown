@@ -3489,6 +3489,14 @@
       "area": "control"
     },
     {
+      "name": "control-picker-style-container",
+      "area": "control"
+    },
+    {
+      "name": "control-button-symbol-child",
+      "area": "control"
+    },
+    {
       "name": "present-alert",
       "area": "present"
     },

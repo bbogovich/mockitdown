@@ -1,0 +1,3 @@
+// a pickerStyle on a Form reaches its Picker, the Form keeps its style (#233)
+Form { Picker("Theme", selection: "Light") { Text("Light"); Text("Dark") }
+  Toggle("Sync", isOn: true) }.formStyle(.grouped).pickerStyle(.segmented)

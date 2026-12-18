@@ -38,7 +38,11 @@ class ControlRoles:
         if v.children:
             label = self.views(v.children)
         icon = v.attr("systemImage", "icon", "startIcon", "leadingIcon")
-        icon_only = _bool(v.attr("iconOnly")) or _name(v.attr("labelStyle")) == "iconOnly" or (not label and icon)
+        # a label of symbols alone (`Button(action:) { Image(systemName:) }`) is an icon-only button too
+        shown = v.children or v.slots.get("label") or []
+        symbols = bool(shown) and all(c.role == "image" and c.attr("systemName") for c in shown)
+        icon_only = (_bool(v.attr("iconOnly")) or _name(v.attr("labelStyle")) == "iconOnly" or (not label and icon)
+                     or symbols)
         data = {}
         role = v.attr("role")
         if role:
@@ -60,7 +64,7 @@ class ControlRoles:
             parts.insert(0, '<span class="mkd-button__spinner"></span>')
         parts.append(self.badge_html(v.attr("badge"), "mkd-badge mkd-button__badge"))
         aria = {"role": "button"}
-        if icon_only and label:
+        if icon_only and label and not symbols:
             aria["aria-label"] = re.sub(r"<[^>]+>", "", label)
         return self.open(v, "button", "span", data=data, attrs=aria) + "".join(parts) + "</span>"
 
