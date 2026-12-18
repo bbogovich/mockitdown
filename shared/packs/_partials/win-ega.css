@@ -1,0 +1,125 @@
+/* mockitdown stylesheet partial: win-ega — the controls Windows 1.0 and Windows 2.0 drew alike on the EGA
+ * screen, shared by the win1 and win2 packs (R-PACK-018.C9, R-PACK-020, R-PACK-031). Each includes it at the top
+ * of its pack.css; the builds scope its rules to that pack. The colours are each pack's tokens.
+ *
+ * Here: menu commands, check boxes and radio buttons, cards, edit controls and list boxes, sliders and the Write
+ * ruler, message boxes, the MS-DOS Executive's drive icons and file names, Write's page, and most of the shared
+ * example elements. What differs stays in each pack: the frames, captions, desktops and windows (tiled in win1,
+ * overlapped in win2), the menu bar, push buttons, group boxes, scroll-bar tracks and dialog frames.
+ * A rule both packs share stays in each pack too where one of the pack's own earlier rules of the same
+ * specificity sets the same property, since the partial comes before every rule of the pack.
+ */
+
+/* ---------- menus ---------- */
+.mkd-scope .mkd-menu[data-standalone="true"] .mkd-menu__popup { margin: 0; }
+.mkd-scope .mkd-menuitem { min-height: 18px; padding: 0 14px 0 2px; gap: 4px; border-radius: 0; color: var(--mkd-menu-fg); }
+.mkd-scope .mkd-menuitem__check { width: 12px; }
+.mkd-scope .mkd-menuitem__shortcut { color: inherit; font-size: 13px; padding-left: 18px; }
+.mkd-scope .mkd-menuitem__icon { color: inherit; }
+.mkd-scope .mkd-menu__popup > .mkd-divider { margin: 2px 0; height: 1px; background: var(--mkd-frame-line); }
+
+/* ---------- buttons ---------- */
+.mkd-scope .mkd-button:where([data-state="focused"]) .mkd-button__label { outline: 1px dotted currentColor; outline-offset: 1px; }
+.mkd-scope .mkd-button__caret { display: none; }
+.mkd-scope .mkd-button[data-variant="tool"] .mkd-icon { width: 16px; height: 16px; }
+
+/* ---------- check boxes, radio buttons, group boxes ---------- */
+.mkd-scope .mkd-checkbox, .mkd-scope .mkd-radio { gap: 6px; }
+.mkd-scope .mkd-checkbox__box { width: 13px; height: 13px; border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-field-bg); }
+.mkd-scope .mkd-checkbox__box .mkd-icon { display: none; }
+.mkd-scope .mkd-checkbox:where([data-checked="true"], [data-checked="mixed"]) .mkd-checkbox__box { border-color: var(--mkd-frame-line); background: linear-gradient(45deg, transparent 46%, var(--mkd-fg) 46% 54%, transparent 54%), linear-gradient(-45deg, transparent 46%, var(--mkd-fg) 46% 54%, transparent 54%), var(--mkd-field-bg); }
+.mkd-scope .mkd-checkbox:where([data-checked="mixed"]) .mkd-checkbox__box { background: var(--mkd-surface-3); }
+.mkd-scope .mkd-radio__dot { width: 13px; height: 13px; border: 1px solid var(--mkd-frame-line); background: var(--mkd-field-bg); }
+.mkd-scope .mkd-radio:where([data-checked="true"]) .mkd-radio__dot { border-color: var(--mkd-frame-line); }
+.mkd-scope .mkd-radio:where([data-checked="true"]) .mkd-radio__dot::after { inset: 3px; background: var(--mkd-fg); }
+.mkd-scope :where(.mkd-checkbox, .mkd-radio):where([data-state="disabled"]) { opacity: 1; color: var(--mkd-disabled-fg); }
+.mkd-scope .mkd-radiogroup, .mkd-scope .mkd-radiogroup__items { gap: 4px; }
+.mkd-scope .mkd-card { border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-surface); }
+
+/* ---------- edit controls, list boxes ---------- */
+.mkd-scope .mkd-field { gap: 2px; min-width: 80px; }
+.mkd-scope .mkd-field__control { min-height: 22px; padding: 0 3px; border: 1px solid var(--mkd-field-border); border-radius: 0; background: var(--mkd-field-bg); }
+.mkd-scope .mkd-field:where([data-state="focused"]) .mkd-field__control { border-color: var(--mkd-field-border); box-shadow: none; }
+.mkd-scope .mkd-field__input[data-placeholder="true"] { color: var(--mkd-fg-3); }
+.mkd-scope .mkd-field__helper { font-size: 12px; color: var(--mkd-fg); }
+.mkd-scope .mkd-field:where([data-state="disabled"]) { opacity: 1; color: var(--mkd-disabled-fg); }
+.mkd-scope .mkd-field:where([data-kind="multiline"]) .mkd-field__control { padding: 2px 3px; }
+.mkd-scope .mkd-select__option { padding: 0 4px; border-radius: 0; }
+.mkd-scope .mkd-select__option[aria-selected="true"] { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+.mkd-scope .mkd-list { border: 1px solid var(--mkd-frame-line); background: var(--mkd-field-bg); }
+.mkd-scope .mkd-list__header { padding: 2px 4px; font-size: 13px; color: var(--mkd-fg); border-bottom: 1px solid var(--mkd-frame-line); }
+.mkd-scope .mkd-listitem { min-height: 17px; padding: 0 4px; gap: 6px; border-bottom: 0; }
+.mkd-scope .mkd-listitem:where([data-selected="true"]) { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+.mkd-scope .mkd-listitem__subtitle, .mkd-scope .mkd-listitem__trailing { color: inherit; font-size: 13px; }
+
+/* ---------- scroll bars and the Write ruler ---------- */
+.mkd-scope .mkd-slider { gap: 2px; min-width: 60px; }
+.mkd-scope .mkd-slider__label { font-size: 13px; }
+.mkd-scope .mkd-slider__track { height: 16px; border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-scroll-bg); }
+.mkd-scope .mkd-slider__fill { display: none; }
+.mkd-scope .mkd-slider__thumb { width: 16px; height: 16px; margin: -8px 0 0 -8px; border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-box-bg); box-shadow: none; }
+.mkd-scope .mkd-slider[data-variant="scrollbar"] .mkd-slider__control { gap: 0; }
+.mkd-scope .mkd-slider[data-variant="scrollbar"] .mkd-slider__thumb { margin-left: -8px; height: 16px; top: -1px; margin-top: 0; }
+.mkd-scope .mkd-slider[data-orientation="vertical"] .mkd-slider__thumb { left: -1px !important; top: 0; margin: 0; }
+.mkd-scope .mkd-slider[data-variant="ruler"] .mkd-slider__ticks { align-items: flex-end; }
+.mkd-scope .mkd-slider[data-variant="ruler"] .mkd-slider__ticks i { width: 1px; height: 6px; background: var(--mkd-fg); opacity: 1; }
+.mkd-scope .mkd-slider[data-variant="ruler"] .mkd-slider__thumb { display: none; }
+
+/* ---------- dialogs and message boxes ---------- */
+.mkd-scope .mkd-scrim { background: transparent; }
+.mkd-scope .mkd-dialog__message { color: inherit; }
+.mkd-scope .mkd-dialog__actions { justify-content: center; gap: 14px; padding-top: 4px; }
+.mkd-scope .mkd-dialog__icon { color: inherit; }
+.mkd-scope .mkd-dialog[data-variant="alert"] { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
+.mkd-scope .mkd-dialog[data-variant="alert"] > .mkd-dialog__header { grid-column: 1 / -1; grid-row: 1; }
+.mkd-scope .mkd-dialog[data-variant="alert"] > .mkd-dialog__icon { grid-column: 1; grid-row: 2; }
+.mkd-scope .mkd-dialog[data-variant="alert"] > .mkd-dialog__message { grid-column: 2; grid-row: 2; }
+.mkd-scope .mkd-dialog[data-variant="alert"] > .mkd-dialog__body { grid-column: 1 / -1; }
+.mkd-scope .mkd-dialog[data-variant="alert"] > .mkd-dialog__actions { grid-column: 1 / -1; }
+
+/* ---------- MS-DOS Executive ---------- */
+.mkd-scope .mkd-chip[data-el="DriveIcon"][data-selected="true"] { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); border-color: var(--mkd-frame-line); }
+.mkd-scope .mkd-chip[data-el="DriveIcon"] .mkd-chip__check { display: none; }
+.mkd-scope .mkd-text[data-el="FileName"] { justify-self: start; padding: 0 3px; white-space: nowrap; }
+.mkd-scope .mkd-text[data-el="FileName"][data-selected="true"] { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+
+/* ---------- static text, misc ---------- */
+.mkd-scope .mkd-vstack[data-el="PageView"] { align-items: stretch; gap: 6px; font-family: "Times New Roman", Times, serif; font-weight: 400; font-size: 14px; }
+.mkd-scope .mkd-vstack[data-el="PageView"] :where([data-font]) { font-weight: 700; }
+.mkd-scope .mkd-text[data-el="RText"] { text-align: right; }
+.mkd-scope .mkd-text[data-el="CText"] { text-align: center; }
+.mkd-scope .mkd-toolbar { gap: 4px; }
+.mkd-scope .mkd-divider { background: var(--mkd-frame-line); }
+.mkd-scope .mkd-swatches__items { gap: 0; }
+.mkd-scope .mkd-swatches__swatch { width: 22px; height: 18px; border-radius: 0; border: 1px solid var(--mkd-frame-line); margin: 0 -1px 0 0; box-shadow: none; }
+.mkd-scope .mkd-swatches__swatch[aria-selected="true"] { outline: 2px solid var(--mkd-frame-line); outline-offset: -4px; }
+.mkd-scope .mkd-canvas { background: var(--mkd-bg); border: 1px solid var(--mkd-frame-line); }
+.mkd-scope .mkd-progress__track { height: 14px; border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-bg); }
+.mkd-scope .mkd-alert { border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-box-bg); }
+.mkd-scope .mkd-alert__icon { color: inherit; }
+.mkd-scope .mkd-section__header { color: var(--mkd-fg); font-size: 13px; }
+.mkd-scope .mkd-labeled__value { color: var(--mkd-fg); }
+.mkd-scope .mkd-badge { border-radius: 0; background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+.mkd-scope .mkd-kbd__key { border: 1px solid var(--mkd-frame-line); border-radius: 3px; background: var(--mkd-box-bg); color: var(--mkd-box-fg); box-shadow: none; }
+.mkd-scope .mkd-code { border: 1px solid var(--mkd-frame-line); border-radius: 0; }
+.mkd-scope .mkd-code[data-kind="terminal"] .mkd-code__bar { display: none; }
+.mkd-scope .mkd-code__prompt, .mkd-scope .mkd-code__cmd { color: var(--mkd-term-prompt); font-weight: 400; }
+.mkd-scope .mkd-table-wrap { border: 1px solid var(--mkd-frame-line); border-radius: 0; }
+.mkd-scope .mkd-table th, .mkd-scope .mkd-table td { padding: 1px 6px; border-bottom: 0; }
+.mkd-scope .mkd-table th { color: var(--mkd-fg); background: var(--mkd-bg); border-bottom: 1px solid var(--mkd-frame-line); }
+.mkd-scope .mkd-table tr[aria-selected="true"] td { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+.mkd-scope .mkd-chart__slice { stroke: var(--mkd-frame-line); stroke-width: 1; }
+.mkd-scope .mkd-chart__axis { stroke: var(--mkd-frame-line); }
+.mkd-scope .mkd-chart__line { stroke-linecap: square; stroke-linejoin: miter; }
+
+/* ---------- the shared example elements in the period's controls and EGA colours (R-PACK-031) ---------- */
+.mkd-scope .mkd-gantt__bar { border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-bar); }
+.mkd-scope .mkd-map__me { box-shadow: none; border: 2px solid var(--mkd-frame-line); }
+.mkd-scope .mkd-toggle__track { width: 13px; height: 13px; box-sizing: border-box; border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-field-bg); }
+.mkd-scope .mkd-toggle__thumb { display: none; }
+/* a toast's layer puts its message box in the middle of the screen */
+.mkd-scope .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mkd-scope .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+/* a statistic's figure stays inside its box: one bold step above the system font */
+.mkd-scope .mkd-stat { padding: 6px 8px; }
+.mkd-scope .mkd-stat__value { font-size: var(--mkd-fs-title2); }

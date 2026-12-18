@@ -13,6 +13,12 @@ from mockitdown import RenderOptions, render
 from mockitdown.packs import PackRegistry
 
 
+def _stylesheet():
+    """The pack's stylesheet with the partial it shares with win2 (R-PACK-018.C9)."""
+    return "\n".join((SHARED / "packs" / path).read_text(encoding="utf-8")
+                     for path in ("win1/pack.css", "_partials/win-ega.css"))
+
+
 class Win1PackTests(RetroPackChecks, unittest.TestCase):
     """R-PACK-020 TC-1: Windows 1.0 in its default EGA colours."""
 
@@ -78,7 +84,7 @@ class Win1PackTests(RetroPackChecks, unittest.TestCase):
         self.assertEqual(len(self.pack["elements"]), 53)
 
     def test_stylesheet_parts(self):  # C4, C5, C6, C7
-        css = (SHARED / "packs" / "win1" / "pack.css").read_text(encoding="utf-8")
+        css = _stylesheet()
         for needle in ("var(--mkd-desktop-dither)", "var(--mkd-icon-area-dither)", "var(--mkd-caption-dot-dark)",
                        "var(--mkd-caption-dot-light)", "var(--mkd-caption-title-bg)", "var(--mkd-menu-popup-bg)",
                        "var(--mkd-workspace)"):
@@ -133,7 +139,7 @@ class Win1PackTests(RetroPackChecks, unittest.TestCase):
                     self.assertIn(entry.get("variants", {}).get("win1"), (None, f"{entry['id']}-compact.mockitdown"))
 
     def test_shared_example_rules(self):  # C12
-        css = (SHARED / "packs" / "win1" / "pack.css").read_text(encoding="utf-8")
+        css = _stylesheet()
         for needle in ('.mkd-navitem[data-selected="true"] > .mkd-navitem__row', ".mkd-schedule__event > *",
                        ".mkd-chart__area", ".mkd-stat__value"):
             self.assertIn(needle, css)

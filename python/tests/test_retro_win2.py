@@ -12,6 +12,12 @@ from tests.retro_helpers import SHARED, RetroPackChecks, _pack_json
 from mockitdown import RenderOptions, render
 
 
+def _stylesheet():
+    """The pack's stylesheet with the partial it shares with win1 (R-PACK-018.C9)."""
+    return "\n".join((SHARED / "packs" / path).read_text(encoding="utf-8")
+                     for path in ("win2/pack.css", "_partials/win-ega.css"))
+
+
 class Win2PackTests(RetroPackChecks, unittest.TestCase):
     """R-PACK-008 TC-2 (C10, C20, C21) for Windows 2.x, which has no requirement of its own; the colours are the
     default scheme of the Windows 2.03 screenshots on toastytech's GUI Gallery (SRC-18#refs)."""
@@ -79,7 +85,7 @@ class Win2PackTests(RetroPackChecks, unittest.TestCase):
         for key in ("desktop", "map-land", "map-water", "map-park", "map-road", "menu-bg", "dialog-frame"):
             self.assertIn(key, dark, key)
         self.assertEqual(dark["desktop"].lower(), "#000000")
-        css = (SHARED / "packs" / "win2" / "pack.css").read_text(encoding="utf-8")
+        css = _stylesheet()
         self.assertIn("filter: var(--mkd-imagery)", css)
 
     def test_no_logo_and_no_trademarks(self):  # C20, R-PACK-008.C11: Windows 2 showed no logo on its desktop
@@ -87,7 +93,7 @@ class Win2PackTests(RetroPackChecks, unittest.TestCase):
         self.assertFalse([g for g in self.pack.get("glyphs", {}) if "logo" in g.lower()])
 
     def test_stylesheet_parts(self):  # C20: the dithered frames and scroll shafts, title boxes, arrow boxes
-        css = (SHARED / "packs" / "win2" / "pack.css").read_text(encoding="utf-8")
+        css = _stylesheet()
         for needle in ("repeating-conic-gradient(var(--mkd-frame-line)", "var(--mkd-scroll-dither)",
                        "var(--mkd-dialog-frame)", "var(--mkd-menu-hilite-bg)", "var(--mkd-caption-title-bg)",
                        'mask: url("data:image/svg+xml', "background-clip: text"):
