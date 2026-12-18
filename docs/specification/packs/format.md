@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.30.5
+spec_version: 0.30.6
 status: draft
 updated: 2026-12-18
 page_id: PACK.1
@@ -1062,7 +1062,7 @@ screenshots and the KDE logo of Wikimedia Commons, and the screenshot of KMail o
 
 | | Statement |
 |---|---|
-| C1 | mockitdown MUST ship these packs: `base` (neutral wireframe, the core vocabulary), `swiftui` (SwiftUI on iOS, iPadOS, macOS, watchOS, visionOS and tvOS, one platform entry each, R-PACK-048), `fluent` (Fluent 2 · WinUI 3), `mui` (Material UI v9, React), `angular-material` (Angular Material), `sapui5` (SAPUI5 with the Fiori Horizon theme), `bootstrap` (Bootstrap 5.3), `shadcn` (shadcn/ui), `antd` (Ant Design 5, React), `tailwind` (Tailwind Catalyst, Tailwind Plus), `carbon` (IBM Carbon 11), `primer` (GitHub Primer), `vuetify` (Vuetify 3, Vue), `prime` (PrimeVue 4 / PrimeNG with the Aura theme), `slds` (Salesforce Lightning Design System 2, Cosmos theme), `atlassian` (Atlassian Design System, visual refresh), `sketch` (hand-drawn wireframe), `android` (Jetpack Compose Material 3), `gtk` (GTK 4 with libadwaita), `qt` (Qt 6 Widgets, Fusion), `avalonia` (Avalonia UI 11, Fluent theme) and `kde-plasma` (KDE Plasma 6, Breeze). |
+| C1 | mockitdown MUST ship these packs: `base` (neutral wireframe, the core vocabulary), `swiftui` (SwiftUI on iOS, iPadOS, macOS, watchOS, visionOS and tvOS, one platform entry each, R-PACK-048), `fluent` (Fluent 2 · WinUI 3), `mui` (Material UI v9, React), `angular-material` (Angular Material), `sapui5` (SAPUI5 with the Fiori Horizon theme), `bootstrap` (Bootstrap 5.3), `shadcn` (shadcn/ui), `antd` (Ant Design 5, React), `tailwind` (Tailwind Catalyst, Tailwind Plus), `carbon` (IBM Carbon 11), `primer` (GitHub Primer), `vuetify` (Vuetify 3, Vue), `prime` (PrimeVue 4 / PrimeNG with the Aura theme), `slds` (Salesforce Lightning Design System 2, Cosmos theme), `atlassian` (Atlassian Design System, visual refresh), `sketch` (hand-drawn wireframe), `android` (Jetpack Compose Material 3), `gtk` (GTK 4 with libadwaita), `qt` (Qt 6 Widgets, Fusion), `avalonia` (Avalonia UI 12, Fluent theme) and `kde-plasma` (KDE Plasma 6, Breeze). |
 | C7 | mockitdown MUST ship the retro packs `nls` (Engelbart's NLS, 1968), `xerox-star` (Xerox Star), `lisa` (Lisa Office System), `mac-classic` (Macintosh System 1–6), `win1` (Windows 1.0), `win2` (Windows 2.x), `gsos` (Apple IIgs GS/OS), `nextstep` (NeXTSTEP, greyscale), `openstep` (OPENSTEP 4.2, the final colour release, R-PACK-050), `win31` (Windows 3.1.1), `win95` (Windows 95), `macos9` (Mac OS 9, Platinum), `cde` (Solaris CDE), `aqua` (Mac OS X Aqua), `winxp` (Windows XP, Luna) and `vista` (Windows Vista, Aero), and the hidden easter-egg packs `lcars`, `phosphor` and `hologram` (R-PACK-010, ADR-16). |
 | C2 | Every shipped pack other than `base` MUST extend `base` directly or indirectly, declare at least one import module, define light and dark tokens, and choose a default device and per-device chrome that match its platform. |
 | C3 | The `swiftui` pack MUST be selected by `import SwiftUI`. |
@@ -1814,6 +1814,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.30.6 | 2026-12-18 | as built (#236): the avalonia pack follows Avalonia UI 12 (12.2) with the Fluent theme |
 | 0.30.5 | 2026-12-18 | as built (#233): pickerStyle on a container styles its Pickers, the container keeps its style (R-PACK-009.C2); a Button labelled only by symbols is icon-only (R-PACK-014.C21); swiftui's button badge after its content or over a drawn box's corner, covering neither symbol nor words (C22); the Mac alert's generic app icon (R-PACK-048.C17) and no destination text for a form's NavigationLink (C18); catalyst's UIColorWell takes its stack's alignment (R-PACK-041.C8); riscos's bell without the alarm's red marks (R-PACK-024.C12) |
 | 0.30.4 | 2026-12-18 | as built (#235): a dialog's buttons inside its panel at any width; a button's badge over its corner with a ring; list-detail's last column kept on small screens; Star's property sheet whole; win31 names broken between words; win95's dark icon outlines; win1's dark inactive title; one source per History footnote label |
 | 0.30.0 | 2026-12-17 | Psion Series 3a (Retro Mobile), Apple II DeskTop 1.1 and QNX 6.2.1 Photon (Retro) as new packs (SRC-36) |
@@ -1917,6 +1918,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.30.0 | 2026-12-17 | Psion Series 3a (Retro Mobile), Apple II DeskTop 1.1 and QNX 6.2.1 Photon (Retro) as new packs (SRC-36) |
 | 0.28.0 | 2026-12-17 | the final, colour release of NeXTSTEP as a new Retro pack openstep (SRC-34) |
 | 0.27.5 | 2026-12-16 | as built (#223): the header tabs are eight, History after Gallery on both sites; the History's checks cover the pages written so far, the timeline leaves out the Core and Wireframe packs, which imitate no system, and links an era section once its page exists |
 | 0.27.4 | 2026-12-16 | as built (#222): the handheld packs stand in the Retro Mobile group and the Web packs where their names put them (R-PACK-012.C9, C10) |

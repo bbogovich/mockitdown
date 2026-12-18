@@ -24,9 +24,10 @@ section of the published site (R-PACK-012).
 | `angular-material` | Angular Material · Material 3 (azure theme) | Angular Material 20 | desktop · browser | `pack="angular-material"`, `import AngularMaterial`, `import Angular` | 93 |
 | `antd` | Ant Design (antd) + ProComponents · React, default token theme | v5 | desktop · browser | `pack="antd"`, `import Antd`, `import AntDesign`, `import ProComponents` | 150 |
 | `appkit-classic` | AppKit · macOS 13 to 15 | macOS 14 | desktop · macos | `pack="appkit-classic"`, `import AppKit`, `import Cocoa`, `import AppKitClassic` | 61 |
+| `apple2-desktop` | Apple II DeskTop 1.1 (1986), Apple's release of MouseDesk by Version Soft, on the enhanced Apple IIe and the Apple IIc · double high resolution, 560 × 192 in black and white, ProDOS 8 | Apple II DeskTop 1.1 | desktop · none | `pack="apple2-desktop"`, `import AppleIIDeskTop`, `import MouseDesk`, `import A2Desktop` | 35 |
 | `aqua` | Mac OS X Aqua, early era (10.0 Cheetah – 10.2 Jaguar, Cocoa / Carbon) | Mac OS X 10.2 | desktop · window | `pack="aqua"`, `import Aqua`, `import MacOSX`, `import Cheetah`, `import Jaguar` | 78 |
 | `atlassian` | Atlassian Design System · Atlaskit, visual refresh (approximated) | visual refresh | desktop · browser | `pack="atlassian"`, `import Atlassian`, `import Atlaskit` | 46 |
-| `avalonia` | Avalonia UI 11 · FluentTheme (cross-platform .NET desktop apps) | Avalonia 11.3 | desktop · windows | `pack="avalonia"`, `import Avalonia`, `import AvaloniaUI`, `import Avalonia.Controls`, `import Avalonia.Themes.Fluent` | 96 |
+| `avalonia` | Avalonia UI 12 · FluentTheme (cross-platform .NET desktop apps) | Avalonia 12.2 | desktop · windows | `pack="avalonia"`, `import Avalonia`, `import AvaloniaUI`, `import Avalonia.Controls`, `import Avalonia.Themes.Fluent` | 105 |
 | `base` | Neutral wireframe (the portable core every pack extends) | 1 | desktop · none | `pack="base"`, `import Wireframe`, `import Mockitdown` | 134 |
 | `beos` | BeOS R5 (2000): the Tracker, the Deskbar and the Interface Kit's controls, in 32-bit colour | BeOS R5 | desktop · none | `pack="beos"`, `import BeOS`, `import BeAPI`, `import InterfaceKit`, `import Tracker` | 27 |
 | `blackberry` | BlackBerry OS 5.0 on the BlackBerry Bold 9700 (Research In Motion, 2009): the Home screen with its banner, dock and application grid, lists in the blue focus highlight, the BlackBerry menu and dialogs in the Precision theme on the 480 × 360 screen | BlackBerry OS 5.0 | phone · none | `pack="blackberry"`, `import BlackBerry`, `import BlackBerryOS`, `import RIM` | 22 |
@@ -52,12 +53,15 @@ section of the published site (R-PACK-012).
 | `mui` | Material UI (MUI Core + MUI X) · React, default theme | v9 | desktop · browser | `pack="mui"`, `import MaterialUI`, `import MUI` | 116 |
 | `news` | Sun NeWS 1.1 (1988), the Network extensible Window System, on a Sun-3's 1152 × 900 colour screen: the Lite toolkit's windows and pull-right menus | NeWS 1.1 | desktop · none | `pack="news"`, `import NeWS`, `import SunNeWS`, `import LiteToolkit` | 23 |
 | `newton` | Newton OS 2.1 on the MessagePad 2000/2100 (Apple, 1997): the Notepad, the Extras drawer and the button bar on the 320 × 480 greyscale screen | Newton OS 2.1 | phone · none | `pack="newton"`, `import Newton`, `import NewtonOS`, `import NewtonScript` | 23 |
-| `nextstep` | NeXTSTEP 3.x Application Kit / OPENSTEP 4 · Workspace Manager (1989–1997) | NeXTSTEP 3.3 | desktop · window | `pack="nextstep"`, `import NeXTSTEP`, `import AppKitNeXT`, `import OpenStep` | 79 |
+| `nextstep` | NeXTSTEP 3.x Application Kit · Workspace Manager on the MegaPixel display's four greys (1989–1995) | NeXTSTEP 3.3 | desktop · window | `pack="nextstep"`, `import NeXTSTEP`, `import AppKitNeXT` | 79 |
 | `nls` | oN-Line System, SRI Augmentation Research Center — as shown at the Fall Joint Computer Conference, 9 December 1968 | NLS on the SDS 940, 1968 | desktop · none | `pack="nls"`, `import NLS`, `import OnLineSystem`, `import ARC` | 30 |
+| `openstep` | OPENSTEP 4.2 for Mach · Application Kit and Workspace Manager on a colour display (1997) | OPENSTEP 4.2 | desktop · window | `pack="openstep"`, `import OpenStep` | 79 |
 | `palm` | Palm OS 3.5 on the Palm V (Palm Computing, 1999): the Launcher, forms under their title tabs and the Graffiti silkscreen on the 160 × 160 greyscale screen | Palm OS 3.5 | phone · none | `pack="palm"`, `import PalmOS`, `import Palm`, `import PalmPilot` | 24 |
 | `perq` | Three Rivers (ICL) PERQ (1980): the PERQ Operating System, its command screen, DP, Pepper and the Font Editor, 1-bit | POS F.1 | desktop · none | `pack="perq"`, `import PERQ`, `import POS` | 32 |
 | `prime` | PrimeVue 4 / PrimeNG 18+ / PrimeReact (styled mode) · Aura theme preset | PrimeVue 4 · @primeuix/themes Aura | desktop · browser | `pack="prime"`, `import PrimeVue`, `import PrimeNG`, `import PrimeReact`, `import Prime` | 123 |
 | `primer` | GitHub Primer · Primer React components and Primer CSS, primitives light/dark default themes | Primer React 37 · Primer Primitives 10 | desktop · browser | `pack="primer"`, `import Primer`, `import PrimerReact`, `import GitHub` | 140 |
+| `psion` | Psion Series 3a (Psion PLC, 1993), SIBO hardware and EPOC16: the System screen, the built-in applications with their status window, menus and dialogs on the 480 × 160 greyscale screen | Psion Series 3a | phone · none | `pack="psion"`, `import Psion`, `import SIBO`, `import EPOC16` | 24 |
+| `qnx-photon` | QNX 6.2.1 · the Photon microGUI: pwm's windows, the shelf down the right edge, the taskbar with the Launch menu, the Pt widgets | QNX 6.2.1 | desktop · window | `pack="qnx-photon"`, `import Photon`, `import QNX`, `import PhotonMicroGUI` | 30 |
 | `qt` | Qt 6 Widgets · Fusion style (cross-platform default palette) | Qt 6.8 | desktop · windows | `pack="qt"`, `import Qt`, `import QtWidgets`, `import Qt6`, `import PySide`, `import PyQt` | 76 |
 | `riscos` | Acorn RISC OS 3.11 desktop (1992), the Wimp on the Archimedes in mode 20: 640 × 512 in sixteen colours | RISC OS 3.11 | desktop · none | `pack="riscos"`, `import RISCOS`, `import Acorn`, `import Archimedes`, `import Wimp` | 22 |
 | `sapui5` | SAPUI5 / OpenUI5 · SAP Fiori Horizon theme (sap_horizon, sap_horizon_dark) | 1.136 | desktop · browser | `pack="sapui5"`, `import SAPUI5`, `import OpenUI5`, `import UI5`, `import Fiori`, `import sap.m`, `import sap.f`, `import sap.uxap`, `import sap.tnt` | 128 |
@@ -587,12 +591,12 @@ the [Role catalogue](../rendering/roles.md).
 | Element | Role | Arguments | Defaults | Notes |
 |---|---|---|---|---|
 | `AccessText` | text | content |  |  |
-| `AutoCompleteBox` | select | label | variant: "autocomplete" | AutoCompleteBox(text: "Lis", items: ["Lisbon", "Lismore"], isDropDownOpen: true, watermark:) |
+| `AutoCompleteBox` | select | label | variant: "autocomplete" | AutoCompleteBox(text: "Lis", items: ["Lisbon", "Lismore"], isDropDownOpen: true, placeholderText:) |
 | `Border` | vstack |  | alignment: "stretch" | A decorator: style with .padding / .background / .cornerRadius / .border |
 | `Button` | button | label | variant: "default" | Button("Save", icon:) · classes: "accent" (Classes="accent") for the accent button |
 | `ButtonSpinner` | textfield | text | kind: "number", trailingIcon: "chevron.up.down" |  |
 | `Calendar` | calendar |  | showToday: true | Calendar(selectedDate: "2026-11-18") — today (Nov 23) has the accent fill, the selection an accent ring |
-| `CalendarDatePicker` | datepicker | label | format: "numeric" | CalendarDatePicker(selectedDate: "2026-11-23", watermark:) — a TextBox with a calendar button |
+| `CalendarDatePicker` | datepicker | label | format: "numeric" | CalendarDatePicker(selectedDate: "2026-11-23", placeholderText:) — a TextBox with a calendar button |
 | `Canvas` | canvas |  |  | Absolute positioning: place children with .position(x:y:) (Canvas.Left/Top) |
 | `Carousel` | zstack |  |  | Carousel { current item } — one item at a time |
 | `CartesianChart` | chart |  | kind: "line" | LiveCharts2 CartesianChart(kind: .line/.bar/.area, series:, labels:) |
@@ -603,6 +607,10 @@ the [Role catalogue](../rendering/roles.md).
 | `ColorView` | swatches | label |  | ColorView palette: colors: [..], selection: |
 | `ComboBox` | select | label |  | ComboBox(items: ["S", "M"], selectedItem: "M", placeholderText:, isDropDownOpen: true) or ComboBoxItem children |
 | `ComboBoxItem` | text | content |  |  |
+| `CommandBar` | toolbar |  | variant: "commandBar" | CommandBar { CommandBarButton("Save", icon: "Save") · CommandBarSeparator() · CommandBarToggleButton(…) } — 12: 48px bar on ChromeMedium, labels below the icons |
+| `CommandBarButton` | button | label | variant: "commandBar" | CommandBarButton("Save", icon: "Save") — 68 x 40, the 11px label below the icon |
+| `CommandBarSeparator` | divider |  |  |  |
+| `CommandBarToggleButton` | button | label | variant: "commandBar" | CommandBarToggleButton("Bold", icon:, isChecked: true) — checked on the accent |
 | `ContentControl` | group |  |  | Hosts one piece of content |
 | `ContentPresenter` | group |  |  |  |
 | `ContextMenu` | menu |  |  | ContextMenu { MenuItem… } — an open popup (place it with .padding / .position) |
@@ -617,9 +625,11 @@ the [Role catalogue](../rendering/roles.md).
 | `DropDownButton` | button | label | dropdown: true, variant: "default" | Button with a chevron that opens a Flyout |
 | `Ellipse` | shape |  | shape: "ellipse" |  |
 | `Expander` | accordion | header |  | Expander("Header", isExpanded: true) { content } |
+| `FlexPanel` | hstack |  | wrap: true | FlexPanel(columnSpacing: 8) { children } — 12.2's CSS-flexbox panel, laid out as a wrapping row |
 | `Flyout` | card | title | variant: "flyout" | A light-dismiss popup surface; place with .overlay(alignment:) or .position |
 | `Grid` | grid |  |  | Grid(columns: 3, spacing: 12) { … } — column count (ColumnDefinitions as a count), or GridRow children |
 | `GridSplitter` | divider |  |  | A draggable divider between grid cells |
+| `GroupBox` | section | header | variant: "groupBox" | GroupBox("Account") { content } — 12: a 1px rounded frame with the 16px header set in a gap of its top edge |
 | `HeaderedContentControl` | section | header |  | HeaderedContentControl("Header") { content } |
 | `HyperlinkButton` | button | label | variant: "hyperlink" | HyperlinkButton("Learn more", navigateUri:) — link-styled button |
 | `Image` | image | name |  | Image("assets/images/photo-1.svg") or Image(source:) |
@@ -640,6 +650,7 @@ the [Role catalogue](../rendering/roles.md).
 | `Path` | shape |  | shape: "rectangle" |  |
 | `PathIcon` | icon | name |  | PathIcon("Settings") — a geometry icon (FluentIcons names work) |
 | `PieChart` | chart |  | kind: "donut" | LiveCharts2 PieChart(values:, labels:) |
+| `PipsPager` | pagination |  | variant: "pips" | PipsPager(numberOfPages: 5, page: 2) — 12: 12 x 24 pips with 4px dots (6px current) between the previous and next buttons |
 | `PolarChart` | chart |  | kind: "radar" | LiveCharts2 PolarChart(series:, labels:) |
 | `Popup` | card | title | variant: "flyout" |  |
 | `ProgressBar` | progress | label | total: 100 | ProgressBar(value: 60) — 0…100 (Maximum:); no value = indeterminate; showProgressText: true |
@@ -663,11 +674,13 @@ the [Role catalogue](../rendering/roles.md).
 | `TabItem` | tab | label |  |  |
 | `TabStrip` | tabs | items | placement: "top", variant: "tabStrip" | TabStrip(items: [..], selectedIndex:) — headers only |
 | `TabStripItem` | tab | label |  |  |
+| `TableView` | table |  | variant: "tableView" | TableView(columns: [...], rows: [[...]], selected: [1]) or TableViewColumn children — 12.1's read-only table |
+| `TableViewColumn` | tablecolumn | title |  |  |
 | `TextBlock` | text | content |  | TextBlock("Hi", classes: "h2") — Text; .font(.title2), FontWeight via .bold() |
-| `TextBox` | textfield | text |  | TextBox("text", watermark: "Hint", label:) · .passwordChar("•") · .acceptsReturn() (rows:) · classes: "clearButton" / "revealPasswordButton" |
+| `TextBox` | textfield | text |  | TextBox("text", placeholderText: "Hint", label:) · .passwordChar("•") · .acceptsReturn() (rows:) · classes: "clearButton" / "revealPasswordButton" — watermark: is 11's name, still accepted |
 | `TextEditor` | code | code |  | AvaloniaEdit TextEditor("…", language:, lineNumbers:, highlight: [3]) — ShowLineNumbers |
 | `TimePicker` | datepicker | label | kind: "time", variant: "fields" | TimePicker(selectedTime: "7:30 AM") |
-| `TitleBar` | appbar | title |  | A client-area title bar (ExtendClientAreaToDecorationsHint): TitleBar("App", logo:) { trailing controls } |
+| `TitleBar` | appbar | title |  | Avalonia 11's client-area TitleBar (ExtendClientAreaToDecorationsHint), removed in 12, kept so 11's mockups render: TitleBar("App", logo:) { trailing controls } |
 | `ToggleButton` | button | label | variant: "default" | ToggleButton("Bold", isChecked: true) — checked uses the accent fill |
 | `ToggleSplitButton` | button | label | split: true, variant: "default" | SplitButton whose primary part toggles (isChecked:) |
 | `ToggleSwitch` | toggle | label | offText: "Off", onText: "On" | ToggleSwitch("Wi-Fi", isChecked: true, onContent:, offContent:) — Content is the header above the switch |
@@ -4823,7 +4836,7 @@ the [Role catalogue](../rendering/roles.md).
 | Element | Role | Arguments | Defaults | Notes |
 |---|---|---|---|---|
 | `AltoScreen` | zstack |  | alignment: "topLeading" | The whole 606 x 808 display, white: an Alto program owns it and draws no window frame. Holds one program (Executive, Neptune, Bravo or SmalltalkScreen), or parts placed with .position(x:y:) |
-| `Bravo` | card | title, status | title: "READY: Select operand or type command" | Bravo, the first WYSIWYG editor: its command line and status line across the top, then one or more BravoWindow |
+| `Bravo` | card | title, status | title: "READY: Select operand or type command" | Bravo, widely regarded as the first WYSIWYG editor: its command line and status line across the top, then one or more BravoWindow |
 | `BravoHeading` | text | content |  | A heading of a Bravo document, in bold; .selected() underlines it, .highlighted() inverts it |
 | `BravoParagraph` | text | content |  | A justified paragraph of a Bravo document; Text views inside it run on in the line, so one of them can be .selected() (underlined) or .highlighted() (inverted) |
 | `BravoWindow` | card | title |  | A Bravo window: a black bar the screen's width with the document's name in white, over its formatted text |

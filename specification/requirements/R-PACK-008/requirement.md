@@ -2,8 +2,8 @@
 id: R-PACK-008
 title: Shipped packs
 status: active
-version: 0.30.4
-rev: 67
+version: 0.30.6
+rev: 68
 page: PACK.1
 slot: reqs
 order: 8
@@ -11,12 +11,12 @@ source: [SRC-2, SRC-4, SRC-5, SRC-6, SRC-7, SRC-18, SRC-22, SRC-23, SRC-26, SRC-
 realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-13, ADR-16, ADR-25, ADR-26]
-hash: 5c787253e754
+hash: 6d704df8a5e5
 refs: [ADR-16, ADR-25, F-14, R-DEV-011, R-PACK-009, R-PACK-010, R-PACK-012, R-PACK-019, R-PACK-022, R-PACK-023, R-PACK-024, R-PACK-025, R-PACK-026, R-PACK-027, R-PACK-028, R-PACK-029, R-PACK-031, R-PACK-032, R-PACK-033, R-PACK-036, R-PACK-037, R-PACK-038, R-PACK-039, R-PACK-040, R-PACK-041, R-PACK-042, R-PACK-043, R-PACK-044, R-PACK-045, R-PACK-046, R-PACK-048, R-PACK-050, R-PACK-051, R-PACK-052, R-PACK-053, R-WEB-004, R-WEB-005]
 pins: [specification@0.26.7]
 ---
 
-C1: mockitdown MUST ship these packs: `base` (neutral wireframe, the core vocabulary), `swiftui` (SwiftUI on iOS, iPadOS, macOS, watchOS, visionOS and tvOS, one platform entry each, R-PACK-048), `fluent` (Fluent 2 · WinUI 3), `mui` (Material UI v9, React), `angular-material` (Angular Material), `sapui5` (SAPUI5 with the Fiori Horizon theme), `bootstrap` (Bootstrap 5.3), `shadcn` (shadcn/ui), `antd` (Ant Design 5, React), `tailwind` (Tailwind Catalyst, Tailwind Plus), `carbon` (IBM Carbon 11), `primer` (GitHub Primer), `vuetify` (Vuetify 3, Vue), `prime` (PrimeVue 4 / PrimeNG with the Aura theme), `slds` (Salesforce Lightning Design System 2, Cosmos theme), `atlassian` (Atlassian Design System, visual refresh), `sketch` (hand-drawn wireframe), `android` (Jetpack Compose Material 3), `gtk` (GTK 4 with libadwaita), `qt` (Qt 6 Widgets, Fusion), `avalonia` (Avalonia UI 11, Fluent theme) and `kde-plasma` (KDE Plasma 6, Breeze).
+C1: mockitdown MUST ship these packs: `base` (neutral wireframe, the core vocabulary), `swiftui` (SwiftUI on iOS, iPadOS, macOS, watchOS, visionOS and tvOS, one platform entry each, R-PACK-048), `fluent` (Fluent 2 · WinUI 3), `mui` (Material UI v9, React), `angular-material` (Angular Material), `sapui5` (SAPUI5 with the Fiori Horizon theme), `bootstrap` (Bootstrap 5.3), `shadcn` (shadcn/ui), `antd` (Ant Design 5, React), `tailwind` (Tailwind Catalyst, Tailwind Plus), `carbon` (IBM Carbon 11), `primer` (GitHub Primer), `vuetify` (Vuetify 3, Vue), `prime` (PrimeVue 4 / PrimeNG with the Aura theme), `slds` (Salesforce Lightning Design System 2, Cosmos theme), `atlassian` (Atlassian Design System, visual refresh), `sketch` (hand-drawn wireframe), `android` (Jetpack Compose Material 3), `gtk` (GTK 4 with libadwaita), `qt` (Qt 6 Widgets, Fusion), `avalonia` (Avalonia UI 12, Fluent theme) and `kde-plasma` (KDE Plasma 6, Breeze).
 C7: mockitdown MUST ship the retro packs `nls` (Engelbart's NLS, 1968), `xerox-star` (Xerox Star), `lisa` (Lisa Office System), `mac-classic` (Macintosh System 1–6), `win1` (Windows 1.0), `win2` (Windows 2.x), `gsos` (Apple IIgs GS/OS), `nextstep` (NeXTSTEP, greyscale), `openstep` (OPENSTEP 4.2, the final colour release, R-PACK-050), `win31` (Windows 3.1.1), `win95` (Windows 95), `macos9` (Mac OS 9, Platinum), `cde` (Solaris CDE), `aqua` (Mac OS X Aqua), `winxp` (Windows XP, Luna) and `vista` (Windows Vista, Aero), and the hidden easter-egg packs `lcars`, `phosphor` and `hologram` (R-PACK-010, ADR-16).
 C2: Every shipped pack other than `base` MUST extend `base` directly or indirectly, declare at least one import module, define light and dark tokens, and choose a default device and per-device chrome that match its platform.
 C3: The `swiftui` pack MUST be selected by `import SwiftUI`.

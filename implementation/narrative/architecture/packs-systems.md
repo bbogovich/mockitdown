@@ -1,14 +1,14 @@
 ---
 title: "Packs: the system shells and the shared examples"
-impl_version: 0.3.207
+impl_version: 0.3.231
 status: draft
-updated: 2026-12-16
+updated: 2026-12-18
 page_id: IMPL.PACKS.SYSTEMS
 ---
 
 # Packs: the system shells and the shared examples
 
-Part of [Packs](packs.md) (A-PACK-2): the packs of today's systems and what they share. Realizes R-PACK-008.C38 to C49: `fluent`, the system examples of `swiftui`, `android`, `gtk` and `kde-plasma`, the readable text of `android` and `flutter`, the shared examples in every pack and their content in its card and on the screen.
+Part of [Packs](packs.md) (A-PACK-2): the packs of today's systems and what they share. Realizes R-PACK-008.C38 to C49 and C1's `avalonia`: `fluent`, the system examples of `swiftui`, `android`, `gtk` and `kde-plasma`, the readable text of `android` and `flutter`, the shared examples in every pack and their content in its card and on the screen.
 
 ## Windows 11 — `shared/packs/fluent/` (R-PACK-008.C38, ADR-16.D5)
 
@@ -220,6 +220,31 @@ conformance case `kde-plasma-screen`), `kde-plasma-running`, `kde-plasma-kate` a
 `python/examples/site/docs/packs/kde-plasma.md` shows the desktop and the running applications before its controls.
 Tests: IT-75, IT-78.
 
+## Avalonia UI 12 — `shared/packs/avalonia/` (R-PACK-008.C1, #236)
+
+`avalonia` imitates Avalonia UI's `FluentTheme`, the cross-platform .NET toolkit that draws every control itself; it is
+selected by `import Avalonia` (also `AvaloniaUI`, `Avalonia.Controls`, `Avalonia.Themes.Fluent`), declares no period and
+has no system examples: a mockup is an application window, by default on `desktop` with the system's chrome. Since #236 it
+follows Avalonia 12 (`version` "Avalonia 12.2"), read from `Avalonia.Themes.Fluent` at the tags 11.3.24 and 12.2.2.
+
+12 kept 11's look: the `SystemAccentColor` #0078D7 and its shades, the base, chrome and alt colours of both appearances,
+`ControlCornerRadius` 3 and `OverlayCornerRadius` 8, Inter at 14 px and every control's height (made resources by
+Avalonia's PR #21403, values unchanged). What the pack changed:
+
+| Change in 12 | In the pack |
+|---|---|
+| `Watermark` renamed `PlaceholderText` (PR #20303) | the argument `placeholderText`, mapped like `watermark`, which stays accepted |
+| `TextBox` placeholder at `SystemBaseHighColor` 0.3, `ComboBox` at 0.5 (PR #20303) | tokens `placeholder-fg` and `combo-placeholder-fg`; the date and time pickers keep `fg-2` |
+| `TabItem.Icon` (PR #22574) | `.mkd-tabs__tab` gap 8 px |
+| New controls | `GroupBox` (base `section`, the header in the frame's top edge), `PipsPager` (base `pagination`, 12 x 24 pips, 4 px dots, the current 6 px; `numberOfPages` maps to `count`), `CommandBar` with `CommandBarButton`, `CommandBarToggleButton` and `CommandBarSeparator` (a 48 px toolbar, 68 x 40 buttons), `TableView` and `TableViewColumn` (12.1, base `table`), `FlexPanel` (12.2, base `stack`); token `pip-fg` |
+| `TitleBar` and `CaptionButtons` removed (PR #20770) | `TitleBar` kept, so mockups written for 11 still render |
+
+`selected:` on `DataGrid` and `TableView` maps to `selectedRows`, which the base `table` reads; before #236 it set
+`data-selected` on the wrap and no row was drawn selected. The pack page `python/examples/site/docs/packs/avalonia.md`
+lists each change with its source in "What changed in Avalonia 12" and draws them in the example "New in 12". Tests:
+`python/tests/test_pack_avalonia.py`, `typescript/tests/browser/avalonia.spec.mjs` (light, dark, the wide letters),
+the conformance cases `pack-avalonia` and `pack-avalonia-own-1` to `-9`.
+
 ## Revision history
 
 | Version | Date | Change |
@@ -227,3 +252,4 @@ Tests: IT-75, IT-78.
 | 0.3.205 | 2026-12-16 | Split from [Packs](packs.md) by audit: its sections kept as they were; the history of their changes is in the revision history of that page |
 | 0.3.207 | 2026-12-16 | Three key figures in a phone's row, `data-columns` on a grid, `win31`'s figures and `mantine`'s steps on a phone (R-PACK-008.C49, #220) |
 | 0.3.210 | 2026-12-16 | `fg-3` at AA on every surface, light and dark, in `android` and `flutter`; a tinted chart's labels from `base` (R-PACK-008.C44, #217) |
+| 0.3.231 | 2026-12-18 | Section Avalonia UI 12: the pack follows Avalonia 12.2, the changes and the new controls (R-PACK-008.C1, #236) |
