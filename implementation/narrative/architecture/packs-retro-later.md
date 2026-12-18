@@ -65,6 +65,18 @@ text-fallback icon buttons as wide as the word; the screen's bezel outline is bl
 a variant or an omission. `python/examples/site/docs/retro/gsos.md` opens with both desktops. Tests: IT-75,
 IT-77, IT-78.
 
+**The partial shared with `apple2-desktop` (#242, R-PACK-018.C9).** The rules `apple2-desktop` copied from
+this pack are in `shared/packs/_partials/apple2-1bit.css` (204 rules), which both packs `@import`:
+the 2 × 1-point frames, windows and their title bars, dialogs and alerts in the double frame, menus,
+controls, the volumes and Trash down the right and the period rules above. `gsos/pack.css` (319 lines)
+keeps 113 rules of its own: the type size, the zoom box, the Apple logo, the Color-menu colours, the
+dithered scroll tracks and desktop, the boot screen, the desk accessories, ruler, palettes and tools.
+A desk accessory's window is the variant `nda` here and `da` in `apple2-desktop`; the partial's rules
+name both. Three short rules (a selected label's title, a dialog button's minimum width, an icon-only
+button holding a word) are restated in each pack because they must come after one of the pack's own.
+Every example and element sample of both packs, in both appearances (780 pages), renders identically
+before and after.
+
 ## Amiga Workbench 1.3 — `shared/packs/amiga/` (R-PACK-019)
 
 A pack of its own, written over existing roles with no renderer change and no stylesheet partial (none of the stylesheet.
@@ -586,7 +598,7 @@ The period: greyscale palette of three greys, `imagery: dither-palette`, `iconFa
 
 ## Apple II DeskTop 1.1 — `shared/packs/apple2-desktop/` (R-PACK-052)
 
-Apple's release (1986) of MouseDesk by Version Soft for the enhanced Apple IIe and the IIc; modules `AppleIIDeskTop`, `MouseDesk`, `A2Desktop`. Retro group, after `news`. The 560 × 192 double high resolution screen in black and white is drawn as 560 × 384 with each row doubled (as GUIdebook's screenshots show it), for every device form, chrome `none`: horizontal rules are 2px, vertical 1px (`border-width: 2px 1px`). `pack.css` is 441 lines.
+Apple's release (1986) of MouseDesk by Version Soft for the enhanced Apple IIe and the IIc; modules `AppleIIDeskTop`, `MouseDesk`, `A2Desktop`. Retro group, after `news`. The 560 × 192 double high resolution screen in black and white is drawn as 560 × 384 with each row doubled (as GUIdebook's screenshots show it), for every device form, chrome `none`: horizontal rules are 2px, vertical 1px (`border-width: 2px 1px`). The rules it shares with `gsos` are in the partial `shared/packs/_partials/apple2-1bit.css`, which both packs `@import` (#242, R-PACK-018.C9; see the `gsos` section above); `pack.css` (140 lines) keeps 35 of its own: the narrow type, the menu bar's and buttons' type, no zoom box, the Apple glyph, the Calculator's keys, the icons and their names, white scroll tracks and three-column splits for its 560 points.
 
 | Part | Elements | How it is drawn |
 |---|---|---|
@@ -619,3 +631,4 @@ The period: `truecolor` palette, `imagery: photo`, `iconFallback: text`. Example
 | 0.3.205 | 2026-12-16 | Split from [Packs](packs.md) by audit: its sections kept as they were; the history of their changes is in the revision history of that page |
 | 0.3.209 | 2026-12-16 | `riscos`: a button's badge inside the button, beside a word as beside a picture (R-PACK-024.C14, #216) |
 | 0.3.228 | 2026-12-18 | Audit: sections for `openstep`, `psion`, `apple2-desktop` and `qnx-photon` (R-PACK-050 to R-PACK-053, #237, #239 to #241) |
+| 0.3.228 | 2026-12-18 | `gsos` and `apple2-desktop` share the partial `apple2-1bit.css`; renders unchanged (R-PACK-018.C9, #242) |

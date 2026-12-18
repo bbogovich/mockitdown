@@ -164,6 +164,8 @@ in both.
 |---|---|---|
 | `one-bit.css` | `xerox-alto`, `perq`, `visi-on` | the core elements of a black-and-white screen: frames, inversion, the period rules, halftone charts; for the later 1-bit packs too |
 | `mac-1bit.css` | `lisa`, `mac-classic` | the whole common 1-bit stylesheet: dither patterns, windows, scroll bars, controls, icons, paint tools |
+| `next-appkit.css` | `nextstep`, `openstep` | the Application Kit's drawing of every element; `openstep` adds only what colour changed (R-PACK-050) |
+| `apple2-1bit.css` | `gsos`, `apple2-desktop` | the rules the two Apple II desktops share (204): the 2 × 1-point frames, windows, dialogs and alerts in the double frame, menus, controls, the volumes and Trash down the right, the period rules; each pack keeps its type size, zoom box, menu-bar and button type, scroll tracks, icons and (`gsos`) colour (#242) |
 | `material3.css` | `android`, `angular-material` | the M3 text button and its state layer |
 | `win-button.css` | `winxp`, `vista` | the 75 × 23 px push button |
 | `own-palette.css` | `slds`, `atlassian` | the inks of packs whose colours are their own (ADR-26.D5) |
@@ -187,6 +189,10 @@ in detail without changing either's rendering:
 - **A custom property as the hook.** Where a pack draws a part differently, the partial reads a custom
   property with an empty fallback (`var(--mc-arrow-up,)` in the scroll-bar background layers) that the
   pack sets on its frame (`--mc-arrow-up: <two layers>,`).
+- **A short rule restated in each pack.** Where a shared rule ties with one of a pack's own on
+  specificity and must come after it, it stays in both packs, below the rule it follows, marked
+  `/* in the pack, not in <partial>: it must come after … */` (three in `gsos` and `apple2-desktop`).
+  The include line is at the top, so moving such a rule into the partial would let the pack's own rule win.
 
 The same techniques removed runs repeated inside one stylesheet: in `win95` the Start menu and message
 boxes share one rule for the raised window face, menu-bar items and menu-bar triggers one rule; in
@@ -277,3 +283,4 @@ generator); a group only platforms name has no `packs`. The default platform's p
 | 0.3.186 | 2026-12-15 | The partials of `swiftui` (`swiftui-*.css`): an include only at the top, so a pack split into partials keeps no rules of its own; `tests/swiftui_css.py` (#208) |
 | 0.3.191 | 2026-12-15 | The reference data of a pack with platforms, `entries` in `index.json` (R-PACK-047.C5, #193) |
 | 0.3.205 | 2026-12-16 | Audit: the ten `swiftui-*.css` partials, `shared/conformance/`, the gallery's `platforms.js` and the pages of the designer, the split browser specs and `forms-helpers.mjs` in the layout |
+| 0.3.228 | 2026-12-18 | The partials `next-appkit.css` and `apple2-1bit.css` listed; a shared rule restated in each pack where cascade order requires it (#242) |
