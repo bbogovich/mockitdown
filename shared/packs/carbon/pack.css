@@ -777,8 +777,9 @@
 .mkd-pack-carbon .mkd-dialog:has(> .mkd-dialog__message) > .mkd-dialog__header { padding-top: 0; }
 .mkd-pack-carbon .mkd-dialog:has(> .mkd-dialog__message) > .mkd-dialog__header .mkd-dialog__close { top: -20px; }
 .mkd-pack-carbon .mkd-dialog__body { padding: 0 16px 48px; gap: 16px; font-size: 14px; line-height: 20px; }
-.mkd-pack-carbon .mkd-dialog__actions { height: 64px; padding: 0; gap: 0; justify-content: flex-end; align-items: stretch; }
-.mkd-pack-carbon .mkd-dialog__actions > .mkd-button { flex: 0 1 50%; height: 64px; min-height: 64px; align-items: flex-start; padding-top: 14px; }
+/* Carbon's button set keeps one row of 64-point buttons; in a narrow modal they share it, a long label wrapping inside its button. */
+.mkd-pack-carbon .mkd-dialog__actions { flex-wrap: nowrap; height: 64px; padding: 0; gap: 0; justify-content: flex-end; align-items: stretch; }
+.mkd-pack-carbon .mkd-dialog__actions > .mkd-button { flex: 0 1 50%; min-width: 0; height: 64px; min-height: 64px; align-items: flex-start; padding-top: 14px; white-space: normal; text-align: start; }
 .mkd-pack-carbon .mkd-dialog__icon { justify-content: flex-start; padding: 16px 16px 0; color: var(--mkd-icon-primary); }
 .mkd-pack-carbon .mkd-dialog[data-size="sm"] { width: min(384px, 100%); }
 .mkd-pack-carbon .mkd-dialog[data-size="lg"] { width: min(768px, 100%); }

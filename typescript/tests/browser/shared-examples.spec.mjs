@@ -183,10 +183,17 @@ for (let chunk = 0; chunk < CHUNKS; chunk++) {
     test.setTimeout(180_000);
     await open(page);
     test.skip(!await allWide(page), NO_WIDE);
+    const wrongLD = [];
     for (const [pack, src] of showing("list-detail")) {
       const drawn = await draw(page, pack, "phone", src);
       expect([drawn.past, drawn.cut, drawn.columns], `list-detail ${pack}`).toEqual([0, [], 1]);
+      // #235: on the pack's own screen too (mac-classic's 512 x 342 and gsos's 640 x 400 cut the last column)
+      for (const wide of [false, true]) {
+        const own = await draw(page, pack, "", src, wide);
+        if (own.past || own.cut.length) wrongLD.push(`list-detail ${pack} own device${wide ? ", wider letters" : ""}: ${own.past}px past, cut ${own.cut.join(" ")}`);
+      }
     }
+    expect(wrongLD).toEqual([]);
     for (const [pack, src] of showing("wizard")) {
       for (const wide of [false, true]) {
         const drawn = await draw(page, pack, "phone", src, wide);

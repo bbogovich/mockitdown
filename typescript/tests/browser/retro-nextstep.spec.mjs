@@ -135,3 +135,29 @@ test("TC-2: nextstep shows the Workspace Manager, Mail in front of Edit and Lotu
   }
   expect(errors).toEqual([]);
 });
+
+// #235 asked whether the alert panel's white title bar in dark is a fault. It is not: an attention panel is the key
+// window, and the dark appearance turns the greys round, so a key title bar is white with black text in dark
+// (R-PACK-008 C22, R-PACK-050 C5). The panel's bar takes the key window's colours in both appearances, in nextstep and
+// in openstep, which draw it with the same partial (next-appkit.css).
+test("TC-2: an alert panel's title bar is the key window's, black in light and white in dark, in nextstep and openstep (R-PACK-008 C22, R-PACK-050 C5)", async ({ page }) => {
+  await open(page);
+  const code = 'Text("Notes")\n\nAlertPanel("Close", icon: "Edit", message: "Save changes?", buttons: ["Don\'t Save", "Cancel", "Save"], primary: "Save")';
+  for (const pack of ["nextstep", "openstep"]) {
+    for (const [appearance, bar] of [["light", "rgb(0, 0, 0)"], ["dark", "rgb(255, 255, 255)"]]) {
+      const seen = await page.evaluate(async ([p, a, src]) => {
+        document.getElementById("alert-bar")?.remove();
+        const m = document.createElement("mockitdown-mockup");
+        m.id = "alert-bar";
+        for (const [k, v] of Object.entries({ pack: p, appearance: a, caption: "false", width: "480", height: "300" })) m.setAttribute(k, v);
+        m.code = src;
+        document.body.append(m);
+        await m.rendered;
+        const root = m.shadowRoot;
+        return { panel: getComputedStyle(root.querySelector(".mkd-dialog"), "::before").backgroundColor,
+          window: getComputedStyle(root.querySelector(".mkd-chrome--window")).backgroundColor };
+      }, [pack, appearance, code]);
+      expect(seen, `${pack} ${appearance}`).toEqual({ panel: bar, window: bar });
+    }
+  }
+});

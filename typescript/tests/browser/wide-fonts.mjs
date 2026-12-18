@@ -31,7 +31,8 @@ export const allWide = (page) => page.evaluate((list) => {
   const faces = list.map(([local, weight]) => new FontFace(name, local, { weight }));
   for (const f of faces) document.fonts.add(f);
   window.widen = (root) => {
-    const parts = [...root.querySelectorAll("*")].map((e) => [e, getComputedStyle(e).fontFamily]);
+    // a split's columns keep no style attribute: one there marks widths the author set, and stops a phone showing one column
+    const parts = [...root.querySelectorAll("*:not(.mkd-split__col)")].map((e) => [e, getComputedStyle(e).fontFamily]);
     for (const [e, stack] of parts) {
       if (!/(^|[\s,])(monospace|serif)$/.test(stack)) e.style.setProperty("font-family", `"${name}", ${stack}`, "important");
     }

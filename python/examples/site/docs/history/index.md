@@ -77,7 +77,7 @@ page that tells the system's story, and the last column links to its pack.
 | 2019[^swiftui] | Mac Catalyst: iPad apps on the Mac | Apple | [The modern desktop](modern-desktop.md#mac-catalyst) | [Mac Catalyst](../packs/catalyst.md) |
 | 2020[^qt] | Qt 6 | The Qt Company | [The modern desktop](modern-desktop.md#qt) | [Qt 6](../packs/qt.md) |
 | 2020[^gtk] | GTK 4 | The GTK project | [The modern desktop](modern-desktop.md#gnome-3-gtk-4-and-libadwaita) | [GTK 4](../packs/gtk.md) |
-| 2021[^winui] | WinUI 3, in the Windows App SDK | Microsoft | [The modern desktop](modern-desktop.md#windows-10-and-11-fluent-and-winui-3) | [Fluent (WinUI 3)](../packs/fluent.md) |
+| 2021[^winappsdk] | WinUI 3, in the Windows App SDK | Microsoft | [The modern desktop](modern-desktop.md#windows-10-and-11-fluent-and-winui-3) | [Fluent (WinUI 3)](../packs/fluent.md) |
 | 2023[^sonoma] | AppKit on macOS 14 Sonoma | Apple | [The modern desktop](modern-desktop.md#appkit-and-the-mac-snow-leopard-to-sonoma) | [AppKit (macOS 14)](../packs/appkit-classic.md) |
 | 2023[^avalonia] | Avalonia UI 11 | AvaloniaUI | [The modern desktop](modern-desktop.md#avalonia) | [Avalonia UI](../packs/avalonia.md) |
 | 2015[^ionic] | Ionic | Ionic | [Touch](touch.md#ionic) | [Ionic](../packs/ionic.md) |
@@ -181,7 +181,7 @@ Each source was opened, and the fact it supports checked, on the date given.
 [^catalina]: "macOS Catalina is available today", Apple Newsroom, 7 October 2019: Mac Catalyst, which lets developers build Mac versions of their iPad apps. <https://www.apple.com/newsroom/2019/10/macos-catalina-is-available-today/> (checked 2026-12-16).
 [^qt]: "Qt 6.0 Released", Qt blog, The Qt Company, 8 December 2020. <https://www.qt.io/blog/qt-6.0-released> (checked 2026-12-16).
 [^gtk]: "GTK 4.0", GTK Development Blog, 16 December 2020. <https://blog.gtk.org/2020/12/16/gtk-4-0/> (checked 2026-12-16).
-[^winui]: "Windows App SDK release channels", Microsoft Learn: version 1.0 released on 16 November 2021. <https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/release-channels> (checked 2026-12-16).
+[^winappsdk]: "Windows App SDK release channels", Microsoft Learn: version 1.0 released on 16 November 2021. <https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/release-channels> (checked 2026-12-16).
 [^sonoma]: "macOS Sonoma is available today", Apple Newsroom, 26 September 2023. <https://www.apple.com/newsroom/2023/09/macos-sonoma-is-available-today/> (checked 2026-12-16).
 [^avalonia]: "Avalonia 11.0.0", release on GitHub, AvaloniaUI, 5 July 2023. <https://github.com/AvaloniaUI/Avalonia/releases/tag/11.0.0> (checked 2026-12-16).
 [^ionic]: "Announcing Ionic 1.0!", Ionic Blog, 12 May 2015. <https://ionic.io/blog/announcing-ionic-1-0> (checked 2026-12-16).

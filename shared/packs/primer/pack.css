@@ -84,6 +84,7 @@
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
+  box-shadow: none;
 }
 .mkd-pack-primer .mkd-button[data-state="hover"] { background: var(--mkd-btn-bg-hover); }
 .mkd-pack-primer .mkd-button[data-state="focused"] { outline: 2px solid var(--mkd-focus); outline-offset: -2px; box-shadow: none; }

@@ -144,6 +144,48 @@ class NlsPackTests(RetroPackChecks, unittest.TestCase):
                 self.assertIn(body, page)
         self.assertNotIn('import "nls/console"', page)
 
+    @staticmethod
+    def _outline(source):
+        """The statements of a source's first StatementFile, by their NLS numbers (1, 1a, 1b, 2, ...)."""
+        start = source.index("StatementFile(")
+        numbers, path, depth, open_at = {}, [], 0, []
+        for line in source[start:].splitlines()[1:]:
+            match = re.match(r"\s*Statement\(\"([^\"]*)\"\)", line)
+            if match:
+                level = len(open_at)
+                path = path[:level] + [path[level] + 1 if len(path) > level else 1]
+                parts = [str(n) if i % 2 == 0 else chr(ord("a") + n - 1) for i, n in enumerate(path)]
+                numbers["".join(parts)] = match.group(1)
+            if line.rstrip().endswith("{") and match:
+                open_at.append(depth)
+            depth += line.count("{") - line.count("}")
+            while open_at and depth <= open_at[-1]:
+                open_at.pop()
+            if depth < 0:
+                break
+        return numbers
+
+    def test_second_view_names_the_statement_it_shows(self):  # C4, #235
+        """A second area viewing "<ARC>PLAN, <n>" shows statement n's own branch, and a link at a statement's end
+        names another statement of the file: the History's copy (#224) and the pack's examples agree."""
+        sources = {pid: (SHARED / "patterns" / f"{pid}.mockitdown").read_text(encoding="utf-8")
+                   for pid in ("nls-running", "nls-shared-screen")}
+        history = (ROOT / "examples" / "site" / "docs" / "history" / "research.md").read_text(encoding="utf-8")
+        sources["history/research.md"] = history[history.index('```mockitdown pack="nls"'):]
+        for name, source in sources.items():
+            with self.subTest(source=name):
+                plan = self._outline(source)
+                self.assertEqual(plan["1"], "Saturday: fair for the school")
+                for view in re.finditer(r'DisplayArea\("<ARC>PLAN, (\d[a-z0-9]*)"', source):
+                    shown = self._outline(source[view.start():])
+                    first_word = re.split(r"\W", shown["1"])[0]
+                    self.assertIn(first_word, plan.get(view.group(1), ""), f"PLAN, {view.group(1)} shows {shown['1']!r}")
+                for number, text in plan.items():
+                    link = re.search(r"\((\d[a-z0-9]*)\)$", text)
+                    if link:
+                        self.assertIn(link.group(1), plan)
+                        self.assertNotEqual(link.group(1), number)
+
 
 if __name__ == "__main__":
     unittest.main()

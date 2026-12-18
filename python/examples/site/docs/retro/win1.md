@@ -21,7 +21,7 @@ The light appearance is Windows 1.0's **default EGA colour scheme**: yellow menu
 items, blue captions with the title in white on a black field (the active window's caption dotted black
 and white, an inactive one plain blue), red scroll-bar shafts, a blue and cyan checkerboard desktop and a
 cyan and green icon area; open menus are white boxes. The dark appearance is a **CGA**-style monochrome screen: white lines on black,
-inverted captions and selections.
+inverted captions and selections; an inactive window's title is black in its white field.
 
 [Select it](../tour.md#choosing-a-pack) with `import Windows1` (also `Win1`, `Windows101`, `MSDOSExecutive1`) or `pack="win1"`.
 Besides the dialog-template names (`PushButton`, `DefPushButton`, `CheckBox`, `RadioButton`, `GroupBox`,

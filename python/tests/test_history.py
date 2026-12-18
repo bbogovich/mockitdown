@@ -215,6 +215,18 @@ class TestCitations(unittest.TestCase):
                     self.assertIsNotNone(checked, fid)
                     datetime.date.fromisoformat(checked.group(1))
 
+    def test_a_footnote_label_names_one_source_on_every_page(self):
+        """#235: [^material] named a different source on modern-desktop.md than on visual-design.md."""
+        seen: dict[str, tuple[str, list[str]]] = {}
+        for name in existing_pages():
+            for fid, body in footnote_definitions((HISTORY / name).read_text(encoding="utf-8")).items():
+                addresses = urls(body)
+                if fid in seen:
+                    with self.subTest(label=fid, page=name):
+                        self.assertEqual(addresses, seen[fid][1], f"[^{fid}] differs from {seen[fid][0]}")
+                else:
+                    seen[fid] = (name, addresses)
+
     def test_sources_is_the_last_section_and_holds_the_footnotes(self):
         for name in existing_pages():
             text = (HISTORY / name).read_text(encoding="utf-8")

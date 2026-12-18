@@ -3,7 +3,9 @@
 // geometry. Expected colours are written by hand from the requirement's clauses.
 import { expect, test } from "@playwright/test";
 import { open, renderPack } from "./gallery-helpers.mjs";
-import { overlap } from "./retro-helpers.mjs";
+import { readFileSync } from "node:fs";
+import { drawAlone, overlap } from "./retro-helpers.mjs";
+import { allWide } from "./wide-fonts.mjs";
 
 // xerox-star: the Xerox Star 8010 (1981) on its 1-bit 1024 x 808 screen (R-PACK-008.C14, C15)
 const XS_BLACK = "rgb(0, 0, 0)";
@@ -121,6 +123,23 @@ test("TC-2: xerox-star shows the Star desktop, the document editor with a proper
     expect(s.records.sheets.map((w) => w.title)).toEqual(["Filter Options"]);
     expect(s.records.tables).toBeGreaterThanOrEqual(7);
     expect(s.records.icons.filter((i) => i.ghost).map((i) => i.name)).toEqual(["Customers"]);
+  }
+  expect(errors).toEqual([]);
+});
+
+// #235: the running example's property sheet holds its fields, a row of choices wrapping inside the sheet rather than
+// running past its right edge, in the pack's letters and in the wider letters of wide-fonts.mjs.
+test("TC-2: the Paragraph Properties sheet of xerox-star-running holds its choices, also in wider letters (R-PACK-008 C14)", async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = await open(page);
+  test.skip(!await allWide(page), "neither DejaVu Sans nor Verdana is installed");
+  const code = readFileSync(new URL("../../../shared/patterns/xerox-star-running.mockitdown", import.meta.url), "utf8");
+  for (const wide of [false, true]) {
+    for (const appearance of ["light", "dark"]) {
+      const found = await drawAlone(page, { pack: "xerox-star", code, wide, selector: '.mkd-card[data-variant="sheet"]',
+        attrs: { device: "desktop", chrome: "none", height: "808", appearance } });
+      expect(found, `${appearance}${wide ? ", wider letters" : ""}`).toEqual([]);
+    }
   }
   expect(errors).toEqual([]);
 });

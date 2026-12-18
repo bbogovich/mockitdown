@@ -246,7 +246,7 @@ class OpenstepPackTests(RetroPackChecks, unittest.TestCase):
         self.assertIn('pack="openstep"', section)
         self.assertIn("../retro/openstep.md", section)
         self.assertIn("Apple", section)
-        self.assertIn("[^next]", section)
+        self.assertIn("[^apple-next]", section)  # the label is apple-next since #235
         page = (docs / "retro" / "openstep.md").read_text(encoding="utf-8")
         self.assertIn("../history/mainstream-desktop.md#openstep-and-the-purchase-of-next", page)
 

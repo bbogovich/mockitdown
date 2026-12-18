@@ -2,7 +2,7 @@
 // They read the mockups' shadow roots and return human-readable problems; the tests expect none.
 
 /**
- * R-WEB-004.C13/C15, R-DEV-008.C1–C5, R-REND-013.C1–C3 over the `mockitdown-mockup` elements matching
+ * R-WEB-004.C13/C15, R-DEV-008.C1–C5 and C11, R-REND-013.C1–C3 over the `mockitdown-mockup` elements matching
  * `selector`. `presentations` also checks presentation surfaces, sheets and tooltips (element samples
  * alone); `fit` checks that fit frames are not squeezed and that wide mockups scroll.
  */
@@ -66,6 +66,20 @@ export function inspectMockups({ selector, presentations = true, fit = true }) {
         if (k.matches(".mkd-text") && getComputedStyle(k).overflowX === "visible" && k.scrollWidth > k.clientWidth + 1) {
           problems.push(`${label}: text "${k.textContent.slice(0, 30)}" in ${name(row)} overflows its box`);
         }
+      }
+    }
+
+    // R-DEV-008.C11 (#235): a dialog or alert holds its parts — its title, message, fields and every action
+    // button lie inside its panel, whatever the frame's width (an alert's buttons spilling out of a narrow
+    // panel are not seen whole even when the panel itself is).
+    for (const dialog of root.querySelectorAll(".mkd-dialog")) {
+      if (!laidOut(dialog) && getComputedStyle(dialog).position !== "absolute") continue;
+      const d = box(dialog);
+      if (d.width === 0 || d.height === 0) continue;
+      const parts = [...dialog.children, ...dialog.querySelectorAll(".mkd-dialog__actions > *")]
+        .filter((k) => !k.matches(SKIP) && laidOut(k));
+      for (const k of parts) {
+        if (!inside(box(k), d)) problems.push(`${label}: ${name(k)} (${size(box(k))}) spills out of its ${name(dialog)} ${size(d)}`);
       }
     }
 

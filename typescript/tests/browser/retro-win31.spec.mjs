@@ -2,7 +2,10 @@
 // samples are rendered through the gallery page (pages/packs.html) and checked through computed styles and
 // geometry. Expected colours are written by hand from the requirement's clauses.
 import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
 import { open, renderPack } from "./gallery-helpers.mjs";
+import { drawAlone } from "./retro-helpers.mjs";
+import { allWide } from "./wide-fonts.mjs";
 
 // win31: Windows 3.1 in the Windows Default colour scheme on a 16-colour Super VGA screen, as toastytech's Windows 3.1
 // screenshots show it (R-PACK-008 C10, C11, C24, C25)
@@ -137,6 +140,23 @@ test("TC-2: win31 shows Program Manager, File Manager with Paintbrush and Solita
     expect(s.write.logo.mask).toContain("data:image/svg+xml");
     expect(s.write.logo.width).toBe(32);
     for (const c of ["rgb(255, 0, 0)", W31_GREEN, "rgb(0, 0, 255)", "rgb(255, 255, 0)"]) expect(s.write.logo.image).toContain(c);
+  }
+  expect(errors).toEqual([]);
+});
+
+// #235: a program item's or group icon's title wraps between its words, never inside one ("Accessorie / s"), in the
+// pack's letters and in the wider letters of wide-fonts.mjs, and no icon's title runs past its group or Program Manager.
+test("TC-2: win31 icon titles break between words only, also in wider letters (R-PACK-008 C24)", async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = await open(page);
+  test.skip(!await allWide(page), "neither DejaVu Sans nor Verdana is installed");
+  for (const id of ["win31-desktop", "win31-running", "win31-write"]) {
+    const code = readFileSync(new URL(`../../../shared/patterns/${id}.mockitdown`, import.meta.url), "utf8");
+    for (const wide of [false, true]) {
+      const found = await drawAlone(page, { pack: "win31", code, wide, attrs: { device: "desktop", chrome: "none" },
+        selector: '.mkd-card:is([data-el="ProgramGroup"], [data-el="ProgramManager"])', words: ".mkd-label__title" });
+      expect(found, `${id}${wide ? ", wider letters" : ""}`).toEqual([]);
+    }
   }
   expect(errors).toEqual([]);
 });

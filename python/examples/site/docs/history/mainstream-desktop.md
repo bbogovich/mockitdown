@@ -13,7 +13,7 @@ Two threads run through the era. One is the look: plain grey gave way to themes 
 change, to smooth letters and, from 2000, to windows that shone and let the desktop show through
 them.[^ms-themes][^tn1142][^aqua-2000] The other is what lay underneath: Apple spent most of the
 1990s looking for a modern foundation for the Macintosh and found it by buying NeXT, and Microsoft
-gave its home users the foundation of its business systems with Windows XP.[^mw-road][^next][^xp-ready]
+gave its home users the foundation of its business systems with Windows XP.[^mw-road][^apple-next][^xp-ready]
 
 ## Words used on this page
 
@@ -294,7 +294,7 @@ a browser of the project with a code editor.[^os-pb]
 
 By then NeXT belonged to Apple. Apple announced on 20 December 1996 that it would buy NeXT for $400
 million, that Steve Jobs would return, and that elements of NeXT's system would become part of the
-Mac OS.[^next] The release notes of 4.2 are copyright Apple Computer, 1997, and the disc kept by the
+Mac OS.[^apple-next] The release notes of 4.2 are copyright Apple Computer, 1997, and the disc kept by the
 Computer History Museum is copyright Apple but still carries the NeXT logo.[^os-rn][^os-chm] What
 followed was [Mac OS X](#mac-os-x-and-aqua), built on NeXT's system with a new interface.
 
@@ -354,8 +354,8 @@ Hancock stopped it.[^mw-road]
 
 Apple looked outside for a new foundation. Rumours at Macworld Expo in August 1996 had it joining Be,
 the company of the next section;[^cnet-osx] on 20 December 1996 Apple announced instead that it would
-buy NeXT, and that Steve Jobs, a founder of Apple who had left it, would return.[^next] NeXT's system
-became the base of Mac OS X; in the meantime the old Mac OS was improved year by year.[^next][^mw-road]
+buy NeXT, and that Steve Jobs, a founder of Apple who had left it, would return.[^apple-next] NeXT's system
+became the base of Mac OS X; in the meantime the old Mac OS was improved year by year.[^apple-next][^mw-road]
 
 Mac OS 8, announced on 22 July 1997, was in Apple's words the most significant release since 1984.
 It brought a new **Platinum** appearance, a Finder that could copy files while a person went on
@@ -1025,7 +1025,7 @@ together, in 1997.[^cde] The menu, this page and the overview follow The Open Gr
 the year the system first appeared, as it does for the other packs, and the pack page names the
 version.
 
-**The price of NeXT.** Apple's announcement of December 1996 gives $400 million;[^next] CNET's
+**The price of NeXT.** Apple's announcement of December 1996 gives $400 million;[^apple-next] CNET's
 retrospective of 2001 says $425 million.[^cnet-osx] This page follows Apple.
 
 **Mac OS 8's first day.** Apple gives 26 July 1997;[^macos8-sales] Macworld's timeline of 2000 puts
@@ -1047,7 +1047,7 @@ Each source was opened, and the fact it supports checked, on the date given.
 [^tn1142]: "Mac OS 8.5", Technical Note TN1142, Apple Developer Connection: Appearance Manager 1.1 with switchable visual appearances and data-driven appearances, no appearance files included with Mac OS 8.5; folders for theme files; anti-aliased text in QuickDraw Text at 8-bit depth or more, for outline fonts above a minimum size. Internet Archive copy. <https://web.archive.org/web/20010803114756/http://developer.apple.com/technotes/tn/tn1142.html> (checked 2026-12-16).
 [^aqua-2000]: "Apple Unveils Mac OS X", Apple Newsroom, 5 January 2000: shown at Macworld Expo; Aqua with the Dock and luminous, semi-transparent buttons, scroll bars and windows; Quartz based on PDF with anti-aliasing and compositing, "a first for any operating system". <https://www.apple.com/newsroom/2000/01/05Apple-Unveils-Mac-OS-X/> (checked 2026-12-16).
 [^mw-road]: Macworld Staff, "The Long and Winding Road", Macworld, September 2000: a timeline; Copland announced in March 1994, its interface first shown in June 1995, a beta to 50 developers in November 1995, stopped by Ellen Hancock in August 1996; Mac OS 8 shipping in August 1997 without the protected memory and microkernel planned for Copland. A retrospective. Internet Archive copy. <https://web.archive.org/web/20080510210554/http://www.macworld.com/article/14568/2000/09/buzzwindingroad.html> (checked 2026-12-16).
-[^next]: "Apple Computer, Inc. Agrees to Acquire NeXT Software Inc.", press release, Apple, 20 December 1996: a friendly acquisition for $400 million; Steve Jobs returns to Apple; elements of NEXTSTEP to become part of the Mac OS. Internet Archive copy. <https://web.archive.org/web/19990116225648/http://product.info.apple.com/pr/press.releases/1997/q1/961220.pr.rel.next.html> (checked 2026-12-16).
+[^apple-next]: "Apple Computer, Inc. Agrees to Acquire NeXT Software Inc.", press release, Apple, 20 December 1996: a friendly acquisition for $400 million; Steve Jobs returns to Apple; elements of NEXTSTEP to become part of the Mac OS. Internet Archive copy. <https://web.archive.org/web/19990116225648/http://product.info.apple.com/pr/press.releases/1997/q1/961220.pr.rel.next.html> (checked 2026-12-16).
 [^xp-ready]: "Windows XP to Take the PC to New Heights", Microsoft, 24 August 2001: "the new Windows with a new look"; Home Edition for homes and Professional for businesses. <https://news.microsoft.com/source/2001/08/24/windows-xp-to-take-the-pc-to-new-heights/> (checked 2026-12-16).
 [^indy]: Simon Rockman, "Silicon Graphics Indy", Personal Computer World, September 1993: a review of a prototype; £4,350 for the entry model; Indigo Magic, a new front end based on X Windows, with drag and drop, drop pockets and a shelf; desktops customised and saved as an icon; at first only on the Indy; the IndyCam as standard. Copy kept by Ian Mapleson, Internet Archive copy. <https://web.archive.org/web/20050404163148/http://futuretech.blinkenlights.nl/pcw9-93indy.html> (checked 2026-12-16).
 [^kb-win95]: "Windows 95 Installation Requirements", Microsoft Knowledge Base Q138349: a 386DX or higher (486 recommended) and 4 MB of memory (8 MB recommended). Copy of the MSDN library. <https://techshelps.github.io/MSDN/KB/Source/win95x/q138349.htm> (checked 2026-12-16).

@@ -94,7 +94,7 @@ Display(file: "<ARC>PLAN, 1", viewspec: "bm") {
       StatementFile(levels: 2) {
         Statement("Saturday: fair for the school") {
           Statement("tables — six borrowed, two missing") { Bug() }
-          Statement("signs to paint (2b)")
+          Statement("signs to paint")
         }
         Statement("people") {
           Statement("Ada takes the cake stall")
@@ -102,7 +102,7 @@ Display(file: "<ARC>PLAN, 1", viewspec: "bm") {
         }
       }
     }
-    DisplayArea("<ARC>PLAN, 2b", viewspec: "atm") {
+    DisplayArea("<ARC>PLAN, 1b", viewspec: "atm") {
       StatementFile(levels: 1, lines: 1) {
         Statement("signs: three for the gate, one for the hall, one by the road, all on card")
         Statement("paint: borrow from the art room")
@@ -361,7 +361,7 @@ Display(file: "<ARC>PLAN, 1", viewspec: "bm") {
       StatementFile(levels: 2) {
         Statement("Saturday: fair for the school") {
           Statement("tables — six borrowed, two missing") { Bug() }
-          Statement("signs to paint (2b)")
+          Statement("signs to paint")
         }
         Statement("people") {
           Statement("Ada takes the cake stall")
@@ -369,7 +369,7 @@ Display(file: "<ARC>PLAN, 1", viewspec: "bm") {
         }
       }
     }
-    DisplayArea("<ARC>PLAN, 2b", viewspec: "atm") {
+    DisplayArea("<ARC>PLAN, 1b", viewspec: "atm") {
       StatementFile(levels: 1, lines: 1) {
         Statement("signs: three for the gate, one for the hall, one by the road, all on card")
         Statement("paint: borrow from the art room")

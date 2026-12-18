@@ -34,7 +34,8 @@ desktop. Element names follow Win32 and the shell: `Window`, `DialogBody`, `Prop
 `ControlPanelItem`, WordPad's `Ruler` and `RichEdit`, Minesweeper's `MineCounter`, `FaceButton`, `MineField` and
 `MineCell`, Paint's `PaintToolBox`, `PaintTool`, `Workspace` and `ColorBox`, and `WindowsLogo` — `mockitdown elements win95` lists them all. The dark appearance is the
 **High Contrast Black** scheme Windows 95 shipped: black faces, white text and edges, purple
-captions and selection, green grey-text.
+captions and selection, green grey-text. The black of an icon is drawn dark grey (`#808080`) there, so that
+its outlines still show on the black faces.
 
 ## The desktop
 

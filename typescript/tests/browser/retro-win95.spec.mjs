@@ -2,6 +2,7 @@
 // samples are rendered through the gallery page (pages/packs.html) and checked through computed styles and
 // geometry. Expected colours are written by hand from the requirement's clauses.
 import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
 import { open, renderPack } from "./gallery-helpers.mjs";
 import { wideLetters, wideLettersLoaded } from "./wide-fonts.mjs";
 
@@ -186,6 +187,30 @@ for (const wide of [false, true]) test(`TC-2: win95 shows the desktop with the S
     for (const t of p.tools) expect(t).toMatch(/^win95:/);
     expect(p.swatches).toBe(28);
     expect(p.workspace).toBe(light ? W95_GREY : W95_BLACK);
+  }
+  expect(errors).toEqual([]);
+});
+
+// #235: in dark (High Contrast Black) the black pixels of the pack's own glyphs, on the desktop, in windows and in the
+// Programs submenu, are drawn in the palette's dark grey, never black on the black screen; in light they stay black.
+test("TC-2: win95's glyphs keep their black outlines visible in dark (R-PACK-008 C27)", async ({ page }) => {
+  const errors = await open(page);
+  const code = readFileSync(new URL("../../../shared/patterns/win95-desktop.mockitdown", import.meta.url), "utf8");
+  for (const [appearance, ink] of [["light", W95_BLACK], ["dark", W95_GREY]]) {
+    const fills = await page.evaluate(async ([src, a]) => {
+      const m = document.createElement("mockitdown-mockup");
+      for (const [k, v] of Object.entries({ pack: "win95", device: "desktop", chrome: "none", caption: "false", appearance: a })) m.setAttribute(k, v);
+      m.code = src;
+      document.body.append(m);
+      await m.rendered;
+      const paths = [...m.shadowRoot.querySelectorAll('svg path[fill="#000000"]')];
+      const where = (p) => p.closest(".mkd-menu, .mkd-menuitem") ? "menu" : p.closest('[data-el="DesktopIcon"]') ? "desktop" : "other";
+      const out = paths.map((p) => [where(p), getComputedStyle(p).fill]);
+      m.remove();
+      return out;
+    }, [code, appearance]);
+    expect(new Set(fills.map(([w]) => w)), appearance).toEqual(new Set(["menu", "desktop", "other"]));
+    expect([...new Set(fills.map(([, f]) => f))], appearance).toEqual([ink]);
   }
   expect(errors).toEqual([]);
 });

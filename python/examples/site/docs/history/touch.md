@@ -167,7 +167,7 @@ source code was released.[^g1][^android-open]
 Android differed from the iPhone in who could change it. Apple made both the phone and its system.
 Android's code was open, and any maker could put it on its phones and adapt it, so phones of every size
 and price came to run it.[^g1][^oha] In November 2026 about 72 percent of the phones seen on the web
-ran Android, and 28 percent iOS.[^statcounter]
+ran Android, and 28 percent iOS.[^statcounter-mobile]
 
 ### Android Market and Google Play
 
@@ -759,7 +759,7 @@ Each source was opened, and the fact it supports checked, on the date given.
 [^material-you]: "Android 12 beta", Google, 18 May 2021: the biggest design change in Android's history; colours taken from the wallpaper; Material You. <https://blog.google/products-and-platforms/platforms/android/android-12-beta/> (checked 2026-12-17).
 [^m3e]: "Material 3 Expressive", Google, 13 May 2025: springy animations on the phone; shape-morphing elements that adapt to the watch's smaller screen. <https://blog.google/products-and-platforms/platforms/android/material-3-expressive-android-wearos-launch/> (checked 2026-12-17).
 [^compose]: "Jetpack Compose is now 1.0", Android Developers Blog, Google, 28 July 2021: Android's modern, native UI toolkit, declarative; over 2000 apps in the Play Store using it. <https://android-developers.googleblog.com/2021/07/jetpack-compose-announcement.html> (checked 2026-12-17).
-[^statcounter]: "Mobile Operating System Market Share Worldwide", StatCounter Global Stats, November 2026: Android 72.06%, iOS 27.92%. <https://gs.statcounter.com/os-market-share/mobile/worldwide> (checked 2026-12-17).
+[^statcounter-mobile]: "Mobile Operating System Market Share Worldwide", StatCounter Global Stats, November 2026: Android 72.06%, iOS 27.92%. <https://gs.statcounter.com/os-market-share/mobile/worldwide> (checked 2026-12-17).
 [^ipad]: "Apple Launches iPad", Apple Newsroom, 27 January 2010: a 9.7-inch display; a capacitive Multi-Touch display; 0.5 inches thick; almost all of the more than 140,000 App Store apps; every app in portrait and landscape; a nearly full-size soft keyboard; from $499. <https://www.apple.com/newsroom/2010/01/27Apple-Launches-iPad/> (checked 2026-12-17).
 [^ipad-sales]: "Apple Sells Over 300,000 iPads First Day", Apple Newsroom, 5 April 2010: over 300,000 sold in the US by midnight on Saturday 3 April. <https://www.apple.com/newsroom/2010/04/05Apple-Sells-Over-300-000-iPads-First-Day/> (checked 2026-12-17).
 [^ipad-pro]: "Apple Introduces iPad Pro Featuring Epic 12.9-inch Retina Display", Apple Newsroom, 9 September 2015: the Apple Pencil, measuring pressure and tilt; the Smart Keyboard. <https://www.apple.com/newsroom/2015/09/09Apple-Introduces-iPad-Pro-Featuring-Epic-12-9-inch-Retina-Display/> (checked 2026-12-17).

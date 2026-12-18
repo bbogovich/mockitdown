@@ -27,6 +27,59 @@ test("R-DEV-008 TC-1/TC-2: presentations alone at fit are drawn whole in every p
   expect(errors).toEqual([]);
 });
 
+// R-DEV-008 TC-3 (C11): an alert with three buttons, as the History's Visual design page writes it, in a 320-point
+// frame of every pack: its title, message and every button lie inside its panel (geometry.mjs).
+test("R-DEV-008 TC-3: a three-button alert in a 320-point frame keeps its buttons inside its panel in every pack", async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = await open(page);
+  const code = 'Alert("Save changes to “Letter to Ana”?", message: "If you don\'t save, your changes will be lost.", icon: "doc", '
+    + 'buttons: ["Don\'t Save", "Cancel", "Save"], primary: "Save")';
+  const mockups = PACKS.map((id) => ({ code, label: `${id} three-button Alert at 320`,
+    attrs: { pack: id, width: "320", height: "400", chrome: "none", caption: "false" } }));
+  await page.evaluate(mountMockups, { id: "narrow-alert", width: 400, mockups });
+  expect(await page.evaluate(inspectMockups, { selector: "#narrow-alert mockitdown-mockup", presentations: false, fit: false })).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+// R-PACK-009 TC-2 (C6): a badged IconButton in every pack. A badge that hangs over the button (absolute) covers at
+// most a corner of the icon and, where the pack keeps base's placement, is set off by a ring of the background; a badge
+// a pack stands inside the button (static) is inside it and clear of the icon. Base's own one-figure badge covers at most 16 square points of
+// the icon's box (it covered 31 before #235).
+test("R-PACK-009 TC-2: an IconButton's badge hangs over its corner, clear of the icon, in every pack", async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = await open(page);
+  const code = 'HStack(spacing: 16) { IconButton("bell").badge(3); IconButton("bell").badge(12) }.padding()';
+  const mockups = PACKS.flatMap((id) => ["light", "dark"].map((appearance) => ({ code, label: `${id} ${appearance}`,
+    attrs: { pack: id, width: "360", height: "120", chrome: "none", caption: "false", appearance } })));
+  await page.evaluate(mountMockups, { id: "badges", width: 400, mockups });
+  const wrong = await page.$$eval("#badges mockitdown-mockup", (els) => els.flatMap((m) => {
+    const out = [];
+    const box = (e) => e.getBoundingClientRect();
+    const overlap = (a, b) => [Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)),
+      Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top))];
+    const buttons = [...m.shadowRoot.querySelectorAll(".mkd-button")].filter((b) => b.querySelector(":scope > .mkd-button__badge"));
+    if (buttons.length !== 2) return [`${m.dataset.label}: ${buttons.length} badged buttons`];
+    for (const b of buttons) {
+      const badge = b.querySelector(":scope > .mkd-button__badge");
+      const icon = b.querySelector(".mkd-button__icon") || b.querySelector(".mkd-icon");
+      const [B, G, I] = [box(b), box(badge), box(icon)];
+      const [ox, oy] = overlap(G, I);
+      const cs = getComputedStyle(badge);
+      const what = `${m.dataset.label} badge ${badge.textContent.trim()}`;
+      if (cs.position === "static") {
+        if (G.left < B.left - 0.5 || G.right > B.right + 0.5 || G.top < B.top - 0.5 || G.bottom > B.bottom + 0.5) out.push(`${what}: outside its button`);
+        if (ox * oy > 0) out.push(`${what}: covers the icon (${ox} x ${oy})`);
+      } else if (m.getAttribute("pack") === "base") {
+        if (badge.textContent.trim().length === 1 && ox * oy > 16) out.push(`${what}: covers more than a corner of the icon (${ox} x ${oy})`);
+        if (!/ 2px$/.test(cs.boxShadow) || G.right <= B.right || G.top >= B.top) out.push(`${what}: not over the corner with its ring (${cs.boxShadow})`);
+      }
+    }
+    return out;
+  }));
+  expect(wrong).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
 // R-DEV-008.V1: eight captioned toggles at fit in a 300-pixel host keep their natural width; the host scrolls.
 test("R-DEV-008 V1: a fit row of eight toggles in a 300 px host keeps its width and scrolls", async ({ page }) => {
   const errors = await open(page);

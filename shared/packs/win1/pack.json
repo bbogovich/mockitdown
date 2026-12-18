@@ -209,7 +209,7 @@
       "caption-bg": "#ffffff",
       "caption-fg": "#000000",
       "caption-inactive-bg": "#000000",
-      "caption-inactive-fg": "#ffffff",
+      "caption-inactive-fg": "#000000",
       "box-bg": "#000000",
       "box-fg": "#ffffff",
       "menu-bg": "#000000",

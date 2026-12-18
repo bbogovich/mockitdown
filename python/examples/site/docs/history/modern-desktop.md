@@ -238,7 +238,7 @@ Yosemite, announced in June 2014, brought what Apple called a "fresh, modern loo
 elements that take on the look of the desktop behind them.[^yosemite] On the web, Bootstrap, a set
 of ready-made parts for web pages, announced with version 3 in August 2013 that it
 had "gone flat";[^bootstrap3] in June 2014 Google introduced Material Design, flat colour with a
-little shadow to show which surface lies above which.[^material]
+little shadow to show which surface lies above which.[^material][^android-l]
 
 Flat design had a cost. In a study published in 2017 the Nielsen Norman Group found that people took
 longer to find things they could click, and were less sure of them, when those things had no visual
@@ -710,7 +710,8 @@ Each source was opened, and the fact it supports checked, on the date given.
 [^nng-flat-ui]: Kate Moran, "Flat UI Elements Attract Less Attention and Cause Uncertainty", Nielsen Norman Group, 3 September 2017: users were slower and less certain finding clickable elements without signifiers. <https://www.nngroup.com/articles/flat-ui-less-attention-cause-uncertainty/> (checked 2026-12-16).
 [^qstyle]: "QStyle Class", Qt 6 documentation, The Qt Company: Qt's built-in widgets use QStyle to perform nearly all of their drawing, to look like the equivalent native widgets; the windows11, windowsvista, windows, fusion and macos styles. <https://doc.qt.io/qt-6/qstyle.html> (checked 2026-12-16).
 [^av-docs]: "Welcome", Avalonia documentation, AvaloniaUI: Avalonia uses its own rendering engine to draw controls, so an app looks and behaves the same on every platform. <https://docs.avaloniaui.net/docs/welcome> (checked 2026-12-16).
-[^material]: Jamal Eason, "Android L Developer Preview and Android Studio", Android Developers Blog, Google, 26 June 2014: material design and the material theme, introduced at Google I/O. <https://android-developers.googleblog.com/2014/06/android-l-developer-preview-and-android.html> (checked 2026-12-16).
+[^material]: "Google I/O 2014: The keynote", Google, 25 June 2014: a new, consistent design approach called material design. <https://blog.google/products-and-platforms/platforms/android/google-io-2014-keynote/> (checked 2026-12-17).
+[^android-l]: Jamal Eason, "Android L Developer Preview and Android Studio", Android Developers Blog, Google, 26 June 2014: material design and the material theme, introduced at Google I/O. <https://android-developers.googleblog.com/2014/06/android-l-developer-preview-and-android.html> (checked 2026-12-16).
 [^adw]: Alice Mikhaylenko, "Libadwaita 1.0", 31 December 2021: a GTK 4 library implementing the GNOME Human Interface Guidelines, the successor of Libhandy. <https://blogs.gnome.org/alicem/2021/12/31/libadwaita-1-0/> (checked 2026-12-16).
 [^dpi]: "High DPI Desktop Application Development on Windows", Microsoft Learn: desktop applications that do not handle DPI scaling appear blurry or incorrectly sized; Per-Monitor awareness introduced with Windows 8.1, version 2 with Windows 10 Creators Update. <https://learn.microsoft.com/en-us/windows/win32/hidpi/high-dpi-desktop-application-development-on-windows> (checked 2026-12-16).
 [^mojave]: "Apple introduces macOS Mojave", Apple Newsroom, 4 June 2018: Dark Mode across the desktop, with an API for developers. <https://www.apple.com/newsroom/2018/06/apple-introduces-macos-mojave/> (checked 2026-12-16).

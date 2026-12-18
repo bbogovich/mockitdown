@@ -67,11 +67,12 @@
 /* ---------- property fields, choices, check boxes ---------- */
 .mkd-pack-xerox-star .mkd-labeled { justify-content: flex-start; gap: 12px; align-items: center; }
 .mkd-pack-xerox-star .mkd-labeled__label { flex: none; width: 118px; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
-.mkd-pack-xerox-star .mkd-labeled__value { flex: 1 1 auto; justify-content: flex-start; text-align: left; color: var(--mkd-ink); flex-wrap: wrap; gap: 6px; }
+/* a property sheet's field value may wrap its choices onto a second row rather than run past the sheet's edge (#235) */
+.mkd-pack-xerox-star .mkd-labeled__value { flex: 1 1 auto; min-width: 0; justify-content: flex-start; text-align: left; color: var(--mkd-ink); flex-wrap: wrap; gap: 6px; }
 .mkd-pack-xerox-star .mkd-labeled__value > .mkd-field { flex: 1 1 auto; }
 .mkd-pack-xerox-star .mkd-segmented { gap: 4px; }
 .mkd-pack-xerox-star .mkd-segmented__label { font-weight: 700; font-size: 12px; text-transform: uppercase; }
-.mkd-pack-xerox-star .mkd-segmented__items { display: inline-flex; gap: 6px; padding: 0; border-radius: 0; background: transparent; }
+.mkd-pack-xerox-star .mkd-segmented__items { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 0; border-radius: 0; background: transparent; }
 .mkd-pack-xerox-star .mkd-segmented__item { flex: none; padding: 2px 8px; border: 1px solid var(--mkd-ink); border-radius: 0; font-size: 12px; font-weight: 400; }
 .mkd-pack-xerox-star .mkd-segmented__item[aria-selected="true"] { background: var(--mkd-ink); color: var(--mkd-paper); box-shadow: none; font-weight: 700; }
 .mkd-pack-xerox-star :where(.mkd-vstack, .mkd-navstack__content, .mkd-card__body, .mkd-form__row) > .mkd-segmented .mkd-segmented__items { display: inline-flex; }

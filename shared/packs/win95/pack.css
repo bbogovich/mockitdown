@@ -8,9 +8,13 @@
  * (window frames), bevel-sunken (fields, wells), bevel-pressed, bevel-thin-raised/-sunken (status
  * panels, headers), bevel-default (the default push button's black outline).
  * Pack colour tokens: face, face-fg, hi, lt, sh, dk, title-*, hilite/on-hilite, gray-text, desktop,
- * window-bg/-fg, menu-*, tooltip-*, banner-*, dither, progress-fill, icon-tint, folder*, wizard-art.
+ * window-bg/-fg, menu-*, tooltip-*, banner-*, dither, progress-fill, icon-tint, glyph-ink, folder*, wizard-art.
  * The dark set is the "High Contrast Black" scheme Windows 95 shipped.
  */
+
+/* The black of the pack's own pixel glyphs is glyph-ink: black in light, the palette's dark grey in dark, where the
+   outlines would otherwise vanish on High Contrast Black's black (#235). */
+.mkd-pack-win95 .mkd-frame svg path[fill="#000000"] { fill: var(--mkd-glyph-ink); }
 
 /* ---------- type and frame ---------- */
 .mkd-pack-win95 .mkd-frame {

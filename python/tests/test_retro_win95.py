@@ -127,6 +127,18 @@ class Win95PackTests(RetroPackChecks, unittest.TestCase):
         self.assertIn("filter: var(--mkd-imagery)", self.css)
         self.assertNotIn("data-appearance", self.css)
 
+    def test_glyph_black_shows_in_dark(self):  # C27, #235: High Contrast Black would swallow the glyphs' black pixels
+        light, dark = self.pack["tokens"]["light"], self.pack["tokens"]["dark"]
+        self.assertEqual(light["glyph-ink"].lower(), "#000000")
+        self.assertEqual(dark["glyph-ink"].lower(), "#808080")
+        for key in ("desktop", "window-bg", "menu-bg", "face"):
+            self.assertNotEqual(dark["glyph-ink"].lower(), dark[key].lower(), key)
+        self.assertIn('.mkd-pack-win95 .mkd-frame svg path[fill="#000000"] { fill: var(--mkd-glyph-ink); }', self.css)
+        # the renderer keeps a glyph's black as the attribute the rule selects
+        src = (SHARED / "patterns" / "win95-desktop.mockitdown").read_text(encoding="utf-8")
+        html = render(src, RenderOptions(pack="win95", device="desktop", chrome="none", appearance="dark")).html
+        self.assertIn('<path fill="#000000"', html)
+
     def test_logo_and_trademarks(self):  # C26, R-PACK-008.C11, ADR-16.D1: the Windows flag on the Start button
         self.assertEqual(self.pack["trademarks"], self.NOTICE)
         self.assertIn("windowsLogo", self.pack["glyphs"])

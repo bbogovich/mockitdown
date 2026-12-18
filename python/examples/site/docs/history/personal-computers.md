@@ -248,7 +248,7 @@ to icons, everything shown by Windows 2.03 and 3.0 was already in Windows 1.0.[^
 and Microsoft had signed an agreement that licensed to Microsoft the visual displays of Windows 1.0
 that came from the Lisa and the Macintosh.[^ninth]
 
-```mockitdown pack="win1" chrome="none" appearance="light" height="350" title="Windows 1.0: tiled windows and the icon area"
+```mockitdown pack="win1" chrome="none" appearance="both" height="350" title="Windows 1.0: tiled windows and the icon area"
 import "win1/apps"
 
 Desktop {

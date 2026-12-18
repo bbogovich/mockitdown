@@ -166,7 +166,7 @@
 
 /* ---------- program items & icons (32×32 glyph over a caption) ---------- */
 .mkd-pack-win31 .mkd-frame .mkd-label:where([data-variant="item"], [data-variant="group"], [data-variant="minimized"]) {
-  display: inline-flex; flex-direction: column; align-items: center; gap: 3px; width: 76px; text-align: center; flex: none;
+  display: inline-flex; flex-direction: column; align-items: center; gap: 3px; width: min-content; min-width: 76px; text-align: center; flex: none;
 }
 /* the program's own 32 × 32 icon (its 16 × 16 glyph doubled, R-PACK-031.C8), drawn in its own colours */
 .mkd-pack-win31 .mkd-frame .mkd-label:where([data-variant="item"], [data-variant="minimized"]) .mkd-label__icon {
@@ -174,8 +174,10 @@
 }
 .mkd-pack-win31 .mkd-frame .mkd-label:where([data-variant="item"], [data-variant="minimized"]) .mkd-label__icon .mkd-icon { width: 32px; height: 32px; }
 .mkd-pack-win31 .mkd-frame .mkd-label:where([data-variant="item"], [data-variant="group"], [data-variant="minimized"]) .mkd-label__title {
-  padding: 0 2px; font-size: 12px; font-weight: 700; line-height: 14px; color: var(--mkd-window-fg); word-break: break-word;
+  padding: 0 2px; font-size: 12px; font-weight: 700; line-height: 14px; color: var(--mkd-window-fg); word-break: normal; overflow-wrap: normal;
 }
+/* A title wraps between its words only, as Windows 3.1's did: a word longer than the 76-point spacing widens its icon
+   rather than breaking ("Accessorie / s" in wider letters, #235). */
 .mkd-pack-win31 .mkd-frame .mkd-label:where([data-variant="item"], [data-variant="group"], [data-variant="minimized"])[data-selected="true"] .mkd-label__title {
   background: var(--mkd-hilite); color: var(--mkd-on-hilite);
 }

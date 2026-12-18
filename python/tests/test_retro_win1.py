@@ -62,6 +62,11 @@ class Win1PackTests(RetroPackChecks, unittest.TestCase):
             self.assertEqual(self.dark[key].lower(), "#000000", key)
         for key in ("fg", "caption-bg", "frame-line", "hilite-bg", "caption-title-bg"):
             self.assertEqual(self.dark[key].lower(), "#ffffff", key)
+        # an inactive window's title is black in the white box of caption-title-bg, as light's is white in its black
+        # box: never white on white (#235)
+        self.assertEqual(self.dark["caption-inactive-fg"].lower(), "#000000")
+        self.assertNotEqual(self.dark["caption-inactive-fg"].lower(), self.dark["caption-title-bg"].lower())
+        self.assertNotEqual(self.light["caption-inactive-fg"].lower(), self.light["caption-title-bg"].lower())
         allowed = {"#000000", "#555555", "#aaaaaa", "#ffffff"}
         colours = {v.lower() for v in self.dark.values() if isinstance(v, str) and v.startswith("#")}
         self.assertLessEqual(colours, allowed)

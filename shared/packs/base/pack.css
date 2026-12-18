@@ -539,9 +539,11 @@
 .mkd-frame .mkd-button:where([data-pressed="true"]) { background: var(--mkd-accent-soft); color: var(--mkd-accent); }
 .mkd-frame .mkd-button__icon, .mkd-frame .mkd-button__caret { display: inline-flex; }
 .mkd-frame .mkd-button__caret .mkd-icon { width: 14px; height: 14px; }
-.mkd-frame .mkd-button__badge { position: absolute; top: -6px; right: -6px; }
+/* a badge hangs over the button's top right corner, set off from it by a ring of the background so that the button's
+   edge passes under it rather than into it, and clear of the icon but for its corner (#235) */
+.mkd-frame .mkd-button__badge { position: absolute; top: -8px; right: -8px; box-shadow: 0 0 0 2px var(--mkd-bg); }
 /* a button whose icon is drawn as its word has the badge after the word, never over it, and is as wide as both */
-.mkd-frame .mkd-button.mkd-button:has(.mkd-icon--text) > .mkd-button__badge { position: static; transform: none; }
+.mkd-frame .mkd-button.mkd-button:has(.mkd-icon--text) > .mkd-button__badge { position: static; transform: none; box-shadow: none; }
 .mkd-frame .mkd-button.mkd-button[data-icon-only="true"]:has(.mkd-icon--text):has(> .mkd-button__badge) { width: auto; padding: 0 6px; gap: 4px; }
 .mkd-frame .mkd-button.mkd-button[data-icon-only="true"]:has(> .mkd-button__badge) :is(.mkd-button__icon:has(> .mkd-icon--text), .mkd-icon--text) { flex: none; width: auto; height: auto; white-space: nowrap; }
 .mkd-frame .mkd-button__spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; }
@@ -686,6 +688,12 @@
 .mkd-frame .mkd-split__col + .mkd-split__col { border-left: 1px solid var(--mkd-divider); }
 .mkd-frame .mkd-split__col:where([data-col="sidebar"]) { flex: 0 0 260px; background: var(--mkd-surface-2); }
 .mkd-frame .mkd-split[data-columns="3"] > .mkd-split__col:where([data-col="content"]) { flex: 0 0 320px; }
+/* On a screen (not at fit, where the frame takes its content's width) the sidebar and the content column give way, in
+   proportion to their widths, so that the last column keeps 200 points (#235: on 512 and 640 points the detail was
+   cut); columns with the author's widths stay */
+.mkd-frame:where(:not([data-fit="true"])) .mkd-split__col:where([data-col="sidebar"]) { flex-shrink: 1; }
+.mkd-frame:where(:not([data-fit="true"])) .mkd-split[data-columns="3"] > .mkd-split__col:where([data-col="content"]) { flex-shrink: 1; }
+.mkd-frame:where(:not([data-fit="true"])) .mkd-split:not(:has(> .mkd-split__col[style])) > .mkd-split__col:where([data-col="detail"]) { min-width: min(200px, 40%); }
 /* Three columns do not fit a phone, which shows the first alone, as the platforms' own do; columns with widths of the
    author's stay as they are. The figure names the phone where the frame names an idiom's own form (Mac Catalyst). */
 :is(.mkd-frame, .mkd-figure)[data-device="phone"] .mkd-split[data-columns="3"]:not(:has(> .mkd-split__col[style])) > .mkd-split__col:not(:first-child) { display: none; }
@@ -893,7 +901,7 @@
 .mkd-frame .mkd-dialog__close { display: inline-flex; color: var(--mkd-fg-2); }
 .mkd-frame .mkd-dialog__message { color: var(--mkd-fg-2); }
 .mkd-frame .mkd-dialog__body { display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: hidden; }
-.mkd-frame .mkd-dialog__actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px; }
+.mkd-frame .mkd-dialog__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding-top: 4px; }
 .mkd-frame .mkd-dialog__actions > .mkd-text { color: var(--mkd-accent); }
 .mkd-frame .mkd-presented { position: relative; display: flex; flex-direction: column; background: var(--mkd-surface); box-shadow: var(--mkd-shadow-3); overflow: hidden; }
 .mkd-frame .mkd-presented:where([data-kind="sheet"]) { width: 100%; height: 92%; border-radius: 12px 12px 0 0; }
