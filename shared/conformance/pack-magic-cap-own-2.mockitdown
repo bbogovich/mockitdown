@@ -1,0 +1,49 @@
+// magic-cap own elements: LetterTabs, MagicButton, MagicCapScreen, MagicSwitch, MessageRow, NameBar, NameCard, PostCard, SceneArrow, SceneName, Stamp, StopButton
+VStack(alignment: .leading, spacing: 12) {
+  LetterTabs() {
+  Text("ab")
+  Text("cd").selected()
+  Text("ef")
+  Text("gh")
+}
+  MagicButton("file all")
+  MagicCapScreen() {
+  NameBar {
+    SceneName("Desk")
+    Text("Tuesday")
+    Destination("Hallway")
+  }
+  Desk {
+    DeskObject("Clock", icon: "clock").wall()
+    DeskObject("Phone", icon: "phone")
+  }
+  ControlBar {
+    Tool("Desk", icon: "desk")
+    Tool("Stamper", icon: "stamper")
+  }
+}
+.frame(width: 480, height: 320)
+  MagicSwitch("sound", isOn: true)
+  MessageRow() { Text("Ana Lima"); Text("9:12"); Text("Lunch on Friday") }.frame(width: 420)
+  NameBar() {
+  SceneName("Desk")
+  Text("Tuesday, March 14")
+  Destination("Hallway")
+}
+.frame(width: 480)
+  NameCard("Ana Lima") {
+  CardField("phone", text: "555 0142")
+  CardField("company", text: "Lima Design")
+}
+.frame(width: 380)
+  PostCard("Lunch on Friday") {
+  Text("to: Ben Okafor")
+  Text("Can we meet at noon at the corner café?")
+}
+.frame(width: 420)
+  SceneArrow(icon: "arrow-right")
+  SceneName("Desk")
+  Stamp("Phone", icon: "phone")
+  StopButton("stop")
+}
+.padding()

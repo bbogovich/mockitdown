@@ -310,6 +310,7 @@
    "title": "Retro Mobile",
    "packs": [
     "psion",
+    "magic-cap",
     "newton",
     "palm",
     "wince",
@@ -319,6 +320,10 @@
     {
      "pack": "psion",
      "name": "Psion Series 3a (1993)"
+    },
+    {
+     "pack": "magic-cap",
+     "name": "Magic Cap 1.0 (1994)"
     },
     {
      "pack": "newton",

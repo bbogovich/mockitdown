@@ -1,0 +1,40 @@
+// Magic Cap 1.0 (1994) writing a postcard: the card full screen under the name bar, its subject in the title, the
+// to line and the message on ruled lines, the buttons to send or discard it at the right; the stamper is selected
+// in the control bar and its drawer is open above it, with stamps to add to the card.
+import MagicCap
+
+MagicCapScreen {
+  NameBar {
+    SceneName("Postcard")
+    Text("to Ben Okafor")
+    Destination("Out box")
+  }
+  HStack {
+    PostCard("Lunch on Friday") {
+      Text("to: Ben Okafor")
+      Text("Can we meet at noon at the corner café?")
+      Text("I'll bring the plans. Ana")
+    }
+    ButtonColumn {
+      MagicButton("send")
+      MagicButton("change")
+      MagicButton("discard")
+    }
+  }
+  Drawer("Stamps") {
+    Stamp("Star", icon: "stamps")
+    Stamp("Phone", icon: "phone")
+    Stamp("Clock", icon: "clock")
+    Stamp("Datebook", icon: "datebook")
+    Stamp("Building", icon: "building")
+  }
+  ControlBar {
+    Tool("Desk", icon: "desk")
+    Tool("Stamper", icon: "stamper").selected()
+    Tool("Magic lamp", icon: "lamp")
+    Tool("Tote bag", icon: "tote")
+    Tool("Tool holder", icon: "toolbox")
+    Tool("Keyboard", icon: "keys")
+    Tool("Trash truck", icon: "truck")
+  }
+}

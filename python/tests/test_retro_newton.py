@@ -155,10 +155,10 @@ class NewtonPackTests(RetroPackChecks, unittest.TestCase):
                        '[data-el="InputLine"]', ".mkd-kbd__key", '[data-el="StatusBar"]', '[data-el="DateHeader"]'):
             self.assertIn(needle, css)
 
-    def test_mobile_group_place(self):  # C1: in Retro Mobile after psion (R-PACK-012.C10, R-PACK-051.C1)
+    def test_mobile_group_place(self):  # C1: after psion and magic-cap (R-PACK-012.C10, R-PACK-056.C1)
         index = json.loads((SHARED / "reference" / "index.json").read_text(encoding="utf-8"))
         groups = {g["title"]: g["packs"] for g in index["groups"]}
-        self.assertEqual(groups["Retro Mobile"][:2], ["psion", "newton"])
+        self.assertEqual(groups["Retro Mobile"][:3], ["psion", "magic-cap", "newton"])
         self.assertNotIn("newton", groups["Mobile"])
 
     #: C9, R-PACK-008.C10: the pack's own examples, in gallery order.

@@ -1,0 +1,58 @@
+// magic-cap own elements: Building, ButtonColumn, CardField, ControlBar, Desk, DeskObject, Destination, Door, Downtown, Drawer, Hallway, LessonBox
+VStack(alignment: .leading, spacing: 12) {
+  Building("PersonaLink")
+  ButtonColumn() {
+  MagicButton("new")
+  MagicButton("change")
+  MagicButton("get info")
+}
+  CardField("phone", text: "555 0142").frame(width: 360)
+  ControlBar() {
+  Tool("Desk", icon: "desk")
+  Tool("Stamper", icon: "stamper")
+  Tool("Magic lamp", icon: "lamp")
+  Tool("Tote bag", icon: "tote")
+  Tool("Tool holder", icon: "toolbox")
+  Tool("Keyboard", icon: "keys")
+  Tool("Trash truck", icon: "truck")
+}
+.frame(width: 480)
+  Desk() {
+  DeskObject("Clock", icon: "clock").wall()
+  DeskObject("In box", icon: "inbox").wall()
+  DeskObject("Phone", icon: "phone")
+  DeskObject("Notebook", icon: "notebook")
+}
+.frame(width: 480, height: 240)
+  DeskObject("Datebook", icon: "datebook")
+  Destination("Hallway")
+  Door("Library")
+  Downtown() {
+  Building("PersonaLink")
+  Building("America Online")
+  SceneArrow(icon: "arrow-right")
+}
+.frame(width: 480, height: 240)
+  Drawer("Stamps") {
+  Stamp("Star", icon: "stamps")
+  Stamp("Phone", icon: "phone")
+  Stamp("Clock", icon: "clock")
+}
+.frame(width: 400)
+  Hallway() {
+  Door("Library")
+  Door("Controls")
+  Door("Storeroom")
+  SceneArrow(icon: "arrow-right")
+}
+.frame(width: 480, height: 240)
+  LessonBox("Hallway · step 2 of 4") {
+  Text("Touch a door to go into its room.")
+  HStack {
+    StopButton("stop")
+    MagicButton("next")
+  }
+}
+.frame(width: 380)
+}
+.padding()

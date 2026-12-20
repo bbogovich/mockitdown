@@ -75,13 +75,13 @@ class PsionPackTests(RetroPackChecks, unittest.TestCase):
             self.assertIn('data-pack="psion"', res.html, module)
             self.assertEqual([str(d) for d in res.diagnostics], [], module)
 
-    def test_label_and_group_place(self):  # C1, R-PACK-012.C10: first in Retro Mobile, before newton
+    def test_label_and_group_place(self):  # C1, R-PACK-012.C10: first in Retro Mobile, before magic-cap (R-PACK-056.C1)
         from tools.pack_groups import LABELS, RETRO_MOBILE
         self.assertEqual(LABELS["psion"], "Psion Series 3a (1993)")
-        self.assertEqual(list(RETRO_MOBILE[:2]), ["psion", "newton"])
+        self.assertEqual(list(RETRO_MOBILE[:2]), ["psion", "magic-cap"])
         index = json.loads((SHARED / "reference" / "index.json").read_text(encoding="utf-8"))
         mobile = next(g["packs"] for g in index["groups"] if g["title"] == "Retro Mobile")
-        self.assertEqual(mobile[:2], ["psion", "newton"])
+        self.assertEqual(mobile[:2], ["psion", "magic-cap"])
         nav = (ROOT / "examples" / "site" / "mkdocs.yml").read_text(encoding="utf-8")
         self.assertIn("- Psion Series 3a (1993): packs/psion.md", nav)
         self.assertIn("- Psion Series 3a (1993): reference/psion.md", nav)

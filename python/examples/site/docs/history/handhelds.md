@@ -198,17 +198,66 @@ It has no pack, so it is not drawn here.
 
 ## General Magic and Magic Cap
 
-General Magic, incorporated in California in 1990, built Magic Cap, a system for small communicating
-devices with e-mail, fax, telephone and paging built in, and Telescript, a language for programs that
-could travel from one device to another across a network.[^gm-10k] Sony shipped the first Magic Cap
-device, the Magic Link, in September 1994, and Motorola the Envoy in December; both later stopped
-making them. AT&T ran an online service built on Telescript, PersonaLink, from 1994 until August
-1996.[^gm-10k]
+General Magic began inside Apple. Its founders' mission statement was written in May 1990, "when General Magic
+emerged from an in-house project at Apple Computer and became a company", Wired reported in 1994;[^wired-gm]
+two of its three founders, Bill Atkinson and Andy Hertzfeld, had built the Macintosh.[^wired-gm][^mactech-gm]
+IEEE Spectrum tells how Marc Porat persuaded Apple's chief executive, John Sculley, to spin the project off as
+an independent company, with Apple keeping a stake of 10 percent.[^ieee-gm] General Magic was incorporated in
+California in 1990 and gathered Sony, Motorola, AT&T, Matsushita and Philips, with Apple, around its
+work.[^gm-10k][^mactech-gm]
+
+It built two things. Magic Cap was a system for small communicating devices, with e-mail, fax, telephone and
+paging built in; Telescript was a language for programs that could travel from one device to another across a
+network and act there for their owner.[^gm-10k] Magic Cap showed its programs as places: the **Desk** where
+you start, with the in box, the out box and the file cabinet on the wall and the phone, the name cards and the
+datebook on the desk top; the **Hallway**, whose doors open into rooms such as the Library and the Game room;
+and **Downtown**, a street of buildings, among them the office of AT&T's PersonaLink service. "Your Magic Link
+has a geography modelled on that of the world, with rooms along hallways and buildings along a street",
+Sony's User's Guide explains.[^sony-pic1000] A name bar along the top and a control bar of tools along the
+bottom stayed on every screen.[^mactech-gm]
+
+The first devices to carry it, General Magic called personal intelligent communicators. Sony shipped the
+**Magic Link** in September 1994, and Motorola the **Envoy** in December;[^gm-10k] both had a touch screen of
+480 by 320 dots in four levels of grey.[^mactech-gm][^sony-pic1000] AT&T ran PersonaLink, an online service
+built on Telescript, from 1994 until August 1996; Sony and Motorola later stopped making the
+devices.[^gm-10k]
+
+```mockitdown pack="magic-cap" device="phone" chrome="none" appearance="both" title="Magic Cap 1.0: the hallway, with doors to the rooms"
+import MagicCap
+
+MagicCapScreen {
+  NameBar {
+    SceneName("Hallway")
+    Text("Monday, October 3")
+    Destination("Desk")
+  }
+  Hallway {
+    Door("Library")
+    Door("Controls")
+    Door("Storeroom")
+    Door("Game room")
+    SceneArrow(icon: "arrow-right")
+  }
+  ControlBar {
+    Tool("Desk", icon: "desk")
+    Tool("Stamper", icon: "stamper")
+    Tool("Magic lamp", icon: "lamp")
+    Tool("Tote bag", icon: "tote")
+    Tool("Tool holder", icon: "toolbox")
+    Tool("Keyboard", icon: "keys")
+    Tool("Trash truck", icon: "truck")
+  }
+}
+```
+
+The mockup shows the room metaphor: the hallway with its doors, the name bar above and the tools below. It is
+drawn with the [Magic Cap 1.0](../packs/magic-cap.md) pack.
 
 The Computer History Museum says Magic Cap never succeeded but pioneered many features of networked
 computing, and that its best-known machines were not pen-based, which left them out of step with
 their time.[^chm-wireless] General Magic itself listed Apple's Newton, Sharp's Zaurus and Psion's
-Series 3 among its competitors.[^gm-10k] It has no pack.
+Series 3 among its competitors.[^gm-10k] It went into bankruptcy in December 2002 and wound down its
+affairs.[^gm-8k]
 
 ## Palm OS and Graffiti
 
@@ -497,6 +546,10 @@ price as $899.[^chm-smartphones] An encyclopedia of computing says BellSouth int
 $900, and Computer Chronicles filmed it at the Consumer Electronics Show of 1994.[^simon-lexikon][^ces94]
 This page gives both years.
 
+**When the Magic Link shipped.** General Magic's annual report says Sony began shipping it in September
+1994;[^gm-10k] an article written with General Magic's staff for MacTech in May 1995 says "last October", and
+the Envoy two months later.[^mactech-gm] This page gives September, from the company's report.
+
 **How long the Newton took.** Apple's booklet of 1992 speaks of four years of work so
 far;[^newton-tech] the Computer History Museum says the Newton had been six years in development
 when it arrived in 1993.[^chm-pen] The two may count from different starts.
@@ -532,6 +585,11 @@ Each source was opened, and the fact it supports checked, on the date given.
 [^simon-lexikon]: "Simon Cellular Phone/PDA (1994)", History of Computing, Lexikon Services, an encyclopedia: introduced in 1994 by BellSouth Cellular, designed and built by IBM; $900; a fax modem; a touch-sensitive screen; 8 by 2.5 by 1.5 inches. Copy kept in Bill Buxton's collection. Internet Archive copy. <https://web.archive.org/web/20131204232828/http://research.microsoft.com/en-us/um/people/bibuxton/buxtoncollection/a/pdf/description%20SimonCellular-PDA.pdf> (checked 2026-12-16).
 [^ces94]: "CES 1994", Computer Chronicles, 1994: the Simon Personal Communicator and General Magic among the products shown at the Consumer Electronics Show in Las Vegas. Internet Archive. <https://archive.org/details/CC-CES1994-Episode1123> (checked 2026-12-16).
 [^gm-10k]: General Magic, Inc., annual report on Form 10-K for 1996, filed 31 March 1997: incorporated in California in May 1990; Magic Cap with e-mail, fax, telephone and paging, and Telescript agents moving across a network; Sony's Magic Link from September 1994, Motorola's Envoy from December 1994, both since stopped; AT&T's PersonaLink from 1994, ended August 1996; competitors including the Newton, the Zaurus and the Psion Series 3. <https://www.sec.gov/Archives/edgar/data/933524/0000891618-97-001534.txt> (checked 2026-12-16).
+[^wired-gm]: Steven Levy, "Bill and Andy's Excellent Adventure II", Wired, 1 April 1994: the mission statement written in May 1990, "when General Magic emerged from an in-house project at Apple Computer and became a company"; Andy Hertzfeld and Bill Atkinson two of its three co-founders. <https://www.wired.com/1994/04/general-magic/> (checked 2026-12-20).
+[^ieee-gm]: Allison Marsh, "In 1989, General Magic Saw the Future of Smartphones", IEEE Spectrum, 29 December 2021: the Paradigm project at Apple in 1989; Porat persuaded Sculley to spin it off as an independent company, Apple keeping a 10 percent stake; the Envoy's desk, hallway and rooms. <https://spectrum.ieee.org/general-magic-motorola-envoy> (checked 2026-12-20).
+[^mactech-gm]: Richard Clark, Scott Knaster and the staff of General Magic, "Making Magic", MacTech, volume 11, number 5 (May 1995): Apple's board gave its blessing and General Magic was born, with members of the original Macintosh team; the alliance of Apple, Sony, Motorola, AT&T, Matsushita and Philips; Sony shipped the Magic Link "last October", Motorola the Envoy two months later; a 480 x 320 screen with 4 levels of gray; the name bar and the control bar. <https://web.archive.org/web/20260713101001/http://preserve.mactech.com/articles/mactech/Vol.11/11.05/MakingMagic/index.html> (checked 2026-12-20).
+[^sony-pic1000]: "Magic Link User's Guide PIC-1000", Sony, 1994: the desk, the hallway and its rooms, Downtown and the AT&T PersonaLink center; "a geography modelled on that of the world, with rooms along hallways and buildings along a street"; a 480 x 320 dot screen in 4 levels of grey. Internet Archive. <https://archive.org/download/magic_cap_os_archive/Documents.zip/Documents%2FSony%20PIC-1000%20PDA%20User%20Guide.pdf> (checked 2026-12-20).
+[^gm-8k]: General Magic, Inc., current report on Form 8-K, filed 26 September 2003: a voluntary chapter 11 case from 11 December 2002, then an orderly liquidation and wind-down. <https://www.sec.gov/Archives/edgar/data/933524/0000891618-03-004950.txt> (checked 2026-12-20).
 [^palm-s1]: Palm, Inc., registration statement on Form S-1/A, filed 1 March 2000: incorporated January 1992; acquired by U.S. Robotics in September 1995 and with it by 3Com in June 1997; first handheld in 1996; over 5.5 million sold by the end of 1999; 68% of the market in 1998 by IDC; HotSync and Graffiti; licensees including Handspring, formed by two of its founders; Xerox's suit of 28 April 1997. <https://www.sec.gov/Archives/edgar/data/1100389/000092838500000517/0000928385-00-000517.txt> (checked 2026-12-16).
 [^palmsource-10k]: PalmSource, Inc., annual report on Form 10-K, filed 20 August 2004: the Xerox suit over the "Unistrokes" patent and its course to final judgment for the defendants in May 2004, Xerox appealing in June 2004; Graffiti 2, with a part of CIC's Jot, offered from the end of 2002; Palm OS 5 on ARM, first products October 2002; PalmSource spun off on 28 October 2003. <https://www.sec.gov/Archives/edgar/data/1178056/000119312504144437/0001193125-04-144437.txt> (checked 2026-12-16).
 [^palmone-10k]: palmOne, Inc., annual report on Form 10-K, filed 5 August 2004: Palm's initial public offering in March 2000; PalmSource distributed on 28 October 2003; Handspring acquired on 29 October 2003 and the company renamed palmOne. <https://www.sec.gov/Archives/edgar/data/1100389/000119312504131553/0001193125-04-131553.txt> (checked 2026-12-16).

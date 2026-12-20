@@ -1,0 +1,33 @@
+// The desk of Magic Cap 1.0 (1994), the scene a Sony Magic Link or Motorola Envoy opens on: the name bar along
+// the top with the scene's name after the circled question mark, the date, and the hand that walks out to the
+// hallway; the clock, the in box, the out box and the file cabinet on the wall, the phone, the name cards, the
+// notebook, the datebook and the calculator on the desk top; the control bar of tools along the bottom.
+import MagicCap
+
+MagicCapScreen {
+  NameBar {
+    SceneName("Desk")
+    Text("Tuesday, March 14")
+    Destination("Hallway")
+  }
+  Desk {
+    DeskObject("Clock", icon: "clock").wall()
+    DeskObject("In box", icon: "inbox").wall()
+    DeskObject("Out box", icon: "outbox").wall()
+    DeskObject("File cabinet", icon: "cabinet").wall()
+    DeskObject("Phone", icon: "phone")
+    DeskObject("Name cards", icon: "cards")
+    DeskObject("Notebook", icon: "notebook")
+    DeskObject("Datebook", icon: "datebook")
+    DeskObject("Calculator", icon: "calculator")
+  }
+  ControlBar {
+    Tool("Desk", icon: "desk")
+    Tool("Stamper", icon: "stamper")
+    Tool("Magic lamp", icon: "lamp")
+    Tool("Tote bag", icon: "tote")
+    Tool("Tool holder", icon: "toolbox")
+    Tool("Keyboard", icon: "keys")
+    Tool("Trash truck", icon: "truck")
+  }
+}

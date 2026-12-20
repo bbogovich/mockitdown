@@ -1,0 +1,36 @@
+// The hallway of Magic Cap 1.0 (1994): its doors in a row, each with its room's name on a sign above it, the arrow
+// on the floor that walks on to the rooms beyond; a lesson's box over the scene at its second step, with the stop
+// sign, the button to repeat the lesson and the one to go on; the name bar and the control bar as on the desk.
+import MagicCap
+
+MagicCapScreen {
+  NameBar {
+    SceneName("Hallway")
+    Text("Tuesday, March 14")
+    Destination("Desk")
+  }
+  Hallway {
+    Door("Library")
+    Door("Controls")
+    Door("Storeroom")
+    Door("Game room")
+    SceneArrow(icon: "arrow-right")
+  }
+  LessonBox("Hallway · step 2 of 4") {
+    Text("Touch a door to go into its room. Touch the arrow to walk on.")
+    HStack {
+      StopButton("stop")
+      MagicButton("repeat lesson")
+      MagicButton("next")
+    }
+  }
+  ControlBar {
+    Tool("Desk", icon: "desk")
+    Tool("Stamper", icon: "stamper")
+    Tool("Magic lamp", icon: "lamp")
+    Tool("Tote bag", icon: "tote")
+    Tool("Tool holder", icon: "toolbox")
+    Tool("Keyboard", icon: "keys")
+    Tool("Trash truck", icon: "truck")
+  }
+}

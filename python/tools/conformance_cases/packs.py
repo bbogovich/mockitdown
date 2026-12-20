@@ -93,6 +93,7 @@ SCREEN_PATTERNS: dict[str, str] = {
     "nextstep-screen": "nextstep-desktop",  # R-PACK-008.C22
     "openstep-screen": "openstep-desktop",  # R-PACK-050.C7
     "psion-screen": "psion-desktop",  # R-PACK-051.C7
+    "magic-cap-screen": "magic-cap-desktop",  # R-PACK-056.C6
     "win31-screen": "win31-desktop",  # R-PACK-008.C24
     "win95-screen": "win95-desktop",  # R-PACK-008.C26
     "globalview-screen": "globalview-desktop",  # R-PACK-055.C6

@@ -1,0 +1,10 @@
+// magic-cap own elements: Tool, Window
+VStack(alignment: .leading, spacing: 12) {
+  Tool("Stamper", icon: "stamper").selected()
+  Window("Mail") {
+  MessageRow { Text("Ana Lima"); Text("9:12"); Text("Lunch on Friday") }
+  MessageRow { Text("Ben Okafor"); Text("8:40"); Text("The plans") }
+}
+.frame(width: 420)
+}
+.padding()

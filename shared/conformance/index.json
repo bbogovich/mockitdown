@@ -669,6 +669,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-magic-cap",
+      "area": "pack"
+    },
+    {
       "name": "pack-mantine",
       "area": "pack"
     },
@@ -1586,6 +1590,18 @@
     },
     {
       "name": "pack-macos9-own-5",
+      "area": "pack"
+    },
+    {
+      "name": "pack-magic-cap-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-magic-cap-own-2",
+      "area": "pack"
+    },
+    {
+      "name": "pack-magic-cap-own-3",
       "area": "pack"
     },
     {
@@ -2523,6 +2539,10 @@
     {
       "name": "psion-screen",
       "area": "psion"
+    },
+    {
+      "name": "magic-cap-screen",
+      "area": "magic"
     },
     {
       "name": "win31-screen",

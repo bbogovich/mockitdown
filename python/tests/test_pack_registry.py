@@ -438,11 +438,14 @@ NOTICES = {
     "xerox-alto": "Xerox and Alto are trademarks of Xerox Corporation.",
     "globalview": ("Xerox is a trademark of XRX Brandco LLC. GlobalView was a trademark of Xerox Corporation; Xerox's "
                    "current trademark list does not include it."),
+    "magic-cap": ("Magic Cap and General Magic were trademarks of General Magic, Inc., which was wound up in "
+                  "bankruptcy from December 2002; in 2000 Icras, Inc. named Magic Cap among its own trademarks. No "
+                  "current owner is known."),
     "winxp": ("Microsoft, Windows, the Windows logo, Windows XP, Windows Media, Internet Explorer and Outlook are "
               "trademarks of the Microsoft group of companies."),
 }
 WITH_NOTICE = DRAWS_A_LOGO | {"aqua", "fluent", "android", "gtk", "kde-plasma", "xerox-alto", "perq", "qnx-photon", "os2",
-                               "globalview"}
+                               "globalview", "magic-cap"}
 
 
 class TrademarkTests(PackDirTest):
