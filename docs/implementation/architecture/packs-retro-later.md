@@ -1,6 +1,6 @@
 ---
 title: "Packs: the later retro packs"
-impl_version: 0.3.238
+impl_version: 0.3.239
 status: draft
 updated: 2026-12-20
 page_id: IMPL.PACKS.RETRO2
@@ -8,7 +8,7 @@ page_id: IMPL.PACKS.RETRO2
 
 # Packs: the later retro packs
 
-Part of [Packs](packs.md) (A-PACK-2), continuing [the period and retro packs](packs-retro.md) (which holds the period rules these packs use): one section per pack, from `gsos` and `amiga` through `gem`, `geos`, `riscos`, `beos`, the handhelds, `irix`, `xerox-alto`, `perq`, `visi-on` and `news`, then `openstep`, `psion`, `apple2-desktop`, `qnx-photon` and `os2`. Realizes R-PACK-019 and R-PACK-021 to R-PACK-029, R-PACK-033, R-PACK-036 to R-PACK-039 and R-PACK-050 to R-PACK-054.
+Part of [Packs](packs.md) (A-PACK-2), continuing [the period and retro packs](packs-retro.md) (which holds the period rules these packs use): one section per pack, from `gsos` and `amiga` through `gem`, `geos`, `riscos`, `beos`, the handhelds, `irix`, `xerox-alto`, `perq`, `visi-on` and `news`, then `openstep`, `psion`, `apple2-desktop`, `qnx-photon`, `os2` and `globalview`. Realizes R-PACK-019 and R-PACK-021 to R-PACK-029, R-PACK-033, R-PACK-036 to R-PACK-039 and R-PACK-050 to R-PACK-055.
 
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
 
@@ -650,6 +650,20 @@ IBM's OS/2 Warp 4 with its Workplace Shell (1996, from IBM's press release of 25
 
 The period: `truecolor` palette, `imagery: photo`, `iconFallback: text`. Examples `os2-desktop`, `os2-running`, `os2-drives`; conformance cases `os2-screen`, `pack-os2` and `pack-os2-own-1` to `-3` (971 cases); the pack page `python/examples/site/docs/retro/os2.md`, which says which title button is which is the pack's reading; History's section "OS/2 and the Workplace Shell". The trademark notice follows IBM's trademark list of 2008. Tests: IT-124 (`test_retro_os2.py`, `retro-os2.spec.mjs`), `period.spec.mjs`.
 
+## Xerox GlobalView 2.1 — `shared/packs/globalview/` (R-PACK-055)
+
+Xerox GlobalView 2.1 for Microsoft Windows, the Star's ViewPoint desktop in colour on a PC (1996, from Xerox's "What's new in version 2.1", Release Notes and Installation Guide, each January 1996); modules `GlobalView`, `ViewPoint`; Retro group, after `cde` and before `os2`. Sizes: `desktop` 800 × 600, `wide` and `tablet` 1024 × 768 in a window, `screen` and `phone` the 1024 × 768 workspace of the Installation Guide's GVWIN.INI with chrome `none`. `pack.css` is 276 lines and imports no partial: only six short rules are the same as in `xerox-star` (R-PACK-018.C9), whose files are unchanged.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| Colour | tokens | measured in Toastytech's screenshots: the violet workspace `#d000d0` (`desktop`, `gv-violet`), white and black, the icons' colours (`color-red` `#ff0000`, `color-orange` `#ffa800`, `color-green` `#00a800`, `color-blue` `#0000a0`, `color-indigo` `#7f7fd0`, `color-yellow` `#ffff00`, `color-mint` `#7fd07f`, `color-purple` `#a000a0`, `color-pink` `#ff7f7f`, `color-brown` `#605f00`); dark turns black, white and the greys round and keeps the workspace and the colours; the glyphs' white fills follow `--mkd-paper`, except in a coloured icon tile |
+| Workspace | `Workspace` (`Desktop`), `MessageArea`, `FreeDiskPages`, `HelpFolder`, `DesktopIcon`, `IconColumn` | the message area 20 points high across the top, white between two black lines, the free disk pages and the Help folder at its right; icons in 65 × 55 tiles with a border of 2, white or in their colour, reversed when selected, a ghost when disabled |
+| Windows | `Window`, `WindowCommand`, `PopUpMenu`, `MenuCommand`, `FolderList`, `FolderEntry`, `ScrollBar`, `DocumentPage`, `Heading`, `Paragraph` | a 2-point black border, a box in each corner (`--gv-corner`), the 24-point header in a black-and-white stipple or the icon's colour (`color:`), the title in a white box with rounded corners, the commands as 18-point white buttons with a shadow, the three menu icons at the right (`--gv-menu-clip`, `--gv-menu-window`, `--gv-menu-float`, SVG data URLs drawn after the guide's words); list rows 22 points, the selected one in reverse video; scroll bars 12 wide with "−" and "+" boxes; a document's page in a serif stand-in |
+| Sheets | `PropertySheet`, `OptionSheet`, `PropertyField`, `TextBox`, `ChoiceButtons`, `ChoiceButton`, `ColorChoice` | windows with Done, Apply, Cancel and Defaults in the header; choices as buttons, the chosen one in reverse video, no check boxes or radio buttons; check boxes and switches of shared examples as single choice boxes; after R-PACK-031.C5, a shared segmented control as choice boxes to mark (`:not([data-el="ChoiceButtons"])`), a toast framed and centred in the screen, a search field without its magnifier |
+| Glyphs | 27 of the pack's own | in- and out-baskets, file drawer, folder, document, directory, printer, PC drive, floppy, wastebasket, record file, spreadsheet, canvas, calculator, mail, user, alert kinds, arrows; a sans-serif stand-in for the font, no Xerox artwork |
+
+The period: `truecolor` palette, `imagery: photo`, `iconFallback: text`. Examples `globalview-desktop`, `globalview-running`, `globalview-mail`; conformance cases `globalview-screen`, `pack-globalview` and `pack-globalview-own-1` and `-2` (975 cases); the pack page `python/examples/site/docs/retro/globalview.md`, which shows where the sources differ on the default background (violet in the User Profile and Toastytech, medium gray in one picture of the guide); History's section "ViewPoint and GlobalView" on the research page. The trademark notice follows Xerox's website terms (XRX Brandco LLC). Tests: IT-125 (`test_retro_globalview.py`, `retro-globalview.spec.mjs`), `period.spec.mjs`.
+
 ## Revision history
 
 | Version | Date | Change |
@@ -661,3 +675,4 @@ The period: `truecolor` palette, `imagery: photo`, `iconFallback: text`. Example
 | 0.3.230 | 2026-12-18 | `riscos`: the bell its own glyph, without the red marks of `alarm` (R-PACK-024.C12, #233) |
 | 0.3.234 | 2026-12-18 | `palm`, `psion` and `newton` share 33 rules through `_partials/mono-handheld.css`, `palm` and `psion` 35 more through `_partials/mono-handheld-2x.css`; renders unchanged (R-PACK-018.C9, #246) |
 | 0.3.238 | 2026-12-20 | `os2`: OS/2 Warp 4 with the Workplace Shell (R-PACK-054, #254) |
+| 0.3.239 | 2026-12-20 | `globalview`: Xerox GlobalView 2.1 (R-PACK-055, #255) |

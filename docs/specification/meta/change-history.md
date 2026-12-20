@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.31.2 | 2026-12-20 | `PACK.5` | as built (#255): globalview pack, Xerox GlobalView 2.1 (1996, Xerox's What's New, Release Notes and Installation Guide of January 1996), after cde and before os2; 800 x 600 desktop, 1024 x 768 screen and phone (GVWIN.INI); MessageArea, DesktopIcon, Window and its commands, sheets, ChoiceButtons, FolderList, PopUpMenu named; examples globalview-desktop, globalview-running and globalview-mail; notice from Xerox's terms; no partial with xerox-star; shared toasts, segmented controls and search fields after R-PACK-031.C5; TC-1, TC-M1 |
 | 0.31.1 | 2026-12-20 | `PACK.5` | as built (#254): os2 pack, OS/2 Warp 4 (1996, IBM's press release of 25 September 1996), after cde; 800 x 600 desktop, 640 x 480 screen and phone; WarpCenter, folder views, notebook and the PM controls named; title buttons read as close, hide, maximise; examples os2-desktop, os2-running and os2-drives; notice from IBM's 2008 trademark list; TC-1, TC-M1 |
 | 0.31.0 | 2026-12-19 | `PACK.1`, `PACK.5` | OS/2 Warp 4, Xerox GlobalView, Magic Cap and Microsoft Bob packs: R-PACK-054 to R-PACK-057; group orders |
 | 0.30.6 | 2026-12-18 | `PACK.1` | As built (#236): R-PACK-008.C1, avalonia follows Avalonia UI 12 with the Fluent theme; catalogue regenerated |

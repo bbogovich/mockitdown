@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.31.1
+spec_version: 0.31.2
 status: draft
 updated: 2026-12-20
 page_id: PACK.5
@@ -3254,17 +3254,64 @@ working but adds colour, PC drives and its own window forms, so it is a pack of 
 reference and gallery, conformance, the group's order, the import module, the History's checks), TC-M1
 (visual comparison with screenshots of GlobalView 2.1).
 
+**As built.** Xerox's "What's new in version 2.1", Release Notes and Installation Guide are each dated January
+1996, so the label is "Xerox GlobalView 2.1 (1996)", and the pack stands after `cde` and before `os2`, which IBM
+announced in September 1996. The `screen` is the 1024 × 768 workspace of the Installation Guide's GVWIN.INI. The
+colours are measured in Toastytech's screenshots; the Workspace User Guide's User Profile and Toastytech agree on
+the violet desktop, though one picture of the guide's Workspace option sheet shows "medium gray" chosen, and the
+pack page shows both. The menu icons in a window's header are the pack's own drawings after the guide's words
+("box with three bars", "box with bar on top"). No rule is shared with `xerox-star` in a partial: only six short rules of the two
+stylesheets are the same, and `xerox-star`'s files are unchanged. Xerox's current terms name Xerox a trademark of
+XRX Brandco LLC and no longer list GlobalView.
+Shared examples' toasts, segmented controls and search fields follow R-PACK-031.C5 as in `xerox-star`: a toast is a
+framed message centred in the screen, not a line in the message area; a segmented control is a row of choice boxes
+to mark, while the pack's own `ChoiceButtons` stay boxes in reverse video; a search field has no magnifier.
+
+**R-PACK-055.TC-1 — The Xerox GlobalView 2.1 pack, its screen and its place**
+
+1. Python test (`test_retro_globalview.py`): the pack's `framework`, `version` "GlobalView 2.1", the modules
+   `GlobalView` and `ViewPoint` and the menu label "Xerox GlobalView 2.1 (1996)"; `import GlobalView` selects
+   `globalview`; the pack stands in the Retro group after `cde` and before `os2` and `openstep`.
+2. The default device is the 800 × 600 desktop window, `wide` and `tablet` the 1024 × 768 window, and the `screen`
+   and `phone` devices the 1024 × 768 screen with chrome `none`.
+3. The light tokens hold the violet desktop, black and white, and the icon and window colours measured in
+   Toastytech's GlobalView 2.1 screenshots; the dark tokens turn every grey round and keep the colours; the period
+   is colour, with the pack's own glyphs for the desktop's icons (in- and out-baskets, file drawers, folders,
+   documents, printers, drives) and other icons as words; the letters are a font stand-in.
+4. The message area with the free disk pages and the Help tab, desktop icons and their colours, the window with its
+   title box, command buttons in the header and a resize box in each corner, property and option sheets with
+   choices as buttons, folder lists, documents, pop-up menus and the scroll bars are elements, each sampled one
+   rendering without a diagnostic; no logo is drawn and the trademark notice is declared.
+5. The three examples `globalview-desktop`, `globalview-running` and `globalview-mail` are shared patterns for
+   `globalview` only, with device `screen`, chrome `none` and a title starting "Xerox GlobalView 2.1: ", rendering
+   without a diagnostic in light and dark; no shared example omits `globalview`; the Reference page, the gallery
+   entry and the conformance case `globalview-screen` are generated; `xerox-star`'s files are unchanged.
+6. The pack page states the release date, the screen sizes, every token colour with its source and that GlobalView
+   had no dark mode; the History's timeline row and its passage "ViewPoint and GlobalView" in the Star's section
+   link to the pack page and back, and `check_history_links.py` passes.
+7. Browser test (`retro-globalview.spec.mjs`): in the gallery, the examples open on the 1024 × 768 screen in light
+   and dark, with the violet desktop, the message area across the top, a window's header in its colour and the
+   commands in it; every shared example renders in the pack without a diagnostic and with nothing past the right
+   edge, also in wider letters (`shared-examples.spec.mjs`); `period.spec.mjs` audits the icons and the pack's own
+   controls.
+
+**R-PACK-055.TC-M1 — The pack looks like Xerox GlobalView 2.1**
+
+Manual, once per issue that builds or changes the pack: open the pack in the gallery (Elements and Examples, light and
+dark, and with the wide letters of R-WEB-005.C7) beside screenshots of GlobalView 2.1 (Toastytech's), and record any
+difference on the issue as a finding (fixed in the same issue, or a follow-up bug citing the clause).
+
 **Realizes.** F-3
 
 | | Statement |
 |---|---|
-| C1 | The pack `globalview` MUST imitate Xerox GlobalView 2.1, the Star's ViewPoint desktop as Xerox shipped it for PCs, with `framework` naming it, `version` "GlobalView 2.1", the import modules `GlobalView` and `ViewPoint`, and the menu label "Xerox GlobalView 2.1 (<year>)" with the year of 2.1's release confirmed at a primary source; it MUST stand in the Retro group in its year's place, after `cde` and before `openstep` (R-PACK-008.C9, R-PACK-012.C9). |
-| C2 | Its default device MUST be the 800 × 600 desktop window the other desktop packs use, and its `screen` device the screen GlobalView 2.1 filled on a PC, stated on the pack page with its source. |
-| C3 | The pack MUST draw GlobalView's look as it differs from the original Star: colour (the purple desktop it showed by default, and its coloured icons and windows), the message area always present across the top of the screen in place of alert boxes, a resize box in each corner of a window, the command buttons (such as Save, Apply, Done, Close and Edit) in the window's title bar, property and option sheets, choices drawn as buttons rather than check boxes or radio buttons, and documents that open read-only until Edit is pressed; each colour a token names MUST be stated on the pack page with its source, and its own names for these forms MUST be accepted as element names. |
+| C1 | The pack `globalview` MUST imitate Xerox GlobalView 2.1, the Star's ViewPoint desktop as Xerox shipped it for PCs, with `framework` naming it, `version` "GlobalView 2.1", the import modules `GlobalView` and `ViewPoint`, and the menu label "Xerox GlobalView 2.1 (1996)", the year of Xerox's "What's new in version 2.1", Release Notes and Installation Guide, each "January, 1996"; it MUST stand in the Retro group in its year's place, after `cde` and before `os2` and `openstep` (R-PACK-008.C9, R-PACK-012.C9). |
+| C2 | Its default device MUST be the 800 × 600 desktop window the other desktop packs use, `wide` and `tablet` the 1024 × 768 window, and its `screen` and `phone` devices the 1024 × 768 workspace the Installation Guide's GVWIN.INI gives GlobalView 2.1 on a PC, with chrome `none`, each stated on the pack page with its source. |
+| C3 | The pack MUST draw GlobalView's look as it differs from the original Star: colour (the violet desktop it showed by default, `Workspace` or `Desktop`, and its coloured icons, `DesktopIcon` in an `IconColumn`, and window headers), the message area always present across the top of the screen in place of alert boxes (`MessageArea`, with `FreeDiskPages` and `HelpFolder`), a resize box in each corner of a window (`Window`), the command buttons (such as Save, Apply, Done, Close and Edit) in the window's header (`WindowCommand`), property and option sheets (`PropertySheet`, `OptionSheet`, `PropertyField`, `TextBox`), choices drawn as buttons rather than check boxes or radio buttons (`ChoiceButtons`, `ChoiceButton`, `ColorChoice`), folder contents (`FolderList`, `FolderEntry`), pop-up menus from the header's menu icons (`PopUpMenu`, `MenuCommand`), scroll bars with "−" and "+" (`ScrollBar`), and documents that open read-only until Edit is pressed (`DocumentPage`, `Heading`, `Paragraph`); each colour a token names MUST be stated on the pack page with its source, and these names MUST be accepted as element names. |
 | C4 | `appearance: dark` MUST turn the pack's greys round, keeping its accent colours, and the pack page MUST say GlobalView had no dark mode. |
 | C5 | The pack MUST declare its period (R-PACK-031): colour as GlobalView drew it, the pack's own glyphs for the desktop's icons (the in- and out-baskets, file drawers, folders, documents, printers and the PC's drives), other icons as their words; every shared example of `shared/patterns/` MUST render in the pack in its own forms without a diagnostic and without being cut off. |
-| C6 | The pack MUST show three examples of its own (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["globalview"]`, device `screen`, chrome `none` and a title starting "Xerox GlobalView 2.1: ": `globalview-desktop`, the GlobalView desktop with its icons and the message area and a folder open; `globalview-running`, a document open for editing beside another window, with a property sheet over them; and one more mimic of a well-known GlobalView application (a spreadsheet, the record files or the mail in-basket), every document, person and address invented; the conformance corpus MUST hold a case `globalview-screen` generated from `globalview-desktop` (R-REPO-004.C2). |
-| C7 | The pack MUST declare the trademark notice for Xerox and GlobalView with their current owner as a source states it (R-PACK-008.C11), and MUST draw no Xerox logo it cannot draw as its own glyph (ADR-16). |
+| C6 | The pack MUST show three examples of its own (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["globalview"]`, device `screen`, chrome `none` and a title starting "Xerox GlobalView 2.1: ": `globalview-desktop`, the GlobalView desktop with its icons and the message area and a folder open; `globalview-running`, a report open for editing in a coloured window behind its property sheet, beside a price list open read-only; and `globalview-mail`, the in-basket's mail in a window beside a Mail Note being written, with the Window menu popped up, every document, person and address invented; the conformance corpus MUST hold a case `globalview-screen` generated from `globalview-desktop` (R-REPO-004.C2). |
+| C7 | The pack MUST declare the trademark notice "Xerox is a trademark of XRX Brandco LLC" as Xerox's website terms state it, and that GlobalView was a trademark of Xerox Corporation, as the 1996 manuals state it, and is not on Xerox's current list (R-PACK-008.C11), and MUST draw no Xerox logo (ADR-16). |
 | C8 | The pack MUST have its page, Reference page and gallery entry like every Retro pack; rules it shares with `xerox-star` because their looks are related MAY live in a shared partial (R-PACK-018.C9); the History MUST give it a timeline row on the overview and a passage in the Star's section, or a section of its own, that tells of ViewPoint and GlobalView carrying the Star into colour and onto PCs, with a mockup in the pack, footnoted facts and the links of R-PACK-049.C2, C8 and C10. |
 | V1 | Every element and every shared example renders in `globalview` without a diagnostic; the pack's examples, reference page, gallery entry and conformance case are generated; it stands in its year's place in the Retro group; `import GlobalView` selects it; `xerox-star` renders as before; and the History's checks pass with its timeline row and passage. |
 
@@ -3331,8 +3378,9 @@ reference and gallery, conformance, the group's order, the import module, the Hi
 
 | Version | Date | Change |
 |---|---|---|
+| 0.31.2 | 2026-12-20 | R-PACK-055 as built (#255): label Xerox GlobalView 2.1 (1996) from Xerox's January 1996 What's New, Release Notes and Installation Guide, after cde and before os2; desktop 800 x 600, wide and tablet 1024 x 768, screen and phone the 1024 x 768 workspace of GVWIN.INI; elements named (MessageArea, DesktopIcon, Window, WindowCommand, sheets, ChoiceButtons, FolderList, PopUpMenu, ScrollBar, DocumentPage); examples globalview-desktop, globalview-running and globalview-mail; notice from Xerox's terms; no partial with xerox-star; TC-1 and TC-M1; R-PACK-055 as built (#255): shared examples' toasts, segmented controls and search fields drawn after R-PACK-031.C5 as in xerox-star; six short rules the same as xerox-star's |
 | 0.31.1 | 2026-12-20 | R-PACK-054 as built (#254): label OS/2 Warp 4 (1996) from IBM's press release of 25 September 1996; screen and phone 640 x 480, desktop 800 x 600, wide and tablet 1024 x 768; WarpCenter, folder views, notebook (tabs along the top, page count for minor tabs) and PM controls named; title buttons taken as close, hide, maximise; examples os2-desktop, os2-running and os2-drives; notice from IBM's 2008 trademark list; TC-1 and TC-M1 |
-| 0.31.0 | 2026-12-19 | New R-PACK-055: Xerox GlobalView pack; New R-PACK-056: Magic Cap pack; New R-PACK-057: Microsoft Bob pack |
+| 0.31.0 | 2026-12-19 | New R-PACK-056: Magic Cap pack; New R-PACK-057: Microsoft Bob pack |
 | 0.30.5 | 2026-12-18 | as built (#233): pickerStyle on a container styles its Pickers, the container keeps its style (R-PACK-009.C2); a Button labelled only by symbols is icon-only (R-PACK-014.C21); swiftui's button badge after its content or over a drawn box's corner, covering neither symbol nor words (C22); the Mac alert's generic app icon (R-PACK-048.C17) and no destination text for a form's NavigationLink (C18); catalyst's UIColorWell takes its stack's alignment (R-PACK-041.C8); riscos's bell without the alarm's red marks (R-PACK-024.C12) |
 | 0.30.4 | 2026-12-18 | as built (#235): a dialog's buttons inside its panel at any width; a button's badge over its corner with a ring; list-detail's last column kept on small screens; Star's property sheet whole; win31 names broken between words; win95's dark icon outlines; win1's dark inactive title; one source per History footnote label |
 | 0.30.3 | 2026-12-17 | R-PACK-053 as built (#241): label QNX 6.2.1 Photon (2003) from the press release of 18 February 2003; screen 1024 x 768, desktop 800 x 600, phone 640 x 480; shelf and taskbar elements and the Pt widgets named; no desktop icons; examples qnx-photon-desktop, -running and -file-manager; History section QNX and Photon; TC-1 and TC-M1 |
@@ -3419,7 +3467,8 @@ reference and gallery, conformance, the group's order, the import module, the Hi
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
-| 0.31.0 | 2026-12-19 | New R-PACK-055: Xerox GlobalView pack; New R-PACK-056: Magic Cap pack; New R-PACK-057: Microsoft Bob pack |
+| 0.31.1 | 2026-12-20 | R-PACK-054 as built (#254): label OS/2 Warp 4 (1996) from IBM's press release of 25 September 1996; screen and phone 640 x 480, desktop 800 x 600, wide and tablet 1024 x 768; WarpCenter, folder views, notebook (tabs along the top, page count for minor tabs) and PM controls named; title buttons taken as close, hide, maximise; examples os2-desktop, os2-running and os2-drives; notice from IBM's 2008 trademark list; TC-1 and TC-M1 |
+| 0.31.0 | 2026-12-19 | New R-PACK-056: Magic Cap pack; New R-PACK-057: Microsoft Bob pack |
 | 0.30.5 | 2026-12-18 | as built (#233): pickerStyle on a container styles its Pickers, the container keeps its style (R-PACK-009.C2); a Button labelled only by symbols is icon-only (R-PACK-014.C21); swiftui's button badge after its content or over a drawn box's corner, covering neither symbol nor words (C22); the Mac alert's generic app icon (R-PACK-048.C17) and no destination text for a form's NavigationLink (C18); catalyst's UIColorWell takes its stack's alignment (R-PACK-041.C8); riscos's bell without the alarm's red marks (R-PACK-024.C12) |
 | 0.30.4 | 2026-12-18 | as built (#235): a dialog's buttons inside its panel at any width; a button's badge over its corner with a ring; list-detail's last column kept on small screens; Star's property sheet whole; win31 names broken between words; win95's dark icon outlines; win1's dark inactive title; one source per History footnote label |
 | 0.30.3 | 2026-12-17 | R-PACK-053 as built (#241): label QNX 6.2.1 Photon (2003) from the press release of 18 February 2003; screen 1024 x 768, desktop 800 x 600, phone 640 x 480; shelf and taskbar elements and the Pt widgets named; no desktop icons; examples qnx-photon-desktop, -running and -file-manager; History section QNX and Photon; TC-1 and TC-M1 |

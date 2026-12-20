@@ -1,6 +1,6 @@
 ---
 title: Conformance corpus
-impl_version: 0.3.238
+impl_version: 0.3.239
 status: draft
 updated: 2026-12-20
 page_id: IMPL.CONF
@@ -191,3 +191,4 @@ Key symbols: `build_cases`, `render_case(source, options)` (the harness), `resul
 | 0.3.225 | 2026-12-17 | `psion-screen` from `psion-desktop` and the `pack-psion` cases; `diag-unknown-pack-option` lists `psion` (953 cases) (#239) |
 | 0.3.227 | 2026-12-17 | `qnx-photon-screen` from `qnx-photon-desktop`, the `pack-qnx-photon` and `pack-qnx-photon-own-1` to `-3` cases; `diag-unknown-pack-option` lists `qnx-photon` (963 cases) (#241) |
 | 0.3.238 | 2026-12-20 | `os2-screen` from `os2-desktop`, the `pack-os2` and `pack-os2-own-1` to `-3` cases; `diag-unknown-pack-option` lists `os2` (971 cases) (#254) |
+| 0.3.239 | 2026-12-20 | `globalview-screen` from `globalview-desktop`, the `pack-globalview`, `pack-globalview-own-1` and `-2` cases; `diag-unknown-pack-option` lists `globalview` (975 cases) (#255) |
