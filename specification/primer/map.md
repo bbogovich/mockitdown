@@ -156,11 +156,11 @@ R-PACK-004 | requirements | active | 0.26.13 r4 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.26.7 r2 | PACK.1 | Pack selection
 R-PACK-006 | requirements | active | 0.26.7 r2 | PACK.1 | Design tokens
 R-PACK-007 | requirements | active | 0.26.26 r4 | PACK.1 | Pack stylesheet rules
-R-PACK-008 | requirements | active | 0.30.6 r68 | PACK.1 | Shipped packs
+R-PACK-008 | requirements | active | 0.31.0 r69 | PACK.1 | Shipped packs
 R-PACK-009 | requirements | active | 0.30.5 r7 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.26.7 r2 | PACK.1 | Argument aliases
-R-PACK-012 | requirements | active | 0.30.0 r11 | PACK.1 | Pack reference gallery and site sections
+R-PACK-012 | requirements | active | 0.31.0 r12 | PACK.1 | Pack reference gallery and site sections
 R-PACK-013 | requirements | active | 0.26.16 r6 | PACK.1 | Element samples
 R-PACK-014 | requirements | active | 0.30.5 r20 | PACK.1 | SwiftUI control styles
 R-PACK-015 | requirements | active | 0.27.1 r12 | PACK.1 | SwiftUI presentations and navigation
@@ -202,6 +202,10 @@ R-PACK-050 | requirements | active | 0.29.2 r2 | PACK.5 | OPENSTEP pack
 R-PACK-051 | requirements | active | 0.30.1 r1 | PACK.5 | Psion Series 3a pack
 R-PACK-052 | requirements | active | 0.30.2 r1 | PACK.5 | Apple II DeskTop pack
 R-PACK-053 | requirements | active | 0.30.3 r1 | PACK.5 | QNX Photon pack
+R-PACK-054 | requirements | active | 0.31.0 r0 | PACK.5 | OS/2 Warp 4 pack
+R-PACK-055 | requirements | active | 0.31.0 r0 | PACK.5 | Xerox GlobalView pack
+R-PACK-056 | requirements | active | 0.31.0 r0 | PACK.5 | Magic Cap pack
+R-PACK-057 | requirements | active | 0.31.0 r0 | PACK.5 | Microsoft Bob pack
 R-REND-001 | requirements | active | 0.12.10 r2 | REND.1 | Figure structure
 R-REND-002 | requirements | active | 0.12.10 r3 | REND.1 | Role markup
 R-REND-003 | requirements | active | 0.12.10 r2 | REND.1 | Attributes on the markup

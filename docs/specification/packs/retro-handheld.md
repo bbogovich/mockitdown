@@ -1,8 +1,8 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.30.5
+spec_version: 0.31.0
 status: draft
-updated: 2026-12-18
+updated: 2026-12-19
 page_id: PACK.5
 ---
 
@@ -28,7 +28,8 @@ desktop, white windows with patterned title bars), GEOS on the Commodore 64 (198
 cartoon-like monochrome desktop with its own menu style), Acorn RISC OS 3 (1992, the icon bar along the
 bottom, textured grey windows with cream title bars, the three-button mouse's pop-up menus) and BeOS R5
 (1995/2000, yellow tab title bars sized to their title). OS/2 Warp 4, DeskMate, DESQview/X and Visi On
-were left out: the first three resemble packs already shipped, and Visi On is mostly text.
+were left out: the first three resemble packs already shipped, and Visi On is mostly text. Visi On came later
+(R-PACK-038), and so did OS/2 Warp 4 when the developer asked for it (SRC-37, R-PACK-054).
 
 **The Amiga version.** Workbench 1.3 (1988) is chosen over 2.x/3.x: its blue, white, black and orange
 palette is what people remember as "the Amiga", while the grey, bevelled Workbench 2 and 3 look close to
@@ -3169,10 +3170,128 @@ difference on the issue as a finding (fixed in the same issue, or a follow-up bu
 | C8 | The pack MUST have its page, Reference page and gallery entry like every Retro pack; the History MUST give it a timeline row on the overview and the section "QNX and Photon" on the mainstream desktop page that tells of QNX, its real-time microkernel and Photon's small footprint (the 1999 demo disk on one floppy), with a mockup in the pack, footnoted facts and the links of R-PACK-049.C2, C8 and C10. |
 | V1 | Every element and every shared example renders in `qnx-photon` without a diagnostic; the pack's examples, reference page, gallery entry and conformance case are generated; it stands in its year's place in the Retro group; `import Photon` selects it; and the History's checks pass with its timeline row and passage. |
 
+---
+
+### R-PACK-054 — OS/2 Warp 4 pack
+
+**Requires:** R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-PACK-049
+
+**Requirement.** OS/2 Warp 4 pack: IBM's OS/2 Warp 4 with the Workplace Shell (F-3.C8, SRC-37#reading).
+
+**Why this version.** GUIdebook's OS/2 Warp 4 screenshots, which the developer pointed to, show the last
+major release of the Workplace Shell, with the WarpCenter and the redesigned notebooks.
+
+**Verification.** TC-1 (automated: definition, rendering of every element and shared example, generated
+reference and gallery, conformance, the group's order, the import module, the History's checks), TC-M1
+(visual comparison with screenshots of OS/2 Warp 4).
+
+**Realizes.** F-3
+
+| | Statement |
+|---|---|
+| C1 | The pack `os2` MUST imitate IBM OS/2 Warp 4 with its Workplace Shell, with `framework` naming it, `version` "OS/2 Warp 4", the import modules `OS2`, `WorkplaceShell` and `PresentationManager`, and the menu label "OS/2 Warp 4 (<year>)" with the year of Warp 4's release confirmed at a primary source; it MUST stand in the Retro group in its year's place, after `cde` and before `openstep` (R-PACK-008.C9, R-PACK-012.C9). |
+| C2 | Its default device MUST be the 800 × 600 desktop window the other desktop packs use, and its `screen` device the screen size of GUIdebook's Warp 4 screenshots, stated on the pack page with its source. |
+| C3 | The pack MUST draw Warp 4's look: window frames, title bars and their buttons (the system menu icon at the left; hide, maximise and close at the right as Warp 4 drew them); the WarpCenter bar along the top of the screen (`WarpCenter`, with its buttons, window list, clock and monitors); the desktop with its objects (`DesktopObject`), folders in icon, tree and details views; the settings notebook (`Notebook`) with its tabs at the side and its major and minor tabs; and Presentation Manager's controls (push buttons, check boxes, radio buttons, entry fields, list and combo boxes, spin buttons, sliders, value sets, containers and menus) in their own forms; each colour a token names MUST be stated on the pack page with its source, and the names MUST be accepted as element names. |
+| C4 | `appearance: dark` MUST turn the pack's greys round, keeping its accent colours, and the pack page MUST say Warp 4 had no dark mode. |
+| C5 | The pack MUST declare its period (R-PACK-031): colour as Warp 4 drew it, the pack's own glyphs for the icons the desktop and its applications showed, other icons as their words; every shared example of `shared/patterns/` MUST render in the pack in its own forms without a diagnostic and without being cut off. |
+| C6 | The pack MUST show three examples of its own (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["os2"]`, device `screen`, chrome `none` and a title starting "OS/2 Warp 4: ": `os2-desktop`, the Warp 4 desktop with the WarpCenter, its objects and the OS/2 System folder open; `os2-running`, applications running on it (an OS/2 window and a settings notebook, or another built-in application) with a menu open; and one more mimic of a well-known application of Warp 4 (the Drives folder's tree view, the Enhanced Editor or another), every document, person and address invented; the conformance corpus MUST hold a case `os2-screen` generated from `os2-desktop` (R-REPO-004.C2). |
+| C7 | The pack MUST declare the trademark notice for OS/2, Warp and Workplace Shell with their current owner as a source states it (R-PACK-008.C11), and MUST draw no IBM or OS/2 logo it cannot draw as its own glyph (ADR-16). |
+| C8 | The pack MUST have its page, Reference page and gallery entry like every Retro pack; the History MUST give it a timeline row on the overview and a section "OS/2 and the Workplace Shell" on the mainstream desktop page that tells of IBM and Microsoft's joint start, Presentation Manager, the object-oriented Workplace Shell of OS/2 2.0 and Warp 4's place against Windows 95, with a mockup in the pack, footnoted facts and the links of R-PACK-049.C2, C8 and C10. |
+| V1 | Every element and every shared example renders in `os2` without a diagnostic; the pack's examples, reference page, gallery entry and conformance case are generated; it stands in its year's place in the Retro group; `import OS2` selects it; and the History's checks pass with its timeline row and section. |
+
+---
+
+### R-PACK-055 — Xerox GlobalView pack
+
+**Requires:** R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-PACK-049
+
+**Requirement.** Xerox GlobalView pack: GlobalView 2.1, the Star's ViewPoint desktop in colour on a PC (F-3.C8, SRC-37#reading).
+
+**Why this version.** The screenshots the developer pointed to show GlobalView 2.1; it keeps the Star's way of
+working but adds colour, PC drives and its own window forms, so it is a pack of its own beside `xerox-star`.
+
+**Verification.** TC-1 (automated: definition, rendering of every element and shared example, generated
+reference and gallery, conformance, the group's order, the import module, the History's checks), TC-M1
+(visual comparison with screenshots of GlobalView 2.1).
+
+**Realizes.** F-3
+
+| | Statement |
+|---|---|
+| C1 | The pack `globalview` MUST imitate Xerox GlobalView 2.1, the Star's ViewPoint desktop as Xerox shipped it for PCs, with `framework` naming it, `version` "GlobalView 2.1", the import modules `GlobalView` and `ViewPoint`, and the menu label "Xerox GlobalView 2.1 (<year>)" with the year of 2.1's release confirmed at a primary source; it MUST stand in the Retro group in its year's place, after `cde` and before `openstep` (R-PACK-008.C9, R-PACK-012.C9). |
+| C2 | Its default device MUST be the 800 × 600 desktop window the other desktop packs use, and its `screen` device the screen GlobalView 2.1 filled on a PC, stated on the pack page with its source. |
+| C3 | The pack MUST draw GlobalView's look as it differs from the original Star: colour (the purple desktop it showed by default, and its coloured icons and windows), the message area always present across the top of the screen in place of alert boxes, a resize box in each corner of a window, the command buttons (such as Save, Apply, Done, Close and Edit) in the window's title bar, property and option sheets, choices drawn as buttons rather than check boxes or radio buttons, and documents that open read-only until Edit is pressed; each colour a token names MUST be stated on the pack page with its source, and its own names for these forms MUST be accepted as element names. |
+| C4 | `appearance: dark` MUST turn the pack's greys round, keeping its accent colours, and the pack page MUST say GlobalView had no dark mode. |
+| C5 | The pack MUST declare its period (R-PACK-031): colour as GlobalView drew it, the pack's own glyphs for the desktop's icons (the in- and out-baskets, file drawers, folders, documents, printers and the PC's drives), other icons as their words; every shared example of `shared/patterns/` MUST render in the pack in its own forms without a diagnostic and without being cut off. |
+| C6 | The pack MUST show three examples of its own (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["globalview"]`, device `screen`, chrome `none` and a title starting "Xerox GlobalView 2.1: ": `globalview-desktop`, the GlobalView desktop with its icons and the message area and a folder open; `globalview-running`, a document open for editing beside another window, with a property sheet over them; and one more mimic of a well-known GlobalView application (a spreadsheet, the record files or the mail in-basket), every document, person and address invented; the conformance corpus MUST hold a case `globalview-screen` generated from `globalview-desktop` (R-REPO-004.C2). |
+| C7 | The pack MUST declare the trademark notice for Xerox and GlobalView with their current owner as a source states it (R-PACK-008.C11), and MUST draw no Xerox logo it cannot draw as its own glyph (ADR-16). |
+| C8 | The pack MUST have its page, Reference page and gallery entry like every Retro pack; rules it shares with `xerox-star` because their looks are related MAY live in a shared partial (R-PACK-018.C9); the History MUST give it a timeline row on the overview and a passage in the Star's section, or a section of its own, that tells of ViewPoint and GlobalView carrying the Star into colour and onto PCs, with a mockup in the pack, footnoted facts and the links of R-PACK-049.C2, C8 and C10. |
+| V1 | Every element and every shared example renders in `globalview` without a diagnostic; the pack's examples, reference page, gallery entry and conformance case are generated; it stands in its year's place in the Retro group; `import GlobalView` selects it; `xerox-star` renders as before; and the History's checks pass with its timeline row and passage. |
+
+---
+
+### R-PACK-056 — Magic Cap pack
+
+**Requires:** R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-PACK-049
+
+**Requirement.** Magic Cap pack: General Magic's communicator interface in the Retro Mobile group (F-3.C14, SRC-37#reading).
+
+**Why this version.** Magic Cap's places, drawn as rooms and streets, are unlike any other handheld pack;
+GUIdebook's tutorial, which the developer pointed to, shows its screens and lessons.
+
+**Verification.** TC-1 (automated: definition, rendering of every element and shared example, generated
+reference and gallery, conformance, the group's order, the import module, the History's checks), TC-M1
+(visual comparison with screenshots of Magic Cap).
+
+**Realizes.** F-3
+
+| | Statement |
+|---|---|
+| C1 | The pack `magic-cap` MUST imitate General Magic's Magic Cap as it shipped on the first communicators, with `framework` naming it, `version` the release it imitates, the import modules `MagicCap` and `GeneralMagic`, and the menu label "Magic Cap <version> (<year>)" with the version and the year of its first device's release confirmed at a primary source; it MUST stand in the Retro Mobile group in its year's place, after `psion` and before `newton` (R-PACK-008.C9, R-PACK-012.C10). |
+| C2 | Its default device MUST show the communicator's whole screen at a whole-number scale, with chrome `none`; the screen's size and its colours or greys MUST be confirmed at a source and stated on the pack page. |
+| C3 | The pack MUST draw Magic Cap's look: its places as pictured rooms and streets (`Desk`, `Hallway`, `Downtown`, with the objects that open each application); the top line with the scene's name, the date or status and the circled question mark; the row of tools along the bottom (the stamper, the magic lamp, the tote bag, the keyboard, the tools and the out box, as a source confirms them); cards, stamps, the lesson boxes with their buttons, and Magic Cap's own buttons, switches, lists and fields in their forms; each colour a token names MUST be stated on the pack page with its source, and the names MUST be accepted as element names. |
+| C4 | `appearance: dark` MUST give an inverted screen, and the pack page MUST say Magic Cap had no dark mode. |
+| C5 | The pack MUST declare its period (R-PACK-031): the communicator's colours or greys, the pack's own drawings for the rooms, objects and tools (none traced from Magic Cap's pictures, ADR-16), other icons as their words; every shared example of `shared/patterns/` MUST render in the pack in its own forms without a diagnostic and without being cut off. |
+| C6 | The pack MUST show three examples of its own (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["magic-cap"]`, chrome `none` and a title starting "Magic Cap: ": `magic-cap-desktop`, the desk with its objects and the tools along the bottom; `magic-cap-running`, an application open (the in box with a message or the datebook) with a tool's drawer open; and one more mimic of a well-known place or application (the hallway or downtown, the name card file or the telephone), every person, message and address invented; the conformance corpus MUST hold a case `magic-cap-screen` generated from `magic-cap-desktop` (R-REPO-004.C2). |
+| C7 | The pack MUST declare the trademark notice for Magic Cap and General Magic with their current owner as a source states it (R-PACK-008.C11), and MUST draw no General Magic or device maker's logo it cannot draw as its own glyph (ADR-16). |
+| C8 | The pack MUST have its page (in the Retro Mobile section), Reference page and gallery entry like every Retro Mobile pack; the History MUST give it a timeline row on the overview and a section on the handhelds era page that tells of General Magic, its spin-out from Apple, the room metaphor and Telescript, and the communicators that carried it, with a mockup in the pack, footnoted facts and the links of R-PACK-049.C2, C8 and C10. |
+| V1 | Every element and every shared example renders in `magic-cap` without a diagnostic; the pack's examples, reference page, gallery entry and conformance case are generated; it stands in its year's place in the Retro Mobile group; `import MagicCap` selects it; and the History's checks pass with its timeline row and section. |
+
+---
+
+### R-PACK-057 — Microsoft Bob pack
+
+**Requires:** R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-PACK-049
+
+**Requirement.** Microsoft Bob pack: Bob 1.0, Microsoft's social interface over Windows (F-3.C8, SRC-37#reading).
+
+**Why this version.** The developer asked for Bob "at least in some form"; 1.0 is the release with the most
+screenshots, and its rooms and guide are its point. The pack draws its own rooms and guide rather than
+Microsoft's (ADR-16).
+
+**Verification.** TC-1 (automated: definition, rendering of every element and shared example, generated
+reference and gallery, conformance, the group's order, the import module, the History's checks), TC-M1
+(visual comparison with screenshots of Bob 1.0).
+
+**Realizes.** F-3
+
+| | Statement |
+|---|---|
+| C1 | The pack `ms-bob` MUST imitate Microsoft Bob 1.0, with `framework` naming it, `version` "Microsoft Bob 1.0", the import modules `MicrosoftBob` and `Bob`, and the menu label "Microsoft Bob (<year>)" with the year of its release confirmed at a primary source; it MUST stand in the Retro group in its year's place, after `irix` and before `win95` (R-PACK-008.C9, R-PACK-012.C9). |
+| C2 | Its default device MUST be the 640 × 480 screen Bob filled, confirmed at a source and stated on the pack page; it uses no window chrome of its own, since Bob replaced the Windows desktop. |
+| C3 | The pack MUST draw Bob's look: a room (`Room`) drawn as a picture of furniture and objects, each object that opens a program (`RoomObject`) marked as Bob marked it; the guide (`Guide`), a character of the pack's own invention, speaking in balloons (`GuideBalloon`) with its choices as buttons; Bob's own programs' screens (the letter writer, calendar, checkbook, address book and the others, as a source confirms them) with their large, plainly labelled buttons; and the door knocker and sign-in as a source shows them; each colour a token names MUST be stated on the pack page with its source, and the names MUST be accepted as element names. |
+| C4 | `appearance: dark` MUST dim the room as at night, keeping its colours recognisable, and the pack page MUST say Bob had no dark mode. |
+| C5 | The pack MUST declare its period (R-PACK-031): 256 colours as Bob drew them, the pack's own drawings for its rooms, objects and guide, other icons as their words; no guide character, room picture or logo is copied or traced from Bob (ADR-16, SRC-37#reading); every shared example of `shared/patterns/` MUST render in the pack in its own forms without a diagnostic and without being cut off. |
+| C6 | The pack MUST show three examples of its own (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["ms-bob"]`, chrome `none` and a title starting "Microsoft Bob: ": `ms-bob-desktop`, the family room with its objects and the guide; `ms-bob-running`, one of Bob's programs open (the letter writer or the calendar) with the guide's balloon; and one more mimic of a well-known part of Bob (the checkbook, the address book or the sign-in at the front door), every person, figure and address invented; the conformance corpus MUST hold a case `ms-bob-screen` generated from `ms-bob-desktop` (R-REPO-004.C2). |
+| C7 | The pack MUST declare the trademark notice for Microsoft and Microsoft Bob with their current owner as a source states it (R-PACK-008.C11), and MUST draw no Microsoft logo it cannot draw as its own glyph (ADR-16). |
+| C8 | The pack MUST have its page, Reference page and gallery entry like every Retro pack; the History MUST give it a timeline row on the overview and a section on the mainstream desktop page that tells of Bob as a social interface for beginners, why it failed and what it left behind (the Office Assistant and the guide characters), with a mockup in the pack, footnoted facts and the links of R-PACK-049.C2, C8 and C10. |
+| V1 | Every element and every shared example renders in `ms-bob` without a diagnostic; the pack's examples, reference page, gallery entry and conformance case are generated; it stands in its year's place in the Retro group; `import MicrosoftBob` selects it; and the History's checks pass with its timeline row and section. |
+
 ## Revision history
 
 | Version | Date | Change |
 |---|---|---|
+| 0.31.0 | 2026-12-19 | New R-PACK-055: Xerox GlobalView pack; New R-PACK-054: OS/2 Warp 4 pack; New R-PACK-056: Magic Cap pack; New R-PACK-057: Microsoft Bob pack |
 | 0.30.5 | 2026-12-18 | as built (#233): pickerStyle on a container styles its Pickers, the container keeps its style (R-PACK-009.C2); a Button labelled only by symbols is icon-only (R-PACK-014.C21); swiftui's button badge after its content or over a drawn box's corner, covering neither symbol nor words (C22); the Mac alert's generic app icon (R-PACK-048.C17) and no destination text for a form's NavigationLink (C18); catalyst's UIColorWell takes its stack's alignment (R-PACK-041.C8); riscos's bell without the alarm's red marks (R-PACK-024.C12) |
 | 0.30.4 | 2026-12-18 | as built (#235): a dialog's buttons inside its panel at any width; a button's badge over its corner with a ring; list-detail's last column kept on small screens; Star's property sheet whole; win31 names broken between words; win95's dark icon outlines; win1's dark inactive title; one source per History footnote label |
 | 0.30.3 | 2026-12-17 | R-PACK-053 as built (#241): label QNX 6.2.1 Photon (2003) from the press release of 18 February 2003; screen 1024 x 768, desktop 800 x 600, phone 640 x 480; shelf and taskbar elements and the Pt widgets named; no desktop icons; examples qnx-photon-desktop, -running and -file-manager; History section QNX and Photon; TC-1 and TC-M1 |
@@ -3259,6 +3378,7 @@ difference on the issue as a finding (fixed in the same issue, or a follow-up bu
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.30.5 | 2026-12-18 | as built (#233): pickerStyle on a container styles its Pickers, the container keeps its style (R-PACK-009.C2); a Button labelled only by symbols is icon-only (R-PACK-014.C21); swiftui's button badge after its content or over a drawn box's corner, covering neither symbol nor words (C22); the Mac alert's generic app icon (R-PACK-048.C17) and no destination text for a form's NavigationLink (C18); catalyst's UIColorWell takes its stack's alignment (R-PACK-041.C8); riscos's bell without the alarm's red marks (R-PACK-024.C12) |
 | 0.30.4 | 2026-12-18 | as built (#235): a dialog's buttons inside its panel at any width; a button's badge over its corner with a ring; list-detail's last column kept on small screens; Star's property sheet whole; win31 names broken between words; win95's dark icon outlines; win1's dark inactive title; one source per History footnote label |
 | 0.30.3 | 2026-12-17 | R-PACK-053 as built (#241): label QNX 6.2.1 Photon (2003) from the press release of 18 February 2003; screen 1024 x 768, desktop 800 x 600, phone 640 x 480; shelf and taskbar elements and the Pt widgets named; no desktop icons; examples qnx-photon-desktop, -running and -file-manager; History section QNX and Photon; TC-1 and TC-M1 |
 | 0.30.2 | 2026-12-17 | as built (#240): apple2-desktop pack, Apple II DeskTop 1.1 (1986, About box and the Apple IIgs System Disk User's Guide; MouseDesk 1985 apart), after news; 560 x 192 drawn at 560 x 384, every device form; black on white, swapped in dark; menus Apple, File, View, Special, Startup, Selector with open-apple letters; striped active title bar, size box, counts in K; font stand-in, not a bitmap face; admin-console-compact, narrower three-column splits; Calculator mimic; History section in personal computers; TC-1, TC-M1 |

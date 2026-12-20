@@ -1,8 +1,8 @@
 ---
 title: "Features: rendering and integration"
-def_version: 0.29.1
+def_version: 0.30.0
 status: approved
-updated: 2026-12-18
+updated: 2026-12-19
 page_id: FEAT.2
 ---
 
@@ -263,6 +263,7 @@ the pack page from there.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.30.0 | 2026-12-19 | OS/2 Warp 4, Xerox GlobalView 2.1 and Microsoft Bob (Retro) and Magic Cap (Retro Mobile) as new packs (SRC-37) |
 | 0.29.1 | 2026-12-18 | Retro Mobile list names Psion first (#239, #243); History's nine pages named (#243) |
 | 0.26.2 | 2026-12-16 | as built (#223): the header tabs are eight, History after Gallery on both sites; the History's checks cover the pages written so far, the timeline leaves out the Core and Wireframe packs, which imitate no system, and links an era section once its page exists |
 | 0.26.0 | 2026-12-16 | define and specify (#222): pack group order (Web alphabetical, Desktop by market share), Retro Mobile group, History section with cited pages (SRC-33) |
@@ -279,6 +280,7 @@ the pack page from there.
 | 0.6.0 | 2026-11-25 | SRC-9: SwiftUI gallery defects, multi-platform chrome, macOS menu bar, meaningful samples |
 | 0.4.0 | 2026-11-24 | Header tabs for Demo, Definition, Specification, Implementation and Reference; per-pack element gallery; retro pages in chronological order |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.29.1 | 2026-12-18 | Retro Mobile list names Psion first (#239, #243); History's nine pages named (#243) |
 | 0.26.2 | 2026-12-16 | as built (#223): the header tabs are eight, History after Gallery on both sites; the History's checks cover the pages written so far, the timeline leaves out the Core and Wireframe packs, which imitate no system, and links an era section once its page exists |
 | 0.26.0 | 2026-12-16 | define and specify (#222): pack group order (Web alphabetical, Desktop by market share), Retro Mobile group, History section with cited pages (SRC-33) |
 | 0.25.2 | 2026-12-16 | audit #218: embed limit, default device, watch/vision/tv examples and cycle check made measurable |

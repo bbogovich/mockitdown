@@ -1,8 +1,8 @@
 ---
 title: "Features: authoring"
-def_version: 0.29.0
+def_version: 0.30.0
 status: approved
-updated: 2026-12-17
+updated: 2026-12-19
 page_id: FEAT.1
 ---
 
@@ -102,7 +102,8 @@ look nobody confuses with another: Atari ST GEM (green desktop, 1985), GEOS on t
 Acorn RISC OS (the icon bar, 1987/1992) and BeOS (yellow title tabs, 1995). OS/2 Warp 4, DeskMate and
 Visi On were considered and left for later: OS/2 and DeskMate resemble the Windows packs already shipped,
 and Visi On is mostly text. Visi On was asked for later, with the Xerox Alto and the PERQ (SRC-29), and then
-Sun's NeWS (SRC-30). The handhelds — Newton, Palm OS, Windows CE and BlackBerry — first joined the Mobile
+Sun's NeWS (SRC-30). OS/2 Warp 4 was asked for after all, with Xerox GlobalView, Microsoft Bob and General
+Magic's Magic Cap (SRC-37). The handhelds — Newton, Palm OS, Windows CE and BlackBerry — first joined the Mobile
 group because they are phones and PDAs, not desktops; they now have a Retro Mobile group of their own, after Retro,
 with the year of each in its label (F-14.C12, SRC-33).
 
@@ -305,6 +306,7 @@ elements the pack inherits.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.30.0 | 2026-12-19 | OS/2 Warp 4, Xerox GlobalView 2.1 and Microsoft Bob (Retro) and Magic Cap (Retro Mobile) as new packs (SRC-37) |
 | 0.29.0 | 2026-12-17 | Psion Series 3a (Retro Mobile), Apple II DeskTop 1.1 and QNX 6.2.1 Photon (Retro) as new packs (SRC-36) |
 | 0.27.0 | 2026-12-17 | the final, colour release of NeXTSTEP as a new Retro pack openstep (SRC-34) |
 | 0.26.1 | 2026-12-16 | as built (#222): the handheld packs stand in the Retro Mobile group and the Web packs where their names put them (R-PACK-012.C9, C10) |
@@ -330,6 +332,7 @@ AC9 added for C9 |
 | 0.6.0 | 2026-11-25 | SRC-9: SwiftUI gallery defects, multi-platform chrome, macOS menu bar, meaningful samples |
 | 0.4.0 | 2026-11-24 | Ant Design has shipped; the roadmap page now names the next packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.29.0 | 2026-12-17 | Psion Series 3a (Retro Mobile), Apple II DeskTop 1.1 and QNX 6.2.1 Photon (Retro) as new packs (SRC-36) |
 | 0.27.0 | 2026-12-17 | the final, colour release of NeXTSTEP as a new Retro pack openstep (SRC-34) |
 | 0.26.1 | 2026-12-16 | as built (#222): the handheld packs stand in the Retro Mobile group and the Web packs where their names put them (R-PACK-012.C9, C10) |
 | 0.26.0 | 2026-12-16 | define and specify (#222): pack group order (Web alphabetical, Desktop by market share), Retro Mobile group, History section with cited pages (SRC-33) |

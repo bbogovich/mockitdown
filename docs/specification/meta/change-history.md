@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.31.0 | 2026-12-19 | `PACK.1`, `PACK.5` | OS/2 Warp 4, Xerox GlobalView, Magic Cap and Microsoft Bob packs: R-PACK-054 to R-PACK-057; group orders |
 | 0.30.6 | 2026-12-18 | `PACK.1` | As built (#236): R-PACK-008.C1, avalonia follows Avalonia UI 12 with the Fluent theme; catalogue regenerated |
 | 0.30.5 | 2026-12-18 | `PACK.1`, `PACK.5` | As built (#233): pickerStyle on a container (R-PACK-009.C2); a symbol-only Button icon-only and the swiftui button badge clear of its content (R-PACK-014.C21, C22); the Mac alert's generic icon and a form link without its destination (R-PACK-048.C17, C18); catalyst's UIColorWell takes its stack's alignment (R-PACK-041.C8); riscos's bell (R-PACK-024.C12) |
 | 0.30.4 | 2026-12-18 | `PACK.1`, `PACK.5`, `REND.2` | As built (#235): dialogs hold their buttons at any width (R-DEV-008.C11), a button's badge and a narrow screen's split view in base (R-PACK-009.C6, C7), retro pack details (R-PACK-008.C14, C24, C27, C45; R-PACK-020.C3), one source per History footnote label (R-PACK-049.C5) |

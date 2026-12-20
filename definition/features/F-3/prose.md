@@ -22,7 +22,8 @@ look nobody confuses with another: Atari ST GEM (green desktop, 1985), GEOS on t
 Acorn RISC OS (the icon bar, 1987/1992) and BeOS (yellow title tabs, 1995). OS/2 Warp 4, DeskMate and
 Visi On were considered and left for later: OS/2 and DeskMate resemble the Windows packs already shipped,
 and Visi On is mostly text. Visi On was asked for later, with the Xerox Alto and the PERQ (SRC-29), and then
-Sun's NeWS (SRC-30). The handhelds — Newton, Palm OS, Windows CE and BlackBerry — first joined the Mobile
+Sun's NeWS (SRC-30). OS/2 Warp 4 was asked for after all, with Xerox GlobalView, Microsoft Bob and General
+Magic's Magic Cap (SRC-37). The handhelds — Newton, Palm OS, Windows CE and BlackBerry — first joined the Mobile
 group because they are phones and PDAs, not desktops; they now have a Retro Mobile group of their own, after Retro,
 with the year of each in its label (F-14.C12, SRC-33).
 

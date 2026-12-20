@@ -28,7 +28,8 @@ desktop, white windows with patterned title bars), GEOS on the Commodore 64 (198
 cartoon-like monochrome desktop with its own menu style), Acorn RISC OS 3 (1992, the icon bar along the
 bottom, textured grey windows with cream title bars, the three-button mouse's pop-up menus) and BeOS R5
 (1995/2000, yellow tab title bars sized to their title). OS/2 Warp 4, DeskMate, DESQview/X and Visi On
-were left out: the first three resemble packs already shipped, and Visi On is mostly text.
+were left out: the first three resemble packs already shipped, and Visi On is mostly text. Visi On came later
+(R-PACK-038), and so did OS/2 Warp 4 when the developer asked for it (SRC-37, R-PACK-054).
 
 **The Amiga version.** Workbench 1.3 (1988) is chosen over 2.x/3.x: its blue, white, black and orange
 palette is what people remember as "the Amiga", while the grey, bevelled Workbench 2 and 3 look close to
