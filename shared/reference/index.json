@@ -201,6 +201,7 @@
     "riscos",
     "win31",
     "irix",
+    "ms-bob",
     "win95",
     "beos",
     "cde",
@@ -270,6 +271,9 @@
     },
     {
      "pack": "irix"
+    },
+    {
+     "pack": "ms-bob"
     },
     {
      "pack": "win95"

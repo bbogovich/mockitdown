@@ -1,0 +1,27 @@
+// The letter writer of Microsoft Bob 1.0 (1995) open from the family room: the letter on its framed page, and
+// along the bottom the guide's balloon with the letter's style buttons and its choices (print or send the
+// letter, change how it looks, go back to the room). The guide stays on its ledge at the bottom right, the exit
+// sign in the corner below it. Every program of Bob filled the screen this way, its picture above and its
+// balloon below, with no windows to move or menus to open.
+import MicrosoftBob
+
+ProgramScreen {
+  LetterPage("Dear Ben,") {
+    Text("Thank you for the tomatoes from your garden. We ate the last of them on Sunday with fresh bread.")
+    Text("The garden party is on Saturday at four. Bring the children, and the badminton set if you can find it.")
+    Text("With love, Ana")
+  }
+  BalloonBar("What do you want to do with your letter?") {
+    HStack {
+      StyleButton("B").selected()
+      StyleButton("I")
+      StyleButton("U")
+    }
+    BalloonOption("Print or send the letter")
+    BalloonOption("Change how the letter looks")
+    BalloonOption("Start a new letter")
+    BalloonOption("Go back to the family room")
+  }
+  Guide("Tilly")
+  ExitSign("EXIT")
+}

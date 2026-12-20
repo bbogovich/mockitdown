@@ -58,6 +58,7 @@ page that tells the system's story, and the last column links to its pack.
 | 1991[^riscos] | RISC OS 3 | Acorn | [Personal computers](personal-computers.md#risc-os) | [RISC OS 3](../retro/riscos.md) |
 | 1992[^win31] | Windows 3.1 | Microsoft | [Personal computers](personal-computers.md#windows-30-and-31) | [Windows 3.1](../retro/win31.md) |
 | 1993[^indy] | IRIX with the Indigo Magic desktop | Silicon Graphics | [The mainstream desktop](mainstream-desktop.md#irix-and-indigo-magic) | [IRIX](../retro/irix.md) |
+| 1995[^bob] | Microsoft Bob 1.0, a social interface for Windows 3.1 | Microsoft | [The mainstream desktop](mainstream-desktop.md#microsoft-bob-and-the-social-interface) | [Microsoft Bob](../retro/ms-bob.md) |
 | 1995[^win95] | Windows 95 | Microsoft | [The mainstream desktop](mainstream-desktop.md#windows-95-and-the-start-menu) | [Windows 95](../retro/win95.md) |
 | 1995[^cde][^cose] | CDE, the Common Desktop Environment | Hewlett-Packard, IBM, Novell and SunSoft | [The mainstream desktop](mainstream-desktop.md#cde-and-motif) | [Solaris CDE](../retro/cde.md) |
 | 1996[^gv] | Xerox GlobalView 2.1, the Star's ViewPoint desktop in colour on Windows | Xerox | [Research and first products](research.md#viewpoint-and-globalview) | [Xerox GlobalView 2.1](../retro/globalview.md) |
@@ -162,6 +163,7 @@ Each source was opened, and the fact it supports checked, on the date given.
 [^riscos]: Acorn User, November 1991: Acorn launches the A5000 with RISC OS 3. Internet Archive. <https://archive.org/details/AcornUser112-Nov91> (checked 2026-12-16).
 [^win31]: "The History of Microsoft - 1992", Microsoft Learn: Windows 3.1 released on 6 April 1992. <https://learn.microsoft.com/en-us/shows/history/history-of-microsoft-1992> (checked 2026-12-16).
 [^indy]: "Silicon Graphics Indy", Personal Computer World, September 1993: the Indy's new interface, Indigo Magic. Internet Archive copy. <https://web.archive.org/web/20050404163148/http://futuretech.blinkenlights.nl/pcw9-93indy.html> (checked 2026-12-16).
+[^bob]: "Obsolete Products", Microsoft Support Lifecycle: "Microsoft Bob 1.0 Standard Edition", general availability 3/10/1995. Internet Archive copy. <https://web.archive.org/web/20050814234847/http://support.microsoft.com/gp/lifeobsoleteproducts> (checked 2026-12-20).
 [^win95]: "Looking back: the 25th anniversary of Windows 95", Windows Insider Blog, Microsoft, 24 August 2020: Windows 95 released on 24 August 1995. <https://blogs.windows.com/windows-insider/2020/08/24/looking-back-the-25th-anniversary-of-windows-95/> (checked 2026-12-16).
 [^cde]: "CDE 2.1", press release, The Open Group, 5 February 1997: CDE introduced in 1995, developed by Hewlett-Packard, IBM, Novell and SunSoft. Internet Archive copy. <https://web.archive.org/web/20160304054210/http://www.opengroup.org/desktop/Press_Releases/cde2.1ga.htm> (checked 2026-12-16).
 [^gv]: "GLOBALVIEW for Microsoft Windows: What's new in version 2.1", Xerox Corporation, publication 613P01222: "Published January, 1996". Bitsavers copy. <https://bitsavers.org/pdf/xerox/globalView/613P01222_GlobalView_for_Microsoft_Windows_Whats_New_In_Version_2.1_199601.pdf> (checked 2026-12-20).

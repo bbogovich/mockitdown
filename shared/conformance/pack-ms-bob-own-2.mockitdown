@@ -1,0 +1,38 @@
+// ms-bob own elements: FrontDoor, Guide, GuideBalloon, LetterPage, Ornament, ProgramScreen, Room, RoomObject, ShelfButton, StyleButton
+VStack(alignment: .leading, spacing: 12) {
+  FrontDoor() {
+  DoorKnocker("Knock")
+}
+.frame(width: 320, height: 240)
+  Guide("Tilly")
+  GuideBalloon("To start a program, click on it.") {
+  Text("To see the names of the programs, hold down F1.")
+  BalloonOption("Other options")
+}
+.frame(width: 240)
+  LetterPage("Dear Ben,") {
+  Text("The garden party is on Saturday at four.")
+}
+.frame(width: 360)
+  Ornament("Lamp", icon: "lamp")
+  ProgramScreen() {
+  LetterPage("Dear Ana,") { Text("Thank you for the tomatoes.") }
+  BalloonBar("What do you want to do?") {
+    BalloonOption("Print or send")
+  }
+  Guide("Tilly")
+}
+.frame(width: 640, height: 480)
+  Room() {
+  Ornament("Window", icon: "window").wall()
+  RoomObject("Calendar", icon: "calendar").wall()
+  RoomObject("Letter Writer", icon: "letter")
+  Ornament("Plant", icon: "plant")
+}
+.names()
+.frame(width: 420, height: 260)
+  RoomObject("Letter Writer", icon: "letter").selected()
+  ShelfButton("Bill basket")
+  StyleButton("B").selected()
+}
+.padding()

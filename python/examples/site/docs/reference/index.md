@@ -91,6 +91,7 @@ the role it maps onto, its arguments, defaults and variants. **Core** is the voc
 | [RISC OS 3](riscos.md) | Acorn RISC OS 3.11 desktop (1992), the Wimp on the Archimedes in mode 20: 640 × 512 in sixteen colours RISC OS 3.11 | `RISCOS`, `Acorn`, `Archimedes`, `Wimp` | 153 |
 | [Windows 3.1](win31.md) | Windows 3.1 / Windows for Workgroups 3.11 (Win16, Windows Default colour scheme) 3.11 | `Windows31`, `Win31`, `Win16` | 219 |
 | [IRIX 6.5](irix.md) | SGI IRIX 6.5 (1998) with the IRIX Interactive Desktop, the Indigo Magic look: 4Dwm windows, the Toolchest, vector desktop icons and SGI's Motif IRIX 6.5 | `IRIX`, `IndigoMagic`, `SGIMotif`, `SGI` | 161 |
+| [Microsoft Bob (1995)](ms-bob.md) | Microsoft Bob 1.0 (1995), Microsoft's social interface for Windows 3.1: the rooms of a house with an object for each program, a guide speaking in balloons, the letter writer, calendar, checkbook and address book, and the front door with its knocker, on the 640 × 480 screen in 256 colours Microsoft Bob 1.0 | `MicrosoftBob`, `Bob` | 156 |
 | [Windows 95](win95.md) | Windows 95 · Win32 shell and common controls (Windows Standard colour scheme) Windows 95 (1995) | `Windows95`, `Win95`, `Win32` | 207 |
 | [BeOS R5](beos.md) | BeOS R5 (2000): the Tracker, the Deskbar and the Interface Kit's controls, in 32-bit colour BeOS R5 | `BeOS`, `BeAPI`, `InterfaceKit`, `Tracker` | 161 |
 | [CDE (Solaris)](cde.md) | Common Desktop Environment 1.4 on Solaris 8 · Motif 2.1 · dtwm CDE 1.4 (Solaris 8, the Solaris default palette) | `CDE`, `Motif`, `Solaris` | 191 |

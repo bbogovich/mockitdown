@@ -95,6 +95,7 @@ SCREEN_PATTERNS: dict[str, str] = {
     "psion-screen": "psion-desktop",  # R-PACK-051.C7
     "magic-cap-screen": "magic-cap-desktop",  # R-PACK-056.C6
     "win31-screen": "win31-desktop",  # R-PACK-008.C24
+    "ms-bob-screen": "ms-bob-desktop",  # R-PACK-057.C6
     "win95-screen": "win95-desktop",  # R-PACK-008.C26
     "globalview-screen": "globalview-desktop",  # R-PACK-055.C6
     "os2-screen": "os2-desktop",  # R-PACK-054.C6

@@ -441,11 +441,13 @@ NOTICES = {
     "magic-cap": ("Magic Cap and General Magic were trademarks of General Magic, Inc., which was wound up in "
                   "bankruptcy from December 2002; in 2000 Icras, Inc. named Magic Cap among its own trademarks. No "
                   "current owner is known."),
+    "ms-bob": ("Microsoft is a trademark of the Microsoft group of companies. Microsoft Bob was a product of Microsoft "
+               "Corporation; Microsoft's current trademark list does not include Bob."),
     "winxp": ("Microsoft, Windows, the Windows logo, Windows XP, Windows Media, Internet Explorer and Outlook are "
               "trademarks of the Microsoft group of companies."),
 }
 WITH_NOTICE = DRAWS_A_LOGO | {"aqua", "fluent", "android", "gtk", "kde-plasma", "xerox-alto", "perq", "qnx-photon", "os2",
-                               "globalview", "magic-cap"}
+                               "globalview", "magic-cap", "ms-bob"}
 
 
 class TrademarkTests(PackDirTest):

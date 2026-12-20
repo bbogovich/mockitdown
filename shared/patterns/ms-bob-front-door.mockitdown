@@ -1,0 +1,17 @@
+// The front door of Microsoft Bob 1.0 (1995), where every visit to the house began: the door in its frame with
+// the knocker in its middle, and the guide asking in its balloon who is there, each member of the household a
+// choice. Choosing a name opened the door on that person's rooms; a new member signed in from here too. The door
+// and the knocker are the pack's own drawings, a plain ring with no lettering.
+import MicrosoftBob
+
+FrontDoor {
+  DoorKnocker("Knock")
+  GuideBalloon("Welcome home! Who is knocking at the door?") {
+    BalloonOption("Ana")
+    BalloonOption("Ben")
+    BalloonOption("Grandpa Joe")
+    BalloonOption("Someone new")
+  }
+  Guide("Tilly")
+  ExitSign("EXIT")
+}

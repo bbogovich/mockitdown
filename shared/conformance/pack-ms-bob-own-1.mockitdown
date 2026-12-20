@@ -1,0 +1,39 @@
+// ms-bob own elements: AccountBook, AddressBook, BalloonBar, BalloonButton, BalloonOption, BookTabs, CalendarBook, CheckField, CheckForm, DayLine, DoorKnocker, ExitSign
+VStack(alignment: .leading, spacing: 12) {
+  AccountBook("Household account") {
+  Text("Balance: $1,250.00")
+}
+.frame(width: 360)
+  AddressBook("Ben Okafor") {
+  CheckField("Phone", text: "555 0123")
+}
+.frame(width: 360)
+  BalloonBar("What do you want to do?") {
+  BalloonOption("Print or send")
+  BalloonOption("Other options")
+}
+.frame(width: 440)
+  BalloonButton("OK")
+  BalloonOption("Show me around the room")
+  BookTabs() {
+  Text("Day").selected()
+  Text("Week")
+  Text("Month")
+  Text("To Do")
+}
+  CalendarBook("Monday, March 13") {
+  DayLine { Text("9:00"); Text("Dentist") }
+  DayLine { Text("12:00"); Text("Lunch with Ana") }
+}
+.frame(width: 360)
+  CheckField("Memo", text: "Seeds").frame(width: 300)
+  CheckForm("Ana Lima") {
+  CheckField("Pay to", text: "Green Valley Nursery")
+  CheckField("Amount", text: "$42.50")
+}
+.frame(width: 380)
+  DayLine() { Text("9:00"); Text("Dentist") }.frame(width: 300)
+  DoorKnocker("Knock")
+  ExitSign("EXIT")
+}
+.padding()

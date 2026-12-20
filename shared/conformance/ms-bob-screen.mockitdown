@@ -1,0 +1,26 @@
+// ms-bob: Microsoft Bob: the family room with the calendar, the letter writer, the checkbook, the address book and the household manager named, and the guide asking in its balloon what to do (the gallery example ms-bob-desktop)
+// The family room of Microsoft Bob 1.0 (1995), the room a member of the household walks into after signing in:
+// the wall with its window, the objects that open the programs (the calendar on the wall, the
+// letter writer, the checkbook, the address book and the household manager about the room), the names F1
+// shows under them, and the guide on its ledge at the bottom right asking in its balloon what to do next. The
+// exit sign is in the corner below the guide. The guide is Tilly, a teapot of the pack's own; the room and every
+// object in it are the pack's own drawings.
+import MicrosoftBob
+
+Room {
+  Ornament("Window", icon: "window").wall()
+  RoomObject("Calendar", icon: "calendar").wall()
+  RoomObject("Letter Writer", icon: "letter")
+  RoomObject("Checkbook", icon: "checkbook")
+  RoomObject("Address Book", icon: "addressbook")
+  RoomObject("Household", icon: "household")
+  GuideBalloon("Hello, Ana! What would you like to do?") {
+    BalloonOption("Write a letter")
+    BalloonOption("Look at my calendar")
+    BalloonOption("Show me around the room")
+    BalloonOption("Other options")
+  }
+  Guide("Tilly")
+  ExitSign("EXIT")
+}
+.names()

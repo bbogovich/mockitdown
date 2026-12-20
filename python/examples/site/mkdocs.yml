@@ -121,6 +121,7 @@ nav:
         - Acorn RISC OS 3 (1991): retro/riscos.md
         - Windows 3.1 (1992): retro/win31.md
         - SGI IRIX 6.5, Indigo Magic (1993): retro/irix.md
+        - Microsoft Bob (1995): retro/ms-bob.md
         - Windows 95 (1995): retro/win95.md
         - BeOS (1995): retro/beos.md
         - Solaris CDE (1995): retro/cde.md
@@ -216,6 +217,7 @@ nav:
           - RISC OS 3: reference/riscos.md
           - Windows 3.1: reference/win31.md
           - IRIX 6.5: reference/irix.md
+          - Microsoft Bob (1995): reference/ms-bob.md
           - Windows 95: reference/win95.md
           - BeOS R5: reference/beos.md
           - CDE (Solaris): reference/cde.md

@@ -421,3 +421,7 @@ test("TC-1: the shipped packs with a period include globalview (R-PACK-055.C5)",
 test("TC-1: the shipped packs with a period include magic-cap (R-PACK-056.C5)", () => {
   expect(PERIOD.map(([id]) => id)).toContain("magic-cap");
 });
+
+test("TC-1: the shipped packs with a period include ms-bob (R-PACK-057.C5)", () => {
+  expect(PERIOD.map(([id]) => id)).toContain("ms-bob");
+});

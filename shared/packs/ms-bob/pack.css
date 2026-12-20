@@ -1,0 +1,276 @@
+/* mockitdown pack: ms-bob — Microsoft Bob 1.0 (1995), Microsoft's social interface for Windows 3.1.
+ *
+ * The 640 × 480 screen in 256 colours, every colour one of the 216 of the colour cube Bob's pictures were drawn
+ * in (each channel 00, 31, 63, 9C, CE or FF); the dark appearance takes every colour one step down the cube, the
+ * room at night (Bob had no dark mode). A room of the house fills the screen: the wall behind with its trim, the
+ * floor in front, the furniture and the objects that open the programs; pressing F1 showed the objects' names. The
+ * guide sits on its dark ledge at the bottom right and speaks in a pale yellow balloon with a black outline, its
+ * choices round gold buttons; the exit sign sits in the corner below it. A program fills the screen in the same
+ * way, its picture above and its balloon along the bottom. The house starts at the front door with its knocker.
+ * The rooms, the objects, the knocker and the guide (Tilly, a teapot) are the pack's own drawings (ADR-16); nothing
+ * is traced from Bob's pictures, none of Bob's guides is drawn, and the type is a stand-in.
+ */
+
+/* ---------- frame and type ---------- */
+.mkd-pack-ms-bob .mkd-frame {
+  border-radius: 0;
+  font-size: 14px;
+  line-height: 19px;
+  /* the pack's own marks: the check of OK and of a switch, the cross of Cancel */
+  --bob-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 8.5l2-2 3 3 6-6 2 2-8 8z'/%3E%3C/svg%3E");
+  --bob-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 1l5 5 5-5 2 2-5 5 5 5-2 2-5-5-5 5-2-2 5-5-5-5z'/%3E%3C/svg%3E");
+}
+.mkd-pack-ms-bob .mkd-frame[data-chrome="none"] { border: 0; }
+.mkd-pack-ms-bob .mkd-frame .mkd-screen { background: var(--mkd-bg); color: var(--mkd-ink); }
+.mkd-pack-ms-bob .mkd-text { color: inherit; }
+
+/* the glyphs' parts, in the room's colours */
+.mkd-pack-ms-bob svg[data-icon^="ms-bob:"] .b-ink { fill: var(--mkd-ink); }
+.mkd-pack-ms-bob svg[data-icon^="ms-bob:"] .b-paper { fill: var(--mkd-paper); }
+.mkd-pack-ms-bob svg[data-icon^="ms-bob:"] .b-pot { fill: var(--mkd-pot); }
+.mkd-pack-ms-bob svg[data-icon^="ms-bob:"] .b-pig { fill: var(--mkd-pig); }
+.mkd-pack-ms-bob svg[data-icon^="ms-bob:"] .b-red { fill: var(--mkd-color-red); }
+.mkd-pack-ms-bob svg[data-icon^="ms-bob:"] .b-blue { fill: var(--mkd-color-blue); }
+.mkd-pack-ms-bob svg[data-icon^="ms-bob:"] .b-gold { fill: var(--mkd-gold); }
+.mkd-pack-ms-bob svg[data-icon^="ms-bob:"] .b-check { fill: var(--mkd-check); }
+.mkd-pack-ms-bob svg[data-icon^="ms-bob:"] .b-binder { fill: var(--mkd-binder); }
+.mkd-pack-ms-bob svg[data-icon^="ms-bob:"] .b-wood { fill: var(--mkd-wood); }
+.mkd-pack-ms-bob svg[data-icon^="ms-bob:"] .b-wood-dark { fill: var(--mkd-wood-dark); }
+.mkd-pack-ms-bob svg[data-icon^="ms-bob:"] .b-sky { fill: var(--mkd-sky); }
+.mkd-pack-ms-bob svg[data-icon^="ms-bob:"] .b-leaf { fill: var(--mkd-leaf); }
+.mkd-pack-ms-bob svg[data-icon^="ms-bob:"] .b-trim { fill: var(--mkd-trim); }
+.mkd-pack-ms-bob svg[data-icon^="ms-bob:"] .b-wall { fill: var(--mkd-wall); }
+.mkd-pack-ms-bob svg[data-icon^="ms-bob:"] .b-rug { fill: var(--mkd-rug); }
+.mkd-pack-ms-bob svg[data-icon^="ms-bob:"] .b-door { fill: var(--mkd-door); }
+
+/* ---------- a room: the wall with its trim behind, the floor in front, the objects on both ---------- */
+.mkd-pack-ms-bob .mkd-canvas[data-el="Room"] { position: relative; display: grid; grid-template-rows: minmax(0, 54fr) minmax(0, 46fr); grid-auto-columns: minmax(0, 1fr); align-items: end; justify-items: center; gap: 0 6px; min-height: 0; height: 100%; padding: 14px 132px 26px 20px; box-sizing: border-box; border: 0; color: var(--mkd-ink); overflow: hidden; background: linear-gradient(to bottom, var(--mkd-trim-2) 0 10px, var(--mkd-ink) 10px 12px, var(--mkd-wall) 12px 52%, var(--mkd-wall-dark) 52% calc(52% + 6px), var(--mkd-trim) calc(52% + 6px) calc(52% + 14px), var(--mkd-ink) calc(52% + 14px) calc(52% + 16px), transparent calc(52% + 16px)), repeating-linear-gradient(to right, var(--mkd-floor) 0 78px, var(--mkd-floor-dark) 78px 80px); }
+.mkd-pack-ms-bob .mkd-canvas[data-el="Room"] > :not([data-positioned]) { grid-row: 2; min-width: 0; }
+.mkd-pack-ms-bob .mkd-canvas[data-el="Room"] > [data-kind="wall"]:not([data-positioned]) { grid-row: 1; align-self: center; }
+.mkd-pack-ms-bob .mkd-label:is([data-el="RoomObject"], [data-el="Ornament"]) { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 0; max-width: 150px; color: var(--mkd-ink); text-align: center; }
+.mkd-pack-ms-bob .mkd-label:is([data-el="RoomObject"], [data-el="Ornament"]) > .mkd-label__icon, .mkd-pack-ms-bob .mkd-label:is([data-el="RoomObject"], [data-el="Ornament"]) .mkd-icon { width: 76px; height: 76px; }
+.mkd-pack-ms-bob .mkd-label:is([data-el="RoomObject"], [data-el="Ornament"])[data-size="large"] > .mkd-label__icon, .mkd-pack-ms-bob .mkd-label:is([data-el="RoomObject"], [data-el="Ornament"])[data-size="large"] .mkd-icon { width: 112px; height: 112px; }
+.mkd-pack-ms-bob .mkd-label[data-el="RoomObject"] > .mkd-label__title { display: block; max-width: 146px; padding: 0 6px; box-sizing: border-box; border: 1px solid var(--mkd-ink); background: var(--mkd-balloon); font: 700 13px/18px var(--mkd-font); white-space: nowrap; overflow: hidden; visibility: hidden; }
+.mkd-pack-ms-bob :is(.mkd-canvas[data-el="Room"][data-kind="names"] > .mkd-label[data-el="RoomObject"], .mkd-label[data-el="RoomObject"][data-selected="true"]) > .mkd-label__title { visibility: visible; }
+.mkd-pack-ms-bob .mkd-label[data-el="Ornament"] > .mkd-label__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- the guide on its ledge at the bottom right, the exit sign in the corner below it ---------- */
+.mkd-pack-ms-bob .mkd-label[data-el="Guide"] { display: flex; align-items: flex-end; justify-content: center; width: 104px; height: 100px; min-height: 0; padding: 0 0 8px; box-sizing: border-box; border: 2px solid var(--mkd-ink); border-radius: 10px 10px 0 0; background: var(--mkd-ledge); color: var(--mkd-ink); }
+.mkd-pack-ms-bob .mkd-label[data-el="Guide"] > .mkd-label__icon, .mkd-pack-ms-bob .mkd-label[data-el="Guide"] .mkd-icon { width: 80px; height: 80px; }
+.mkd-pack-ms-bob .mkd-label[data-el="Guide"] > .mkd-label__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mkd-pack-ms-bob .mkd-button[data-el="ExitSign"] { height: 24px; min-width: 0; padding: 0 10px; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-exit); color: var(--mkd-exit-fg); box-shadow: none; font: 700 13px/1 var(--mkd-font); letter-spacing: 1px; text-transform: uppercase; }
+.mkd-pack-ms-bob :is(.mkd-canvas[data-el="Room"], .mkd-canvas[data-el="ProgramScreen"], .mkd-canvas[data-el="FrontDoor"]) > .mkd-label[data-el="Guide"]:not([data-positioned]) { position: absolute; z-index: 4; right: 8px; bottom: 26px; }
+.mkd-pack-ms-bob :is(.mkd-canvas[data-el="Room"], .mkd-canvas[data-el="ProgramScreen"], .mkd-canvas[data-el="FrontDoor"]) > .mkd-button[data-el="ExitSign"]:not([data-positioned]) { position: absolute; z-index: 4; right: 0; bottom: 0; }
+.mkd-pack-ms-bob :is(.mkd-canvas[data-el="Room"], .mkd-canvas[data-el="ProgramScreen"], .mkd-canvas[data-el="FrontDoor"]) > .mkd-card[data-el="GuideBalloon"]:not([data-positioned]) { position: absolute; z-index: 5; right: 112px; bottom: 150px; width: 280px; max-width: calc(100% - 130px); }
+
+/* ---------- the balloon: pale yellow, a black outline, round corners, the tail down to the guide ---------- */
+.mkd-pack-ms-bob .mkd-card:is([data-el="GuideBalloon"], [data-el="BalloonBar"]) { position: relative; display: flex; flex-direction: column; gap: 0; padding: 10px 16px 12px; box-sizing: border-box; border: 2px solid var(--mkd-ink); border-radius: 18px; background: var(--mkd-balloon); color: var(--mkd-ink); box-shadow: none; overflow: visible; }
+.mkd-pack-ms-bob .mkd-card:is([data-el="GuideBalloon"], [data-el="BalloonBar"])::before { content: ""; position: absolute; right: -24px; bottom: 12px; width: 28px; height: 26px; background: var(--mkd-ink); clip-path: polygon(0 0, 100% 100%, 0 70%); }
+.mkd-pack-ms-bob .mkd-card:is([data-el="GuideBalloon"], [data-el="BalloonBar"])::after { content: ""; position: absolute; right: -19px; bottom: 15px; width: 22px; height: 19px; background: var(--mkd-balloon); clip-path: polygon(0 0, 100% 100%, 0 70%); }
+.mkd-pack-ms-bob .mkd-card[data-el="GuideBalloon"]::before { right: 10px; bottom: -40px; width: 40px; height: 40px; clip-path: polygon(0 0, 100% 100%, 60% 0); }
+.mkd-pack-ms-bob .mkd-card[data-el="GuideBalloon"]::after { right: 14px; bottom: -33px; width: 31px; height: 35px; clip-path: polygon(0 0, 100% 100%, 60% 0); }
+.mkd-pack-ms-bob .mkd-card:is([data-el="GuideBalloon"], [data-el="BalloonBar"]) > .mkd-card__header { padding: 0 0 6px; }
+.mkd-pack-ms-bob .mkd-card:is([data-el="GuideBalloon"], [data-el="BalloonBar"]) .mkd-card__title { color: var(--mkd-ink); font: 700 15px/20px var(--mkd-font); }
+.mkd-pack-ms-bob .mkd-card[data-el="GuideBalloon"] > .mkd-card__body { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 0; font: 400 14px/19px var(--mkd-font); }
+.mkd-pack-ms-bob .mkd-card:is([data-el="GuideBalloon"], [data-el="BalloonBar"]) > .mkd-card__body > .mkd-hstack { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mkd-pack-ms-bob .mkd-card[data-el="BalloonBar"] > .mkd-card__body { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding: 0; font: 400 14px/19px var(--mkd-font); }
+.mkd-pack-ms-bob .mkd-card[data-el="BalloonBar"] { margin-right: 24px; }
+.mkd-pack-ms-bob .mkd-card[data-el="BalloonBar"] > .mkd-card__body > * { flex: 1 1 100%; min-width: 0; }
+.mkd-pack-ms-bob .mkd-card[data-el="BalloonBar"] > .mkd-card__body > .mkd-button[data-el="BalloonOption"] { flex: 0 0 calc(50% - 10px); }
+
+/* a choice: a round gold button before its words */
+.mkd-pack-ms-bob .mkd-button[data-el="BalloonOption"] { justify-content: flex-start; height: auto; min-height: 24px; min-width: 0; padding: 0; gap: 8px; border: 0; border-radius: 0; background: transparent; color: var(--mkd-ink); box-shadow: none; font: 400 14px/19px var(--mkd-font); text-align: left; white-space: normal; }
+.mkd-pack-ms-bob .mkd-button[data-el="BalloonOption"]::before { content: ""; flex: none; width: 18px; height: 18px; box-sizing: border-box; border: 2px solid var(--mkd-ink); border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--mkd-gold) 0 40%, var(--mkd-gold-dark) 41%); }
+.mkd-pack-ms-bob .mkd-button[data-el="BalloonOption"]:where([data-selected="true"], [data-state="hover"], [data-state="pressed"]) { background: transparent; color: var(--mkd-ink); text-decoration: underline; transform: none; }
+/* OK and Cancel: a white pill, a green check or a red cross before the word */
+.mkd-pack-ms-bob .mkd-button[data-el="BalloonButton"] { height: 28px; padding: 0 14px 0 8px; gap: 6px; border: 2px solid var(--mkd-ink); border-radius: 14px; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; font: 700 14px/1 var(--mkd-font); }
+.mkd-pack-ms-bob .mkd-button[data-el="BalloonButton"]::before { content: ""; flex: none; width: 16px; height: 16px; background: var(--mkd-ok); -webkit-mask: var(--bob-check) 50% 50% / 16px 16px no-repeat; mask: var(--bob-check) 50% 50% / 16px 16px no-repeat; }
+.mkd-pack-ms-bob .mkd-button[data-el="BalloonButton"][data-variant="cancel"]::before { background: var(--mkd-cancel); -webkit-mask-image: var(--bob-cross); mask-image: var(--bob-cross); }
+
+/* ---------- a program: its picture above, its balloon along the bottom, the guide at the right ---------- */
+.mkd-pack-ms-bob .mkd-canvas[data-el="ProgramScreen"] { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; align-items: center; justify-items: center; gap: 12px; min-height: 0; height: 100%; padding: 16px 20px 30px; box-sizing: border-box; border: 0; color: var(--mkd-ink); overflow: hidden; background: repeating-linear-gradient(to bottom, var(--mkd-wood) 0 46px, var(--mkd-wood-dark) 46px 48px); }
+.mkd-pack-ms-bob .mkd-canvas[data-el="ProgramScreen"]:has(> .mkd-card[data-el="CalendarBook"]) { background: var(--mkd-calendar-bg); }
+.mkd-pack-ms-bob .mkd-canvas[data-el="ProgramScreen"] > :not([data-positioned]) { grid-column: 1; grid-row: 1; min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; }
+.mkd-pack-ms-bob .mkd-canvas[data-el="ProgramScreen"] > .mkd-card[data-el="BalloonBar"]:not([data-positioned]) { grid-row: 2; justify-self: stretch; margin-right: 112px; }
+.mkd-pack-ms-bob .mkd-canvas[data-el="ProgramScreen"] > .mkd-hstack:not([data-el]) { display: flex; align-items: center; justify-content: center; gap: 16px; }
+
+/* the letter writer: a framed white page, the style buttons in the balloon */
+.mkd-pack-ms-bob .mkd-card[data-el="LetterPage"] { display: flex; flex-direction: column; gap: 0; width: 420px; max-width: calc(100% - 16px); min-height: 0; padding: 14px 22px; box-sizing: border-box; border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: 0 0 0 6px var(--mkd-gold-dark), 0 0 0 8px var(--mkd-ink); overflow: hidden; }
+.mkd-pack-ms-bob .mkd-card[data-el="LetterPage"] > .mkd-card__header { padding: 0 0 8px; }
+.mkd-pack-ms-bob .mkd-card[data-el="LetterPage"] .mkd-card__title { color: var(--mkd-ink); font: 400 16px/22px var(--mkd-font); }
+.mkd-pack-ms-bob .mkd-card[data-el="LetterPage"] > .mkd-card__body { display: flex; flex-direction: column; gap: 10px; padding: 0; font: 400 15px/21px var(--mkd-font); }
+.mkd-pack-ms-bob .mkd-button[data-el="StyleButton"] { width: 26px; height: 26px; min-width: 0; padding: 0; border: 2px solid var(--mkd-ink); border-radius: 3px; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; font: 700 14px/1 var(--mkd-font); }
+.mkd-pack-ms-bob .mkd-button[data-el="StyleButton"]:where([data-selected="true"], [data-pressed="true"]) { background: var(--mkd-gold); color: var(--mkd-ink); transform: none; }
+
+/* the calendar: a spiral-bound book, tabs along its edge, a ruled line for each hour */
+.mkd-pack-ms-bob .mkd-card[data-el="CalendarBook"] { display: flex; flex-direction: column; gap: 0; width: 440px; max-width: calc(100% - 16px); min-height: 0; padding: 0 0 10px 30px; box-sizing: border-box; border: 2px solid var(--mkd-ink); border-radius: 6px; background: repeating-linear-gradient(to bottom, transparent 0 8px, var(--mkd-ink) 8px 12px) 8px 0 / 12px 100% no-repeat, linear-gradient(to right, var(--mkd-binder) 0 28px, var(--mkd-ink) 28px 30px, var(--mkd-paper) 30px); color: var(--mkd-ink); box-shadow: none; overflow: hidden; }
+.mkd-pack-ms-bob .mkd-card[data-el="CalendarBook"] > .mkd-card__header { padding: 8px 14px 4px; }
+.mkd-pack-ms-bob .mkd-card[data-el="CalendarBook"] .mkd-card__title { color: var(--mkd-ink); font: 700 17px/22px var(--mkd-font); }
+.mkd-pack-ms-bob .mkd-card[data-el="CalendarBook"] > .mkd-card__body { display: flex; flex-direction: column; gap: 0; padding: 0 14px; font: 400 14px/19px var(--mkd-font); }
+.mkd-pack-ms-bob .mkd-hstack[data-el="BookTabs"] { display: flex; align-items: flex-end; gap: 2px; padding: 0 6px; border-bottom: 2px solid var(--mkd-ink); }
+.mkd-pack-ms-bob .mkd-hstack[data-el="BookTabs"] > .mkd-text { min-width: 28px; padding: 0 8px; border: 2px solid var(--mkd-ink); border-bottom: 0; border-radius: 6px 6px 0 0; background: var(--mkd-gold); color: var(--mkd-ink); font: 700 13px/20px var(--mkd-font); text-align: center; }
+.mkd-pack-ms-bob .mkd-hstack[data-el="BookTabs"] > .mkd-text[data-selected="true"] { background: var(--mkd-paper); }
+.mkd-pack-ms-bob .mkd-hstack[data-el="DayLine"] { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); align-items: baseline; gap: 8px; min-height: 26px; border-bottom: 2px solid var(--mkd-pot); }
+.mkd-pack-ms-bob .mkd-hstack[data-el="DayLine"] > * { min-width: 0; overflow: hidden; white-space: nowrap; }
+.mkd-pack-ms-bob .mkd-hstack[data-el="DayLine"] > :first-child { color: var(--mkd-color-red); font-weight: 700; text-align: right; }
+
+/* the checkbook: the account book, a check being written, the big labelled buttons below */
+.mkd-pack-ms-bob .mkd-card[data-el="AccountBook"] { display: flex; flex-direction: column; gap: 0; max-width: 100%; padding: 0; box-sizing: border-box; border: 2px solid var(--mkd-ink); border-radius: 4px; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: 0 0 0 5px var(--mkd-leaf), 0 0 0 7px var(--mkd-ink); overflow: hidden; }
+.mkd-pack-ms-bob .mkd-card[data-el="AccountBook"] > .mkd-card__header { padding: 4px 12px; border-bottom: 2px solid var(--mkd-ink); background: var(--mkd-check-2); }
+.mkd-pack-ms-bob .mkd-card[data-el="AccountBook"] .mkd-card__title { color: var(--mkd-ink); font: 700 15px/20px var(--mkd-font); }
+.mkd-pack-ms-bob .mkd-card[data-el="AccountBook"] > .mkd-card__body { display: flex; flex-direction: column; gap: 6px; padding: 6px 10px 8px; font: 400 14px/19px var(--mkd-font); }
+.mkd-pack-ms-bob .mkd-card[data-el="CheckForm"] { display: flex; flex-direction: column; gap: 0; width: 440px; max-width: 100%; padding: 8px 16px 12px; box-sizing: border-box; border: 2px solid var(--mkd-ink); border-radius: 4px; background: repeating-linear-gradient(135deg, var(--mkd-check) 0 6px, var(--mkd-paper) 6px 7px); color: var(--mkd-ink); box-shadow: 4px 4px 0 var(--mkd-wood-dark); }
+.mkd-pack-ms-bob .mkd-card[data-el="CheckForm"] > .mkd-card__header { padding: 0 0 4px; }
+.mkd-pack-ms-bob .mkd-card[data-el="CheckForm"] .mkd-card__title { color: var(--mkd-ink); font: 700 14px/19px var(--mkd-font); text-transform: uppercase; }
+.mkd-pack-ms-bob .mkd-card:is([data-el="CheckForm"], [data-el="AddressBook"]) > .mkd-card__body { display: flex; flex-direction: column; gap: 4px; padding: 0; font: 400 14px/19px var(--mkd-font); }
+.mkd-pack-ms-bob .mkd-field[data-el="CheckField"] { display: grid; grid-template-columns: 6em minmax(0, 1fr); align-items: baseline; gap: 8px; min-width: 0; }
+.mkd-pack-ms-bob .mkd-field[data-el="CheckField"] > .mkd-field__label { color: var(--mkd-ink); font: 700 13px/18px var(--mkd-font); text-align: right; white-space: nowrap; }
+.mkd-pack-ms-bob .mkd-field[data-el="CheckField"] > .mkd-field__control { min-height: 24px; padding: 0 4px; border: 0; border-bottom: 2px solid var(--mkd-ink); border-radius: 0; background: transparent; font: 400 15px/21px var(--mkd-font); }
+.mkd-pack-ms-bob .mkd-button[data-el="ShelfButton"] { height: 36px; min-width: 0; padding: 0 14px; border: 2px solid var(--mkd-ink); border-radius: 4px; background: linear-gradient(to bottom, var(--mkd-gold) 0 60%, var(--mkd-gold-dark) 60%); color: var(--mkd-ink); box-shadow: 2px 2px 0 var(--mkd-ink); font: 700 14px/1 var(--mkd-font); letter-spacing: 1px; text-transform: uppercase; }
+
+/* the address book: a red ring binder open at a person's card, the letters on tabs */
+.mkd-pack-ms-bob .mkd-card[data-el="AddressBook"] { display: flex; flex-direction: column; gap: 0; width: 440px; max-width: calc(100% - 20px); padding: 10px 18px 14px; box-sizing: border-box; border: 2px solid var(--mkd-ink); border-radius: 4px; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: 0 0 0 8px var(--mkd-binder), 0 0 0 10px var(--mkd-ink); }
+.mkd-pack-ms-bob .mkd-card[data-el="AddressBook"] > .mkd-card__header { padding: 0 0 4px; margin-bottom: 6px; border-bottom: 2px solid var(--mkd-ink); }
+.mkd-pack-ms-bob .mkd-card[data-el="AddressBook"] .mkd-card__title { color: var(--mkd-ink); font: 700 18px/24px var(--mkd-font); }
+
+/* ---------- the front door: the door in its frame left of the middle, the knocker on it, the balloon to its right ---------- */
+.mkd-pack-ms-bob .mkd-canvas[data-el="FrontDoor"] { position: relative; min-height: 0; height: 100%; padding: 0; box-sizing: border-box; border: 0; color: var(--mkd-ink); overflow: hidden; background: linear-gradient(to bottom, transparent 0 calc(100% - 34px), var(--mkd-ink) calc(100% - 34px) calc(100% - 32px), var(--mkd-floor) calc(100% - 32px)), repeating-linear-gradient(to bottom, var(--mkd-wall) 0 22px, var(--mkd-wall-dark) 22px 24px); }
+.mkd-pack-ms-bob .mkd-canvas[data-el="FrontDoor"]::before { content: ""; position: absolute; left: 30%; top: 22px; bottom: 34px; width: 280px; transform: translateX(-50%); box-sizing: border-box; border: 4px solid var(--mkd-ink); border-bottom: 0; background: linear-gradient(var(--mkd-door-dark), var(--mkd-door-dark)) 28px 28px / 96px 150px no-repeat, linear-gradient(var(--mkd-door-dark), var(--mkd-door-dark)) 148px 28px / 96px 150px no-repeat, linear-gradient(var(--mkd-door-dark), var(--mkd-door-dark)) 28px 250px / 96px 120px no-repeat, linear-gradient(var(--mkd-door-dark), var(--mkd-door-dark)) 148px 250px / 96px 120px no-repeat, var(--mkd-door); box-shadow: 0 0 0 14px var(--mkd-trim), 0 0 0 16px var(--mkd-ink); }
+.mkd-pack-ms-bob .mkd-canvas[data-el="FrontDoor"] > .mkd-button[data-el="DoorKnocker"]:not([data-positioned]) { position: absolute; z-index: 2; left: 30%; top: 42%; transform: translate(-50%, -50%); }
+.mkd-pack-ms-bob .mkd-button[data-el="DoorKnocker"] { width: 84px; height: 84px; min-width: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--mkd-ink); box-shadow: none; }
+.mkd-pack-ms-bob .mkd-button[data-el="DoorKnocker"] .mkd-icon { width: 80px; height: 80px; }
+.mkd-pack-ms-bob .mkd-button[data-el="DoorKnocker"] .mkd-button__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- buttons: a word in a white pill with a black outline ---------- */
+.mkd-pack-ms-bob .mkd-button { height: 28px; min-width: 0; padding: 0 14px; gap: 6px; box-sizing: border-box; border: 2px solid var(--mkd-ink); border-radius: 14px; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; font: 700 14px/1 var(--mkd-font); }
+.mkd-pack-ms-bob .mkd-button:where([data-variant]) { background: var(--mkd-paper); color: var(--mkd-ink); border-color: var(--mkd-ink); }
+.mkd-pack-ms-bob .mkd-button:where([data-variant="primary"], [data-variant="filled"], [data-variant="default"]) { background: var(--mkd-gold); }
+.mkd-pack-ms-bob .mkd-button:where([data-selected="true"], [data-pressed="true"], [data-state="pressed"], [data-state="hover"]) { background: var(--mkd-gold); color: var(--mkd-ink); transform: translate(1px, 1px); }
+.mkd-pack-ms-bob .mkd-button:where([data-state="disabled"]) { opacity: 1; color: var(--mkd-fg-3); border-color: var(--mkd-fg-3); }
+.mkd-pack-ms-bob .mkd-button:where([data-icon-only="true"]) { padding: 0 6px; }
+.mkd-pack-ms-bob .mkd-button__caret { display: none; }
+.mkd-pack-ms-bob .mkd-button .mkd-icon { width: 18px; height: 18px; }
+.mkd-pack-ms-bob .mkd-button .mkd-icon--text { width: auto; height: auto; font: 400 13px/1 var(--mkd-font); }
+
+/* ---------- check boxes, radio buttons and fields ---------- */
+.mkd-pack-ms-bob :is(.mkd-checkbox, .mkd-radio) { gap: 8px; color: var(--mkd-ink); font: 400 14px/20px var(--mkd-font); }
+.mkd-pack-ms-bob .mkd-checkbox__box { width: 18px; height: 18px; box-sizing: border-box; border: 2px solid var(--mkd-ink); border-radius: 2px; background: var(--mkd-paper); color: var(--mkd-ok); box-shadow: none; }
+.mkd-pack-ms-bob .mkd-checkbox:where([data-checked="true"], [data-checked="mixed"]) .mkd-checkbox__box { background: var(--mkd-paper); color: var(--mkd-ok); }
+.mkd-pack-ms-bob .mkd-checkbox__box .mkd-icon { width: 14px; height: 14px; color: var(--mkd-ok); }
+.mkd-pack-ms-bob .mkd-radio__dot { position: relative; width: 18px; height: 18px; box-sizing: border-box; border: 2px solid var(--mkd-ink); border-radius: 50%; background: var(--mkd-paper); box-shadow: none; }
+.mkd-pack-ms-bob .mkd-radio:where([data-checked="true"]) .mkd-radio__dot { border-color: var(--mkd-ink); background: var(--mkd-gold); }
+.mkd-pack-ms-bob .mkd-radio:where([data-checked="true"]) .mkd-radio__dot::after { content: ""; position: absolute; inset: 4px; display: block; width: auto; height: auto; border-radius: 50%; background: var(--mkd-gold-dark); transform: none; }
+.mkd-pack-ms-bob :where(.mkd-checkbox, .mkd-radio, .mkd-field):where([data-state="disabled"]) { opacity: 1; color: var(--mkd-fg-3); }
+.mkd-pack-ms-bob .mkd-field { gap: 4px; min-width: 60px; }
+.mkd-pack-ms-bob :is(.mkd-field__label, .mkd-field__helper) { color: var(--mkd-ink); font: 400 14px/19px var(--mkd-font); }
+.mkd-pack-ms-bob .mkd-field__control { min-height: 26px; padding: 0 6px; box-sizing: border-box; border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; font: 400 14px/19px var(--mkd-font); }
+.mkd-pack-ms-bob .mkd-field:where([data-state="focused"]) .mkd-field__control { box-shadow: none; outline: 2px solid var(--mkd-gold-dark); }
+.mkd-pack-ms-bob .mkd-field[data-kind="multiline"] .mkd-field__control { align-items: flex-start; height: calc(var(--mkd-rows, 3) * 19px + 8px); overflow: hidden; }
+.mkd-pack-ms-bob .mkd-field__input[data-placeholder="true"] { color: var(--mkd-fg-3); }
+.mkd-pack-ms-bob .mkd-field__icon { color: var(--mkd-ink); }
+.mkd-pack-ms-bob .mkd-link { color: var(--mkd-accent); text-decoration: underline; }
+
+/* ---------- lists, trees and tables: ruled rows, the chosen one in gold ---------- */
+.mkd-pack-ms-bob :is(.mkd-list, .mkd-tree) { gap: 0; border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); box-shadow: none; }
+.mkd-pack-ms-bob .mkd-listitem { min-height: 26px; padding: 0 6px; gap: 8px; border: 0; border-bottom: 1px solid var(--mkd-divider); border-radius: 0; color: var(--mkd-ink); font: 400 14px/20px var(--mkd-font); }
+.mkd-pack-ms-bob .mkd-listitem:where([data-selected="true"]) { background: var(--mkd-gold); color: var(--mkd-ink); }
+.mkd-pack-ms-bob :is(.mkd-listitem__subtitle, .mkd-listitem__trailing, .mkd-leading-icon) { color: inherit; }
+.mkd-pack-ms-bob :is(.mkd-list__header, .mkd-section__header) { color: var(--mkd-ink); font-weight: 700; text-transform: none; }
+.mkd-pack-ms-bob .mkd-treeitem__row { min-height: 24px; color: var(--mkd-ink); }
+.mkd-pack-ms-bob .mkd-treeitem__row:where([data-selected="true"]) { background: var(--mkd-gold); color: var(--mkd-ink); }
+.mkd-pack-ms-bob .mkd-table-wrap { border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); box-shadow: none; overflow: hidden; }
+.mkd-pack-ms-bob .mkd-table { width: 100%; border-collapse: collapse; font: 400 14px/19px var(--mkd-font); }
+.mkd-pack-ms-bob .mkd-table th { padding: 2px 6px; border: 0; border-bottom: 2px solid var(--mkd-ink); background: var(--mkd-check-2); color: var(--mkd-ink); font-weight: 700; text-align: left; }
+.mkd-pack-ms-bob .mkd-table td { height: 24px; padding: 0 6px; box-sizing: border-box; border: 0; border-bottom: 1px solid var(--mkd-divider); background: var(--mkd-paper); color: var(--mkd-ink); white-space: nowrap; }
+.mkd-pack-ms-bob .mkd-table tr[aria-selected="true"] td { background: var(--mkd-gold); color: var(--mkd-ink); }
+
+/* ---------- sliders, progress and steppers ---------- */
+.mkd-pack-ms-bob .mkd-slider__track { height: 10px; border: 2px solid var(--mkd-ink); border-radius: 5px; background: var(--mkd-paper); box-shadow: none; }
+.mkd-pack-ms-bob .mkd-slider__fill { border-radius: 3px; background: var(--mkd-gold-dark); }
+.mkd-pack-ms-bob .mkd-slider__thumb { width: 18px; height: 18px; border: 2px solid var(--mkd-ink); border-radius: 50%; background: var(--mkd-gold); box-shadow: none; }
+.mkd-pack-ms-bob .mkd-slider__ticks { display: none; }
+.mkd-pack-ms-bob .mkd-progress__track { height: 14px; border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); box-shadow: none; }
+.mkd-pack-ms-bob .mkd-progress__bar { border-radius: 0; background: var(--mkd-accent); }
+.mkd-pack-ms-bob .mkd-stepper__value { color: var(--mkd-ink); }
+.mkd-pack-ms-bob .mkd-stepper__buttons { gap: 4px; border-radius: 0; background: transparent; }
+.mkd-pack-ms-bob .mkd-stepper__button { width: 24px; height: 24px; box-sizing: border-box; border: 2px solid var(--mkd-ink); border-radius: 50%; background: var(--mkd-gold); color: var(--mkd-ink); }
+.mkd-pack-ms-bob .mkd-stepper__divider { display: none; }
+
+/* ---------- menus: a balloon-yellow list, the chosen item in blue ---------- */
+.mkd-pack-ms-bob .mkd-menu[data-open="true"] > .mkd-menu__trigger { background: var(--mkd-gold); color: var(--mkd-ink); }
+.mkd-pack-ms-bob .mkd-menu__popup { min-width: 170px; margin: 0; padding: 4px; border: 2px solid var(--mkd-ink); border-radius: 10px; background: var(--mkd-menu-bg); color: var(--mkd-ink); box-shadow: none; }
+.mkd-pack-ms-bob .mkd-menuitem { display: flex; align-items: center; min-height: 24px; padding: 0 8px; gap: 20px; border-radius: 0; background: transparent; color: var(--mkd-ink); font: 400 14px/24px var(--mkd-font); white-space: nowrap; }
+.mkd-pack-ms-bob .mkd-menuitem:where([data-selected="true"], [data-state="hover"]) { background: var(--mkd-menu-sel); color: var(--mkd-on-menu-sel); }
+.mkd-pack-ms-bob .mkd-menuitem__shortcut { color: inherit; opacity: 1; }
+.mkd-pack-ms-bob .mkd-menu__popup > .mkd-divider { margin: 3px 4px; }
+
+/* ---------- dialogs: a balloon with its question in bold, no close box ---------- */
+.mkd-pack-ms-bob .mkd-scrim { background: transparent; }
+.mkd-pack-ms-bob .mkd-dialog { display: flex; flex-direction: column; align-items: stretch; gap: 0; min-width: 300px; max-width: 100%; max-height: none; padding: 12px 0 14px; box-sizing: border-box; border: 2px solid var(--mkd-ink); border-radius: 18px; background: var(--mkd-balloon); color: var(--mkd-ink); box-shadow: none; overflow: hidden; }
+.mkd-pack-ms-bob .mkd-dialog > .mkd-dialog__header { display: block; margin: 0 0 6px; padding: 0 16px; background: transparent; color: var(--mkd-ink); }
+.mkd-pack-ms-bob .mkd-dialog__title { color: inherit; font: 700 15px/20px var(--mkd-font); }
+.mkd-pack-ms-bob .mkd-dialog__close { display: none; }
+.mkd-pack-ms-bob .mkd-dialog > .mkd-dialog__icon { display: none; }
+.mkd-pack-ms-bob :is(.mkd-dialog__message, .mkd-dialog__body) { padding: 0 16px; color: var(--mkd-ink); font: 400 14px/19px var(--mkd-font); }
+.mkd-pack-ms-bob .mkd-dialog__body { display: flex; flex-direction: column; gap: 8px; }
+.mkd-pack-ms-bob .mkd-dialog__actions { display: flex; justify-content: flex-start; gap: 10px; margin-top: 12px; padding: 0 16px; }
+
+/* ---------- cards, tabs and the rest ---------- */
+.mkd-pack-ms-bob .mkd-card { border: 2px solid var(--mkd-ink); border-radius: 6px; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
+.mkd-pack-ms-bob .mkd-tabs__bar { gap: 2px; padding: 0 6px; border: 0; border-bottom: 2px solid var(--mkd-ink); background: transparent; box-shadow: none; }
+.mkd-pack-ms-bob .mkd-tabs__tab { margin: 0; padding: 0 10px; border: 2px solid var(--mkd-ink); border-bottom: 0; border-radius: 6px 6px 0 0; background: var(--mkd-gold); color: var(--mkd-ink); font-weight: 400; }
+.mkd-pack-ms-bob .mkd-tabs__tab[aria-selected="true"] { background: var(--mkd-paper); color: var(--mkd-ink); font-weight: 700; }
+.mkd-pack-ms-bob .mkd-tabs__tab[aria-selected="true"] .mkd-tabs__label { color: var(--mkd-ink); }
+.mkd-pack-ms-bob .mkd-divider { height: 0; border: 0; border-top: 2px solid var(--mkd-ink); background: none; }
+.mkd-pack-ms-bob .mkd-hstack > .mkd-divider { width: 0; height: auto; border: 0; border-left: 2px solid var(--mkd-ink); }
+.mkd-pack-ms-bob .mkd-canvas:not([data-el="Room"]):not([data-el="ProgramScreen"]):not([data-el="FrontDoor"]) { border: 2px solid var(--mkd-ink); background: var(--mkd-paper); }
+.mkd-pack-ms-bob .mkd-chip { border: 2px solid var(--mkd-ink); border-radius: 12px; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
+.mkd-pack-ms-bob .mkd-badge { border-radius: 10px; background: var(--mkd-color-red); color: var(--mkd-paper); }
+.mkd-pack-ms-bob .mkd-alert { border: 2px solid var(--mkd-ink); border-radius: 18px; background: var(--mkd-balloon); color: var(--mkd-ink); box-shadow: none; }
+.mkd-pack-ms-bob .mkd-alert__icon { color: inherit; }
+.mkd-pack-ms-bob .mkd-tooltip__bubble { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-balloon); color: var(--mkd-ink); box-shadow: none; }
+.mkd-pack-ms-bob .mkd-code { border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
+
+/* ---------- period rules (R-PACK-031): the controls Bob had ---------- */
+/* a segmented control is a row of choices, a round gold button before each, the chosen one pressed (R-PACK-031.C5) */
+.mkd-pack-ms-bob .mkd-segmented__items { gap: 16px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.mkd-pack-ms-bob .mkd-segmented__item { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--mkd-ink); box-shadow: none; font-weight: 400; }
+.mkd-pack-ms-bob .mkd-segmented__item::before { content: ""; flex: none; width: 18px; height: 18px; box-sizing: border-box; border: 2px solid var(--mkd-ink); border-radius: 50%; background: var(--mkd-gold); }
+.mkd-pack-ms-bob .mkd-segmented__item[aria-selected="true"] { background: transparent; color: var(--mkd-ink); box-shadow: none; font-weight: 700; }
+.mkd-pack-ms-bob .mkd-segmented__item[aria-selected="true"]::before { background: radial-gradient(circle, var(--mkd-ink) 0 3px, var(--mkd-gold-dark) 4px); }
+/* a switch is a check box before its label */
+.mkd-pack-ms-bob .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 8px; }
+.mkd-pack-ms-bob .mkd-toggle__track { position: relative; width: 18px; height: 18px; box-sizing: border-box; border: 2px solid var(--mkd-ink); border-radius: 2px; background: var(--mkd-paper); box-shadow: none; }
+.mkd-pack-ms-bob .mkd-toggle:where([data-on="true"]) .mkd-toggle__track { background: var(--mkd-paper); }
+.mkd-pack-ms-bob .mkd-toggle:where([data-on="true"]) .mkd-toggle__track::after { content: ""; position: absolute; inset: 0; background: var(--mkd-ok); -webkit-mask: var(--bob-check) 50% 50% / 13px 13px no-repeat; mask: var(--bob-check) 50% 50% / 13px 13px no-repeat; }
+.mkd-pack-ms-bob .mkd-toggle__thumb { display: none; }
+/* a toast is a balloon in the middle of the screen (R-PACK-031.C5) */
+.mkd-pack-ms-bob .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mkd-pack-ms-bob .mkd-toast { padding: 8px 16px; border: 2px solid var(--mkd-ink); border-radius: 18px; background: var(--mkd-balloon); color: var(--mkd-ink); box-shadow: none; }
+.mkd-pack-ms-bob .mkd-toast__description { opacity: 1; }
+.mkd-pack-ms-bob .mkd-toast__action { padding: 0 8px; border: 2px solid var(--mkd-ink); border-radius: 12px; background: var(--mkd-paper); color: var(--mkd-ink); font-weight: 700; text-transform: none; }
+/* charts, swatches, maps and a reaction's emoji in the 256 colours */
+.mkd-pack-ms-bob .mkd-chart svg, .mkd-pack-ms-bob .mkd-chart__swatch, .mkd-pack-ms-bob .mkd-message__reactions { filter: var(--mkd-imagery); }
+.mkd-pack-ms-bob .mkd-chart line, .mkd-pack-ms-bob .mkd-chart__axis { fill: var(--mkd-ink); stroke: var(--mkd-ink); }
+.mkd-pack-ms-bob .mkd-chart rect[style*="color-mix"] { filter: var(--mkd-imagery); }
+.mkd-pack-ms-bob .mkd-callout__badge { box-shadow: none; }
+/* pointers in black and white */
+.mkd-pack-ms-bob .mkd-pointer { filter: none; }
+.mkd-pack-ms-bob .mkd-pointer__svg { fill: var(--mkd-paper); stroke: var(--mkd-ink); }
+.mkd-pack-ms-bob .mkd-pointer:is([data-kind="ibeam"], [data-kind="crosshair"]) .mkd-pointer__svg { stroke: var(--mkd-ink); filter: none; }
+/* players, terminals and messages */
+.mkd-pack-ms-bob .mkd-media { border-radius: 0; background: var(--mkd-ink); color: var(--mkd-paper); }
+.mkd-pack-ms-bob .mkd-code[data-kind="terminal"] .mkd-code__bar { display: none; }
+.mkd-pack-ms-bob .mkd-message__bubble { border: 2px solid var(--mkd-ink); border-radius: 14px; background: var(--mkd-balloon); color: var(--mkd-ink); }
+.mkd-pack-ms-bob .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-paper); }
+/* avatars and tags */
+.mkd-pack-ms-bob :is(.mkd-avatar, .mkd-kanbancard__tag, .mkd-kanbancard__tag[data-hue]) { --mkd-avatar-bg: var(--mkd-gold); --mkd-avatar-fg: var(--mkd-ink); border: 2px solid var(--mkd-ink); border-radius: 6px; background: var(--mkd-gold); color: var(--mkd-ink); box-shadow: none; }
+.mkd-pack-ms-bob :is(.mkd-avatar, .mkd-avatar[data-hue]) { border-radius: 50%; }
+.mkd-pack-ms-bob .mkd-rating__star { color: var(--mkd-gold-dark); }
+.mkd-pack-ms-bob .mkd-navitem[data-selected="true"] > .mkd-navitem__row { border-radius: 0; background: var(--mkd-gold); color: var(--mkd-ink); font-weight: 700; }
+.mkd-pack-ms-bob .mkd-calendar__day { border-radius: 0; }
+.mkd-pack-ms-bob .mkd-calendar__day[aria-selected="true"] { border-radius: 50%; background: var(--mkd-color-red); color: var(--mkd-paper); }
+.mkd-pack-ms-bob .mkd-schedule__event { padding: 0 4px; border: 1px solid var(--mkd-ink); border-left-width: 5px; border-radius: 0; background: var(--mkd-balloon); color: var(--mkd-ink); }
+.mkd-pack-ms-bob .mkd-schedule__event > * { color: var(--mkd-ink); }
+.mkd-pack-ms-bob .mkd-gantt__bar { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-gold); }
+.mkd-pack-ms-bob .mkd-stickynote { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-balloon); color: var(--mkd-ink); box-shadow: 3px 3px 0 var(--mkd-wood-dark); }

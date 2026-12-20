@@ -677,6 +677,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-ms-bob",
+      "area": "pack"
+    },
+    {
       "name": "pack-mui",
       "area": "pack"
     },
@@ -1649,6 +1653,14 @@
       "area": "pack"
     },
     {
+      "name": "pack-ms-bob-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-ms-bob-own-2",
+      "area": "pack"
+    },
+    {
       "name": "pack-mui-own-1",
       "area": "pack"
     },
@@ -2547,6 +2559,10 @@
     {
       "name": "win31-screen",
       "area": "win31"
+    },
+    {
+      "name": "ms-bob-screen",
+      "area": "ms"
     },
     {
       "name": "win95-screen",

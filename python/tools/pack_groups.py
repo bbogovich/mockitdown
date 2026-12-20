@@ -53,8 +53,8 @@ _MOBILE = {"swiftui": MODERN_SYSTEM, "android": MODERN_SYSTEM, "ionic": TOOLKIT,
 
 #: Operating systems of the past, by the year each first appeared; all of them period systems.
 RETRO = ("nls", "xerox-alto", "perq", "xerox-star", "lisa", "visi-on", "mac-classic", "gem", "win1", "geos", "news",
-         "apple2-desktop", "win2", "amiga", "gsos", "nextstep", "riscos", "win31", "irix", "win95", "beos", "cde",
-         "globalview", "os2", "openstep", "macos9", "aqua", "winxp", "qnx-photon", "vista")
+         "apple2-desktop", "win2", "amiga", "gsos", "nextstep", "riscos", "win31", "irix", "ms-bob", "win95", "beos",
+         "cde", "globalview", "os2", "openstep", "macos9", "aqua", "winxp", "qnx-photon", "vista")
 
 #: Handheld systems of the past, by the year of the version each imitates; all of them period systems (R-PACK-012.C10):
 #: Psion Series 3a (1993), Magic Cap 1.0 (1994), Newton OS 2.1 (1997), Palm OS 3.5 (2000), Pocket PC 2002 (2001), BlackBerry OS 5 (2009).

@@ -106,6 +106,57 @@ Drawn with the [IRIX pack](../retro/irix.md): the Toolchest menu at the top left
 programs are started, the desktop's icons for the camera, the microphone, a home folder, the
 dumpster and a CD, and a Directory View of a home folder.
 
+## Microsoft Bob and the social interface
+
+On 7 January 1995, at the Consumer Electronics Show, Bill Gates showed **Microsoft Bob**, a program
+for people new to computers that ran on Windows 3.1.[^bob-pcw] Microsoft called it a **social
+interface**: in place of windows and menus, the rooms of a house with an object for each program, and
+a cartoon **guide** who spoke in balloons.[^bob-pcw][^bob-nyt] Harry McCracken's history traces it to
+the wizards of Microsoft Publisher and to the research of the Stanford professors Clifford Nass and
+Byron Reeves, who toured with Microsoft to promote "social interfaces"; **Melinda French** was named
+to head the work.[^bob-pcw] Bob held eight programs, among them a letter writer, a calendar, a
+checkbook, an address book and a household manager, and twelve guides to choose from;[^bob-nyt] the
+default was a dog named Rover, and each guide sat in the bottom right corner of the screen.[^bob-pcw]
+Nathan Lineback describes signing in by the knocker of the front door, and the names of a room's
+objects appearing while F1 is held down.[^bob-toasty]
+
+Microsoft's support lifecycle gives Bob 1.0 a general availability date of 10 March 1995;[^bob-life]
+McCracken writes that it reached stores on 31 March 1995, at $99.[^bob-pcw] It needed 8 megabytes of
+memory and more than 30 megabytes of disk, the New York Times wrote, and the newspaper's reviewer found
+its programs cut short, its guides irritating and its buttons inconsistent, OK and Cancel the wrong
+way round, with no manual.[^bob-nyt] McCracken adds a 486 processor to the requirements and writes
+that "Bob died just one year later";[^bob-pcw] Lineback gives, as possible reasons for its failure,
+the hardware it needed, its price, and Windows 95 later in 1995.[^bob-toasty]
+
+What Bob left behind, as its historians tell it: McCracken writes that Microsoft "continued to
+Bob-ize major applications for years", most notably every version of Office from Office 97 to Office
+2003 with the **Office Assistant**, and that Bob's patent was the first of many Microsoft sought for
+animated helpers;[^bob-pcw] Lineback writes that the assistants of Office 97 "appear to be directly
+evolved from the Bob Guides", and shows Rover again in Windows XP.[^bob-toasty] McCracken also tells
+how Vincent Connare drew Comic Sans after seeing the Times New Roman of Bob's balloons; the face was
+not in Bob, and was later bundled with Windows.[^bob-pcw]
+
+```mockitdown pack="ms-bob" chrome="none" appearance="both" height="480" title="Microsoft Bob 1.0: a room of the house, its objects named, and the guide's balloon"
+Room {
+  Ornament("Window", icon: "window").wall()
+  RoomObject("Calendar", icon: "calendar").wall()
+  RoomObject("Letter Writer", icon: "letter")
+  RoomObject("Checkbook", icon: "checkbook")
+  RoomObject("Address Book", icon: "addressbook")
+  GuideBalloon("To start a program, click on it.") {
+    BalloonOption("Show me around the room")
+    BalloonOption("Other options")
+  }
+  Guide("Tilly")
+  ExitSign("EXIT")
+}
+.names()
+```
+
+Drawn with the [Microsoft Bob pack](../retro/ms-bob.md): a room with the objects that open the
+programs, named as F1 shows them, and the guide's balloon. The guide, a teapot, and the room are the
+pack's own drawings, not Bob's.
+
 ## Windows 95 and the Start menu
 
 Microsoft released Windows 95 on 24 August 1995.[^win95] It needed a 386DX processor and 4
@@ -1074,6 +1125,11 @@ Claims that a system was "the first" are common in this story, and most need a q
 
 ## Where the sources differ
 
+**Microsoft Bob's first day.** Microsoft's support lifecycle gives 10 March 1995 for Bob
+1.0;[^bob-life] McCracken writes that it reached stores on 31 March 1995;[^bob-pcw] the New York Times
+of January 1995 expected it no earlier than the end of March.[^bob-nyt] The menu, this page and the
+overview give 1995.
+
 **CDE.** The first release of its specification was announced in June 1993;[^cose] The Open Group
 says CDE was introduced in 1995, and announced CDE 2.1, which brought the style guides of CDE and Motif
 together, in 1997.[^cde] The menu, this page and the overview follow The Open Group's 1995.
@@ -1098,6 +1154,10 @@ Microsoft spent to launch Windows 95, and what Be asked Apple for.
 
 Each source was opened, and the fact it supports checked, on the date given.
 
+[^bob-life]: "Obsolete Products", Microsoft Support Lifecycle: "Microsoft Bob 1.0 Standard Edition", general availability 3/10/1995; 1.0a 8/30/1995; the Bob Plus Pack 9/12/1995. Internet Archive copy. <https://web.archive.org/web/20050814234847/http://support.microsoft.com/gp/lifeobsoleteproducts> (checked 2026-12-20).
+[^bob-pcw]: Harry McCracken, "The Bob Chronicles", PC World, 31 March 2010: Gates at CES on 7 January 1995 and the "social interface"; Publisher's wizards, Nass and Reeves, Melinda French named to head the work; in stores on 31 March 1995 at $99, a 486 required; the guides, Rover the default, in the bottom right corner; "Bob died just one year later"; the Office Assistant from Office 97 through Office 2003; the patent, "the first of many patents the company would seek for animated helpers"; Times New Roman in the balloons and Comic Sans. A retrospective. Internet Archive copy. <https://web.archive.org/web/20180602125205/http://www.pcworld.com/article/193006/the_bob_chronicles.html> (checked 2026-12-20).
+[^bob-nyt]: Stephen Manes, "Bob: Your New Best Friend's Personality Quirks", The New York Times, 17 January 1995: not on the shelves before the end of March; eight programs; a dozen guides speaking through dialogue balloons; the "social interface"; 8 megabytes of memory and more than 30 megabytes of disk; OK and Cancel reversed; no manuals. Internet Archive copy. <https://web.archive.org/web/20170503061251/http://www.nytimes.com/1995/01/17/science/personal-computers-bob-your-new-best-friend-s-personality-quirks.html> (checked 2026-12-20).
+[^bob-toasty]: Nathan Lineback, "Microsoft Bob", Toasty Tech GUI Gallery, pages 1 to 5: made "to replace the desktop of Windows 3.1 and 95"; possible reasons it flopped; the knocker; the F1 key; "The Office Assistance included with Office 97 appear to be directly evolved from the Bob Guides"; Rover in Windows XP. Internet Archive copies. <https://web.archive.org/web/20241231012524/http://toastytech.com/guis/bob.html>, <https://web.archive.org/web/20241231012541/http://toastytech.com/guis/bob2.html>, <https://web.archive.org/web/20241231012541/http://toastytech.com/guis/bob4.html>, <https://web.archive.org/web/20241231012541/http://toastytech.com/guis/bob5.html> (checked 2026-12-20).
 [^win95]: "Looking back: the 25th anniversary of Windows 95", Windows Insider Blog, Microsoft, 24 August 2020: Windows 95 released on 24 August 1995, with the Start menu and the taskbar. A retrospective. <https://blogs.windows.com/windows-insider/2020/08/24/looking-back-the-25th-anniversary-of-windows-95/> (checked 2026-12-16).
 [^win95-news]: "Launch of Windows 95", Microsoft Stories, Microsoft: the Start button and task bar, the recycle bin and desktop shortcuts, long file names and plug and play; 7 million copies sold in its first five weeks. A retrospective. <https://news.microsoft.com/announcement/launch-of-windows-95/> (checked 2026-12-16).
 [^macos8-sales]: "Mac OS 8 Sales Exceed Expectations", press release, Apple, 8 August 1997: more than 1.2 million copies sold since its retail introduction on 26 July. Internet Archive copy. <https://web.archive.org/web/20090423083234/http://www.apple.com/ca/press/1997/08/MacOS8Sales.html> (checked 2026-12-16).

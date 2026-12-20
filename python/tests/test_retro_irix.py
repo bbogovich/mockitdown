@@ -177,11 +177,11 @@ class IrixPackTests(RetroPackChecks, unittest.TestCase):
         self.assertNotIn("@import", self.css)
         self.assertNotIn("--cde-", self.css)
 
-    def test_retro_group_place(self):  # C1: after win31, before win95 (R-PACK-008.C9)
+    def test_retro_group_place(self):  # C1: after win31, before ms-bob (R-PACK-008.C9, R-PACK-057.C1)
         index = json.loads((SHARED / "reference" / "index.json").read_text(encoding="utf-8"))
         retro = next(g["packs"] for g in index["groups"] if g["title"] == "Retro")
         self.assertEqual(retro[retro.index("win31") + 1], "irix")
-        self.assertEqual(retro[retro.index("irix") + 1], "win95")
+        self.assertEqual(retro[retro.index("irix") + 1], "ms-bob")
 
     #: C9: the pack's own examples, in gallery order.
     EXAMPLES = ("irix-desktop", "irix-running", "irix-winterm", "irix-jot", "irix-system-manager")
