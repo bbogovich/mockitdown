@@ -1,0 +1,24 @@
+// globalview own elements: ChoiceButton, ChoiceButtons, ColorChoice, Desktop, DesktopIcon, DocumentPage, FolderEntry, FolderList, FreeDiskPages, Heading, HelpFolder, IconColumn
+VStack(alignment: .leading, spacing: 12) {
+  ChoiceButton("Single Line")
+  ChoiceButtons(items: ["Overlapping", "Tiled"], selection: "Overlapping")
+  ColorChoice("Violet", color: .violet).selected()
+  Desktop() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
+  DesktopIcon("Inbasket", icon: "inbasket")
+  DocumentPage() {
+  Heading("Quarterly report")
+  Paragraph("Sales rose in every region.")
+}
+.frame(width: 320)
+  FolderEntry("Title")
+  FolderList() {
+  FolderEntry("Budget", icon: "document", detail: "6 Pages")
+  FolderEntry("Price list", icon: "spreadsheet", detail: "1 Page").selected()
+}
+.frame(width: 260)
+  FreeDiskPages("60065")
+  Heading("Content")
+  HelpFolder()
+  IconColumn() { Text("Content"); Button("Action") }
+}
+.padding()

@@ -1,0 +1,626 @@
+{
+  "id": "globalview",
+  "name": "Xerox GlobalView 2.1 (1996)",
+  "framework": "Xerox GlobalView 2.1 · the Star's ViewPoint desktop in colour on a PC: the message area across the top of the workspace, icons in colour, windows with their commands in the header and a resize box in each corner, property sheets and option sheets with choices drawn as buttons, documents read-only until Edit",
+  "version": "GlobalView 2.1",
+  "trademarks": "Xerox is a trademark of XRX Brandco LLC. GlobalView was a trademark of Xerox Corporation; Xerox's current trademark list does not include it.",
+  "modules": [
+    "GlobalView",
+    "ViewPoint"
+  ],
+  "device": "desktop",
+  "chrome": {
+    "desktop": "window",
+    "wide": "window",
+    "tablet": "window",
+    "screen": "none",
+    "phone": "none"
+  },
+  "sizes": {
+    "desktop": [
+      800,
+      600
+    ],
+    "wide": [
+      1024,
+      768
+    ],
+    "tablet": [
+      1024,
+      768
+    ],
+    "screen": [
+      1024,
+      768
+    ],
+    "phone": [
+      1024,
+      768
+    ]
+  },
+  "fonts": {
+    "plain": "body",
+    "bold": "headline",
+    "fixed": "body"
+  },
+  "tokens": {
+    "light": {
+      "bg": "#ffffff",
+      "surface": "#ffffff",
+      "surface-2": "#ffffff",
+      "surface-3": "#ffffff",
+      "fg": "#000000",
+      "fg-2": "#000000",
+      "fg-3": "#808080",
+      "border": "#000000",
+      "divider": "#000000",
+      "accent": "#000000",
+      "on-accent": "#ffffff",
+      "accent-soft": "#c0c0c0",
+      "danger": "#ff0000",
+      "warning": "#ffa800",
+      "success": "#00a800",
+      "info": "#0000a0",
+      "field-bg": "#ffffff",
+      "field-border": "#000000",
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "none",
+      "shadow-3": "none",
+      "radius-s": "0px",
+      "radius-m": "4px",
+      "radius-l": "0px",
+      "radius-xl": "0px",
+      "radius-pill": "4px",
+      "font": "Helvetica, Arial, \"Liberation Sans\", sans-serif",
+      "font-mono": "\"Courier New\", Courier, \"Liberation Mono\", monospace",
+      "font-size": "12px",
+      "line-height": "1.25",
+      "icon-stroke": "1.5",
+      "icon-size": "16px",
+      "control-h": "20px",
+      "gap": "6px",
+      "pad": "8px",
+      "chrome-bg": "#ffffff",
+      "chrome-fg": "#000000",
+      "fs-display": "24px",
+      "fw-display": "700",
+      "fs-largeTitle": "20px",
+      "fw-largeTitle": "700",
+      "fs-title": "17px",
+      "fw-title": "700",
+      "fs-title2": "15px",
+      "fw-title2": "700",
+      "fs-title3": "13px",
+      "fw-title3": "700",
+      "fs-headline": "12px",
+      "fw-headline": "700",
+      "fs-subheadline": "12px",
+      "fw-subheadline": "400",
+      "fs-body": "12px",
+      "fw-body": "400",
+      "fs-callout": "12px",
+      "fw-callout": "400",
+      "fs-footnote": "11px",
+      "fw-footnote": "400",
+      "fs-caption": "10px",
+      "fw-caption": "400",
+      "fs-caption2": "10px",
+      "fw-caption2": "400",
+      "fs-overline": "10px",
+      "fw-overline": "700",
+      "color-red": "#ff0000",
+      "color-orange": "#ffa800",
+      "color-yellow": "#ffff00",
+      "color-green": "#00a800",
+      "color-mint": "#7fd07f",
+      "color-teal": "#00a8a8",
+      "color-cyan": "#00ffff",
+      "color-blue": "#0000a0",
+      "color-indigo": "#7f7fd0",
+      "color-purple": "#a000a0",
+      "color-pink": "#ff7f7f",
+      "color-brown": "#605f00",
+      "color-gray": "#808080",
+      "chart-1": "#0000a0",
+      "chart-2": "#ff0000",
+      "chart-3": "#00a800",
+      "chart-4": "#ffff00",
+      "chart-5": "#a000a0",
+      "chart-6": "#ffa800",
+      "callout": "#ff0000",
+      "on-callout": "#ffffff",
+      "marquee": "#000000",
+      "note": "#ffff00",
+      "code-bg": "#ffffff",
+      "code-fg": "#000000",
+      "code-kw": "#0000a0",
+      "code-str": "#a000a0",
+      "code-num": "#00a800",
+      "code-comment": "#808080",
+      "code-fn": "#000000",
+      "code-type": "#605f00",
+      "term-bg": "#ffffff",
+      "term-fg": "#000000",
+      "term-prompt": "#000000",
+      "grid-line": "#808080",
+      "map-land": "#ffffff",
+      "map-water": "#7f7fd0",
+      "map-park": "#7fd07f",
+      "map-road": "#c0c0c0",
+      "desktop": "#d000d0",
+      "menubar-bg": "#ffffff",
+      "menubar-fg": "#000000",
+      "menubar-sel": "#000000",
+      "menu-bg": "#ffffff",
+      "menu-fg": "#000000",
+      "menu-fg-2": "#000000",
+      "menu-fg-3": "#808080",
+      "menu-sep": "#000000",
+      "menu-sel": "#000000",
+      "on-menu-sel": "#ffffff",
+      "menu-shadow": "none",
+      "gv-violet": "#d000d0",
+      "panel": "#ffffff",
+      "frame": "#ffffff",
+      "frame-outer": "#000000",
+      "title": "#ffffff",
+      "title-fg": "#000000",
+      "selection": "#000000",
+      "on-selection": "#ffffff",
+      "scroll-track": "#ffffff",
+      "list-bg": "#ffffff",
+      "link": "#0000a0",
+      "ink": "#000000",
+      "paper": "#ffffff",
+      "document-font": "\"Times New Roman\", Times, \"Liberation Serif\", serif",
+      "icon-filter": "none"
+    },
+    "dark": {
+      "bg": "#000000",
+      "surface": "#000000",
+      "surface-2": "#000000",
+      "surface-3": "#000000",
+      "fg": "#ffffff",
+      "fg-2": "#ffffff",
+      "fg-3": "#7f7f7f",
+      "border": "#ffffff",
+      "divider": "#ffffff",
+      "accent": "#ffffff",
+      "on-accent": "#000000",
+      "accent-soft": "#3f3f3f",
+      "danger": "#ff0000",
+      "warning": "#ffa800",
+      "success": "#00a800",
+      "info": "#7f7fd0",
+      "field-bg": "#000000",
+      "field-border": "#ffffff",
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "none",
+      "shadow-3": "none",
+      "radius-s": "0px",
+      "radius-m": "4px",
+      "radius-l": "0px",
+      "radius-xl": "0px",
+      "radius-pill": "4px",
+      "font": "Helvetica, Arial, \"Liberation Sans\", sans-serif",
+      "font-mono": "\"Courier New\", Courier, \"Liberation Mono\", monospace",
+      "font-size": "12px",
+      "line-height": "1.25",
+      "icon-stroke": "1.5",
+      "icon-size": "16px",
+      "control-h": "20px",
+      "gap": "6px",
+      "pad": "8px",
+      "chrome-bg": "#000000",
+      "chrome-fg": "#ffffff",
+      "fs-display": "24px",
+      "fw-display": "700",
+      "fs-largeTitle": "20px",
+      "fw-largeTitle": "700",
+      "fs-title": "17px",
+      "fw-title": "700",
+      "fs-title2": "15px",
+      "fw-title2": "700",
+      "fs-title3": "13px",
+      "fw-title3": "700",
+      "fs-headline": "12px",
+      "fw-headline": "700",
+      "fs-subheadline": "12px",
+      "fw-subheadline": "400",
+      "fs-body": "12px",
+      "fw-body": "400",
+      "fs-callout": "12px",
+      "fw-callout": "400",
+      "fs-footnote": "11px",
+      "fw-footnote": "400",
+      "fs-caption": "10px",
+      "fw-caption": "400",
+      "fs-caption2": "10px",
+      "fw-caption2": "400",
+      "fs-overline": "10px",
+      "fw-overline": "700",
+      "color-red": "#ff0000",
+      "color-orange": "#ffa800",
+      "color-yellow": "#ffff00",
+      "color-green": "#00a800",
+      "color-mint": "#7fd07f",
+      "color-teal": "#00a8a8",
+      "color-cyan": "#00ffff",
+      "color-blue": "#0000a0",
+      "color-indigo": "#7f7fd0",
+      "color-purple": "#a000a0",
+      "color-pink": "#ff7f7f",
+      "color-brown": "#605f00",
+      "color-gray": "#7f7f7f",
+      "chart-1": "#7f7fd0",
+      "chart-2": "#ff0000",
+      "chart-3": "#00a800",
+      "chart-4": "#ffff00",
+      "chart-5": "#a000a0",
+      "chart-6": "#ffa800",
+      "callout": "#ff0000",
+      "on-callout": "#ffffff",
+      "marquee": "#ffffff",
+      "note": "#605f00",
+      "code-bg": "#000000",
+      "code-fg": "#ffffff",
+      "code-kw": "#7f7fd0",
+      "code-str": "#a000a0",
+      "code-num": "#00a800",
+      "code-comment": "#7f7f7f",
+      "code-fn": "#ffffff",
+      "code-type": "#ffa800",
+      "term-bg": "#000000",
+      "term-fg": "#ffffff",
+      "term-prompt": "#ffffff",
+      "grid-line": "#7f7f7f",
+      "map-land": "#000000",
+      "map-water": "#0000a0",
+      "map-park": "#00a800",
+      "map-road": "#3f3f3f",
+      "desktop": "#d000d0",
+      "menubar-bg": "#000000",
+      "menubar-fg": "#ffffff",
+      "menubar-sel": "#ffffff",
+      "menu-bg": "#000000",
+      "menu-fg": "#ffffff",
+      "menu-fg-2": "#ffffff",
+      "menu-fg-3": "#7f7f7f",
+      "menu-sep": "#ffffff",
+      "menu-sel": "#ffffff",
+      "on-menu-sel": "#000000",
+      "menu-shadow": "none",
+      "gv-violet": "#d000d0",
+      "panel": "#000000",
+      "frame": "#000000",
+      "frame-outer": "#ffffff",
+      "title": "#000000",
+      "title-fg": "#ffffff",
+      "selection": "#ffffff",
+      "on-selection": "#000000",
+      "scroll-track": "#000000",
+      "list-bg": "#000000",
+      "link": "#7f7fd0",
+      "ink": "#ffffff",
+      "paper": "#000000",
+      "document-font": "\"Times New Roman\", Times, \"Liberation Serif\", serif",
+      "icon-filter": "invert(1)"
+    }
+  },
+  "glyphs": {
+    "inbasket": "<path fill=\"#ffffff\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M1.5 9.5h13v5h-13z\"/><path fill=\"#ffff00\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M4.5 2.5h7v7h-7z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M6 6l2 2l2-2M8 3.5v4.5\"/>",
+    "outbasket": "<path fill=\"#ffffff\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M1.5 9.5h13v5h-13z\"/><path fill=\"#7fd07f\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M4.5 3.5h7v6h-7z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M6 4.5l2-2l2 2M8 2.5v5\"/>",
+    "filedrawer": "<path fill=\"#ffffff\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M3.5 1.5h9v13h-9z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M3.5 8h9\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M6.5 4.5h3M6.5 11h3\"/>",
+    "folder": "<path fill=\"#ffa800\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M1.5 4.5v9h13v-8h-7l-1-2h-4z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M1.5 6.5h13\"/>",
+    "document": "<path fill=\"#ffffff\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M3.5 1.5h6l3 3v10h-9z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M9.5 1.5v3h3M5.5 7.5h5M5.5 9.5h5M5.5 11.5h3\"/>",
+    "printer": "<path fill=\"#ffffff\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M4.5 1.5h7v5h-7z\"/><path fill=\"#7f7fd0\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M1.5 6.5h13v5h-13z\"/><path fill=\"#ffffff\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M4.5 9.5h7v5h-7z\"/>",
+    "floppy": "<path fill=\"#0000a0\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M2.5 1.5h10l1 1v11h-11z\"/><path fill=\"#ffffff\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M5.5 1.5h5v4h-5z\"/><path fill=\"#ffffff\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M4.5 8.5h7v5h-7z\"/>",
+    "pcdrive": "<path fill=\"#ffffff\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M1.5 5.5h13v6h-13z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M3.5 8.5h6\"/><path fill=\"#00a800\" d=\"M11.5 8h2v1h-2z\"/>",
+    "directory": "<path fill=\"#7fd07f\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M3.5 1.5h10v13h-10z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M3.5 1.5v13M2 4.5h3M2 8h3M2 11.5h3\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M8.5 6a1.5 1.5 0 1 0 0.01 0M6.5 11.5c0-2 4-2 4 0\"/>",
+    "wastebasket": "<path fill=\"#ffffff\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M3.5 4.5h9l-1 10h-7z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M2.5 4.5h11M6 6.5v6M8 6.5v6M10 6.5v6\"/>",
+    "user": "<path fill=\"#ffa800\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M8 2.5a2.5 2.5 0 1 0 0.01 0\"/><path fill=\"#7f7fd0\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M3.5 14.5c0-5 9-5 9 0z\"/>",
+    "canvas": "<path fill=\"#ffffff\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M1.5 2.5h13v11h-13z\"/><path fill=\"#00a800\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M3.5 11.5l3-4l2 2l2-3l2 5z\"/><path fill=\"#ffff00\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M11.5 4a1 1 0 1 0 0.01 0\"/>",
+    "spreadsheet": "<path fill=\"#ffffff\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M1.5 2.5h13v11h-13z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M1.5 5.5h13M1.5 8.5h13M1.5 11h13M5.5 2.5v11M10 2.5v11\"/>",
+    "recordfile": "<path fill=\"#ffffff\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M3.5 1.5h10v10h-10z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M2.5 3.5v11h10\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M5.5 4.5h6M5.5 6.5h6M5.5 8.5h4\"/>",
+    "mail": "<path fill=\"#ffffff\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M1.5 3.5h13v9h-13z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M1.5 3.5l6.5 5l6.5-5\"/>",
+    "calculator": "<path fill=\"#ffffff\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M3.5 1.5h9v13h-9z\"/><path fill=\"#7fd07f\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M5.5 3.5h5v3h-5z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M5.5 9h1M7.5 9h1M9.5 9h1M5.5 11.5h1M7.5 11.5h1M9.5 11.5h1\"/>",
+    "check": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M3 8.5l3 3l7-7\" stroke-width=\"2\"/>",
+    "help": "<path fill=\"#ffffff\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M1.5 1.5h13v13h-13z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M6 6a2 2 0 1 1 3 1.7c-1 .6-1 1-1 2.3M8 11.5v1.5\"/>",
+    "search": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M7 2.5a4.5 4.5 0 1 0 0.01 0\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M10.2 10.2l4 4\" stroke-width=\"2\"/>",
+    "arrow-up": "<path fill=\"currentColor\" d=\"M8 4l5 7h-10z\"/>",
+    "arrow-down": "<path fill=\"currentColor\" d=\"M8 12l5-7h-10z\"/>",
+    "arrow-left": "<path fill=\"currentColor\" d=\"M4 8l7-5v10z\"/>",
+    "arrow-right": "<path fill=\"currentColor\" d=\"M12 8l-7-5v10z\"/>",
+    "alert-info": "<path fill=\"#ffffff\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M1.5 1.5h13v13h-13z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M8 7v5M8 4v1.5\" stroke-width=\"2\"/>",
+    "alert-warning": "<path fill=\"#ffff00\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M8 1.5l6.5 12.5h-13z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M8 6v4M8 11.5v1.5\" stroke-width=\"1.5\"/>",
+    "alert-error": "<path fill=\"#ff0000\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M1.5 1.5h13v13h-13z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M5 5l6 6M11 5l-6 6\" stroke-width=\"2\"/>",
+    "alert-question": "<path fill=\"#ffffff\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M1.5 1.5h13v13h-13z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" d=\"M6 6a2 2 0 1 1 3 1.7c-1 .6-1 1-1 2.3M8 11.5v1.5\" stroke-width=\"1.5\"/>"
+  },
+  "period": {
+    "palette": "truecolor",
+    "icons": {
+      "doc": "document",
+      "doc.fill": "document",
+      "doc.text": "document",
+      "doc.richtext": "document",
+      "note.text": "document",
+      "folder": "folder",
+      "folder.fill": "folder",
+      "tray": "inbasket",
+      "tray.and.arrow.down": "inbasket",
+      "tray.full": "outbasket",
+      "tray.and.arrow.up": "outbasket",
+      "archivebox": "filedrawer",
+      "archivebox.fill": "filedrawer",
+      "printer": "printer",
+      "printer.fill": "printer",
+      "externaldrive": "pcdrive",
+      "internaldrive": "pcdrive",
+      "opticaldisc": "floppy",
+      "sdcard": "floppy",
+      "book": "directory",
+      "book.closed": "directory",
+      "person.crop.rectangle.stack": "directory",
+      "trash": "wastebasket",
+      "trash.fill": "wastebasket",
+      "person": "user",
+      "person.fill": "user",
+      "person.crop.circle": "user",
+      "envelope": "mail",
+      "envelope.fill": "mail",
+      "paintbrush": "canvas",
+      "photo": "canvas",
+      "paintpalette": "canvas",
+      "tablecells": "spreadsheet",
+      "square.grid.3x3": "recordfile",
+      "list.bullet.rectangle": "recordfile",
+      "number": "calculator",
+      "plus.forwardslash.minus": "calculator",
+      "checkmark": "check",
+      "questionmark.circle": "help",
+      "questionmark": "help",
+      "chevron.up": "arrow-up",
+      "chevron.down": "arrow-down",
+      "chevron.left": "arrow-left",
+      "chevron.right": "arrow-right",
+      "arrow.up": "arrow-up",
+      "arrow.down": "arrow-down",
+      "arrow.left": "arrow-left",
+      "arrow.right": "arrow-right",
+      "info.circle": "alert-info",
+      "info": "alert-info",
+      "exclamationmark.triangle": "alert-warning",
+      "exclamationmark.triangle.fill": "alert-warning",
+      "exclamationmark.circle": "alert-warning",
+      "xmark.octagon": "alert-error",
+      "xmark.circle": "alert-error"
+    },
+    "iconFallback": "text",
+    "imagery": "photo"
+  },
+  "modifiers": {
+    "focused": {
+      "attr": "state",
+      "value": "focused"
+    },
+    "highlighted": {
+      "attr": "state",
+      "value": "hover"
+    }
+  },
+  "elements": {
+    "Workspace": {
+      "role": "canvas",
+      "doc": "The GlobalView workspace: the violet background (Workspace Options can set another of its nineteen colours with color:), the MessageArea across the top when it is left unpositioned; place DesktopIcons, IconColumns and windows with .position(x:y:).",
+      "sample": "Workspace() {\n  MessageArea {\n    Text(\"Select the destination for Move.\")\n    Spacer()\n    FreeDiskPages(\"60065\")\n    HelpFolder()\n  }\n  DesktopIcon(\"Inbasket\", icon: \"inbasket\").position(x: 340, y: 70)\n  DesktopIcon(\"Notes\", icon: \"document\", color: .yellow).position(x: 340, y: 140)\n  Window(\"Projects\", color: .orange, headerAction: { WindowCommand(\"Close\") }) {\n    FolderList {\n      FolderEntry(\"Budget\", icon: \"document\", detail: \"6 Pages\")\n      FolderEntry(\"Price list\", icon: \"spreadsheet\", detail: \"1 Page\").selected()\n    }\n  }\n  .frame(width: 250, height: 110)\n  .position(x: 140, y: 100)\n}\n.frame(width: 400, height: 180)"
+    },
+    "Desktop": {
+      "role": "canvas",
+      "doc": "Another name for the Workspace, as the Star called it."
+    },
+    "MessageArea": {
+      "role": "hstack",
+      "doc": "The message area across the top of the workspace, always there: a white line between two black ones with the system's prompts and questions at the left (GlobalView puts them here rather than in alert boxes), then Spacer(), FreeDiskPages and the HelpFolder at the right.",
+      "sample": "MessageArea() {\n  Text(\"Select the destination for Copy.\")\n  Spacer()\n  FreeDiskPages(\"60065\")\n  HelpFolder()\n}\n.frame(width: 420)"
+    },
+    "FreeDiskPages": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "defaults": {
+        "content": "60065"
+      },
+      "doc": "The free disk space at the right of the message area, in disk pages: the number followed by \"Free Disk Pages\".",
+      "sample": "FreeDiskPages(\"60065\")"
+    },
+    "HelpFolder": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "label": "Help"
+      },
+      "doc": "The Help folder at the right end of the message area, a tab with its name.",
+      "sample": "HelpFolder()"
+    },
+    "DesktopIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "document"
+      },
+      "doc": "An icon on the workspace: its pictogram over its name in a white tile with a black border; color: fills the tile with one of GlobalView's colours (the window it opens takes the same colour in its header); .selected() reverses it; .disabled() leaves the ghost of an open icon.",
+      "sample": "DesktopIcon(\"Inbasket\", icon: \"inbasket\")"
+    },
+    "IconColumn": {
+      "role": "vstack",
+      "defaults": {
+        "spacing": 8,
+        "alignment": "center"
+      },
+      "doc": "A column of DesktopIcons, as GlobalView stacks them at the right of the workspace."
+    },
+    "Window": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "doc": "A GlobalView window: a black border with a resize box in each corner, the header stippled black and white (or in the colour of its icon, color:) with the title and a small icon in a white box at the left, the commands at the right (headerAction: { WindowCommand(…) }) and the Clipboard, Window and Floating Items menus as three small icons after them. A document opens read-only until Edit is pressed; then the header offers Save, Save & Edit and Close.",
+      "sample": "Window(\"Report\", color: .green, headerAction: {\n  WindowCommand(\"Edit\")\n  WindowCommand(\"Close\")\n}) {\n  DocumentPage {\n    Heading(\"Quarterly report\")\n    Paragraph(\"Sales rose in every region.\")\n  }\n}\n.frame(width: 360, height: 170)"
+    },
+    "WindowCommand": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "command"
+      },
+      "doc": "A command in a window's or a sheet's header (Close, Edit, Save, Save & Edit, Apply, Cancel, Defaults, Done): white with rounded corners, a black border and a shadow at the bottom and right.",
+      "sample": "WindowCommand(\"Save & Edit\")"
+    },
+    "PropertySheet": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "sheet"
+      },
+      "doc": "A property sheet: drawn like a window, with Done, Apply, Cancel and Defaults in its header and PropertyField rows in its body.",
+      "sample": "PropertySheet(\"Outbasket Properties\", headerAction: {\n  WindowCommand(\"Done\")\n  WindowCommand(\"Cancel\")\n}) {\n  PropertyField(\"Name\") { TextBox(\"Outbasket\") }\n  PropertyField(\"Color\") {\n    ColorChoice(\"Violet\", color: .violet).selected()\n    ColorChoice(\"Yellow\", color: .yellow)\n  }\n}\n.frame(width: 380)"
+    },
+    "OptionSheet": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "sheet"
+      },
+      "doc": "An option sheet: the parameters of a command such as Print, drawn like a property sheet.",
+      "sample": "OptionSheet(\"Print Options\", headerAction: { WindowCommand(\"Start\"); WindowCommand(\"Cancel\") }) {\n  PropertyField(\"Printer\") { TextBox(\"Laser 3\") }\n  PropertyField(\"Copies\") { TextBox(\"1\") }\n}\n.frame(width: 340)"
+    },
+    "PropertyField": {
+      "role": "labeled",
+      "params": [
+        "label",
+        "value"
+      ],
+      "doc": "A row of a property or option sheet: the property's name at the left, its value (a TextBox, ChoiceButtons or ColorChoices) after it.",
+      "sample": "PropertyField(\"Name\") { TextBox(\"Q3 Report\") }.frame(width: 320)"
+    },
+    "TextBox": {
+      "role": "textfield",
+      "params": [
+        "text"
+      ],
+      "doc": "A text property: the text in a box.",
+      "sample": "TextBox(\"Q3 Report\")"
+    },
+    "ChoiceButtons": {
+      "role": "segmented",
+      "params": [
+        "label"
+      ],
+      "doc": "A choice of values drawn as a row of boxes, the chosen one in reverse video (GlobalView has no radio buttons or check boxes).",
+      "sample": "ChoiceButtons(items: [\"Overlapping\", \"Tiled\"], selection: \"Overlapping\")"
+    },
+    "ChoiceButton": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "choice"
+      },
+      "doc": "A single choice box; .selected() reverses it.",
+      "sample": "ChoiceButton(\"Single Line\")"
+    },
+    "ColorChoice": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "color"
+      },
+      "doc": "A colour among a property sheet's choices: a box filled with the colour (color:) and its name; .selected() thickens its border.",
+      "sample": "ColorChoice(\"Violet\", color: .violet).selected()"
+    },
+    "FolderList": {
+      "role": "list",
+      "doc": "The contents of an open folder or file drawer: FolderEntry rows on white, the selected one in reverse video.",
+      "sample": "FolderList() {\n  FolderEntry(\"Budget\", icon: \"document\", detail: \"6 Pages\")\n  FolderEntry(\"Price list\", icon: \"spreadsheet\", detail: \"1 Page\").selected()\n}\n.frame(width: 260)"
+    },
+    "FolderEntry": {
+      "role": "listitem",
+      "params": [
+        "title"
+      ],
+      "doc": "A row of a FolderList: the object's small icon, its name and a detail (size, date)."
+    },
+    "PopUpMenu": {
+      "role": "menu",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "caret": false
+      },
+      "doc": "A pop-up menu from a menu icon of a window's header: white in a black border, its commands below, the one under the pointer reversed (open: true).",
+      "sample": "PopUpMenu(\"Window\", open: true) {\n  MenuCommand(\"Move\")\n  MenuCommand(\"Resize\").highlighted()\n  MenuCommand(\"Top\")\n  MenuCommand(\"Full Screen\")\n}\n.padding(.bottom, 90)\n.frame(width: 160)"
+    },
+    "MenuCommand": {
+      "role": "menuitem",
+      "params": [
+        "label"
+      ],
+      "doc": "A command in a PopUpMenu."
+    },
+    "ScrollBar": {
+      "role": "slider",
+      "params": [
+        "value"
+      ],
+      "defaults": {
+        "variant": "scrollbar",
+        "orientation": "vertical"
+      },
+      "doc": "A window's scroll bar: arrows at the ends, − and + boxes beside them to show the previous and next page, a black mark for the part shown.",
+      "sample": "ScrollBar(value: 0.3).frame(height: 160)"
+    },
+    "DocumentPage": {
+      "role": "vstack",
+      "defaults": {
+        "alignment": "leading",
+        "spacing": 8
+      },
+      "doc": "A page of a document in its window, white, in the document font (a serif stand-in).",
+      "sample": "DocumentPage() {\n  Heading(\"Quarterly report\")\n  Paragraph(\"Sales rose in every region.\")\n}\n.frame(width: 320)"
+    },
+    "Heading": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "defaults": {
+        "font": "title2"
+      },
+      "doc": "A heading in a document."
+    },
+    "Paragraph": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "doc": "A paragraph in a document."
+    }
+  }
+}

@@ -436,10 +436,13 @@ NOTICES = {
     "news": ("Sun, NeWS and SunView were trademarks of Sun Microsystems, Inc., since 2010 part of Oracle; Sun is a "
              "trademark of Oracle and/or its affiliates."),
     "xerox-alto": "Xerox and Alto are trademarks of Xerox Corporation.",
+    "globalview": ("Xerox is a trademark of XRX Brandco LLC. GlobalView was a trademark of Xerox Corporation; Xerox's "
+                   "current trademark list does not include it."),
     "winxp": ("Microsoft, Windows, the Windows logo, Windows XP, Windows Media, Internet Explorer and Outlook are "
               "trademarks of the Microsoft group of companies."),
 }
-WITH_NOTICE = DRAWS_A_LOGO | {"aqua", "fluent", "android", "gtk", "kde-plasma", "xerox-alto", "perq", "qnx-photon", "os2"}
+WITH_NOTICE = DRAWS_A_LOGO | {"aqua", "fluent", "android", "gtk", "kde-plasma", "xerox-alto", "perq", "qnx-photon", "os2",
+                               "globalview"}
 
 
 class TrademarkTests(PackDirTest):

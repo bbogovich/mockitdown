@@ -625,6 +625,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-globalview",
+      "area": "pack"
+    },
+    {
       "name": "pack-gsos",
       "area": "pack"
     },
@@ -1346,6 +1350,14 @@
     },
     {
       "name": "pack-geos-own-2",
+      "area": "pack"
+    },
+    {
+      "name": "pack-globalview-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-globalview-own-2",
       "area": "pack"
     },
     {
@@ -2519,6 +2531,10 @@
     {
       "name": "win95-screen",
       "area": "win95"
+    },
+    {
+      "name": "globalview-screen",
+      "area": "globalview"
     },
     {
       "name": "os2-screen",

@@ -6,7 +6,7 @@
     {
       "severity": "error",
       "code": "pack",
-      "message": "unknown pack 'no-such-pack'; known packs: amiga, android, angular-material, antd, appkit-classic, apple2-desktop, aqua, atlassian, avalonia, base, beos, blackberry, bootstrap, carbon, catalyst, cde, chakra, fluent, fluent-web, flutter, gem, geos, gsos, gtk, hologram, ionic, irix, kde-plasma, lcars, lisa, mac-classic, macos9, mantine, mui, news, newton, nextstep, nls, openstep, os2, palm, perq, phosphor, prime, primer, psion, qnx-photon, qt, riscos, sapui5, shadcn, sketch, slds, swiftui, tailwind, visi-on, vista, vuetify, win1, win2, win31, win95, wince, winxp, xerox-alto, xerox-star",
+      "message": "unknown pack 'no-such-pack'; known packs: amiga, android, angular-material, antd, appkit-classic, apple2-desktop, aqua, atlassian, avalonia, base, beos, blackberry, bootstrap, carbon, catalyst, cde, chakra, fluent, fluent-web, flutter, gem, geos, globalview, gsos, gtk, hologram, ionic, irix, kde-plasma, lcars, lisa, mac-classic, macos9, mantine, mui, news, newton, nextstep, nls, openstep, os2, palm, perq, phosphor, prime, primer, psion, qnx-photon, qt, riscos, sapui5, shadcn, sketch, slds, swiftui, tailwind, visi-on, vista, vuetify, win1, win2, win31, win95, wince, winxp, xerox-alto, xerox-star",
       "line": 1,
       "col": 1,
       "source": ""

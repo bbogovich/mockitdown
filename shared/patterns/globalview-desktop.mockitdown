@@ -1,0 +1,51 @@
+// Xerox GlobalView 2.1 (January 1996) for Microsoft Windows, its workspace filling a 1024 x 768 screen: the
+// violet background the Workspace Options default to, the message area across the top (the free disk pages and
+// the Help folder at its right), the icons in two columns at the right, white or in the colour given on their
+// property sheets, and the Projects folder open in a window that takes its icon's violet in its header (the
+// title in a white box, Close and the three menu icons at the right, a control point in each corner). The
+// Projects icon stays behind as a ghost while it is open. Names and files are invented.
+import GlobalView
+
+Workspace() {
+  MessageArea {
+    Text("")
+    Spacer()
+    FreeDiskPages("60065")
+    HelpFolder()
+  }
+  IconColumn {
+    DesktopIcon("Directory", icon: "directory", color: .mint)
+    DesktopIcon("Projects", icon: "folder", color: .violet).disabled()
+    DesktopIcon("User Profile", icon: "user", color: .indigo)
+    DesktopIcon("Price List", icon: "spreadsheet", color: .orange)
+    DesktopIcon("Calculator", icon: "calculator")
+  }
+  .position(x: 912, y: 568)
+  IconColumn {
+    DesktopIcon("Inbasket", icon: "inbasket", color: .yellow)
+    DesktopIcon("Outbasket", icon: "outbasket", color: .purple)
+    DesktopIcon("Laser 3", icon: "printer")
+    DesktopIcon("Floppy Drive", icon: "floppy")
+    DesktopIcon("PC Drive C:", icon: "pcdrive")
+    DesktopIcon("Wastebasket", icon: "wastebasket")
+  }
+  .position(x: 984, y: 537)
+  Window("Projects", color: .violet, headerAction: {
+    WindowCommand("Close")
+  }) {
+    HStack(spacing: 0) {
+      FolderList {
+        FolderEntry("Budget 1996", icon: "spreadsheet", detail: "12 Pages")
+        FolderEntry("Customer Survey", icon: "recordfile", detail: "48 Records")
+        FolderEntry("Floor Plan", icon: "canvas", detail: "1 Page")
+        FolderEntry("Quarterly Report", icon: "document", detail: "9 Pages").selected()
+        FolderEntry("Shopping List", icon: "document", detail: "1 Page")
+        FolderEntry("Staff Meeting Notes", icon: "document", detail: "3 Pages")
+        FolderEntry("Travel", icon: "folder", detail: "4 Objects")
+      }
+      ScrollBar(value: 0)
+    }
+  }
+  .frame(width: 600, height: 320)
+  .position(x: 380, y: 300)
+}

@@ -1,0 +1,63 @@
+// Xerox GlobalView 2.1 (January 1996) reading and writing mail: the Inbasket open in a yellow window, its
+// messages listed with sender and date (the one being read in reverse video), and a new Mail Note being
+// written in front, its To, Copies and Subject fields above the text. The Window menu has popped up from its
+// icon in the Mail Note's header, Move under the pointer. Names, addresses and messages are invented.
+import GlobalView
+
+Workspace() {
+  MessageArea {
+    Text("1 new message in the Inbasket.")
+    Spacer()
+    FreeDiskPages("59790")
+    HelpFolder()
+  }
+  IconColumn {
+    DesktopIcon("Inbasket", icon: "inbasket", color: .yellow).disabled()
+    DesktopIcon("Outbasket", icon: "outbasket", color: .purple)
+    DesktopIcon("Directory", icon: "directory", color: .mint)
+    DesktopIcon("Laser 3", icon: "printer")
+    DesktopIcon("Wastebasket", icon: "wastebasket")
+  }
+  .position(x: 984, y: 568)
+  Window("Inbasket", color: .yellow, headerAction: {
+    WindowCommand("Show Next")
+    WindowCommand("Close")
+  }) {
+    HStack(spacing: 0) {
+      FolderList {
+        FolderEntry("Budget meeting moved", icon: "mail", detail: "Ada Pemberton  12-Jan-96")
+        FolderEntry("Survey results", icon: "mail", detail: "Rafael Ortiz  11-Jan-96").selected()
+        FolderEntry("New price list", icon: "mail", detail: "Mei Lindqvist  10-Jan-96")
+        FolderEntry("Printer Laser 3 back in service", icon: "mail", detail: "Facilities  9-Jan-96")
+      }
+      ScrollBar(value: 0)
+    }
+  }
+  .frame(width: 560, height: 210)
+  .position(x: 310, y: 150)
+  Window("Mail Note", headerAction: {
+    WindowCommand("Send")
+    WindowCommand("Close")
+  }) {
+    VStack(alignment: .leading, spacing: 6) {
+      PropertyField("To") { TextBox("Rafael Ortiz:Research:Example") }
+      PropertyField("Copies") { TextBox("Ada Pemberton:Sales:Example") }
+      PropertyField("Subject") { TextBox("Re: Survey results") }
+      Divider()
+      DocumentPage {
+        Paragraph("Thank you for the figures. Could you put the survey in the Projects folder before Friday's meeting?")
+      }
+    }
+  }
+  .frame(width: 520, height: 300)
+  .position(x: 400, y: 450)
+  PopUpMenu("Window", open: true) {
+    MenuCommand("Move").highlighted()
+    MenuCommand("Resize")
+    MenuCommand("Top")
+    MenuCommand("Bottom")
+    MenuCommand("Just Below Top")
+    MenuCommand("Full Screen")
+  }
+  .position(x: 640, y: 380)
+}

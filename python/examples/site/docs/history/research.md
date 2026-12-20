@@ -395,6 +395,63 @@ Drawn with the [Xerox Star pack](../retro/xerox-star.md): the desktop, with docu
 baskets, a file drawer and a printer as icons, and the Projects folder open in a window; while it is
 open, its icon stays on the desktop, greyed. The names are invented.
 
+### ViewPoint and GlobalView
+
+The Star's designers wrote in 1989 that its software soon proved hard to keep fast and to extend, and
+that Xerox rebuilt it; "to underscore the fact that the new system was a substantial improvement over
+the old, the name was changed from Star to ViewPoint". ViewPoint 1.0 was released in 1985, on a new
+workstation, the 6085, and in it windows could overlap, which on the Star they could not by
+default.[^star-retro]
+
+In 1990 Xerox brought the same desktop to other computers as **GlobalView**: Network World reported in
+September 1990 that its client ran on Xerox's Unix workstation, the 6520, and on DOS or OS/2 PCs fitted
+with a Xerox coprocessor board.[^gv-nw] By version 2.1, published in January 1996, GlobalView for
+Microsoft Windows ran in Windows 3.x, Windows for Workgroups and Windows 95;[^gv-new] Toastytech writes
+that earlier versions needed the board and that 2.1 emulates the processor in software.[^gv-tt] On a
+PC display it was in **colour**: icons, and the headers of the windows opened from them, in the colours
+their property sheets give them, on a violet workspace by default.[^gv-tt][^gv-ws] The message area
+stayed across the top of the screen, the commands in the headers of windows, and documents opened
+read-only until Edit.[^gv-tt]
+
+```mockitdown pack="globalview" device="screen" chrome="none" appearance="both" title="Xerox GlobalView 2.1: the workspace"
+Workspace() {
+  MessageArea {
+    Text("")
+    Spacer()
+    FreeDiskPages("60065")
+    HelpFolder()
+  }
+  IconColumn {
+    DesktopIcon("Inbasket", icon: "inbasket", color: .yellow)
+    DesktopIcon("Outbasket", icon: "outbasket", color: .purple)
+    DesktopIcon("Directory", icon: "directory", color: .mint)
+    DesktopIcon("Projects", icon: "folder", color: .violet).disabled()
+    DesktopIcon("Laser 3", icon: "printer")
+    DesktopIcon("Wastebasket", icon: "wastebasket")
+  }
+  .position(x: 984, y: 537)
+  Window("Projects", color: .violet, headerAction: {
+    WindowCommand("Close")
+  }) {
+    HStack(spacing: 0) {
+      FolderList {
+        FolderEntry("Budget 1996", icon: "spreadsheet", detail: "12 Pages")
+        FolderEntry("Price List", icon: "recordfile", detail: "48 Records")
+        FolderEntry("Quarterly Report", icon: "document", detail: "9 Pages").selected()
+        FolderEntry("Travel", icon: "folder", detail: "4 Objects")
+      }
+      ScrollBar(value: 0)
+    }
+  }
+  .frame(width: 600, height: 260)
+  .position(x: 420, y: 260)
+}
+```
+
+Drawn with the [Xerox GlobalView pack](../retro/globalview.md): the workspace with the message area
+across the top, icons in colour at the right, and the Projects folder open in a window that takes its
+icon's violet; while it is open, its icon stays as a ghost. The names are invented.
+
 ## The Apple Lisa
 
 Apple released the Lisa on 19 January 1983, for $9,995.[^lisa] Bill Atkinson, who wrote much of its
@@ -600,3 +657,8 @@ Each source was opened, and the fact it supports checked, on the date given.
 [^byte-lisa-interview]: Chris Morgan, Gregg Williams and Phil Lemmons, "An Interview with Wayne Rosing, Bruce Daniels, and Larry Tesler", Byte, February 1983: the team saw the Star when it was announced and moved their desktop manager to icons, probably the only thing taken from the Star; most of their Xerox inspiration was Smalltalk. Internet Archive. <https://archive.org/details/byte-magazine-1983-02> (checked 2026-12-16).
 [^visi-byte]: George Woodmansee, VisiCorp, "Visi On's Interface Design", Byte, July 1983: the first release scheduled for late summer; Smalltalk- and Star-like designs rejected because they made heavy use of icons; doubt that the business market would accept icons. Reprinted by GUIdebook. <https://guidebookgallery.org/articles/visionsinterfacedesign/> (checked 2026-12-16).
 [^visi-guide]: "Visi On Applications Manager User's Guide", VisiCorp, copyright 1983: the Visi On menu at the bottom of the screen (HELP, CLOSE, OPEN, FULL, FRAME and others), commands that apply to all windows, and a command line in each window. Internet Archive. <https://archive.org/details/visi-on-applications-manager-users-guide> (checked 2026-12-16).
+[^star-retro]: Jeff Johnson, Teresa L. Roberts, William Verplank, David C. Smith, Charles H. Irby, Marian Beard and Kevin Mackey, "The Xerox Star: A Retrospective", IEEE Computer, September 1989: "the name was changed from Star to ViewPoint"; "ViewPoint 1.0 was released in 1985"; the 6085 workstation; overlapping windows made optional in ViewPoint, "Star's successor", with overlapping the default. Reprinted by GUIdebook. <https://guidebookgallery.org/articles/thexeroxstararetrospective> (checked 2026-12-20).
+[^gv-nw]: "Graphical user interface key feature of Xerox pack", Network World, September 1990, page 2: GlobalView introduced the week before; the client runs on "DOS- or OS/2-based workstations modified with Xerox hardware, or the Xerox 6520 workstation"; PC clients need "a Xerox coprocessor board". Bitsavers copy. <https://bitsavers.org/pdf/xerox/globalView/GlobalView_Ann_Sep90.pdf> (checked 2026-12-20).
+[^gv-new]: "GLOBALVIEW for Microsoft Windows: What's new in version 2.1", Xerox Corporation, publication 613P01222: "Published January, 1996"; GVWin runs in "Microsoft Windows 3.x, Windows for Workgroups 3.1.x, or Windows 95". Bitsavers copy. <https://bitsavers.org/pdf/xerox/globalView/613P01222_GlobalView_for_Microsoft_Windows_Whats_New_In_Version_2.1_199601.pdf> (checked 2026-12-20).
+[^gv-ws]: "GLOBALVIEW for Microsoft Windows Workspace User Guide", Xerox Corporation, publication 613P01201, January 1996: the message area below the title bar of the workspace window; "Background Color: violet" in the User Profile. Bitsavers copy. <https://bitsavers.org/pdf/xerox/globalView/613P01201_GlobalView_for_Microsoft_Windows_Workspace_User_Guide_199601.pdf> (checked 2026-12-20).
+[^gv-tt]: Nathan Lineback, "Xerox GlobalView 2.1", Toastytech GUI gallery: "released in 1996"; "Earlier versions of GlobalView required a hardware MESA CPU add-on board, however this version uses a software emulator"; the purple default desktop; colour support; the message area at the top; documents read-only until Edit. <https://toastytech.com/guis/gv.html> (checked 2026-12-20).

@@ -78,13 +78,13 @@ class Os2PackTests(RetroPackChecks, unittest.TestCase):
             self.assertIn('data-pack="os2"', res.html, module)
             self.assertEqual([str(d) for d in res.diagnostics], [], module)
 
-    def test_label_and_group_place(self):  # C1, R-PACK-008.C9: 1996, after cde (1995), before openstep (1997)
+    def test_label_and_group_place(self):  # C1, R-PACK-008.C9: 1996, after globalview (January 1996), before openstep
         from tools.pack_groups import RETRO
-        self.assertEqual(RETRO[RETRO.index("cde") + 1], "os2")
+        self.assertEqual(RETRO[RETRO.index("globalview") + 1], "os2")
         self.assertEqual(RETRO[RETRO.index("os2") + 1], "openstep")
         index = json.loads((SHARED / "reference" / "index.json").read_text(encoding="utf-8"))
         retro = next(g["packs"] for g in index["groups"] if g["title"] == "Retro")
-        self.assertEqual(retro[retro.index("cde") + 1], "os2")
+        self.assertEqual(retro[retro.index("globalview") + 1], "os2")
         nav = (ROOT / "examples" / "site" / "mkdocs.yml").read_text(encoding="utf-8")
         self.assertIn("- OS/2 Warp 4 (1996): retro/os2.md", nav)
         self.assertIn("- OS/2 Warp 4 (1996): reference/os2.md", nav)
@@ -174,7 +174,7 @@ class Os2PackTests(RetroPackChecks, unittest.TestCase):
         entries = [p for p in index if "os2" in p.get("packs", [])]
         self.assertEqual(tuple(p["id"] for p in entries), self.EXAMPLES)
         ids = [p["id"] for p in index]
-        self.assertLess(ids.index("cde-calendar"), ids.index("os2-desktop"))  # in the group's order
+        self.assertLess(ids.index("globalview-mail"), ids.index("os2-desktop"))  # in the group's order
         self.assertLess(ids.index("os2-drives"), ids.index("aqua-desktop"))
         for entry in entries:
             with self.subTest(pattern=entry["id"]):
@@ -236,7 +236,7 @@ class Os2PackTests(RetroPackChecks, unittest.TestCase):
         self.assertRegex(row, r"\[\^[\w-]+\]")
         self.assertIn("mainstream-desktop.md#os2-and-the-workplace-shell", row)
         rows = overview.splitlines()
-        self.assertIn("../retro/cde.md", rows[rows.index(row) - 1])
+        self.assertIn("../retro/globalview.md", rows[rows.index(row) - 1])
         era = (DOCS / "history" / "mainstream-desktop.md").read_text(encoding="utf-8")
         section = era[era.index("## OS/2 and the Workplace Shell"):]
         section = section[:section.index("\n## ")]

@@ -124,6 +124,7 @@ nav:
         - Windows 95 (1995): retro/win95.md
         - BeOS (1995): retro/beos.md
         - Solaris CDE (1995): retro/cde.md
+        - Xerox GlobalView 2.1 (1996): retro/globalview.md
         - OS/2 Warp 4 (1996): retro/os2.md
         - OPENSTEP 4.2 (1997): retro/openstep.md
         - Mac OS 8–9, Platinum (1997): retro/macos9.md
@@ -217,6 +218,7 @@ nav:
           - Windows 95: reference/win95.md
           - BeOS R5: reference/beos.md
           - CDE (Solaris): reference/cde.md
+          - Xerox GlobalView 2.1 (1996): reference/globalview.md
           - OS/2 Warp 4 (1996): reference/os2.md
           - OPENSTEP 4.2 (1997): reference/openstep.md
           - Mac OS 9 (Platinum): reference/macos9.md

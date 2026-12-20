@@ -1,0 +1,74 @@
+// Xerox GlobalView 2.1 (January 1996) with two documents open: the Quarterly Report in a green window, being
+// edited (its header offers Save, Save & Edit and Close, as it does once Edit has been pressed), and the Price
+// List in an orange window, still read-only with Edit and Close. In front, the property sheet of the Quarterly
+// Report's icon: its name in a text box, the header style as choices in boxes (the chosen one in reverse
+// video), its colour among GlobalView's colours, Done, Apply and Cancel in the header. The message area asks
+// for the next step. Names, figures and files are invented.
+import GlobalView
+
+Workspace() {
+  MessageArea {
+    Text("Make changes on the property sheet, then select Done.")
+    Spacer()
+    FreeDiskPages("59812")
+    HelpFolder()
+  }
+  IconColumn {
+    DesktopIcon("Inbasket", icon: "inbasket", color: .yellow)
+    DesktopIcon("Outbasket", icon: "outbasket", color: .purple)
+    DesktopIcon("Laser 3", icon: "printer")
+    DesktopIcon("Floppy Drive", icon: "floppy")
+    DesktopIcon("Wastebasket", icon: "wastebasket")
+  }
+  .position(x: 984, y: 568)
+  Window("Price List", color: .orange, headerAction: {
+    WindowCommand("Edit")
+    WindowCommand("Close")
+  }) {
+    HStack(spacing: 0) {
+      Table(columns: ["Item", "Unit", "Price"], rows: [
+        ["Toner cartridge", "each", "89.00"],
+        ["Paper, A4", "box of 5 reams", "24.50"],
+        ["Diskettes, 3.5 in.", "pack of 10", "11.90"],
+        ["Ribbon", "each", "7.25"]
+      ])
+      Spacer()
+      ScrollBar(value: 0)
+    }
+  }
+  .frame(width: 420, height: 200)
+  .position(x: 750, y: 150)
+  Window("Quarterly Report", color: .green, headerAction: {
+    WindowCommand("Save")
+    WindowCommand("Save & Edit")
+    WindowCommand("Close")
+  }) {
+    HStack(spacing: 0) {
+      DocumentPage {
+        Heading("Third Quarter Report")
+        Paragraph("Orders rose in every region this quarter. The northern office opened two new accounts, and the service contracts renewed in July are now billed monthly.")
+        Paragraph("The table on the next page compares each region with the second quarter.")
+      }
+      ScrollBar(value: 0.2)
+    }
+  }
+  .frame(width: 500, height: 420)
+  .position(x: 280, y: 300)
+  PropertySheet("Quarterly Report Properties", headerAction: {
+    WindowCommand("Done")
+    WindowCommand("Apply")
+    WindowCommand("Cancel")
+  }) {
+    PropertyField("Name") { TextBox("Quarterly Report") }
+    PropertyField("Header") { ChoiceButtons(items: ["Single Line", "Double Line"], selection: "Single Line") }
+    PropertyField("Color") {
+      ColorChoice("White")
+      ColorChoice("Yellow", color: .yellow)
+      ColorChoice("Green", color: .green).selected()
+      ColorChoice("Orange", color: .orange)
+      ColorChoice("Violet", color: .violet)
+    }
+  }
+  .frame(width: 400)
+  .position(x: 640, y: 560)
+}

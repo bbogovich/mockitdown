@@ -1,0 +1,70 @@
+// globalview own elements: MenuCommand, MessageArea, OptionSheet, Paragraph, PopUpMenu, PropertyField, PropertySheet, ScrollBar, TextBox, Window, WindowCommand, Workspace
+VStack(alignment: .leading, spacing: 12) {
+  MenuCommand("Label")
+  MessageArea() {
+  Text("Select the destination for Copy.")
+  Spacer()
+  FreeDiskPages("60065")
+  HelpFolder()
+}
+.frame(width: 420)
+  OptionSheet("Print Options", headerAction: { WindowCommand("Start"); WindowCommand("Cancel") }) {
+  PropertyField("Printer") { TextBox("Laser 3") }
+  PropertyField("Copies") { TextBox("1") }
+}
+.frame(width: 340)
+  Paragraph("Content")
+  PopUpMenu("Window", open: true) {
+  MenuCommand("Move")
+  MenuCommand("Resize").highlighted()
+  MenuCommand("Top")
+  MenuCommand("Full Screen")
+}
+.padding(.bottom, 90)
+.frame(width: 160)
+  PropertyField("Name") { TextBox("Q3 Report") }.frame(width: 320)
+  PropertySheet("Outbasket Properties", headerAction: {
+  WindowCommand("Done")
+  WindowCommand("Cancel")
+}) {
+  PropertyField("Name") { TextBox("Outbasket") }
+  PropertyField("Color") {
+    ColorChoice("Violet", color: .violet).selected()
+    ColorChoice("Yellow", color: .yellow)
+  }
+}
+.frame(width: 380)
+  ScrollBar(value: 0.3).frame(height: 160)
+  TextBox("Q3 Report")
+  Window("Report", color: .green, headerAction: {
+  WindowCommand("Edit")
+  WindowCommand("Close")
+}) {
+  DocumentPage {
+    Heading("Quarterly report")
+    Paragraph("Sales rose in every region.")
+  }
+}
+.frame(width: 360, height: 170)
+  WindowCommand("Save & Edit")
+  Workspace() {
+  MessageArea {
+    Text("Select the destination for Move.")
+    Spacer()
+    FreeDiskPages("60065")
+    HelpFolder()
+  }
+  DesktopIcon("Inbasket", icon: "inbasket").position(x: 340, y: 70)
+  DesktopIcon("Notes", icon: "document", color: .yellow).position(x: 340, y: 140)
+  Window("Projects", color: .orange, headerAction: { WindowCommand("Close") }) {
+    FolderList {
+      FolderEntry("Budget", icon: "document", detail: "6 Pages")
+      FolderEntry("Price list", icon: "spreadsheet", detail: "1 Page").selected()
+    }
+  }
+  .frame(width: 250, height: 110)
+  .position(x: 140, y: 100)
+}
+.frame(width: 400, height: 180)
+}
+.padding()
