@@ -1,0 +1,48 @@
+// os2 own elements: TreeView, ValueSet, WarpButton, WarpCenter, WarpCenterButton, WarpCenterClock, Window, WindowList
+VStack(alignment: .leading, spacing: 12) {
+  TreeView() {
+  TreeItem("Drive C", icon: "drive", expanded: true) {
+    TreeItem("Desktop", icon: "folder")
+    TreeItem("OS2", icon: "folder").selected()
+    TreeItem("PSFONTS", icon: "folder")
+  }
+}
+.frame(width: 180)
+  ValueSet(colors: ["#ffffff", "#cfcfcf", "#828282", "#000000", "#0000aa", "#2800aa", "#ff0000", "#ffff00"], selection: "#0000aa")
+  WarpButton(open: true) {
+  MenuItem("Assistance Center", systemImage: "assistance").submenu()
+  MenuItem("Connections", systemImage: "connections").submenu()
+  MenuItem("OS/2 System", systemImage: "os2system").submenu()
+  Divider()
+  MenuItem("Shredder", systemImage: "shredder")
+}
+.padding(.bottom, 110)
+.frame(width: 200)
+  WarpCenter() {
+  WarpButton()
+  WindowList()
+  WarpCenterButton(icon: "lock")
+  WarpCenterButton(icon: "find")
+  WarpCenterButton(icon: "shutdown")
+  DriveMonitor("C:(HPFS)", value: "302 MB")
+  Spacer()
+  WarpCenterButton(icon: "help")
+  WarpCenterClock()
+}
+.frame(width: 560)
+  WarpCenterButton(icon: "lock")
+  WarpCenterClock()
+  Window("OS/2 Window") {
+  OS2Window("[C:\\]")
+}
+.focused()
+.frame(width: 320, height: 130)
+  WindowList(open: true) {
+  MenuItem("Desktop - Icon View", systemImage: "folder")
+  MenuItem("OS/2 Window", systemImage: "os2window").selected()
+  MenuItem("WarpCenter", systemImage: "tray")
+}
+.padding(.bottom, 80)
+.frame(width: 200)
+}
+.padding()

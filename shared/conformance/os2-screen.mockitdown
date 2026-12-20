@@ -1,0 +1,55 @@
+// os2: OS/2 Warp 4: the Workplace Shell desktop with the WarpCenter along the top, the desktop objects down the left and the OS/2 System folder open in icon view (the gallery example os2-desktop)
+// OS/2 Warp 4 (1996) and its Workplace Shell on a 640 x 480 screen: the WarpCenter along the top
+// (the OS/2 button, the window list, the lock, find and shut-down buttons, the drive monitor and the clock), the
+// desktop's objects down the left and the Shredder at the bottom right, and the OS/2 System folder open in icon
+// view with the focus (its title bar dark blue in a sunken box, the system-menu icon at its left, the three
+// etched buttons at its right). Objects stand for programs, folders, printers and drives alike: drag one onto
+// another, or open its pop-up menu with the second mouse button.
+import OS2
+
+Desktop() {
+  VStack(alignment: .center, spacing: 14) {
+    DesktopObject("OS/2 System", icon: "os2system")
+    DesktopObject("Assistance Center", icon: "assistance")
+    DesktopObject("Connections", icon: "connections")
+    DesktopObject("Programs", icon: "programs")
+    DesktopObject("WebExplorer", icon: "webexplorer")
+  }
+  .position(x: 44, y: 180)
+  DesktopObject("Shredder", icon: "shredder")
+  .position(x: 596, y: 440)
+  Folder("OS/2 System - Icon View") {
+    MenuBar {
+      Pulldown("Folder")
+      Pulldown("Edit")
+      Pulldown("View")
+      Pulldown("Selected")
+      Pulldown("Help")
+    }
+    IconView {
+      FolderObject("System Setup", icon: "systemsetup")
+      FolderObject("Templates", icon: "templates")
+      FolderObject("Startup", icon: "startup")
+      FolderObject("Command Prompts", icon: "cmdprompts")
+      FolderObject("Drives", icon: "drive").selected()
+      FolderObject("Printers", icon: "printer")
+      FolderObject("Fonts", icon: "font")
+      FolderObject("Games", icon: "programs")
+    }
+  }
+  .focused()
+  .frame(width: 400, height: 250)
+  .position(x: 340, y: 200)
+  WarpCenter {
+    WarpButton()
+    WindowList()
+    WarpCenterButton(icon: "lock")
+    WarpCenterButton(icon: "find")
+    WarpCenterButton(icon: "shutdown")
+    DriveMonitor("C:(HPFS)", value: "302 MB")
+    Text("Free")
+    Spacer()
+    WarpCenterButton(icon: "help")
+    WarpCenterClock()
+  }
+}

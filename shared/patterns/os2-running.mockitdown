@@ -1,0 +1,65 @@
+// OS/2 Warp 4 (1996) with two programs running: an OS/2 window (the command line, grey on black under its blue
+// first line) and the Mouse settings notebook in front with the focus (its tabs along the top, each in its own
+// colour and slanted at the right; the page with its title, its page number and the turned corner that pages
+// through the section; Undo, Default and Help centred at the bottom). The window list is open from the
+// WarpCenter, one line per window, the active one highlighted.
+import OS2
+
+Desktop() {
+  VStack(alignment: .center, spacing: 14) {
+    DesktopObject("OS/2 System", icon: "os2system")
+    DesktopObject("Assistance Center", icon: "assistance")
+    DesktopObject("Connections", icon: "connections")
+  }
+  .position(x: 44, y: 130)
+  Window("OS/2 Window") {
+    OS2Window("[C:\\]cd \\os2\n\n[C:\\OS2]dir *.exe /w\n\n Volume in drive C is OS2\n Directory of C:\\OS2\n\nPMSHELL.EXE    CMD.EXE      E.EXE\nSYSLEVEL.EXE   XCOPY.EXE    CHKDSK.EXE\n        6 file(s)    602112 bytes used\n\n[C:\\OS2]")
+  }
+  .frame(width: 400, height: 240)
+  .position(x: 300, y: 160)
+  Window("Mouse - Properties") {
+    Notebook {
+      Tab("Setup") {
+        NotebookPage("Setup", subtitle: "Page 1 of 2") {
+          StaticText("Mouse button configuration")
+          RadioButton("Right-handed", isOn: true)
+          RadioButton("Left-handed")
+          GroupBox("Double-click speed") {
+            Slider("Speed", value: 0.6)
+          }
+        }
+      }
+      Tab("Pointers") { Text("") }
+      Tab("Mappings") { Text("") }
+      Tab("Timing") { Text("") }
+      Tab("Comet Cursor") { Text("") }
+    }
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+    HStack(spacing: 10) {
+      Spacer()
+      PushButton("Undo")
+      PushButton("Default")
+      PushButton("Help")
+      Spacer()
+    }
+  }
+  .focused()
+  .frame(width: 390, height: 300)
+  .position(x: 405, y: 300)
+  WarpCenter {
+    WarpButton()
+    WindowList(open: true) {
+      MenuItem("Desktop - Icon View", systemImage: "os2system")
+      MenuItem("OS/2 Window", systemImage: "terminal")
+      MenuItem("Mouse - Properties", systemImage: "mouse").highlighted()
+    }
+    WarpCenterButton(icon: "lock")
+    WarpCenterButton(icon: "find")
+    WarpCenterButton(icon: "shutdown")
+    DriveMonitor("C:(HPFS)", value: "302 MB")
+    Text("Free")
+    Spacer()
+    WarpCenterButton(icon: "help")
+    WarpCenterClock()
+  }
+}

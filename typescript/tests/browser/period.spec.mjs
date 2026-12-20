@@ -409,3 +409,7 @@ test("TC-1: the shipped packs with a period include apple2-desktop (R-PACK-052.C
 test("TC-1: the shipped packs with a period include qnx-photon (R-PACK-053.C5)", () => {
   expect(PERIOD.map(([id]) => id)).toContain("qnx-photon");
 });
+
+test("TC-1: the shipped packs with a period include os2 (R-PACK-054.C5)", () => {
+  expect(PERIOD.map(([id]) => id)).toContain("os2");
+});

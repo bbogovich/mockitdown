@@ -204,6 +204,7 @@
     "win95",
     "beos",
     "cde",
+    "os2",
     "openstep",
     "macos9",
     "aqua",
@@ -277,6 +278,9 @@
     },
     {
      "pack": "cde"
+    },
+    {
+     "pack": "os2"
     },
     {
      "pack": "openstep"

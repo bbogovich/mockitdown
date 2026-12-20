@@ -1,0 +1,63 @@
+// OS/2 Warp 4 (1996): drive C open in tree view, a folder of the Workplace Shell like any other (a plus box opens
+// a branch, a minus box closes it; the status line gives the free and total space), the MMOS2 folder open in
+// details view beside it (its columns of title, size and date), and a message box in front asking for a diskette
+// in drive A, Retry its default button.
+import OS2
+
+Desktop() {
+  VStack(alignment: .center, spacing: 14) {
+    DesktopObject("OS/2 System", icon: "os2system")
+    DesktopObject("Drives", icon: "drive").selected()
+    DesktopObject("Programs", icon: "programs")
+  }
+  .position(x: 44, y: 130)
+  Folder("Drive C - Tree View") {
+    MenuBar {
+      Pulldown("Folder")
+      Pulldown("Edit")
+      Pulldown("View")
+      Pulldown("Selected")
+      Pulldown("Help")
+    }
+    StaticText("C: 310,154 KB free, 511,024 KB total")
+    TreeView {
+      TreeItem("Drive C", icon: "drive", expanded: true) {
+        TreeItem("Desktop", icon: "folder", expanded: false) { TreeItem("x") }
+        TreeItem("OS2", icon: "folder", expanded: false) { TreeItem("x") }
+        TreeItem("BonusPak", icon: "folder", expanded: false) { TreeItem("x") }
+        TreeItem("IBMCOM", icon: "folder", expanded: false) { TreeItem("x") }
+        TreeItem("MMOS2", icon: "folder").selected()
+        TreeItem("PSFONTS", icon: "folder")
+      }
+    }
+  }
+  .frame(width: 250, height: 300)
+  .position(x: 260, y: 200)
+  Folder("MMOS2 - Details View") {
+    DetailsView(columns: ["Title", "Size", "Date"]) {
+      TableRow { Label("MMPM2.INI", icon: "document"); Text("4,215"); Text("11-08-96") }
+      TableRow { Label("MIDIMAP", icon: "folder"); Text("0"); Text("09-25-96") }.selected()
+      TableRow { Label("SOUNDS", icon: "folder"); Text("0"); Text("09-25-96") }
+      TableRow { Label("README.TXT", icon: "texteditor"); Text("12,880"); Text("09-25-96") }
+    }
+  }
+  .focused()
+  .frame(width: 270, height: 180)
+  .position(x: 500, y: 150)
+  MessageBox("Drive C", message: "Drive A is not ready.\nInsert a diskette and select Retry.") {
+    PushButton("Retry").variant(.default)
+    PushButton("Cancel")
+  }
+  WarpCenter {
+    WarpButton()
+    WindowList()
+    WarpCenterButton(icon: "lock")
+    WarpCenterButton(icon: "find")
+    WarpCenterButton(icon: "shutdown")
+    DriveMonitor("C:(HPFS)", value: "302 MB")
+    Text("Free")
+    Spacer()
+    WarpCenterButton(icon: "help")
+    WarpCenterClock()
+  }
+}

@@ -63,11 +63,11 @@ class OpenstepPackTests(RetroPackChecks, unittest.TestCase):
         for module in ("NeXTSTEP", "AppKitNeXT"):
             self.assertIn('data-pack="nextstep"', render(f'import {module}\nButton("OK")').html, module)
 
-    def test_retro_group_place(self):  # C1: in 1997's place, after cde (1995) and before macos9 (1999)
+    def test_retro_group_place(self):  # C1: in 1997's place, after os2 (1996) and before macos9 (1999)
         from tools.pack_groups import RETRO
         retro = list(RETRO)
         i = retro.index("openstep")
-        self.assertEqual(retro[i - 1:i + 2], ["cde", "openstep", "macos9"])
+        self.assertEqual(retro[i - 1:i + 2], ["os2", "openstep", "macos9"])
         nav = (ROOT / "examples" / "site" / "mkdocs.yml").read_text(encoding="utf-8")
         self.assertIn("- OPENSTEP 4.2 (1997): retro/openstep.md", nav)
         self.assertIn("- OPENSTEP 4.2 (1997): reference/openstep.md", nav)

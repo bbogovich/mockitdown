@@ -1,0 +1,31 @@
+// os2 own elements: MenuBar, MessageBox, Notebook, NotebookPage, OS2Window, Pulldown, PushButton, RadioButton, ScrollBar, Slider, SpinButton, StaticText
+VStack(alignment: .leading, spacing: 12) {
+  MenuBar() {
+  Pulldown("Folder")
+  Pulldown("Edit")
+  Pulldown("View")
+  Pulldown("Selected")
+  Pulldown("Help")
+}
+.frame(width: 320)
+  MessageBox("Shut Down", message: "Shutdown will close all open windows and programs. Continue?", inline: true, buttons: ["OK", "Cancel", "Help"], primary: "OK")
+  Notebook() {
+  Tab("Setup") { NotebookPage("Setup", subtitle: "Page 1 of 2") { StaticText("Right-handed") } }
+  Tab("Pointers") { Text("") }
+  Tab("Timing") { Text("") }
+}
+.frame(width: 300, height: 130)
+  NotebookPage("Screen", subtitle: "Page 1 of 2") {
+  StaticText("Screen resolution")
+}
+.frame(width: 260)
+  OS2Window("[C:\\]dir /w\n[C:\\]").frame(width: 300)
+  Pulldown("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+  PushButton("Undo")
+  RadioButton("Right-handed", checked: true)
+  ScrollBar(60).frame(width: 200)
+  Slider(value: 0.4).frame(width: 200)
+  SpinButton("Copies", value: 2)
+  StaticText("Screen resolution")
+}
+.padding()

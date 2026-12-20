@@ -94,6 +94,7 @@ the role it maps onto, its arguments, defaults and variants. **Core** is the voc
 | [Windows 95](win95.md) | Windows 95 · Win32 shell and common controls (Windows Standard colour scheme) Windows 95 (1995) | `Windows95`, `Win95`, `Win32` | 207 |
 | [BeOS R5](beos.md) | BeOS R5 (2000): the Tracker, the Deskbar and the Interface Kit's controls, in 32-bit colour BeOS R5 | `BeOS`, `BeAPI`, `InterfaceKit`, `Tracker` | 161 |
 | [CDE (Solaris)](cde.md) | Common Desktop Environment 1.4 on Solaris 8 · Motif 2.1 · dtwm CDE 1.4 (Solaris 8, the Solaris default palette) | `CDE`, `Motif`, `Solaris` | 191 |
+| [OS/2 Warp 4 (1996)](os2.md) | OS/2 Warp 4 · the Workplace Shell: the WarpCenter along the top, objects on the desktop, folders in icon, tree and details views, settings notebooks, the Presentation Manager controls OS/2 Warp 4 | `OS2`, `WorkplaceShell`, `PresentationManager` | 163 |
 | [OPENSTEP 4.2 (1997)](openstep.md) | OPENSTEP 4.2 for Mach · Application Kit and Workspace Manager on a colour display (1997) OPENSTEP 4.2 | `OpenStep` | 203 |
 | [Mac OS 9 (Platinum)](macos9.md) | Mac OS 8 / 9 Platinum appearance (Appearance Manager, 1997–2001) Mac OS 9.2 | `MacOS9`, `Platinum`, `MacOS8` | 179 |
 | [Mac OS X Aqua (2001)](aqua.md) | Mac OS X Aqua, early era (10.0 Cheetah – 10.2 Jaguar, Cocoa / Carbon) Mac OS X 10.2 | `Aqua`, `MacOSX`, `Cheetah`, `Jaguar` | 194 |

@@ -1,0 +1,47 @@
+// os2 own elements: CheckBox, ComboBox, Desktop, DesktopObject, DetailsView, DriveMonitor, EntryField, Folder, FolderObject, GroupBox, IconView, ListBox
+VStack(alignment: .leading, spacing: 12) {
+  CheckBox("Show this at startup", isOn: true)
+  ComboBox("Drive:", selection: "C: [OS2]") { Text("A:"); Text("C: [OS2]") }.frame(width: 220)
+  Desktop() {
+  DesktopObject("OS/2 System", icon: "os2system").position(x: 50, y: 70)
+  DesktopObject("Connections", icon: "connections").position(x: 50, y: 140)
+  Folder("OS/2 System - Icon View") {
+    IconView {
+      FolderObject("System Setup", icon: "systemsetup")
+      FolderObject("Templates", icon: "templates")
+    }
+  }
+  .focused()
+  .frame(width: 250, height: 120)
+  .position(x: 260, y: 110)
+  WarpCenter {
+    WarpButton()
+    WindowList()
+    WarpCenterButton(icon: "lock")
+    Spacer()
+    WarpCenterClock()
+  }
+}
+.frame(width: 460, height: 200)
+  DesktopObject("Connections", icon: "connections").selected()
+  DetailsView(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
+  DriveMonitor("C:(HPFS)", value: "302 MB")
+  EntryField("Open filename:", text: "*.TXT").frame(width: 240)
+  Folder("Templates - Icon View") {
+  IconView {
+    FolderObject("Folder", icon: "folder")
+    FolderObject("Data File", icon: "document")
+  }
+}
+.focused()
+.frame(width: 280, height: 120)
+  FolderObject("System Clock", icon: "clock")
+  GroupBox("Mouse") {
+  RadioButton("Right-handed", checked: true)
+  RadioButton("Left-handed")
+}
+.frame(width: 200)
+  IconView() { Text("Content"); Button("Action") }
+  ListBox("Title") { Text("First item"); Text("Second item") }
+}
+.padding()

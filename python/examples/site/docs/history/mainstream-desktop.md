@@ -276,6 +276,64 @@ Workspace {
 Drawn with the [CDE pack](../retro/cde.md): the Front Panel along the bottom, with the workspace
 switch, One to Four, at its middle, and the File Manager open above it.
 
+## OS/2 and the Workplace Shell
+
+In 1987 IBM introduced a new family of personal computers, the Personal System/2, and with it
+a new operating system, **Operating System/2**.[^os2-ibm87] Byte called it "the operating system
+jointly developed by Microsoft and IBM".[^os2-byte87] Its first version had no windows; the next,
+IBM said, would bring the **Presentation Manager**, based on Microsoft's Windows and on the graphics
+interface of IBM's 3270 systems, "about two-thirds Microsoft Windows and one-third
+proprietary".[^os2-byte87]
+
+OS/2 2.0 brought the **Workplace Shell**. Reviewing its
+limited availability release in May 1992, Byte called it "Mac-like" and described its
+"object-oriented, drag-and-drop features": "Everything is bound together with a clever drag-and-drop
+metaphor", and "to delete something, you just drag it to the shredder".[^os2-byte92] The same review
+reported that IBM believed the Workplace Shell would be the one part of 2.0 not covered by its joint
+development agreements with Microsoft.[^os2-byte92]
+
+IBM announced **OS/2 Warp 4** on 25 September 1996, a year after Windows 95, at $249, or $149 as an
+upgrade.[^os2-warp4] It ran "OS/2, DOS and most Windows 3.x programs";[^os2-warp4] programs written
+for Windows 95's Win32 interface had to be recompiled with IBM's Open32 to run on it.[^os2-byte96]
+IBM called it the first PC operating system to include Sun's Java,[^os2-warp4] and Byte's review led
+with its speech recognition, VoiceType.[^os2-byte96] The new look brought "3-D shadowed icons" and
+the **WarpCenter**, a bar with the window list, the drives' free space
+and a clock,[^os2-warp4][^os2-gui] and the settings notebooks gained coloured tabs.[^os2-gui]
+OS/2, OS/2 Warp and Workplace Shell were trademarks of IBM.[^os2-tm]
+
+```mockitdown pack="os2" chrome="none" appearance="both" height="480" title="OS/2 Warp 4: the WarpCenter, the desktop's objects and a folder"
+Desktop() {
+  VStack(alignment: .center, spacing: 14) {
+    DesktopObject("OS/2 System", icon: "os2system")
+    DesktopObject("Programs", icon: "programs")
+  }
+  .position(x: 44, y: 130)
+  DesktopObject("Shredder", icon: "shredder")
+  .position(x: 596, y: 440)
+  Folder("Drives - Icon View") {
+    IconView {
+      FolderObject("Drive A", icon: "drive")
+      FolderObject("Drive C", icon: "drive").selected()
+      FolderObject("Drive D", icon: "drive")
+    }
+  }
+  .focused()
+  .frame(width: 360, height: 180)
+  .position(x: 330, y: 220)
+  WarpCenter {
+    WarpButton()
+    WindowList()
+    WarpCenterButton(icon: "shutdown")
+    DriveMonitor("C:(HPFS)", value: "302 MB")
+    Spacer()
+    WarpCenterClock()
+  }
+}
+```
+
+Drawn with the [OS/2 Warp 4 pack](../retro/os2.md): the WarpCenter along the top, the objects of
+the desktop with the Shredder at the bottom right, and the Drives folder open with the focus.
+
 ## OPENSTEP and the purchase of NeXT
 
 NeXT's own system, NeXTSTEP, had been drawn in four greys on the MegaPixel display of NeXT's
@@ -1056,6 +1114,13 @@ Each source was opened, and the fact it supports checked, on the date given.
 [^cose]: "COSE Update FYI": press release of Hewlett-Packard, IBM, SunSoft and UNIX System Laboratories, 30 June 1993: first release of the common desktop environment specification, submitted to X/Open; built from HP VUE, IBM CUA and Workplace Shell, OSF Motif, SunSoft ToolTalk and DeskSet, and the USL desktop manager; a front panel and drag and drop. Kept by BUBL, Internet Archive copy. <https://web.archive.org/web/20110517235056/http://bubl.ac.uk/ARCHIVE/subject/computing/misc/coseup6.htm> (checked 2026-12-16).
 [^cde]: "CDE 2.1", press release, The Open Group, 5 February 1997: CDE 2.1 incorporates Motif 2.0 and the style guides of CDE and Motif converge; a source licence at $40,000; CDE introduced in 1995, developed by Hewlett-Packard, IBM, Novell and SunSoft. Internet Archive copy. <https://web.archive.org/web/20160304054210/http://www.opengroup.org/desktop/Press_Releases/cde2.1ga.htm> (checked 2026-12-16).
 [^kde-announce]: Matthias Ettrich, "New Project: Kool Desktop Environment (KDE)", 14 October 1996, kept by KDE: a free desktop for Unix built with Qt, free for free software; Motif completed with CDE "but too late". <https://kde.org/announcements/announcement/> (checked 2026-12-16).
+[^os2-ibm87]: "IBM Archives: 1987", IBM: the Personal System/2 introduced; "IBM introduces a new operating system - IBM Operating System/2 (OS/2)". Internet Archive copy. <https://web.archive.org/web/20081015200503/http://www-03.ibm.com/ibm/history/history/year_1987.html> (checked 2026-12-19).
+[^os2-byte87]: Byte, June 1987: the editorial "Liberation and Fragmentation", p. 5, "OS/2, the operating system jointly developed by Microsoft and IBM"; the report on the Personal System/2, p. 112: Standard Edition 1.0 without graphics or windows, Standard Edition 1.1 with the Presentation Manager, "based on Microsoft's Windows and on the Graphical Data Display Manager (GDDM)", "about two-thirds Microsoft Windows and one-third proprietary". Internet Archive. <https://archive.org/details/byte-magazine-1987-06> (checked 2026-12-19).
+[^os2-byte92]: Douglas A. Hamilton, "OS/2 2.0 Goes Down to the Wire", Byte, May 1992, pp. 301–302, on the Limited Availability release: "The new Mac-like Workplace Shell (WPS)", its "object-oriented, drag-and-drop features", "Everything is bound together with a clever drag-and-drop metaphor", "you just drag it to the shredder"; "according to one report", the WPS not covered by IBM's joint development agreements with Microsoft. Internet Archive. <https://archive.org/details/byte-magazine-1992-05> (checked 2026-12-19).
+[^os2-warp4]: "IBM announces availability of OS/2 Warp 4", press release, IBM, San Francisco, 25 September 1996: $249, $149 to upgrade; "OS/2, DOS and most Windows 3.x programs"; "the first PC operating system solution to incorporate Sun Microsystems' Java technology"; "3-D shadowed icons" and the WarpCenter. Internet Archive copy. <https://web.archive.org/web/19961225074444/http://www.software.ibm.com:80/os/warp/html2/announce.htm> (checked 2026-12-19).
+[^os2-byte96]: Barry Nance, "You Talk, Warp Listens", Byte, September 1996: VoiceType; Open32, which "emulates much of the Win32 API so programs written for Windows can be recompiled and run on Warp". IBM's reprint, Internet Archive copy. <https://web.archive.org/web/19961225144831/http://www.software.ibm.com:80/os/warp/byte/warp.htm> (checked 2026-12-19).
+[^os2-gui]: "OS/2 Warp 4 / Interface", IBM: the WarpCenter, its task list, its indicators of disk space and its clock; "customizable colored tabs in a newly-designed settings folder". Internet Archive copy. <https://web.archive.org/web/19961225144616/http://www.software.ibm.com:80/os/warp/html2/gui.htm> (checked 2026-12-19).
+[^os2-tm]: "IBM copyright and trademark information", IBM, 2008: OS/2, OS/2 WARP and Workplace Shell among IBM's registered trademarks. Internet Archive copy. <https://web.archive.org/web/20080528150623/http://www.ibm.com/legal/copytrade.shtml> (checked 2026-12-19).
 [^cnet-osx]: Stephen Shankland, "Mac's new OS: Seven years in the making", CNET, 21 March 2001: Copland's roots in 1994 against Microsoft's Chicago; rumours of a link with Be at Macworld Expo in August 1996; Next bought in a $425 million deal; Copland cancelled late in 1996. A retrospective. <https://www.cnet.com/news/macs-new-os-seven-years-in-the-making/> (checked 2026-12-16).
 [^macos8]: "Apple Introduces Mac OS 8", press release, Apple, 22 July 1997: the most significant Macintosh operating system release since 1984; a new, platinum appearance; a multi-threaded Finder; spring-loaded folders, pop-up windows and contextual menus; available on 26 July at $99. Internet Archive copy. <https://web.archive.org/web/19990117000706/http://product.info.apple.com/pr/press.releases/1997/q4/970722.pr.rel.macos8.html> (checked 2026-12-16).
 [^macos85]: "Apple Introduces Mac OS 8.5", press release, Apple, 14 October 1998: Sherlock; ships on Saturday, 17 October. Internet Archive copy. <https://web.archive.org/web/19991117104132/http://www.apple.com:80/pr/library/1998/oct/14macos8.5.html> (checked 2026-12-16).

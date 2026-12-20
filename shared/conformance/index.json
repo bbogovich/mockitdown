@@ -693,6 +693,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-os2",
+      "area": "pack"
+    },
+    {
       "name": "pack-palm",
       "area": "pack"
     },
@@ -1741,6 +1745,18 @@
       "area": "pack"
     },
     {
+      "name": "pack-os2-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-os2-own-2",
+      "area": "pack"
+    },
+    {
+      "name": "pack-os2-own-3",
+      "area": "pack"
+    },
+    {
       "name": "pack-palm-own-1",
       "area": "pack"
     },
@@ -2503,6 +2519,10 @@
     {
       "name": "win95-screen",
       "area": "win95"
+    },
+    {
+      "name": "os2-screen",
+      "area": "os2"
     },
     {
       "name": "macos9-screen",
