@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.31.2
+spec_version: 0.31.3
 status: draft
 updated: 2026-12-20
 page_id: PACK.5
@@ -3330,17 +3330,61 @@ GUIdebook's tutorial, which the developer pointed to, shows its screens and less
 reference and gallery, conformance, the group's order, the import module, the History's checks), TC-M1
 (visual comparison with screenshots of Magic Cap).
 
+**As built.** Magic Cap 1.0 on Sony's Magic Link PIC-1000, which General Magic's annual report for 1996 dates to
+September 1994 (MacTech, in May 1995, says "last October"; the pack page shows both), and on Motorola's Envoy from
+December 1994. Sony's guide gives the screen: 480 × 320 dots, four levels of grey on a reflective FSTN panel without
+backlight; the pack draws it at two points a pixel, 960 × 640, on every device. No source gives the greys'
+values, so the pack's four are its own and evenly spaced. MacTech gives the control bar's tools from left to
+right; the out box is not one of them but hangs on the desk's wall, as Sony's guide and IEEE Spectrum picture it.
+The hallway's doors are the rooms the Sony guide names: the library, the controls, the storeroom and the game room.
+The desk, the doors, the buildings, the tools and every glyph are the pack's own drawings, and the letters a font
+stand-in. No built pack shares Magic Cap's look, so it has no partial.
+
+**R-PACK-056.TC-1 — The Magic Cap 1.0 pack, its screen and its place**
+
+1. Python test (`test_retro_magic_cap.py`): the pack's `framework`, `version` "Magic Cap 1.0", the modules
+   `MagicCap` and `GeneralMagic` and the menu label "Magic Cap 1.0 (1994)"; `import MagicCap` selects
+   `magic-cap`; the pack stands in the Retro Mobile group after `psion` and before `newton`.
+2. Every device is the 480 × 320 screen at 960 × 640 with chrome `none`, `phone` the default.
+3. The light tokens hold only the four greys; the dark tokens turn every grey round; the period is the four-grey
+   palette, with the pack's own glyphs for the desk's objects, the tools, the doors and the buildings and other
+   icons as words; the letters are a font stand-in.
+4. The name bar with the circled question mark, the scene's name and the way back; the control bar with the desk,
+   the stamper, the magic lamp, the tote bag, the tool holder, the keyboard and the trash truck in that order; the
+   desk, the hallway and downtown with their objects; a window's close box and a tool's drawer above the bar; the
+   lesson box, the name card, the letter tabs, message rows, the postcard and the switch are elements, each sampled
+   one rendering without a diagnostic; no logo is drawn and the trademark notice is declared.
+5. The three examples `magic-cap-desktop`, `magic-cap-running` and `magic-cap-hallway` are shared patterns for
+   `magic-cap` only, with chrome `none` and a title starting "Magic Cap: ", each with the name bar and the control
+   bar, rendering without a diagnostic in light and dark; no shared example omits `magic-cap`; the pack has no
+   partial; the Reference page, the gallery entry and the conformance case `magic-cap-screen` are generated.
+6. The pack page states the release date and where the sources differ, the screen's size and four greys with their
+   source, every token colour and that the values are the pack's own, and that Magic Cap had no dark mode; the
+   History's timeline row and its section "General Magic and Magic Cap" on the handhelds page link to the pack page
+   and back, and `check_history_links.py` passes.
+7. Browser test (`retro-magic-cap.spec.mjs`): in the gallery, the examples open on the 960 × 640 screen in light and
+   dark, with the name bar, a scene and the control bar of tools; every shared example renders in the pack without
+   a diagnostic and with nothing past the right edge, also in wider letters (`shared-examples.spec.mjs`);
+   `period.spec.mjs` audits the icons and the pack's own controls.
+
+**R-PACK-056.TC-M1 — The pack looks like Magic Cap 1.0**
+
+Manual, once per issue that builds or changes the pack: open the pack in the gallery (Elements and Examples, light and
+dark, and with the wide letters of R-WEB-005.C7) beside the pictures of Sony's Magic Link User's Guide and GUIdebook's
+Magic Cap tutorial, and record any difference on the issue as a finding (fixed in the same issue, or a follow-up bug
+citing the clause).
+
 **Realizes.** F-3
 
 | | Statement |
 |---|---|
-| C1 | The pack `magic-cap` MUST imitate General Magic's Magic Cap as it shipped on the first communicators, with `framework` naming it, `version` the release it imitates, the import modules `MagicCap` and `GeneralMagic`, and the menu label "Magic Cap <version> (<year>)" with the version and the year of its first device's release confirmed at a primary source; it MUST stand in the Retro Mobile group in its year's place, after `psion` and before `newton` (R-PACK-008.C9, R-PACK-012.C10). |
-| C2 | Its default device MUST show the communicator's whole screen at a whole-number scale, with chrome `none`; the screen's size and its colours or greys MUST be confirmed at a source and stated on the pack page. |
-| C3 | The pack MUST draw Magic Cap's look: its places as pictured rooms and streets (`Desk`, `Hallway`, `Downtown`, with the objects that open each application); the top line with the scene's name, the date or status and the circled question mark; the row of tools along the bottom (the stamper, the magic lamp, the tote bag, the keyboard, the tools and the out box, as a source confirms them); cards, stamps, the lesson boxes with their buttons, and Magic Cap's own buttons, switches, lists and fields in their forms; each colour a token names MUST be stated on the pack page with its source, and the names MUST be accepted as element names. |
+| C1 | The pack `magic-cap` MUST imitate General Magic's Magic Cap as it shipped on the first communicators, with `framework` naming it, `version` "Magic Cap 1.0", the import modules `MagicCap` and `GeneralMagic`, and the menu label "Magic Cap 1.0 (1994)", the year General Magic's annual report for 1996 gives for Sony's Magic Link PIC-1000, the first communicator, shipped in September 1994 with Magic Cap 1.0; it MUST stand in the Retro Mobile group in its year's place, after `psion` and before `newton` (R-PACK-008.C9, R-PACK-012.C10). |
+| C2 | Its default device MUST be `phone`, and every device MUST show the communicator's whole 480 × 320 screen at twice its size, 960 × 640, with chrome `none`; the pack page MUST state the screen's size and its four levels of grey with Sony's PIC-1000 guide as their source, and that the four grey values are the pack's own, evenly spaced, since no source gives them. |
+| C3 | The pack MUST draw Magic Cap's look: its places as pictured rooms and streets (`Desk` with `DeskObject`s on its wall and desk top, `Hallway` with a `Door` for each room the Sony guide names, `Downtown` with `Building`s, and a `SceneArrow` to walk on); the name bar along the top (`NameBar`) with the scene's name after the circled question mark (`SceneName`), the date or status, and at the right the pointing hand that steps back to the scene before (`Destination`); the control bar along the bottom (`ControlBar`, `Tool`) with the tools in MacTech's order: the desk, the stamper, the magic lamp, the tote bag, the tool holder, the keyboard and the trash truck, the out box hanging on the desk's wall; a tool's drawer (`Drawer`, `Stamp`), the lesson boxes with their stop sign and buttons (`LessonBox`, `StopButton`, `MagicButton`, `ButtonColumn`), windows, name cards with their letter tabs, message rows, postcards and switches (`Window`, `NameCard`, `CardField`, `LetterTabs`, `MessageRow`, `PostCard`, `MagicSwitch`) in their forms; each colour a token names MUST be stated on the pack page with its source, and these names MUST be accepted as element names. |
 | C4 | `appearance: dark` MUST give an inverted screen, and the pack page MUST say Magic Cap had no dark mode. |
 | C5 | The pack MUST declare its period (R-PACK-031): the communicator's colours or greys, the pack's own drawings for the rooms, objects and tools (none traced from Magic Cap's pictures, ADR-16), other icons as their words; every shared example of `shared/patterns/` MUST render in the pack in its own forms without a diagnostic and without being cut off. |
-| C6 | The pack MUST show three examples of its own (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["magic-cap"]`, chrome `none` and a title starting "Magic Cap: ": `magic-cap-desktop`, the desk with its objects and the tools along the bottom; `magic-cap-running`, an application open (the in box with a message or the datebook) with a tool's drawer open; and one more mimic of a well-known place or application (the hallway or downtown, the name card file or the telephone), every person, message and address invented; the conformance corpus MUST hold a case `magic-cap-screen` generated from `magic-cap-desktop` (R-REPO-004.C2). |
-| C7 | The pack MUST declare the trademark notice for Magic Cap and General Magic with their current owner as a source states it (R-PACK-008.C11), and MUST draw no General Magic or device maker's logo it cannot draw as its own glyph (ADR-16). |
+| C6 | The pack MUST show three examples of its own (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["magic-cap"]`, chrome `none` and a title starting "Magic Cap: ": `magic-cap-desktop`, the desk with its objects and the tools along the bottom; `magic-cap-running`, a postcard being written with the stamper selected and its drawer of stamps open; and `magic-cap-hallway`, the hallway with its doors and a lesson's box, every person, message and address invented; the conformance corpus MUST hold a case `magic-cap-screen` generated from `magic-cap-desktop` (R-REPO-004.C2). |
+| C7 | The pack MUST declare the trademark notice that Magic Cap and General Magic were trademarks of General Magic, Inc., which went into bankruptcy from December 2002, as its 10-K and 8-K filings state, that Icras, Inc. named Magic Cap among its trademarks in 2000, as its manual states, and that no current owner is known (R-PACK-008.C11), and MUST draw no General Magic or device maker's logo (ADR-16). |
 | C8 | The pack MUST have its page (in the Retro Mobile section), Reference page and gallery entry like every Retro Mobile pack; the History MUST give it a timeline row on the overview and a section on the handhelds era page that tells of General Magic, its spin-out from Apple, the room metaphor and Telescript, and the communicators that carried it, with a mockup in the pack, footnoted facts and the links of R-PACK-049.C2, C8 and C10. |
 | V1 | Every element and every shared example renders in `magic-cap` without a diagnostic; the pack's examples, reference page, gallery entry and conformance case are generated; it stands in its year's place in the Retro Mobile group; `import MagicCap` selects it; and the History's checks pass with its timeline row and section. |
 
@@ -3378,9 +3422,10 @@ reference and gallery, conformance, the group's order, the import module, the Hi
 
 | Version | Date | Change |
 |---|---|---|
+| 0.31.3 | 2026-12-20 | R-PACK-056 as built (#256): label Magic Cap 1.0 (1994) from General Magic's 1996 annual report (Magic Link PIC-1000, September 1994), after psion and before newton; every device the 480 x 320 four-grey screen at 960 x 640 from Sony's PIC-1000 guide, grey values the pack's own; elements named; control bar tools in MacTech's order, the out box on the desk's wall; hallway rooms from Sony's guide; examples magic-cap-desktop, magic-cap-running (a postcard with the stamper's drawer) and magic-cap-hallway; notice from General Magic's 10-K and 8-K and Icras's manual; no partial; TC-1 and TC-M1 |
 | 0.31.2 | 2026-12-20 | R-PACK-055 as built (#255): label Xerox GlobalView 2.1 (1996) from Xerox's January 1996 What's New, Release Notes and Installation Guide, after cde and before os2; desktop 800 x 600, wide and tablet 1024 x 768, screen and phone the 1024 x 768 workspace of GVWIN.INI; elements named (MessageArea, DesktopIcon, Window, WindowCommand, sheets, ChoiceButtons, FolderList, PopUpMenu, ScrollBar, DocumentPage); examples globalview-desktop, globalview-running and globalview-mail; notice from Xerox's terms; no partial with xerox-star; TC-1 and TC-M1; R-PACK-055 as built (#255): shared examples' toasts, segmented controls and search fields drawn after R-PACK-031.C5 as in xerox-star; six short rules the same as xerox-star's |
 | 0.31.1 | 2026-12-20 | R-PACK-054 as built (#254): label OS/2 Warp 4 (1996) from IBM's press release of 25 September 1996; screen and phone 640 x 480, desktop 800 x 600, wide and tablet 1024 x 768; WarpCenter, folder views, notebook (tabs along the top, page count for minor tabs) and PM controls named; title buttons taken as close, hide, maximise; examples os2-desktop, os2-running and os2-drives; notice from IBM's 2008 trademark list; TC-1 and TC-M1 |
-| 0.31.0 | 2026-12-19 | New R-PACK-056: Magic Cap pack; New R-PACK-057: Microsoft Bob pack |
+| 0.31.0 | 2026-12-19 | New R-PACK-057: Microsoft Bob pack |
 | 0.30.5 | 2026-12-18 | as built (#233): pickerStyle on a container styles its Pickers, the container keeps its style (R-PACK-009.C2); a Button labelled only by symbols is icon-only (R-PACK-014.C21); swiftui's button badge after its content or over a drawn box's corner, covering neither symbol nor words (C22); the Mac alert's generic app icon (R-PACK-048.C17) and no destination text for a form's NavigationLink (C18); catalyst's UIColorWell takes its stack's alignment (R-PACK-041.C8); riscos's bell without the alarm's red marks (R-PACK-024.C12) |
 | 0.30.4 | 2026-12-18 | as built (#235): a dialog's buttons inside its panel at any width; a button's badge over its corner with a ring; list-detail's last column kept on small screens; Star's property sheet whole; win31 names broken between words; win95's dark icon outlines; win1's dark inactive title; one source per History footnote label |
 | 0.30.3 | 2026-12-17 | R-PACK-053 as built (#241): label QNX 6.2.1 Photon (2003) from the press release of 18 February 2003; screen 1024 x 768, desktop 800 x 600, phone 640 x 480; shelf and taskbar elements and the Pt widgets named; no desktop icons; examples qnx-photon-desktop, -running and -file-manager; History section QNX and Photon; TC-1 and TC-M1 |
@@ -3467,8 +3512,9 @@ reference and gallery, conformance, the group's order, the import module, the Hi
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.31.2 | 2026-12-20 | R-PACK-055 as built (#255): label Xerox GlobalView 2.1 (1996) from Xerox's January 1996 What's New, Release Notes and Installation Guide, after cde and before os2; desktop 800 x 600, wide and tablet 1024 x 768, screen and phone the 1024 x 768 workspace of GVWIN.INI; elements named (MessageArea, DesktopIcon, Window, WindowCommand, sheets, ChoiceButtons, FolderList, PopUpMenu, ScrollBar, DocumentPage); examples globalview-desktop, globalview-running and globalview-mail; notice from Xerox's terms; no partial with xerox-star; TC-1 and TC-M1; R-PACK-055 as built (#255): shared examples' toasts, segmented controls and search fields drawn after R-PACK-031.C5 as in xerox-star; six short rules the same as xerox-star's |
 | 0.31.1 | 2026-12-20 | R-PACK-054 as built (#254): label OS/2 Warp 4 (1996) from IBM's press release of 25 September 1996; screen and phone 640 x 480, desktop 800 x 600, wide and tablet 1024 x 768; WarpCenter, folder views, notebook (tabs along the top, page count for minor tabs) and PM controls named; title buttons taken as close, hide, maximise; examples os2-desktop, os2-running and os2-drives; notice from IBM's 2008 trademark list; TC-1 and TC-M1 |
-| 0.31.0 | 2026-12-19 | New R-PACK-056: Magic Cap pack; New R-PACK-057: Microsoft Bob pack |
+| 0.31.0 | 2026-12-19 | New R-PACK-057: Microsoft Bob pack |
 | 0.30.5 | 2026-12-18 | as built (#233): pickerStyle on a container styles its Pickers, the container keeps its style (R-PACK-009.C2); a Button labelled only by symbols is icon-only (R-PACK-014.C21); swiftui's button badge after its content or over a drawn box's corner, covering neither symbol nor words (C22); the Mac alert's generic app icon (R-PACK-048.C17) and no destination text for a form's NavigationLink (C18); catalyst's UIColorWell takes its stack's alignment (R-PACK-041.C8); riscos's bell without the alarm's red marks (R-PACK-024.C12) |
 | 0.30.4 | 2026-12-18 | as built (#235): a dialog's buttons inside its panel at any width; a button's badge over its corner with a ring; list-detail's last column kept on small screens; Star's property sheet whole; win31 names broken between words; win95's dark icon outlines; win1's dark inactive title; one source per History footnote label |
 | 0.30.3 | 2026-12-17 | R-PACK-053 as built (#241): label QNX 6.2.1 Photon (2003) from the press release of 18 February 2003; screen 1024 x 768, desktop 800 x 600, phone 640 x 480; shelf and taskbar elements and the Pt widgets named; no desktop icons; examples qnx-photon-desktop, -running and -file-manager; History section QNX and Photon; TC-1 and TC-M1 |

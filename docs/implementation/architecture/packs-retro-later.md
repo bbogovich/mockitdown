@@ -1,6 +1,6 @@
 ---
 title: "Packs: the later retro packs"
-impl_version: 0.3.239
+impl_version: 0.3.240
 status: draft
 updated: 2026-12-20
 page_id: IMPL.PACKS.RETRO2
@@ -8,7 +8,7 @@ page_id: IMPL.PACKS.RETRO2
 
 # Packs: the later retro packs
 
-Part of [Packs](packs.md) (A-PACK-2), continuing [the period and retro packs](packs-retro.md) (which holds the period rules these packs use): one section per pack, from `gsos` and `amiga` through `gem`, `geos`, `riscos`, `beos`, the handhelds, `irix`, `xerox-alto`, `perq`, `visi-on` and `news`, then `openstep`, `psion`, `apple2-desktop`, `qnx-photon`, `os2` and `globalview`. Realizes R-PACK-019 and R-PACK-021 to R-PACK-029, R-PACK-033, R-PACK-036 to R-PACK-039 and R-PACK-050 to R-PACK-055.
+Part of [Packs](packs.md) (A-PACK-2), continuing [the period and retro packs](packs-retro.md) (which holds the period rules these packs use): one section per pack, from `gsos` and `amiga` through `gem`, `geos`, `riscos`, `beos`, the handhelds, `irix`, `xerox-alto`, `perq`, `visi-on` and `news`, then `openstep`, `psion`, `apple2-desktop`, `qnx-photon`, `os2`, `globalview` and `magic-cap`. Realizes R-PACK-019 and R-PACK-021 to R-PACK-029, R-PACK-033, R-PACK-036 to R-PACK-039 and R-PACK-050 to R-PACK-055.
 
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
 
@@ -594,7 +594,7 @@ The period: `palette: truecolor`, `imagery: photo` (no dither), `iconFallback: t
 
 ## Psion Series 3a — `shared/packs/psion/` (R-PACK-051)
 
-The Series 3a (Psion PLC, 1993) on SIBO hardware and EPOC16, the first pack of the Retro Mobile group (R-PACK-026.C1, from #239; `newton` is second). Modules `Psion`, `SIBO`, `EPOC16`; device `phone`, every device form 960 × 320 (the 480 × 160 screen at two points a pixel), chrome `none`.
+The Series 3a (Psion PLC, 1993) on SIBO hardware and EPOC16, the first pack of the Retro Mobile group (R-PACK-026.C1, from #239; `magic-cap` is second from #256, then `newton`). Modules `Psion`, `SIBO`, `EPOC16`; device `phone`, every device form 960 × 320 (the 480 × 160 screen at two points a pixel), chrome `none`.
 
 | Part | Elements | How it is drawn |
 |---|---|---|
@@ -664,6 +664,21 @@ Xerox GlobalView 2.1 for Microsoft Windows, the Star's ViewPoint desktop in colo
 
 The period: `truecolor` palette, `imagery: photo`, `iconFallback: text`. Examples `globalview-desktop`, `globalview-running`, `globalview-mail`; conformance cases `globalview-screen`, `pack-globalview` and `pack-globalview-own-1` and `-2` (975 cases); the pack page `python/examples/site/docs/retro/globalview.md`, which shows where the sources differ on the default background (violet in the User Profile and Toastytech, medium gray in one picture of the guide); History's section "ViewPoint and GlobalView" on the research page. The trademark notice follows Xerox's website terms (XRX Brandco LLC). Tests: IT-125 (`test_retro_globalview.py`, `retro-globalview.spec.mjs`), `period.spec.mjs`.
 
+## Magic Cap 1.0 — `shared/packs/magic-cap/` (R-PACK-056)
+
+General Magic's Magic Cap 1.0 on Sony's Magic Link PIC-1000 (September 1994, from General Magic's annual report for 1996; MacTech's May 1995 article says "last October") and Motorola's Envoy (December 1994); modules `MagicCap`, `GeneralMagic`; Retro Mobile group, after `psion` and before `newton`. Device `phone`, every device form 960 × 640 (the 480 × 320 screen of Sony's PIC-1000 guide at two points a pixel), chrome `none`.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| Palette | tokens | four greys, `#000000`, `#555555`, `#aaaaaa`, `#ffffff`, the pack's own and evenly spaced (the guide gives "4 level gray scale" and no values); the dark scheme turns them round (Magic Cap had no dark mode) |
+| Screen | `MagicCapScreen`, `NameBar`, `SceneName`, `Destination`, `ControlBar`, `Tool` | a grid of three rows: the name bar (the circled question mark and the scene's name, the date or status in the middle, the pointing hand and the scene it steps back to at the right), the scene, the control bar of tools in MacTech's order (desk, stamper, magic lamp, tote bag, tool holder, keyboard, trash truck), the selected tool in a white rounded box; a `Drawer`, `LessonBox`, `Window` or dialog laid over the scene in the same grid cell |
+| Places | `Desk`, `DeskObject` (`.wall()` → `data-kind="wall"`), `Hallway`, `Door`, `Downtown`, `Building`, `SceneArrow` | the desk a two-row grid, the wall's objects in grey above a black line, the desk top's below with a dark edge; the hallway's doors and downtown's buildings in a row on a floor or street, each name on a framed sign above it; the arrow at a scene's lower corner |
+| Drawers and lessons | `Drawer`, `Stamp`, `LessonBox`, `StopButton`, `MagicButton`, `ButtonColumn` | a drawer a grey box with its name on a tab, its stamps in a row in dotted frames, anchored above the control bar under its tool; the lesson box framed with a shadow at the top right, its title in reverse, the stop sign an octagon; buttons with rounded ends and a shadow |
+| Cards and messages | `Window`, `NameCard`, `CardField`, `LetterTabs`, `MessageRow`, `PostCard`, `MagicSwitch` | a window with a grey title bar and its close box at the right; a name card with its name over a rule and dotted fields; the letter tabs a row of tabs over a line; message rows on dotted lines; a postcard with its stamp's dashed box and ruled lines; the switch a black pill |
+| Glyphs | 25 of the pack's own (the seven tools, the hand, the desk's objects, door, building, postcard, stamps, calculator, four arrows) | `period.icons` maps the core icons to them; the check mark of a shared switch, drawn as a check box, is an SVG data URL in `pack.css` (278 lines, no partial: no built pack shares Magic Cap's look) |
+
+The period: greyscale palette of four greys, `imagery: dither-palette`, `iconFallback: text`. Shared toasts, segmented controls and search fields follow R-PACK-031.C5 in the pack's own forms. Examples `magic-cap-desktop`, `magic-cap-running`, `magic-cap-hallway`; conformance cases `magic-cap-screen`, `pack-magic-cap` and `pack-magic-cap-own-1` to `-3` (980 cases); the pack page `python/examples/site/docs/packs/magic-cap.md`, which shows where the sources differ on the Magic Link's month; History's section "General Magic and Magic Cap" on the handhelds page. The trademark notice names General Magic, Inc. (bankrupt from December 2002) and Icras, Inc. (2000), and no current owner. Tests: IT-126 (`test_retro_magic_cap.py`, `retro-magic-cap.spec.mjs`), IT-115 (group place).
+
 ## Revision history
 
 | Version | Date | Change |
@@ -676,3 +691,4 @@ The period: `truecolor` palette, `imagery: photo`, `iconFallback: text`. Example
 | 0.3.234 | 2026-12-18 | `palm`, `psion` and `newton` share 33 rules through `_partials/mono-handheld.css`, `palm` and `psion` 35 more through `_partials/mono-handheld-2x.css`; renders unchanged (R-PACK-018.C9, #246) |
 | 0.3.238 | 2026-12-20 | `os2`: OS/2 Warp 4 with the Workplace Shell (R-PACK-054, #254) |
 | 0.3.239 | 2026-12-20 | `globalview`: Xerox GlobalView 2.1 (R-PACK-055, #255) |
+| 0.3.240 | 2026-12-20 | `magic-cap`: General Magic's Magic Cap 1.0 (R-PACK-056, #256) |

@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.239
+impl_version: 0.3.240
 status: draft
 updated: 2026-12-20
 page_id: IMPL.PACKS
@@ -63,7 +63,7 @@ Most of this page's sections moved to four pages by audit (0.3.205), unchanged; 
 | [Packs: SwiftUI, AppKit and Catalyst](packs-apple.md) | the stylesheet of `swiftui` and its partials, control styles, presentations, chrome, the Mac, watch, Vision Pro and TV forms, platforms of a pack, the macOS menu bar, `appkit-classic`, `catalyst` |
 | [Packs: the system shells and the shared examples](packs-systems.md) | `fluent`, Apple's systems, `android` (readable text and sheets), the shared examples and their content in its card, GNOME, KDE Plasma, Avalonia, Qt |
 | [Packs: the period and retro packs](packs-retro.md) | `win1`, the period rules, then `nls` to `vista` |
-| [Packs: the later retro packs](packs-retro-later.md) | `gsos`, `amiga`, `gem`, `geos`, `riscos`, `beos`, the handhelds, `irix`, `xerox-alto`, `perq`, `visi-on`, `news`, `openstep`, `psion`, `apple2-desktop`, `qnx-photon`, `os2`, `globalview` |
+| [Packs: the later retro packs](packs-retro-later.md) | `gsos`, `amiga`, `gem`, `geos`, `riscos`, `beos`, the handhelds, `irix`, `xerox-alto`, `perq`, `visi-on`, `news`, `openstep`, `psion`, `apple2-desktop`, `qnx-photon`, `os2`, `globalview`, `magic-cap` |
 | [Packs: the web component libraries](packs-web.md) | `angular-material`, `antd`, `bootstrap`, `carbon`, `mui`, `prime`, `primer`, `shadcn`, `tailwind`, `vuetify` |
 | [Packs: the themed and fictional packs](packs-themed.md) | `sketch`, and the hidden `hologram`, `lcars`, `phosphor` |
 | [Salesforce Lightning](slds.md) · [Atlassian](atlassian.md) · [Fluent UI React](fluent-web.md) · [Ionic](ionic.md) · [Chakra UI](chakra.md) · [Mantine](mantine.md) · [Flutter](flutter.md) | one page per toolkit pack |

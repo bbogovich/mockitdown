@@ -42,7 +42,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-TOOL-010 | The diagnostics list: mockitdown-diagnostics | 0.12.12 | 0.13.19 | 2026-11-28 | #40 |
 | R-TOOL-014 | Sections and the canvas round trip | 0.14.0 | 0.14.5 | 2026-11-28 | #90 |
 
-## Not started (15)
+## Not started (14)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -57,12 +57,11 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-004 | Element definitions | — | 0.26.13 |  |  |
 | R-PACK-005 | Pack selection | — | 0.26.7 |  |  |
 | R-PACK-006 | Design tokens | — | 0.26.7 |  |  |
-| R-PACK-056 | Magic Cap pack | — | 0.31.0 |  |  |
 | R-PACK-057 | Microsoft Bob pack | — | 0.31.0 |  |  |
 | R-REND-009 | Presentations and navigation composition | — | 0.26.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.26.7 |  |  |
 
-## Implemented (132)
+## Implemented (133)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -162,6 +161,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-053 | QNX Photon pack | 0.30.3 | 0.30.3 | 2026-12-17 | #241 |
 | R-PACK-054 | OS/2 Warp 4 pack | 0.31.1 | 0.31.1 | 2026-12-20 | #254 |
 | R-PACK-055 | Xerox GlobalView pack | 0.31.2 | 0.31.2 | 2026-12-20 | #255 |
+| R-PACK-056 | Magic Cap pack | 0.31.3 | 0.31.3 | 2026-12-20 | #256 |
 | R-REND-001 | Figure structure | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-002 | Role markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-003 | Attributes on the markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
