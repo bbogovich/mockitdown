@@ -1,8 +1,8 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.31.0
+spec_version: 0.31.1
 status: draft
-updated: 2026-12-19
+updated: 2026-12-20
 page_id: PACK.5
 ---
 
@@ -3185,17 +3185,57 @@ major release of the Workplace Shell, with the WarpCenter and the redesigned not
 reference and gallery, conformance, the group's order, the import module, the History's checks), TC-M1
 (visual comparison with screenshots of OS/2 Warp 4).
 
+**As built.** IBM's press release of 25 September 1996 dates Warp 4, so the label is "OS/2 Warp 4 (1996)". The
+screenshots show three title buttons but no source names them; the pack takes them for close, hide and maximise and
+its page says so. They show no minor tab, so a section's pages appear as the page count and the turned corner, and
+no open pull-down, so the menu highlight is the pack's choice. IBM's trademark list of 2008 names OS/2, OS/2 Warp and
+Workplace Shell; the current one no longer does.
+
+**R-PACK-054.TC-1 — The OS/2 Warp 4 pack, its screen and its place**
+
+1. Python test (`test_retro_os2.py`): the pack's `framework`, `version` "OS/2 Warp 4", the modules `OS2`,
+   `WorkplaceShell` and `PresentationManager` and the menu label "OS/2 Warp 4 (1996)"; `import OS2` selects `os2`; the
+   pack stands in the Retro group after `cde` and before `openstep`.
+2. The default device is the 800 × 600 desktop window, `wide` and `tablet` the 1024 × 768 window, and the `screen`
+   and `phone` devices the 640 × 480 screen with chrome `none`.
+3. The light tokens hold the greys, the blue title bar, the blue desktop and the notebook's tab colours measured in
+   GUIdebook's Warp 4 screenshots; the dark tokens turn every grey round and keep the blues and the light text on
+   them; the period is colour, with the pack's own glyphs for the desktop's objects and other icons as words; the
+   letters are a font stand-in.
+4. The desktop and its objects, the WarpCenter with its button, window list, buttons, drive monitor and clock, the
+   window frame with its system menu and three title buttons, the folders' icon, tree and details views, the
+   notebook with its coloured tabs and page count, and the Presentation Manager controls by their names are
+   elements, each sampled one rendering without a diagnostic; no logo is drawn and the trademark notice is declared.
+5. The three examples `os2-desktop`, `os2-running` and `os2-drives` are shared patterns for `os2` only, with device
+   `screen`, chrome `none` and a title starting "OS/2 Warp 4: ", rendering without a diagnostic in light and dark; no
+   shared example omits `os2`; the Reference page, the gallery entry and the conformance case `os2-screen` are
+   generated.
+6. The pack page states the release date, the screen sizes, every token colour with its source and that Warp 4 had
+   no dark mode; the History's timeline row and its section "OS/2 and the Workplace Shell" on the mainstream desktop
+   page link to the pack page and back, and `check_history_links.py` passes.
+7. Browser test (`retro-os2.spec.mjs`): in the gallery, the examples open on the 640 × 480 screen in light and dark,
+   with the blue desktop, the WarpCenter along the top, the focused window's title bar blue and the others grey, and
+   the window list open in the running example; every shared example renders in the pack without a diagnostic and
+   with nothing past the right edge, also in wider letters (`shared-examples.spec.mjs`); `period.spec.mjs` audits the
+   palette, the icons and the pack's own controls.
+
+**R-PACK-054.TC-M1 — The pack looks like OS/2 Warp 4**
+
+Manual, once per issue that builds or changes the pack: open the pack in the gallery (Elements and Examples, light and
+dark, and with the wide letters of R-WEB-005.C7) beside screenshots of OS/2 Warp 4 (GUIdebook's), and record any
+difference on the issue as a finding (fixed in the same issue, or a follow-up bug citing the clause).
+
 **Realizes.** F-3
 
 | | Statement |
 |---|---|
-| C1 | The pack `os2` MUST imitate IBM OS/2 Warp 4 with its Workplace Shell, with `framework` naming it, `version` "OS/2 Warp 4", the import modules `OS2`, `WorkplaceShell` and `PresentationManager`, and the menu label "OS/2 Warp 4 (<year>)" with the year of Warp 4's release confirmed at a primary source; it MUST stand in the Retro group in its year's place, after `cde` and before `openstep` (R-PACK-008.C9, R-PACK-012.C9). |
-| C2 | Its default device MUST be the 800 × 600 desktop window the other desktop packs use, and its `screen` device the screen size of GUIdebook's Warp 4 screenshots, stated on the pack page with its source. |
-| C3 | The pack MUST draw Warp 4's look: window frames, title bars and their buttons (the system menu icon at the left; hide, maximise and close at the right as Warp 4 drew them); the WarpCenter bar along the top of the screen (`WarpCenter`, with its buttons, window list, clock and monitors); the desktop with its objects (`DesktopObject`), folders in icon, tree and details views; the settings notebook (`Notebook`) with its tabs at the side and its major and minor tabs; and Presentation Manager's controls (push buttons, check boxes, radio buttons, entry fields, list and combo boxes, spin buttons, sliders, value sets, containers and menus) in their own forms; each colour a token names MUST be stated on the pack page with its source, and the names MUST be accepted as element names. |
+| C1 | The pack `os2` MUST imitate IBM OS/2 Warp 4 with its Workplace Shell, with `framework` naming it, `version` "OS/2 Warp 4", the import modules `OS2`, `WorkplaceShell` and `PresentationManager`, and the menu label "OS/2 Warp 4 (1996)", the year of IBM's press release of 25 September 1996 announcing Warp 4 "immediately available"; it MUST stand in the Retro group in its year's place, after `cde` and before `openstep` (R-PACK-008.C9, R-PACK-012.C9). |
+| C2 | Its default device MUST be the 800 × 600 desktop window the other desktop packs use, `wide` and `tablet` the 1024 × 768 window, and its `screen` and `phone` devices the 640 × 480 screen of GUIdebook's Warp 4 screenshots with chrome `none`, each stated on the pack page with its source. |
+| C3 | The pack MUST draw Warp 4's look: window frames, title bars and their buttons (the system menu icon at the left; at the right the three boxes of GUIdebook's screenshots, taken as close, hide and maximise, the page saying no source names them); the WarpCenter bar along the top of the screen (`WarpCenter`, `WarpButton`, `WindowList`, `WarpCenterButton`, `DriveMonitor`, `WarpCenterClock`); the desktop (`Desktop`) with its objects (`DesktopObject`); windows and folders (`Window`, `Folder`) in icon, tree and details views (`IconView`, `FolderObject`, `TreeView`, `DetailsView`); the settings notebook (`Notebook`, `NotebookPage`) with its major tabs along the top, each in its colour, and a section's pages shown as the page count and the turned corner; and Presentation Manager's controls (`PushButton`, `CheckBox`, `RadioButton`, `EntryField`, `ListBox`, `ComboBox`, `SpinButton`, `Slider`, `ScrollBar`, `ValueSet`, `StaticText`, `GroupBox`, `MenuBar`, `Pulldown`, `MessageBox`, and the OS/2 window `OS2Window`) in their own forms; each colour a token names MUST be stated on the pack page with its source, and the names MUST be accepted as element names. |
 | C4 | `appearance: dark` MUST turn the pack's greys round, keeping its accent colours, and the pack page MUST say Warp 4 had no dark mode. |
 | C5 | The pack MUST declare its period (R-PACK-031): colour as Warp 4 drew it, the pack's own glyphs for the icons the desktop and its applications showed, other icons as their words; every shared example of `shared/patterns/` MUST render in the pack in its own forms without a diagnostic and without being cut off. |
-| C6 | The pack MUST show three examples of its own (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["os2"]`, device `screen`, chrome `none` and a title starting "OS/2 Warp 4: ": `os2-desktop`, the Warp 4 desktop with the WarpCenter, its objects and the OS/2 System folder open; `os2-running`, applications running on it (an OS/2 window and a settings notebook, or another built-in application) with a menu open; and one more mimic of a well-known application of Warp 4 (the Drives folder's tree view, the Enhanced Editor or another), every document, person and address invented; the conformance corpus MUST hold a case `os2-screen` generated from `os2-desktop` (R-REPO-004.C2). |
-| C7 | The pack MUST declare the trademark notice for OS/2, Warp and Workplace Shell with their current owner as a source states it (R-PACK-008.C11), and MUST draw no IBM or OS/2 logo it cannot draw as its own glyph (ADR-16). |
+| C6 | The pack MUST show three examples of its own (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["os2"]`, device `screen`, chrome `none` and a title starting "OS/2 Warp 4: ": `os2-desktop`, the Warp 4 desktop with the WarpCenter, its objects and the OS/2 System folder open; `os2-running`, an OS/2 window and the Mouse settings notebook running on it with the WarpCenter's window list open; and `os2-drives`, the Drives folder's drive C in tree view, a folder in details view and a message box, every document, person and address invented; the conformance corpus MUST hold a case `os2-screen` generated from `os2-desktop` (R-REPO-004.C2). |
+| C7 | The pack MUST declare the trademark notice for OS/2, OS/2 Warp and Workplace Shell as trademarks of International Business Machines Corporation, as IBM's copyright and trademark list of 2008 states it (its current list no longer names them; R-PACK-008.C11), and MUST draw no IBM or OS/2 logo (ADR-16). |
 | C8 | The pack MUST have its page, Reference page and gallery entry like every Retro pack; the History MUST give it a timeline row on the overview and a section "OS/2 and the Workplace Shell" on the mainstream desktop page that tells of IBM and Microsoft's joint start, Presentation Manager, the object-oriented Workplace Shell of OS/2 2.0 and Warp 4's place against Windows 95, with a mockup in the pack, footnoted facts and the links of R-PACK-049.C2, C8 and C10. |
 | V1 | Every element and every shared example renders in `os2` without a diagnostic; the pack's examples, reference page, gallery entry and conformance case are generated; it stands in its year's place in the Retro group; `import OS2` selects it; and the History's checks pass with its timeline row and section. |
 
@@ -3291,7 +3331,8 @@ reference and gallery, conformance, the group's order, the import module, the Hi
 
 | Version | Date | Change |
 |---|---|---|
-| 0.31.0 | 2026-12-19 | New R-PACK-055: Xerox GlobalView pack; New R-PACK-054: OS/2 Warp 4 pack; New R-PACK-056: Magic Cap pack; New R-PACK-057: Microsoft Bob pack |
+| 0.31.1 | 2026-12-20 | R-PACK-054 as built (#254): label OS/2 Warp 4 (1996) from IBM's press release of 25 September 1996; screen and phone 640 x 480, desktop 800 x 600, wide and tablet 1024 x 768; WarpCenter, folder views, notebook (tabs along the top, page count for minor tabs) and PM controls named; title buttons taken as close, hide, maximise; examples os2-desktop, os2-running and os2-drives; notice from IBM's 2008 trademark list; TC-1 and TC-M1 |
+| 0.31.0 | 2026-12-19 | New R-PACK-055: Xerox GlobalView pack; New R-PACK-056: Magic Cap pack; New R-PACK-057: Microsoft Bob pack |
 | 0.30.5 | 2026-12-18 | as built (#233): pickerStyle on a container styles its Pickers, the container keeps its style (R-PACK-009.C2); a Button labelled only by symbols is icon-only (R-PACK-014.C21); swiftui's button badge after its content or over a drawn box's corner, covering neither symbol nor words (C22); the Mac alert's generic app icon (R-PACK-048.C17) and no destination text for a form's NavigationLink (C18); catalyst's UIColorWell takes its stack's alignment (R-PACK-041.C8); riscos's bell without the alarm's red marks (R-PACK-024.C12) |
 | 0.30.4 | 2026-12-18 | as built (#235): a dialog's buttons inside its panel at any width; a button's badge over its corner with a ring; list-detail's last column kept on small screens; Star's property sheet whole; win31 names broken between words; win95's dark icon outlines; win1's dark inactive title; one source per History footnote label |
 | 0.30.3 | 2026-12-17 | R-PACK-053 as built (#241): label QNX 6.2.1 Photon (2003) from the press release of 18 February 2003; screen 1024 x 768, desktop 800 x 600, phone 640 x 480; shelf and taskbar elements and the Pt widgets named; no desktop icons; examples qnx-photon-desktop, -running and -file-manager; History section QNX and Photon; TC-1 and TC-M1 |
@@ -3378,6 +3419,7 @@ reference and gallery, conformance, the group's order, the import module, the Hi
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.31.0 | 2026-12-19 | New R-PACK-055: Xerox GlobalView pack; New R-PACK-056: Magic Cap pack; New R-PACK-057: Microsoft Bob pack |
 | 0.30.5 | 2026-12-18 | as built (#233): pickerStyle on a container styles its Pickers, the container keeps its style (R-PACK-009.C2); a Button labelled only by symbols is icon-only (R-PACK-014.C21); swiftui's button badge after its content or over a drawn box's corner, covering neither symbol nor words (C22); the Mac alert's generic app icon (R-PACK-048.C17) and no destination text for a form's NavigationLink (C18); catalyst's UIColorWell takes its stack's alignment (R-PACK-041.C8); riscos's bell without the alarm's red marks (R-PACK-024.C12) |
 | 0.30.4 | 2026-12-18 | as built (#235): a dialog's buttons inside its panel at any width; a button's badge over its corner with a ring; list-detail's last column kept on small screens; Star's property sheet whole; win31 names broken between words; win95's dark icon outlines; win1's dark inactive title; one source per History footnote label |
 | 0.30.3 | 2026-12-17 | R-PACK-053 as built (#241): label QNX 6.2.1 Photon (2003) from the press release of 18 February 2003; screen 1024 x 768, desktop 800 x 600, phone 640 x 480; shelf and taskbar elements and the Pt widgets named; no desktop icons; examples qnx-photon-desktop, -running and -file-manager; History section QNX and Photon; TC-1 and TC-M1 |

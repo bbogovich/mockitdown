@@ -4,7 +4,7 @@
 
 Specification .. A requirement is **outdated** when the specification changed it after the version recorded here; `vio-docs ledger diff <ID>` shows the clauses to apply.
 
-## Changes pending (31)
+## Changes pending (33)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -31,8 +31,10 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-MDX-003 | Fence attributes | 0.12.10 | 0.26.13 | 2026-11-29 | #78 |
 | R-PACK-002 | pack.json keys | 0.25.15 | 0.26.13 | 2026-12-15 | #176 |
 | R-PACK-007 | Pack stylesheet rules | 0.26.18 | 0.26.26 | 2026-12-16 | #210 |
+| R-PACK-008 | Shipped packs | 0.3.237 | 0.31.0 | 2026-12-18 | #250 |
+| R-PACK-010 | Hidden packs | 0.3.237 | 0.12.13 | 2026-12-18 | #250 |
 | R-PACK-011 | Argument aliases | 0.8.1 | 0.26.7 | 2026-11-25 | #8 |
-| R-PACK-018 | Stylesheet partials | 0.12.5 | 0.24.6 | 2026-11-27 | #55 |
+| R-PACK-012 | Pack reference gallery and site sections | 0.30.0 | 0.31.0 | 2026-12-17 | #239 |
 | R-PACK-030 | User guide: installation and defined terms | 0.12.12 | 0.19.17 | 2026-11-29 | #79 |
 | R-PACK-032 | NLS faithful to the 1968 demonstration | 0.16.0 | 0.23.1 | 2026-11-28 | #108 |
 | R-PACK-033 | SGI IRIX pack | 0.19.27 | 0.23.1 | 2026-11-29 | #134 |
@@ -40,7 +42,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-TOOL-010 | The diagnostics list: mockitdown-diagnostics | 0.12.12 | 0.13.19 | 2026-11-28 | #40 |
 | R-TOOL-014 | Sections and the canvas round trip | 0.14.0 | 0.14.5 | 2026-11-28 | #90 |
 
-## Not started (13)
+## Not started (16)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -55,10 +57,13 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-004 | Element definitions | — | 0.26.13 |  |  |
 | R-PACK-005 | Pack selection | — | 0.26.7 |  |  |
 | R-PACK-006 | Design tokens | — | 0.26.7 |  |  |
+| R-PACK-055 | Xerox GlobalView pack | — | 0.31.0 |  |  |
+| R-PACK-056 | Magic Cap pack | — | 0.31.0 |  |  |
+| R-PACK-057 | Microsoft Bob pack | — | 0.31.0 |  |  |
 | R-REND-009 | Presentations and navigation composition | — | 0.26.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.26.7 |  |  |
 
-## Implemented (132)
+## Implemented (131)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -86,7 +91,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-DEV-005 | Device chrome | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
 | R-DEV-006 | Isolation from the host page | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-DEV-007 | Additional chrome kinds | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
-| R-DEV-008 | Fit frames: natural width and presentations | 0.26.16 | 0.26.16 | 2026-12-15 | #196 |
+| R-DEV-008 | Fit frames: natural width and presentations | 0.30.4 | 0.30.4 | 2026-12-18 | #235 |
 | R-DEV-009 | The macOS menu bar | 0.27.2 | 0.27.2 | 2026-12-16 | #216 |
 | R-DEV-010 | Multi-platform chrome for SwiftUI | 0.26.15 | 0.26.15 | 2026-12-15 | #195 |
 | R-DEV-011 | watchOS, visionOS and tvOS forms | 0.26.23 | 0.26.23 | 2026-12-16 | #215 |
@@ -95,7 +100,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-DIAG-004 | The error box | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
 | R-EDIT-002 | Edit API: insert, remove and move | 0.13.9 | 0.13.9 | 2026-11-28 | #30 |
 | R-EDIT-003 | Edit API: arguments, modifiers and identifiers | 0.12.18 | 0.12.18 | 2026-11-27 | #22 |
-| R-EDIT-005 | The design document module | 0.13.3 | 0.13.3 | 2026-11-28 | #24 |
+| R-EDIT-005 | The design document module | 0.13.3 | 0.13.3 | 2026-12-18 | #249 |
 | R-EDIT-006 | The design session and its events | 0.24.3 | 0.24.3 | 2026-12-14 | #158 |
 | R-EDIT-007 | Undo and redo history | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-EDIT-008 | Commands: duplicate, clipboard, move and multi-select | 0.14.4 | 0.14.4 | 2026-11-28 | #88 |
@@ -117,21 +122,19 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-MDX-006 | Compatibility with instant navigation | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-001 | Pack directory layout and lookup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-003 | Pack inheritance | 0.25.15 | 0.25.15 | 2026-12-14 | #173 |
-| R-PACK-008 | Shipped packs | 0.30.0 | 0.30.0 | 2026-12-17 | #241 |
-| R-PACK-009 | The core vocabulary | 0.27.1 | 0.27.1 | 2026-12-16 | #216 |
-| R-PACK-010 | Hidden packs | 0.12.13 | 0.12.13 | 2026-11-27 | #61 |
-| R-PACK-012 | Pack reference gallery and site sections | 0.30.0 | 0.30.0 | 2026-12-17 | #239 |
+| R-PACK-009 | The core vocabulary | 0.30.5 | 0.30.5 | 2026-12-18 | #233 |
 | R-PACK-013 | Element samples | 0.26.16 | 0.26.16 | 2026-12-15 | #196 |
-| R-PACK-014 | SwiftUI control styles | 0.27.1 | 0.27.1 | 2026-12-16 | #216 |
+| R-PACK-014 | SwiftUI control styles | 0.30.5 | 0.30.5 | 2026-12-18 | #233 |
 | R-PACK-015 | SwiftUI presentations and navigation | 0.27.1 | 0.27.1 | 2026-12-16 | #216 |
 | R-PACK-016 | Role rules | 0.23.4 | 0.23.4 | 2026-12-14 | #85 |
 | R-PACK-017 | Typed parameters and modifiers | 0.13.12 | 0.13.12 | 2026-11-28 | #33 |
+| R-PACK-018 | Stylesheet partials | 0.24.6 | 0.24.6 | 2026-12-18 | #247 |
 | R-PACK-019 | Amiga Workbench pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
-| R-PACK-020 | Windows 1.0 in its default colours | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
+| R-PACK-020 | Windows 1.0 in its default colours | 0.30.4 | 0.30.4 | 2026-12-18 | #235 |
 | R-PACK-021 | Apple IIgs GS/OS beyond the Finder window | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
 | R-PACK-022 | Atari ST GEM pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
 | R-PACK-023 | GEOS pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
-| R-PACK-024 | RISC OS pack | 0.27.1 | 0.27.1 | 2026-12-16 | #216 |
+| R-PACK-024 | RISC OS pack | 0.30.5 | 0.30.5 | 2026-12-18 | #233 |
 | R-PACK-025 | BeOS pack | 0.27.7 | 0.27.7 | 2026-12-16 | #227 |
 | R-PACK-026 | Apple Newton pack | 0.30.1 | 0.30.1 | 2026-12-17 | #239 |
 | R-PACK-027 | Palm OS pack | 0.27.4 | 0.27.4 | 2026-12-16 | #222 |
@@ -145,19 +148,20 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-038 | Visi On pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
 | R-PACK-039 | Sun NeWS pack | 0.23.23 | 0.23.23 | 2026-12-14 | #151 |
 | R-PACK-040 | Classic AppKit pack | 0.25.14 | 0.25.14 | 2026-12-14 | #172 |
-| R-PACK-041 | Mac Catalyst pack | 0.27.1 | 0.27.1 | 2026-12-16 | #216 |
+| R-PACK-041 | Mac Catalyst pack | 0.30.5 | 0.30.5 | 2026-12-18 | #233 |
 | R-PACK-042 | Fluent UI React v9 pack | 0.27.4 | 0.27.4 | 2026-12-16 | #222 |
 | R-PACK-043 | Ionic pack | 0.25.27 | 0.25.27 | 2026-12-15 | #186 |
 | R-PACK-044 | Chakra UI v3 pack | 0.27.4 | 0.27.4 | 2026-12-16 | #222 |
 | R-PACK-045 | Mantine pack | 0.27.4 | 0.27.4 | 2026-12-16 | #222 |
 | R-PACK-046 | Flutter pack | 0.25.28 | 0.25.28 | 2026-12-15 | #187 |
 | R-PACK-047 | Platforms of a pack | 0.27.6 | 0.27.6 | 2026-12-16 | #234 |
-| R-PACK-048 | SwiftUI by platform | 0.27.1 | 0.27.1 | 2026-12-16 | #216 |
-| R-PACK-049 | History section of the example site | 0.27.5 | 0.27.5 | 2026-12-17 | #231 |
+| R-PACK-048 | SwiftUI by platform | 0.30.5 | 0.30.5 | 2026-12-18 | #233 |
+| R-PACK-049 | History section of the example site | 0.30.4 | 0.30.4 | 2026-12-18 | #235 |
 | R-PACK-050 | OPENSTEP pack | 0.29.2 | 0.29.2 | 2026-12-17 | #237 |
 | R-PACK-051 | Psion Series 3a pack | 0.30.1 | 0.30.1 | 2026-12-17 | #239 |
-| R-PACK-052 | Apple II DeskTop pack | 0.30.2 | 0.30.2 | 2026-12-17 | #240 |
+| R-PACK-052 | Apple II DeskTop pack | 0.30.2 | 0.30.2 | 2026-12-18 | #242 |
 | R-PACK-053 | QNX Photon pack | 0.30.3 | 0.30.3 | 2026-12-17 | #241 |
+| R-PACK-054 | OS/2 Warp 4 pack | 0.31.1 | 0.31.1 | 2026-12-20 | #254 |
 | R-REND-001 | Figure structure | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-002 | Role markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-003 | Attributes on the markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
@@ -186,7 +190,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-TOOL-012 | Mockup frames: labels, moving, renaming and placement | 0.13.21 | 0.13.21 | 2026-11-28 | #42 |
 | R-TOOL-013 | The active mockup and inactive previews | 0.14.0 | 0.14.0 | 2026-11-28 | #88 |
 | R-TOOL-015 | New mockups from templates | 0.26.21 | 0.26.21 | 2026-12-16 | #214 |
-| R-WEB-001 | TypeScript package and core | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
+| R-WEB-001 | TypeScript package and core | 0.26.18 | 0.26.18 | 2026-12-18 | #249 |
 | R-WEB-002 | The mockitdown-mockup element | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-WEB-003 | Development server | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-WEB-004 | Pack gallery test page | 0.27.5 | 0.27.5 | 2026-12-16 | #223 |

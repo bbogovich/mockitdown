@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.31.1 | 2026-12-20 | `PACK.5` | as built (#254): os2 pack, OS/2 Warp 4 (1996, IBM's press release of 25 September 1996), after cde; 800 x 600 desktop, 640 x 480 screen and phone; WarpCenter, folder views, notebook and the PM controls named; title buttons read as close, hide, maximise; examples os2-desktop, os2-running and os2-drives; notice from IBM's 2008 trademark list; TC-1, TC-M1 |
 | 0.31.0 | 2026-12-19 | `PACK.1`, `PACK.5` | OS/2 Warp 4, Xerox GlobalView, Magic Cap and Microsoft Bob packs: R-PACK-054 to R-PACK-057; group orders |
 | 0.30.6 | 2026-12-18 | `PACK.1` | As built (#236): R-PACK-008.C1, avalonia follows Avalonia UI 12 with the Fluent theme; catalogue regenerated |
 | 0.30.5 | 2026-12-18 | `PACK.1`, `PACK.5` | As built (#233): pickerStyle on a container (R-PACK-009.C2); a symbol-only Button icon-only and the swiftui button badge clear of its content (R-PACK-014.C21, C22); the Mac alert's generic icon and a form link without its destination (R-PACK-048.C17, C18); catalyst's UIColorWell takes its stack's alignment (R-PACK-041.C8); riscos's bell (R-PACK-024.C12) |

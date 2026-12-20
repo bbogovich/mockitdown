@@ -1,14 +1,14 @@
 ---
 title: "Packs: the later retro packs"
-impl_version: 0.3.234
+impl_version: 0.3.238
 status: draft
-updated: 2026-12-18
+updated: 2026-12-20
 page_id: IMPL.PACKS.RETRO2
 ---
 
 # Packs: the later retro packs
 
-Part of [Packs](packs.md) (A-PACK-2), continuing [the period and retro packs](packs-retro.md) (which holds the period rules these packs use): one section per pack, from `gsos` and `amiga` through `gem`, `geos`, `riscos`, `beos`, the handhelds, `irix`, `xerox-alto`, `perq`, `visi-on` and `news`, then `openstep`, `psion`, `apple2-desktop` and `qnx-photon`. Realizes R-PACK-019 and R-PACK-021 to R-PACK-029, R-PACK-033, R-PACK-036 to R-PACK-039 and R-PACK-050 to R-PACK-053.
+Part of [Packs](packs.md) (A-PACK-2), continuing [the period and retro packs](packs-retro.md) (which holds the period rules these packs use): one section per pack, from `gsos` and `amiga` through `gem`, `geos`, `riscos`, `beos`, the handhelds, `irix`, `xerox-alto`, `perq`, `visi-on` and `news`, then `openstep`, `psion`, `apple2-desktop`, `qnx-photon` and `os2`. Realizes R-PACK-019 and R-PACK-021 to R-PACK-029, R-PACK-033, R-PACK-036 to R-PACK-039 and R-PACK-050 to R-PACK-054.
 
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
 
@@ -635,6 +635,21 @@ The Photon microGUI of QNX Momentics 6.2.1 (QNX Software Systems, 2003); modules
 
 The period: `truecolor` palette, `imagery: photo`, `iconFallback: text`. Examples `qnx-photon-desktop`, `qnx-photon-running`, `qnx-photon-file-manager`; conformance cases `qnx-photon-screen`, `pack-qnx-photon` and `pack-qnx-photon-own-1` to `-3` (963 cases); the pack page `python/examples/site/docs/retro/qnx-photon.md`; History's section "QNX and Photon". The trademark notice names BlackBerry Limited. Tests: IT-121 (`test_retro_qnx_photon.py`, `retro-qnx-photon.spec.mjs`), `period.spec.mjs`.
 
+## OS/2 Warp 4 — `shared/packs/os2/` (R-PACK-054)
+
+IBM's OS/2 Warp 4 with its Workplace Shell (1996, from IBM's press release of 25 September 1996); modules `OS2`, `WorkplaceShell`, `PresentationManager`; Retro group, after `cde` and before `openstep`. Sizes: `desktop` 800 × 600, `wide` and `tablet` 1024 × 768 in a window, `screen` and `phone` the 640 × 480 screen of GUIdebook's screenshots with chrome `none`. `pack.css` is 326 lines and imports no partial: no other pack draws Presentation Manager's look (R-PACK-018.C9).
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| Colour | tokens | measured in GUIdebook's screenshots: panels `#cfcfcf`, frame `#828282`, focused title bar `#2800aa` with white text, unfocused `#828282` with `#cfcfcf` text, selection `#0000aa`, list selection `#828282`, desktop `#0000ff` to `#0000aa` to `#000055`, the notebook's seven tab colours `tab-1` to `tab-7`; dark turns the greys round and keeps the blues, the title text and the command prompt |
+| Desktop, WarpCenter | `Desktop`, `DesktopObject`, `WarpCenter`, `WarpButton`, `WindowList`, `WarpCenterButton`, `DriveMonitor`, `WarpCenterClock` | the WarpCenter 22 points high along the top, its window list a menu that opens downward; objects with their names under them |
+| Windows, folders | `Window`, `Folder`, `IconView`, `FolderObject`, `TreeView`, `DetailsView`, `MenuBar`, `Pulldown`, `OS2Window` | a raised frame, the system menu at the left of an 18-point title bar, three title buttons at the right (`--o2-btn-close`, `--o2-btn-hide`, `--o2-btn-max`, SVG data URLs); the tree's plus and minus boxes; the OS/2 window grey on black |
+| Notebook | `Notebook`, `NotebookPage` | major tabs along the top, each in its own colour (`var(--mkd-tab-1)` to `-7`), the blue arrow after them; the page's title, its "Page n of m" and the turned corner (`--o2-corner`) |
+| Controls | `PushButton`, `CheckBox`, `RadioButton`, `EntryField`, `ListBox`, `ComboBox`, `SpinButton`, `Slider`, `ScrollBar`, `ValueSet`, `StaticText`, `GroupBox`, `MessageBox` | raised and sunken edges as inset shadows (`--o2-raised`, `--o2-sunken`), a toast's raised edge as a border; a search field without a magnifier |
+| Glyphs | 53 of the pack's own | desktop objects, folders, drives, WarpCenter buttons, settings objects, alert kinds, arrows; a sans-serif stand-in for the font, no IBM or OS/2 artwork |
+
+The period: `truecolor` palette, `imagery: photo`, `iconFallback: text`. Examples `os2-desktop`, `os2-running`, `os2-drives`; conformance cases `os2-screen`, `pack-os2` and `pack-os2-own-1` to `-3` (971 cases); the pack page `python/examples/site/docs/retro/os2.md`, which says which title button is which is the pack's reading; History's section "OS/2 and the Workplace Shell". The trademark notice follows IBM's trademark list of 2008. Tests: IT-124 (`test_retro_os2.py`, `retro-os2.spec.mjs`), `period.spec.mjs`.
+
 ## Revision history
 
 | Version | Date | Change |
@@ -645,3 +660,4 @@ The period: `truecolor` palette, `imagery: photo`, `iconFallback: text`. Example
 | 0.3.228 | 2026-12-18 | `gsos` and `apple2-desktop` share the partial `apple2-1bit.css`; renders unchanged (R-PACK-018.C9, #242) |
 | 0.3.230 | 2026-12-18 | `riscos`: the bell its own glyph, without the red marks of `alarm` (R-PACK-024.C12, #233) |
 | 0.3.234 | 2026-12-18 | `palm`, `psion` and `newton` share 33 rules through `_partials/mono-handheld.css`, `palm` and `psion` 35 more through `_partials/mono-handheld-2x.css`; renders unchanged (R-PACK-018.C9, #246) |
+| 0.3.238 | 2026-12-20 | `os2`: OS/2 Warp 4 with the Workplace Shell (R-PACK-054, #254) |

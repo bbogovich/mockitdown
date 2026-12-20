@@ -202,7 +202,7 @@ R-PACK-050 | requirements | active | 0.29.2 r2 | PACK.5 | OPENSTEP pack
 R-PACK-051 | requirements | active | 0.30.1 r1 | PACK.5 | Psion Series 3a pack
 R-PACK-052 | requirements | active | 0.30.2 r1 | PACK.5 | Apple II DeskTop pack
 R-PACK-053 | requirements | active | 0.30.3 r1 | PACK.5 | QNX Photon pack
-R-PACK-054 | requirements | active | 0.31.0 r0 | PACK.5 | OS/2 Warp 4 pack
+R-PACK-054 | requirements | active | 0.31.1 r1 | PACK.5 | OS/2 Warp 4 pack
 R-PACK-055 | requirements | active | 0.31.0 r0 | PACK.5 | Xerox GlobalView pack
 R-PACK-056 | requirements | active | 0.31.0 r0 | PACK.5 | Magic Cap pack
 R-PACK-057 | requirements | active | 0.31.0 r0 | PACK.5 | Microsoft Bob pack
