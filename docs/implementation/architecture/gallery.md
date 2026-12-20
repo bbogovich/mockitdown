@@ -1,8 +1,8 @@
 ---
 title: The pack gallery
-impl_version: 0.3.208
+impl_version: 0.3.241
 status: draft
-updated: 2026-12-16
+updated: 2026-12-20
 page_id: IMPL.GALLERY
 ---
 
@@ -204,8 +204,8 @@ They avoid elements whose pack versions mean something else: `admin-console` bui
 from `NavItem`s, not `Sidebar`, because PrimeVue's `Sidebar` (the `prime` pack) is an overlay drawer.
 On the 640-pixel retro screens (`win31`, `win95`, …) some wide layouts (`kanban-board`, `mail-client`) are clipped at
 the window's right edge, as a real application at that resolution would be. `admin-console` and `data-table` are not
-(R-PACK-008.C47, #200): fourteen retro packs show `admin-console-compact` (four figures in two rows, the donut and a
-table of three columns, no area chart, icons, breadcrumb or changes) and `lisa`, `mac-classic`, `win1` and `win2`
+(R-PACK-008.C47, #200): seventeen retro packs show `admin-console-compact` (four figures in two rows, the donut and a
+table of three columns, no area chart, icons, breadcrumb or changes; `ms-bob` the latest, #257), `psion` `admin-console-short`, and `lisa`, `mac-classic`, `win1` and `win2`
 `data-table-compact` (three columns and rows, a search field and one button). `data-table` itself drops Email and
 Joined on a phone by `minDevice` (R-PACK-009.C4).
 
@@ -373,3 +373,4 @@ checks the gallery in Chromium. See [Build and publish](../build-publish.md#the-
 | 0.3.198 | 2026-12-16 | A shared example that names a device the platform lacks is drawn on the platform's widest form (R-PACK-047.C7, R-WEB-004.C9, C22, #211) |
 | 0.3.201 | 2026-12-16 | `admin-console` and `data-table` fit their screens; their compact variants (R-PACK-008.C47, #200) |
 | 0.3.208 | 2026-12-16 | The home page installs the library from a build of the repository; no release is assumed (R-WEB-006.C4, #221) |
+| 0.3.241 | 2026-12-20 | `ms-bob` shows `admin-console-compact`; seventeen packs show it (R-PACK-008.C47, #257) |

@@ -1,6 +1,6 @@
 ---
 title: "Packs: the later retro packs"
-impl_version: 0.3.240
+impl_version: 0.3.241
 status: draft
 updated: 2026-12-20
 page_id: IMPL.PACKS.RETRO2
@@ -8,7 +8,7 @@ page_id: IMPL.PACKS.RETRO2
 
 # Packs: the later retro packs
 
-Part of [Packs](packs.md) (A-PACK-2), continuing [the period and retro packs](packs-retro.md) (which holds the period rules these packs use): one section per pack, from `gsos` and `amiga` through `gem`, `geos`, `riscos`, `beos`, the handhelds, `irix`, `xerox-alto`, `perq`, `visi-on` and `news`, then `openstep`, `psion`, `apple2-desktop`, `qnx-photon`, `os2`, `globalview` and `magic-cap`. Realizes R-PACK-019 and R-PACK-021 to R-PACK-029, R-PACK-033, R-PACK-036 to R-PACK-039 and R-PACK-050 to R-PACK-055.
+Part of [Packs](packs.md) (A-PACK-2), continuing [the period and retro packs](packs-retro.md) (which holds the period rules these packs use): one section per pack, from `gsos` and `amiga` through `gem`, `geos`, `riscos`, `beos`, the handhelds, `irix`, `xerox-alto`, `perq`, `visi-on` and `news`, then `openstep`, `psion`, `apple2-desktop`, `qnx-photon`, `os2`, `globalview`, `magic-cap` and `ms-bob`. Realizes R-PACK-019 and R-PACK-021 to R-PACK-029, R-PACK-033, R-PACK-036 to R-PACK-039 and R-PACK-050 to R-PACK-057.
 
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
 
@@ -679,6 +679,21 @@ General Magic's Magic Cap 1.0 on Sony's Magic Link PIC-1000 (September 1994, fro
 
 The period: greyscale palette of four greys, `imagery: dither-palette`, `iconFallback: text`. Shared toasts, segmented controls and search fields follow R-PACK-031.C5 in the pack's own forms. Examples `magic-cap-desktop`, `magic-cap-running`, `magic-cap-hallway`; conformance cases `magic-cap-screen`, `pack-magic-cap` and `pack-magic-cap-own-1` to `-3` (980 cases); the pack page `python/examples/site/docs/packs/magic-cap.md`, which shows where the sources differ on the Magic Link's month; History's section "General Magic and Magic Cap" on the handhelds page. The trademark notice names General Magic, Inc. (bankrupt from December 2002) and Icras, Inc. (2000), and no current owner. Tests: IT-126 (`test_retro_magic_cap.py`, `retro-magic-cap.spec.mjs`), IT-115 (group place).
 
+## Microsoft Bob 1.0 — `shared/packs/ms-bob/` (R-PACK-057)
+
+Microsoft Bob 1.0, Microsoft's social interface for Windows 3.1 (1995: general availability 10 March 1995 in Microsoft's support lifecycle, in stores 31 March 1995 in PC World's history); modules `MicrosoftBob`, `Bob`; Retro group, after `irix` and before `win95`. Device `desktop`, every device form Bob's whole 640 × 480 screen (the README of Bob 1.00a, Lineback's screenshots), chrome `none`.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| Colour | tokens | colours of the 216-colour cube Bob's pictures were dithered to (each channel `00`, `31`, `63`, `9c`, `ce` or `ff`), each measured in Lineback's screenshots except three the pack page marks as its own: the family room's orange wall `#ce6331` with its trim, the wooden floor `#ce9c31`, the balloon `#ffffce`, black outlines, the exit sign's dark plate `#630031` with green letters `#00ff00`, the front door `#ce0031`; the dark scheme takes every colour one step down the cube (Bob had no dark mode), except the guide's plate `#310000`, kept so the guide's black outline stays visible |
+| Rooms | `Room` (`.names()` → the objects' names shown), `RoomObject` (`.wall()`, `.selected()`), `Ornament` | a room is the wall behind (its upper part) and the floor in front with a trim between, the objects in a row along the floor, `.wall()` ones on the wall; an object a 64-point glyph with its name on a pale tag below when the room is `.names()` (F1 in Bob) or it is selected; ornaments open nothing and have no tag |
+| Guide | `Guide`, `GuideBalloon`, `BalloonOption`, `BalloonButton` (`.variant(.cancel)`), `ExitSign` | the guide absolutely placed at the bottom right, the pack's own teapot glyph on a dark plate with rounded upper corners; the balloon pale yellow with a 2-point black outline, round corners and a tail pointing down at the guide, above it in a room and to its left in a program; options with a round gold bullet; OK and Cancel white pills with a green check or a red cross; the exit sign a dark plate in the bottom right corner |
+| Programs | `ProgramScreen`, `BalloonBar`, `StyleButton`, `LetterPage`, `CalendarBook`, `BookTabs`, `DayLine`, `AccountBook`, `CheckForm`, `CheckField`, `ShelfButton`, `AddressBook` | a program fills the screen on its wooden backdrop, its picture above (the letter on a framed page, the calendar and the address book as open books with tabs, the checkbook's register and check form) and its balloon of choices below beside the guide, large square style buttons |
+| Front door | `FrontDoor`, `DoorKnocker` | the house's clapboard wall, a red panelled door in its frame, a round gold knocker; the guide asks who is knocking |
+| Glyphs | 20 of the pack's own (the teapot, letter, calendar, checkbook, address book, household, mailbox, finance, globe, clock, door, window, plant, lamp, picture, bookcase, armchair, knocker, check, cross) | `period.icons` maps the core icons to them; the check and cross of the balloon buttons and a shared switch's check are SVG masks in `pack.css` (275 lines, no partial: no built pack shares Bob's look) |
+
+The period: the 216 colours of the cube as palette, `imagery: dither-palette`, `iconFallback: text`; letters a font stand-in (Times New Roman, Times, Liberation Serif). Shared toasts, segmented controls and search fields follow R-PACK-031.C5 in the pack's own forms (a toast a balloon in the middle of the screen, a segmented control a row of round gold buttons, a search field without its magnifier). Examples `ms-bob-desktop`, `ms-bob-running` (the letter writer), `ms-bob-front-door`; on the 640 × 480 screen the shared `admin-console` is shown as `admin-console-compact` (R-PACK-008.C47); conformance cases `ms-bob-screen`, `pack-ms-bob` and `pack-ms-bob-own-1` and `-2` (984 cases); the pack page `python/examples/site/docs/retro/ms-bob.md`, which shows where the sources differ on the release day (10 or 31 March 1995); History's section "Microsoft Bob and the social interface" on the mainstream desktop page. The guide is Tilly, a teapot of the pack's own, not one of Bob's guides; no smiling face or Microsoft logo is drawn. The trademark notice follows Microsoft's trademark list. Tests: IT-127 (`test_retro_ms_bob.py`, `retro-ms-bob.spec.mjs`), `period.spec.mjs`.
+
 ## Revision history
 
 | Version | Date | Change |
@@ -692,3 +707,4 @@ The period: greyscale palette of four greys, `imagery: dither-palette`, `iconFal
 | 0.3.238 | 2026-12-20 | `os2`: OS/2 Warp 4 with the Workplace Shell (R-PACK-054, #254) |
 | 0.3.239 | 2026-12-20 | `globalview`: Xerox GlobalView 2.1 (R-PACK-055, #255) |
 | 0.3.240 | 2026-12-20 | `magic-cap`: General Magic's Magic Cap 1.0 (R-PACK-056, #256) |
+| 0.3.241 | 2026-12-20 | `ms-bob`: Microsoft Bob 1.0 (R-PACK-057, #257) |
