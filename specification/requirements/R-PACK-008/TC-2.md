@@ -38,7 +38,11 @@ Automated, grown by each pack issue that builds a system's examples:
    Options sheet. `period.spec.mjs` (R-PACK-031.TC-1 steps 2 and 3) checks the palette, icons, pictures
    and controls of C15 for the pack. `retro-xerox-star.spec.mjs` (test "TC-2: the Paragraph Properties sheet …"), in the
    pack's letters and in wider ones: every field and choice of the running example's property sheet lies inside the
-   sheet (C14, C15).
+   sheet (C14, C15). `retro-xerox-star.spec.mjs` (test "TC-2: names inside the xerox-star pictograms …") draws each of the
+   three examples alone: in the pack's letters no word of a name inside a document's, record file's or folder's pictogram
+   is broken across lines ("Customers", "Blank Document"), and in those and in wider letters no part of an icon lies
+   outside it; `XeroxStarPackTests` finds the pictogram name wrapping with `overflow-wrap: break-word`, not
+   `anywhere` (C14).
 5. `lisa` (C16, C17): `python/tests/test_retro_lisa.py` (`LisaPackTests`): the pack's own examples are,
    in index order, `lisa-desktop`, `lisa-running` and `lisa-draw`, each with `packs: ["lisa"]`, device
    `desktop`, chrome `none`, a title starting "Lisa Office System: " (the mimics naming LisaWrite and

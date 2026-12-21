@@ -146,7 +146,7 @@ on white in both appearances).
 | Icons | `DriveIcon` (label, params `kind`, `title`), `TrashIcon`, `FolderIcon`, `ProgramIcon`, `FileIcon` (label) | the pack's 32 × 32 bitmap glyphs (`drive`, `trash`, `folder`, `program`, `document`), drawn 32 × 64 by `transform: scaleY(2)`; their white parts (`.gem-w`) filled `paper`; the drive letter is `content: attr(data-kind)` on the label's `::after`; a selected icon swaps ink and paper |
 | Menus | `MenuBar` (toolbar), `MenuTitle` (menu), `MenuItem` (menuitem), `MenuSeparator` (divider) | a white bar with a 2px rule; an open title inverted; the popup white with a black `2px 1px` border and a `1px 2px` black shadow; a disabled item under `--gem-ghost`; a separator a dashed line under the same dots |
 | Windows | `Window` (card), `ControlPanel` (card, `variant: accessory`), `InfoLine` (text) | the header is the mover (`--gem-dither`, the title on a white field), its `::before` the close box and, for `Window`, `::after` the full box; `[data-state="inactive"]` (`.inactive()`) leaves it white without the boxes and the scroll bars empty; the card's `::before` / `::after` draw the right and bottom scroll bars (arrows, a white slider, the dithered well), the body's `::after` the size box; `InfoLine` as a window's first child spans the window under the title and moves the right scroll bar below it (`:has()`) |
-| Dialogs | `Alert` (dialog, `variant: alert`), `Dialog` (`modal`), `ItemSelector` (`selector`, inline, OK and Cancel), `DesktopInfo` (`about`, inline) | a `4px 2px` black frame round a thin inner rule (inset shadows); an alert a grid with its 32-point icon (`exclamation`, `question`, `stop` glyphs) left of the message and buttons; the selector's list carries its own scroll bar; the Desktop Info box stacks the title, the `atari-logo` glyph at 48 points, the copyright and OK |
+| Dialogs | `Alert` (dialog, `variant: alert`), `Dialog` (`modal`), `ItemSelector` (`selector`, inline, OK and Cancel), `DesktopInfo` (`about`, inline) | a `4px 2px` black frame round a thin inner rule (inset shadows); an alert a grid with its 32-point icon (`exclamation`, `question`, `stop` glyphs) left of the title, message and buttons, the title (`params: ["title"]`, the first argument) left-aligned as the first line of the text, so `Alert("Weather", message: …)` keeps both (#251); the selector's list carries its own scroll bar; the Desktop Info box stacks the title, the `atari-logo` glyph at 48 points, the copyright and OK |
 | Controls | `ExitButton`, `DefaultButton` (button), `Slider` (slider) | rectangular buttons, the default (`default`, `primary`) with a `4px 3px` border, a selected one inverted, a disabled one under `--gem-ghost`; the slider's well reaches under half the thumb at each end through transparent side borders, its frame drawn by shadows |
 
 The period (R-PACK-031): `palette` `{light: four colours, dark: black and white}`, ten glyphs (the five
@@ -476,7 +476,9 @@ six-line run of another pack's, so it includes no partial (R-PACK-033.C12).
 ## Xerox Alto — `shared/packs/xerox-alto/` (R-PACK-036)
 
 The Alto's display, 606 × 808 portrait and one bit deep, with the four programs people know it by. Sizes are read from
-the GUI Gallery's SALTO screenshots (SRC-29#refs), one Alto pixel a point. The dark tokens are a copy of the light ones.
+the GUI Gallery's SALTO screenshots (SRC-29#refs), one Alto pixel a point. The width is the Alto Hardware Manual's
+(August 1976, §1.0 and §4.1: "606 points horizontally"); PARC's 1979 report CSL-79-11 counts 608, the 38 sixteen-bit
+words of a line of the bitmap, and the pack page and History show both (#251). The dark tokens are a copy of the light ones.
 
 | Part | Elements | How it is drawn |
 |---|---|---|
@@ -711,3 +713,4 @@ The period: the 216 colours of the cube as palette, `imagery: dither-palette`, `
 | 0.3.240 | 2026-12-20 | `magic-cap`: General Magic's Magic Cap 1.0 (R-PACK-056, #256) |
 | 0.3.241 | 2026-12-20 | `ms-bob`: Microsoft Bob 1.0 (R-PACK-057, #257) |
 | 0.3.242 | 2026-12-21 | Leftovers of #254 and #255: `os2`'s magnifier in the ink colour, `globalview`'s purple icons with a white name in a yellow border and samples for its last six elements, `xerox-alto`'s notice naming XRX Brandco LLC (R-PACK-054, R-PACK-055, R-PACK-036, R-PACK-013.C4, #258) |
+| 0.3.243 | 2026-12-21 | `gem`'s alert keeps its title and its message; the Alto's width settled from the Hardware Manual (606 shown, 608 stored) (#251) |

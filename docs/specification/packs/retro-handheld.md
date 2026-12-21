@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.31.5
+spec_version: 0.31.6
 status: draft
 updated: 2026-12-21
 page_id: PACK.5
@@ -446,7 +446,7 @@ New tests, written by the issue that builds the pack:
    light and dark tokens of C3 (light colours only the four, dark only black and white), and every element C8
    names with its role; `DriveIcon("A")` renders its letter, "FLOPPY DISK" and the glyph `gem:drive`,
    `TrashIcon()` "TRASH" and `gem:trash`, `InfoLine()` its default text, an `Alert` each of the three icons and
-   a primary button, the `ItemSelector` sample its title, both fields, a list, OK and Cancel; the stylesheet
+   a primary button, `Alert("Weather", message: …)` both its title and its message, the `ItemSelector` sample its title, both fields, a list, OK and Cancel; the stylesheet
    holds the parts of C4 to C7; the pack is placed after `mac-classic` and before `win1` (C1–C8).
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
@@ -460,7 +460,9 @@ New tests, written by the issue that builds the pack:
    plain white, the info line counts bytes and items; an `Alert` shows `gem:exclamation` and its default
    button border is thicker than its other buttons'; the `ItemSelector` shows ITEM SELECTOR, a Directory
    field, a Selection field, a list and OK and Cancel; in dark the desktop is a black and white dither and
-   windows stay white (C3–C7).
+   windows stay white (C3–C7). Its test "TC-1: a gem alert shows its title and its message" draws
+   `Alert("Weather", message: …)` alone: the title and the message both show, the message under the title and
+   aligned with it, both right of the icon (C7).
 4. The conformance case `gem-screen` exists and both variants match it; `test_no_duplicated_css_runs`
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C10).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["gem"]`
@@ -496,7 +498,7 @@ clause).
 | C4 | The desktop MUST be green, with the drive icons (floppy disks `A` and `B`, labelled "FLOPPY DISK") stacked down the left from the top and the trash can at the bottom left when they are not positioned, each icon a black-and-white 32 × 32 bitmap (one of the pack's glyphs) drawn 64 points tall, as a medium-resolution pixel is, with its label in a white box below; a drive is a file drawer with its letter on the drawer, and a selected icon is drawn inverted. |
 | C5 | The menu bar MUST be white across the top with the titles Desk, File, View and Options; a menu MUST drop down when the pointer rests on its title (no click), as a white box with a black border and a one-point shadow, disabled items in a grey dither and separators a dimmed row of dashes. |
 | C6 | A window MUST have a white title bar (the mover) filled with a dither pattern when the window is active, the close box at its left and the full box at its right, an info line under the title ("123456 bytes used in 12 items."), scroll arrows and dithered slider wells on the right and bottom, and the size box at the bottom right; an inactive window (`.inactive()`) MUST keep a plain white title bar without the close and full boxes, and empty scroll bars. |
-| C7 | An alert MUST show one of the exclamation, question or stop icons and up to three exit buttons, the default one with a thick border; the `ItemSelector` MUST show the GEM file selector: the title ITEM SELECTOR, Directory and Selection fields, the file list with its scroll bar, and OK and Cancel. |
+| C7 | An alert MUST show one of the exclamation, question or stop icons, its title (the first argument) as the first line of its text beside the icon and its message under it, and up to three exit buttons, the default one with a thick border; the `ItemSelector` MUST show the GEM file selector: the title ITEM SELECTOR, Directory and Selection fields, the file list with its scroll bar, and OK and Cancel. |
 | C8 | The pack MUST define at least `Desktop`, `DriveIcon`, `TrashIcon`, `FolderIcon`, `ProgramIcon`, `FileIcon`, `MenuBar`, `MenuTitle`, `MenuItem`, `MenuSeparator`, `Window`, `InfoLine`, `Alert`, `Dialog`, `ExitButton`, `DefaultButton`, `ItemSelector`, `ControlPanel` (the desk accessory with its colour sliders), `Slider` and `DesktopInfo` (the Desk menu's Desktop Info box). |
 | C9 | The pack MUST declare a `sample` (R-PACK-013.C1) for each of its own elements whose generic sample would show nothing of its job, and the gallery MUST show at least one complete example of the system: the pattern `gem-desktop` of `shared/patterns/` with `"packs": ["gem"]`, device `desktop` and chrome `none` (R-WEB-004.C14), the menu bar, drives A (selected) and B down the left, the trash can at the bottom left, and drive A's active window, its folders, programs and files under the info line, over drive B's inactive one. |
 | C10 | Rules the pack shares with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9), and the conformance corpus MUST hold a case `gem-screen` rendering the example of the previous clause with its entry's options (R-REPO-004.C2), generated by `python/tools/gen_conformance.py` from that pattern file. |
@@ -3466,6 +3468,7 @@ and record any difference on the issue as a finding (fixed in the same issue, or
 
 | Version | Date | Change |
 |---|---|---|
+| 0.31.6 | 2026-12-21 | as built (#251): gem's Alert shows its title (the first argument) as the first line of its text and its message under it, where the first argument used to replace the message (R-PACK-022.C7); a name inside a xerox-star pictogram breaks between its words, and inside a word only when no line could hold it (R-PACK-008.C14); the tests that check both |
 | 0.31.5 | 2026-12-21 | as built (#258): C12's notice names XRX Brandco LLC as the owner of Xerox, as Xerox's website terms state it, and says Alto is not on Xerox's current trademark list; the pack page cites both Xerox pages |
 | 0.31.4 | 2026-12-20 | R-PACK-057 as built (#257): Microsoft Bob 1.0, labelled 'Microsoft Bob (1995)' after Microsoft's support lifecycle (general availability 10 March 1995; PC World gives 31 March in stores), between irix and win95; every device the 640 x 480 screen without chrome, 256 colours after the 1.00a README and Lineback, the colour cube as palette; the elements named; the guide Tilly, a teapot of the pack's own, on a dark plate of the pack's own; dark one cube step down, the guide's plate excepted; examples ms-bob-desktop, ms-bob-running (the letter writer) and ms-bob-front-door; the trademark notice; TC-1 and TC-M1 |
 | 0.31.3 | 2026-12-20 | R-PACK-056 as built (#256): label Magic Cap 1.0 (1994) from General Magic's 1996 annual report (Magic Link PIC-1000, September 1994), after psion and before newton; every device the 480 x 320 four-grey screen at 960 x 640 from Sony's PIC-1000 guide, grey values the pack's own; elements named; control bar tools in MacTech's order, the out box on the desk's wall; hallway rooms from Sony's guide; examples magic-cap-desktop, magic-cap-running (a postcard with the stamper's drawer) and magic-cap-hallway; notice from General Magic's 10-K and 8-K and Icras's manual; no partial; TC-1 and TC-M1 |
@@ -3557,6 +3560,7 @@ and record any difference on the issue as a finding (fixed in the same issue, or
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.31.5 | 2026-12-21 | as built (#258): C12's notice names XRX Brandco LLC as the owner of Xerox, as Xerox's website terms state it, and says Alto is not on Xerox's current trademark list; the pack page cites both Xerox pages |
 | 0.31.4 | 2026-12-20 | R-PACK-057 as built (#257): Microsoft Bob 1.0, labelled 'Microsoft Bob (1995)' after Microsoft's support lifecycle (general availability 10 March 1995; PC World gives 31 March in stores), between irix and win95; every device the 640 x 480 screen without chrome, 256 colours after the 1.00a README and Lineback, the colour cube as palette; the elements named; the guide Tilly, a teapot of the pack's own, on a dark plate of the pack's own; dark one cube step down, the guide's plate excepted; examples ms-bob-desktop, ms-bob-running (the letter writer) and ms-bob-front-door; the trademark notice; TC-1 and TC-M1 |
 | 0.31.3 | 2026-12-20 | R-PACK-056 as built (#256): label Magic Cap 1.0 (1994) from General Magic's 1996 annual report (Magic Link PIC-1000, September 1994), after psion and before newton; every device the 480 x 320 four-grey screen at 960 x 640 from Sony's PIC-1000 guide, grey values the pack's own; elements named; control bar tools in MacTech's order, the out box on the desk's wall; hallway rooms from Sony's guide; examples magic-cap-desktop, magic-cap-running (a postcard with the stamper's drawer) and magic-cap-hallway; notice from General Magic's 10-K and 8-K and Icras's manual; no partial; TC-1 and TC-M1 |
 | 0.31.2 | 2026-12-20 | R-PACK-055 as built (#255): label Xerox GlobalView 2.1 (1996) from Xerox's January 1996 What's New, Release Notes and Installation Guide, after cde and before os2; desktop 800 x 600, wide and tablet 1024 x 768, screen and phone the 1024 x 768 workspace of GVWIN.INI; elements named (MessageArea, DesktopIcon, Window, WindowCommand, sheets, ChoiceButtons, FolderList, PopUpMenu, ScrollBar, DocumentPage); examples globalview-desktop, globalview-running and globalview-mail; notice from Xerox's terms; no partial with xerox-star; TC-1 and TC-M1; R-PACK-055 as built (#255): shared examples' toasts, segmented controls and search fields drawn after R-PACK-031.C5 as in xerox-star; six short rules the same as xerox-star's |

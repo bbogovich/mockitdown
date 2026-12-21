@@ -11,7 +11,7 @@ New tests, written by the issue that builds the pack:
    light and dark tokens of C3 (light colours only the four, dark only black and white), and every element C8
    names with its role; `DriveIcon("A")` renders its letter, "FLOPPY DISK" and the glyph `gem:drive`,
    `TrashIcon()` "TRASH" and `gem:trash`, `InfoLine()` its default text, an `Alert` each of the three icons and
-   a primary button, the `ItemSelector` sample its title, both fields, a list, OK and Cancel; the stylesheet
+   a primary button, `Alert("Weather", message: …)` both its title and its message, the `ItemSelector` sample its title, both fields, a list, OK and Cancel; the stylesheet
    holds the parts of C4 to C7; the pack is placed after `mac-classic` and before `win1` (C1–C8).
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
@@ -25,7 +25,9 @@ New tests, written by the issue that builds the pack:
    plain white, the info line counts bytes and items; an `Alert` shows `gem:exclamation` and its default
    button border is thicker than its other buttons'; the `ItemSelector` shows ITEM SELECTOR, a Directory
    field, a Selection field, a list and OK and Cancel; in dark the desktop is a black and white dither and
-   windows stay white (C3–C7).
+   windows stay white (C3–C7). Its test "TC-1: a gem alert shows its title and its message" draws
+   `Alert("Weather", message: …)` alone: the title and the message both show, the message under the title and
+   aligned with it, both right of the icon (C7).
 4. The conformance case `gem-screen` exists and both variants match it; `test_no_duplicated_css_runs`
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C10).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["gem"]`

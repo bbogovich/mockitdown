@@ -4,7 +4,7 @@
 
 Specification .. A requirement is **outdated** when the specification changed it after the version recorded here; `vio-docs ledger diff <ID>` shows the clauses to apply.
 
-## Changes pending (33)
+## Changes pending (32)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -31,7 +31,6 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-MDX-003 | Fence attributes | 0.12.10 | 0.26.13 | 2026-11-29 | #78 |
 | R-PACK-002 | pack.json keys | 0.25.15 | 0.26.13 | 2026-12-15 | #176 |
 | R-PACK-007 | Pack stylesheet rules | 0.26.18 | 0.26.26 | 2026-12-16 | #210 |
-| R-PACK-008 | Shipped packs | 0.3.237 | 0.31.0 | 2026-12-18 | #250 |
 | R-PACK-010 | Hidden packs | 0.3.237 | 0.12.13 | 2026-12-18 | #250 |
 | R-PACK-011 | Argument aliases | 0.8.1 | 0.26.7 | 2026-11-25 | #8 |
 | R-PACK-012 | Pack reference gallery and site sections | 0.30.0 | 0.31.0 | 2026-12-17 | #239 |
@@ -60,7 +59,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-009 | Presentations and navigation composition | — | 0.26.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.26.7 |  |  |
 
-## Implemented (134)
+## Implemented (135)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -119,6 +118,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-MDX-006 | Compatibility with instant navigation | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-001 | Pack directory layout and lookup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-003 | Pack inheritance | 0.25.15 | 0.25.15 | 2026-12-14 | #173 |
+| R-PACK-008 | Shipped packs | 0.31.6 | 0.31.6 | 2026-12-21 | #251 |
 | R-PACK-009 | The core vocabulary | 0.30.5 | 0.30.5 | 2026-12-18 | #233 |
 | R-PACK-013 | Element samples | 0.26.16 | 0.26.16 | 2026-12-15 | #196 |
 | R-PACK-014 | SwiftUI control styles | 0.30.5 | 0.30.5 | 2026-12-18 | #233 |
@@ -129,7 +129,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-019 | Amiga Workbench pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
 | R-PACK-020 | Windows 1.0 in its default colours | 0.30.4 | 0.30.4 | 2026-12-18 | #235 |
 | R-PACK-021 | Apple IIgs GS/OS beyond the Finder window | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
-| R-PACK-022 | Atari ST GEM pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
+| R-PACK-022 | Atari ST GEM pack | 0.31.6 | 0.31.6 | 2026-12-21 | #251 |
 | R-PACK-023 | GEOS pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
 | R-PACK-024 | RISC OS pack | 0.30.5 | 0.30.5 | 2026-12-18 | #233 |
 | R-PACK-025 | BeOS pack | 0.27.7 | 0.27.7 | 2026-12-16 | #227 |
@@ -140,7 +140,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-031 | Period-faithful examples in system packs | 0.25.8 | 0.25.8 | 2026-12-14 | #162 |
 | R-PACK-034 | Salesforce Lightning Design System 2 pack | 0.27.4 | 0.27.4 | 2026-12-16 | #222 |
 | R-PACK-035 | Atlassian Design System pack | 0.27.4 | 0.27.4 | 2026-12-16 | #222 |
-| R-PACK-036 | Xerox Alto pack | 0.31.5 | 0.31.5 | 2026-12-21 | #258 |
+| R-PACK-036 | Xerox Alto pack | 0.31.5 | 0.31.5 | 2026-12-21 | #251 |
 | R-PACK-037 | PERQ pack | 0.23.19 | 0.23.19 | 2026-12-14 | #147 |
 | R-PACK-038 | Visi On pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
 | R-PACK-039 | Sun NeWS pack | 0.23.23 | 0.23.23 | 2026-12-14 | #151 |
