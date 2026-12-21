@@ -1,8 +1,8 @@
 ---
 title: "Packs: the later retro packs"
-impl_version: 0.3.241
+impl_version: 0.3.242
 status: draft
-updated: 2026-12-20
+updated: 2026-12-21
 page_id: IMPL.PACKS.RETRO2
 ---
 
@@ -500,7 +500,9 @@ reads as Markdown emphasis, so write `\\*`, and a line of `~` as strikethrough. 
 
 Compared in Chromium, light and dark, with the references; the differences are on #144 and #145. `python/examples/site/docs/retro/xerox-alto.md`
 shows Neptune, Bravo, a panel and an inactive browser. The gallery shows `xerox-alto-desktop` (also the conformance case
-`xerox-alto-screen`), `xerox-alto-running` (Bravo), `xerox-alto-executive` and `xerox-alto-smalltalk`. Tests: IT-88.
+`xerox-alto-screen`), `xerox-alto-running` (Bravo), `xerox-alto-executive` and `xerox-alto-smalltalk`. The trademark
+notice follows Xerox's website terms (XRX Brandco LLC owns Xerox; no Alto on Xerox's US trademark list), cited on the
+pack page (#258). Tests: IT-88.
 
 ## PERQ — `shared/packs/perq/` (R-PACK-037)
 
@@ -646,7 +648,7 @@ IBM's OS/2 Warp 4 with its Workplace Shell (1996, from IBM's press release of 25
 | Windows, folders | `Window`, `Folder`, `IconView`, `FolderObject`, `TreeView`, `DetailsView`, `MenuBar`, `Pulldown`, `OS2Window` | a raised frame, the system menu at the left of an 18-point title bar, three title buttons at the right (`--o2-btn-close`, `--o2-btn-hide`, `--o2-btn-max`, SVG data URLs); the tree's plus and minus boxes; the OS/2 window grey on black |
 | Notebook | `Notebook`, `NotebookPage` | major tabs along the top, each in its own colour (`var(--mkd-tab-1)` to `-7`), the blue arrow after them; the page's title, its "Page n of m" and the turned corner (`--o2-corner`) |
 | Controls | `PushButton`, `CheckBox`, `RadioButton`, `EntryField`, `ListBox`, `ComboBox`, `SpinButton`, `Slider`, `ScrollBar`, `ValueSet`, `StaticText`, `GroupBox`, `MessageBox` | raised and sunken edges as inset shadows (`--o2-raised`, `--o2-sunken`), a toast's raised edge as a border; a search field without a magnifier |
-| Glyphs | 53 of the pack's own | desktop objects, folders, drives, WarpCenter buttons, settings objects, alert kinds, arrows; a sans-serif stand-in for the font, no IBM or OS/2 artwork |
+| Glyphs | 53 of the pack's own | desktop objects, folders, drives, WarpCenter buttons, settings objects, alert kinds, arrows; the magnifier of `find` and `search` drawn in `var(--mkd-ink)`, so that it stays a ring and a handle on the dark WarpCenter (#258); a sans-serif stand-in for the font, no IBM or OS/2 artwork |
 
 The period: `truecolor` palette, `imagery: photo`, `iconFallback: text`. Examples `os2-desktop`, `os2-running`, `os2-drives`; conformance cases `os2-screen`, `pack-os2` and `pack-os2-own-1` to `-3` (971 cases); the pack page `python/examples/site/docs/retro/os2.md`, which says which title button is which is the pack's reading; History's section "OS/2 and the Workplace Shell". The trademark notice follows IBM's trademark list of 2008. Tests: IT-124 (`test_retro_os2.py`, `retro-os2.spec.mjs`), `period.spec.mjs`.
 
@@ -657,7 +659,7 @@ Xerox GlobalView 2.1 for Microsoft Windows, the Star's ViewPoint desktop in colo
 | Part | Elements | How it is drawn |
 |---|---|---|
 | Colour | tokens | measured in Toastytech's screenshots: the violet workspace `#d000d0` (`desktop`, `gv-violet`), white and black, the icons' colours (`color-red` `#ff0000`, `color-orange` `#ffa800`, `color-green` `#00a800`, `color-blue` `#0000a0`, `color-indigo` `#7f7fd0`, `color-yellow` `#ffff00`, `color-mint` `#7fd07f`, `color-purple` `#a000a0`, `color-pink` `#ff7f7f`, `color-brown` `#605f00`); dark turns black, white and the greys round and keeps the workspace and the colours; the glyphs' white fills follow `--mkd-paper`, except in a coloured icon tile |
-| Workspace | `Workspace` (`Desktop`), `MessageArea`, `FreeDiskPages`, `HelpFolder`, `DesktopIcon`, `IconColumn` | the message area 20 points high across the top, white between two black lines, the free disk pages and the Help folder at its right; icons in 65 × 55 tiles with a border of 2, white or in their colour, reversed when selected, a ghost when disabled |
+| Workspace | `Workspace` (`Desktop`), `MessageArea`, `FreeDiskPages`, `HelpFolder`, `DesktopIcon`, `IconColumn` | the message area 20 points high across the top, white between two black lines, the free disk pages and the Help folder at its right; icons in 65 × 55 tiles with a border of 2, white or in their colour, reversed when selected, a ghost when disabled; on purple the name white and the border yellow, as the Outbasket of Toastytech's screenshots (#258) |
 | Windows | `Window`, `WindowCommand`, `PopUpMenu`, `MenuCommand`, `FolderList`, `FolderEntry`, `ScrollBar`, `DocumentPage`, `Heading`, `Paragraph` | a 2-point black border, a box in each corner (`--gv-corner`), the 24-point header in a black-and-white stipple or the icon's colour (`color:`), the title in a white box with rounded corners, the commands as 18-point white buttons with a shadow, the three menu icons at the right (`--gv-menu-clip`, `--gv-menu-window`, `--gv-menu-float`, SVG data URLs drawn after the guide's words); list rows 22 points, the selected one in reverse video; scroll bars 12 wide with "−" and "+" boxes; a document's page in a serif stand-in |
 | Sheets | `PropertySheet`, `OptionSheet`, `PropertyField`, `TextBox`, `ChoiceButtons`, `ChoiceButton`, `ColorChoice` | windows with Done, Apply, Cancel and Defaults in the header; choices as buttons, the chosen one in reverse video, no check boxes or radio buttons; check boxes and switches of shared examples as single choice boxes; after R-PACK-031.C5, a shared segmented control as choice boxes to mark (`:not([data-el="ChoiceButtons"])`), a toast framed and centred in the screen, a search field without its magnifier |
 | Glyphs | 27 of the pack's own | in- and out-baskets, file drawer, folder, document, directory, printer, PC drive, floppy, wastebasket, record file, spreadsheet, canvas, calculator, mail, user, alert kinds, arrows; a sans-serif stand-in for the font, no Xerox artwork |
@@ -708,3 +710,4 @@ The period: the 216 colours of the cube as palette, `imagery: dither-palette`, `
 | 0.3.239 | 2026-12-20 | `globalview`: Xerox GlobalView 2.1 (R-PACK-055, #255) |
 | 0.3.240 | 2026-12-20 | `magic-cap`: General Magic's Magic Cap 1.0 (R-PACK-056, #256) |
 | 0.3.241 | 2026-12-20 | `ms-bob`: Microsoft Bob 1.0 (R-PACK-057, #257) |
+| 0.3.242 | 2026-12-21 | Leftovers of #254 and #255: `os2`'s magnifier in the ink colour, `globalview`'s purple icons with a white name in a yellow border and samples for its last six elements, `xerox-alto`'s notice naming XRX Brandco LLC (R-PACK-054, R-PACK-055, R-PACK-036, R-PACK-013.C4, #258) |

@@ -184,7 +184,7 @@ R-PACK-032 | requirements | active | 0.23.1 r2 | PACK.5 | NLS faithful to the 19
 R-PACK-033 | requirements | active | 0.23.1 r3 | PACK.5 | SGI IRIX pack
 R-PACK-034 | requirements | active | 0.27.4 r5 | PACK.5 | Salesforce Lightning Design System 2 pack
 R-PACK-035 | requirements | active | 0.27.4 r6 | PACK.5 | Atlassian Design System pack
-R-PACK-036 | requirements | active | 0.26.22 r4 | PACK.5 | Xerox Alto pack
+R-PACK-036 | requirements | active | 0.31.5 r5 | PACK.5 | Xerox Alto pack
 R-PACK-037 | requirements | active | 0.23.19 r3 | PACK.5 | PERQ pack
 R-PACK-038 | requirements | active | 0.26.22 r4 | PACK.5 | Visi On pack
 R-PACK-039 | requirements | active | 0.23.23 r3 | PACK.5 | Sun NeWS pack

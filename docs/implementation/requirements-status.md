@@ -140,7 +140,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-031 | Period-faithful examples in system packs | 0.25.8 | 0.25.8 | 2026-12-14 | #162 |
 | R-PACK-034 | Salesforce Lightning Design System 2 pack | 0.27.4 | 0.27.4 | 2026-12-16 | #222 |
 | R-PACK-035 | Atlassian Design System pack | 0.27.4 | 0.27.4 | 2026-12-16 | #222 |
-| R-PACK-036 | Xerox Alto pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
+| R-PACK-036 | Xerox Alto pack | 0.31.5 | 0.31.5 | 2026-12-21 | #258 |
 | R-PACK-037 | PERQ pack | 0.23.19 | 0.23.19 | 2026-12-14 | #147 |
 | R-PACK-038 | Visi On pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
 | R-PACK-039 | Sun NeWS pack | 0.23.23 | 0.23.23 | 2026-12-14 | #151 |
@@ -158,8 +158,8 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-051 | Psion Series 3a pack | 0.30.1 | 0.30.1 | 2026-12-17 | #239 |
 | R-PACK-052 | Apple II DeskTop pack | 0.30.2 | 0.30.2 | 2026-12-18 | #242 |
 | R-PACK-053 | QNX Photon pack | 0.30.3 | 0.30.3 | 2026-12-17 | #241 |
-| R-PACK-054 | OS/2 Warp 4 pack | 0.31.1 | 0.31.1 | 2026-12-20 | #254 |
-| R-PACK-055 | Xerox GlobalView pack | 0.31.2 | 0.31.2 | 2026-12-20 | #255 |
+| R-PACK-054 | OS/2 Warp 4 pack | 0.31.1 | 0.31.1 | 2026-12-21 | #258 |
+| R-PACK-055 | Xerox GlobalView pack | 0.31.2 | 0.31.2 | 2026-12-21 | #258 |
 | R-PACK-056 | Magic Cap pack | 0.31.3 | 0.31.3 | 2026-12-20 | #256 |
 | R-PACK-057 | Microsoft Bob pack | 0.31.4 | 0.31.4 | 2026-12-20 | #257 |
 | R-REND-001 | Figure structure | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
