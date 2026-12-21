@@ -418,7 +418,8 @@
     },
     "Desktop": {
       "role": "canvas",
-      "doc": "Another name for the Workspace, as the Star called it."
+      "doc": "Another name for the Workspace, as the Star called it.",
+      "sample": "Desktop() {\n  DesktopIcon(\"Inbasket\", icon: \"inbasket\").position(x: 60, y: 48)\n  DesktopIcon(\"Wastebasket\", icon: \"wastebasket\").position(x: 140, y: 48)\n}\n.frame(width: 200, height: 96)"
     },
     "MessageArea": {
       "role": "hstack",
@@ -455,7 +456,7 @@
       "defaults": {
         "icon": "document"
       },
-      "doc": "An icon on the workspace: its pictogram over its name in a white tile with a black border; color: fills the tile with one of GlobalView's colours (the window it opens takes the same colour in its header); .selected() reverses it; .disabled() leaves the ghost of an open icon.",
+      "doc": "An icon on the workspace: its pictogram over its name in a white tile with a black border; color: fills the tile with one of GlobalView's colours (the window it opens takes the same colour in its header), and on purple the name turns white and the border yellow, as GlobalView's Outbasket; .selected() reverses it; .disabled() leaves the ghost of an open icon.",
       "sample": "DesktopIcon(\"Inbasket\", icon: \"inbasket\")"
     },
     "IconColumn": {
@@ -464,7 +465,8 @@
         "spacing": 8,
         "alignment": "center"
       },
-      "doc": "A column of DesktopIcons, as GlobalView stacks them at the right of the workspace."
+      "doc": "A column of DesktopIcons, as GlobalView stacks them at the right of the workspace.",
+      "sample": "IconColumn() {\n  DesktopIcon(\"Inbasket\", icon: \"inbasket\", color: .yellow)\n  DesktopIcon(\"Outbasket\", icon: \"outbasket\", color: .purple)\n  DesktopIcon(\"Wastebasket\", icon: \"wastebasket\")\n}"
     },
     "Window": {
       "role": "card",
@@ -564,7 +566,8 @@
       "params": [
         "title"
       ],
-      "doc": "A row of a FolderList: the object's small icon, its name and a detail (size, date)."
+      "doc": "A row of a FolderList: the object's small icon, its name and a detail (size, date).",
+      "sample": "FolderEntry(\"Budget\", icon: \"document\", detail: \"6 Pages\").frame(width: 260)"
     },
     "PopUpMenu": {
       "role": "menu",
@@ -582,7 +585,8 @@
       "params": [
         "label"
       ],
-      "doc": "A command in a PopUpMenu."
+      "doc": "A command in a PopUpMenu.",
+      "sample": "MenuCommand(\"Full Screen\")"
     },
     "ScrollBar": {
       "role": "slider",
@@ -613,14 +617,16 @@
       "defaults": {
         "font": "title2"
       },
-      "doc": "A heading in a document."
+      "doc": "A heading in a document.",
+      "sample": "Heading(\"Quarterly report\")"
     },
     "Paragraph": {
       "role": "text",
       "params": [
         "content"
       ],
-      "doc": "A paragraph in a document."
+      "doc": "A paragraph in a document.",
+      "sample": "Paragraph(\"Sales rose in every region; the price list follows on the next page.\").frame(width: 280)"
     }
   }
 }

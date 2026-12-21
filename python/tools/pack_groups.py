@@ -57,7 +57,8 @@ RETRO = ("nls", "xerox-alto", "perq", "xerox-star", "lisa", "visi-on", "mac-clas
          "cde", "globalview", "os2", "openstep", "macos9", "aqua", "winxp", "qnx-photon", "vista")
 
 #: Handheld systems of the past, by the year of the version each imitates; all of them period systems (R-PACK-012.C10):
-#: Psion Series 3a (1993), Magic Cap 1.0 (1994), Newton OS 2.1 (1997), Palm OS 3.5 (2000), Pocket PC 2002 (2001), BlackBerry OS 5 (2009).
+#: Psion Series 3a (1993), Magic Cap 1.0 (1994), Newton OS 2.1 (1997), Palm OS 3.5 (2000), Pocket PC 2002 (2001),
+#: BlackBerry OS 5 (2009).
 RETRO_MOBILE = ("psion", "magic-cap", "newton", "palm", "wince", "blackberry")
 
 #: The label the menus, the gallery and the designer show for a pack whose name alone does not say it: each handheld

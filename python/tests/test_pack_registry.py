@@ -435,7 +435,8 @@ NOTICES = {
                 "Software in 1985; who holds them today is unconfirmed."),
     "news": ("Sun, NeWS and SunView were trademarks of Sun Microsystems, Inc., since 2010 part of Oracle; Sun is a "
              "trademark of Oracle and/or its affiliates."),
-    "xerox-alto": "Xerox and Alto are trademarks of Xerox Corporation.",
+    "xerox-alto": ("Xerox is a trademark of XRX Brandco LLC. The Alto was a computer of Xerox Corporation; Xerox's "
+                   "current trademark list does not include Alto."),
     "globalview": ("Xerox is a trademark of XRX Brandco LLC. GlobalView was a trademark of Xerox Corporation; Xerox's "
                    "current trademark list does not include it."),
     "magic-cap": ("Magic Cap and General Magic were trademarks of General Magic, Inc., which was wound up in "

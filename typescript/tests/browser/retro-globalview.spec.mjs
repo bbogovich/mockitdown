@@ -10,6 +10,8 @@ import { open, renderPack } from "./gallery-helpers.mjs";
 const VIOLET = "rgb(208, 0, 208)";
 const GREEN = "rgb(0, 168, 0)";
 const PAPER = { light: "rgb(255, 255, 255)", dark: "rgb(0, 0, 0)" };
+// the Outbasket as Toastytech's screenshot shows it: a purple tile, a yellow outline, a white name (#258)
+const OUTBASKET = { bg: "rgb(160, 0, 160)", border: "rgb(255, 255, 0)", name: "rgb(255, 255, 255)" };
 
 /** Geometry and computed styles of the globalview system examples, read in the page. */
 function readGlobalView() {
@@ -25,6 +27,11 @@ function readGlobalView() {
       frame: { clientWidth: frame.clientWidth, clientHeight: frame.clientHeight, ...box(frame) },
       bg: getComputedStyle(root).backgroundColor,
       area: { ...box(area), bg: getComputedStyle(area).backgroundColor },
+      outbasket: [...root.querySelectorAll('[data-el="DesktopIcon"][data-color="purple"]')].map((t) => ({
+        bg: getComputedStyle(t).backgroundColor,
+        border: getComputedStyle(t).borderTopColor,
+        name: getComputedStyle(t.querySelector(".mkd-label__title")).color,
+      })),
       windows: [...root.querySelectorAll('.mkd-card:is([data-el="Window"], [data-el="PropertySheet"], [data-el="OptionSheet"])')].map((w) => {
         const header = w.querySelector(":scope > .mkd-card__header");
         return {
@@ -75,6 +82,9 @@ test("TC-1: globalview draws GlobalView 2.1's 1024 x 768 workspace, the message 
         expect(w.commands.length, at).toBeGreaterThan(0);
         if (w.color === "green") expect(w.header, at).toBe(GREEN);
       }
+      // C3: the Outbasket's name white on its purple tile in its yellow outline, in both appearances (#258)
+      expect(x.outbasket.length, at).toBe(1);
+      for (const t of x.outbasket) expect(t, at).toEqual(OUTBASKET);
     }
     // C6: the document open for editing has its green header and Save & Edit; the property sheet over it
     expect(s.running.windows.some((w) => w.color === "green" && w.commands.includes("Save & Edit"))).toBe(true);

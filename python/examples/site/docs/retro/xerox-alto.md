@@ -26,6 +26,9 @@ the Alto could show them: pictures and charts dithered to black and white, icons
 arrows, a segmented control as framed words with the chosen one inverted, a switch as a framed box, black when on,
 and a toast as a framed box in the middle of the screen. The files and documents are invented.
 
+The pack draws no logo. Its notice: Xerox is a trademark of XRX Brandco LLC. The Alto was a computer of Xerox
+Corporation; Xerox's current trademark list does not include Alto.[^alto-tm]
+
 ## Neptune
 
 The file manager, with two files of the left directory selected to be copied to the right one.
@@ -231,3 +234,5 @@ SmalltalkScreen {
 }
 .frame(width: 540, height: 270)
 ```
+
+[^alto-tm]: Xerox, "Website Terms of Use" (revised May 2026): Xerox® and the Xerox logo "are trademarks of XRX Brandco LLC in the United States and/or other countries", <https://www.xerox.com/en-us/about/website-terms-of-use>; Xerox Corporation, "US Trademarks List" (August 31, 2026), which names no Alto, <https://www.xerox.com/downloads/usa/en/x/XeroxCorporationUSTrademarks.pdf> (both checked 2026-12-21).

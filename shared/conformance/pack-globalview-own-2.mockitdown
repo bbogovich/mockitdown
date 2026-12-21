@@ -1,6 +1,6 @@
 // globalview own elements: MenuCommand, MessageArea, OptionSheet, Paragraph, PopUpMenu, PropertyField, PropertySheet, ScrollBar, TextBox, Window, WindowCommand, Workspace
 VStack(alignment: .leading, spacing: 12) {
-  MenuCommand("Label")
+  MenuCommand("Full Screen")
   MessageArea() {
   Text("Select the destination for Copy.")
   Spacer()
@@ -13,7 +13,7 @@ VStack(alignment: .leading, spacing: 12) {
   PropertyField("Copies") { TextBox("1") }
 }
 .frame(width: 340)
-  Paragraph("Content")
+  Paragraph("Sales rose in every region; the price list follows on the next page.").frame(width: 280)
   PopUpMenu("Window", open: true) {
   MenuCommand("Move")
   MenuCommand("Resize").highlighted()

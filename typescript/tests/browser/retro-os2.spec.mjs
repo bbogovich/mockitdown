@@ -11,9 +11,21 @@ const TITLE = "rgb(40, 0, 170)";
 const TITLE_OFF = { light: "rgb(130, 130, 130)", dark: "rgb(125, 125, 125)" };
 const PANEL = { light: "rgb(207, 207, 207)", dark: "rgb(48, 48, 48)" };
 
+/** The WCAG contrast ratio of two computed colours, "rgb(r, g, b)". */
+function contrast(a, b) {
+  const lum = (css) => {
+    const [r, g, bl] = css.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number)
+      .map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
 /** Geometry and computed styles of the os2 system examples, read in the page. */
 function readOs2() {
-  const box = (e) => e && (({ left, right, top, bottom, width, height }) => ({ left, right, top, bottom, width, height }))(e.getBoundingClientRect());
+  const box = (e) => e && (({ left, right, top, bottom, width, height }) =>
+    ({ left, right, top, bottom, width, height }))(e.getBoundingClientRect());
   const host = (id) => document.querySelector(`.pattern[data-pattern="${id}"] mockitdown-mockup`)?.shadowRoot;
   const screen = (r) => {
     const frame = r?.querySelector(".mkd-frame");
@@ -25,7 +37,15 @@ function readOs2() {
       frame: { clientWidth: frame.clientWidth, clientHeight: frame.clientHeight, ...box(frame) },
       bg: getComputedStyle(root).backgroundImage,
       center: { ...box(center), bg: getComputedStyle(center).backgroundColor },
-      listOpen: [...root.querySelectorAll('[data-el="WindowList"] .mkd-menu__popup .mkd-menuitem, [data-el="WindowList"] [data-el="MenuItem"]')]
+      // the WarpCenter's search button: its glyph's size and the colours of its ring and handle (#258)
+      find: [...center.querySelectorAll("svg")]
+        .filter((g) => g.querySelector('path[d="M9.6 9.6l4.6 4.6"]')).map((g) => ({
+        width: g.getBoundingClientRect().width,
+        ring: getComputedStyle(g.querySelector("circle")).stroke,
+        handle: getComputedStyle(g.querySelector('path[d="M9.6 9.6l4.6 4.6"]')).stroke,
+      })),
+      listOpen: [...root.querySelectorAll(
+        '[data-el="WindowList"] .mkd-menu__popup .mkd-menuitem, [data-el="WindowList"] [data-el="MenuItem"]')]
         .filter((e) => e.getBoundingClientRect().height > 0).map((e) => e.textContent.trim()),
       windows: [...root.querySelectorAll('[data-el="Window"], [data-el="Folder"]')].map((w) => ({
         focused: w.getAttribute("data-state") === "focused",
@@ -41,7 +61,8 @@ function readOs2() {
   };
 }
 
-test("TC-1: os2 draws Warp 4's 640 x 480 screen, the WarpCenter along the top and the Workplace Shell's windows (R-PACK-054 C2-C5)", async ({ page }) => {
+test("TC-1: os2 draws Warp 4's 640 x 480 screen, the WarpCenter along the top and the Workplace Shell's windows "
+  + "(R-PACK-054 C2-C5)", async ({ page }) => {
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 1400, height: 1000 });
   const errors = await open(page, "#pack=os2&tab=examples");
@@ -67,6 +88,13 @@ test("TC-1: os2 draws Warp 4's 640 x 480 screen, the WarpCenter along the top an
       expect(x.center.width, at).toBeGreaterThan(630);
       expect(x.center.height, at).toBeLessThan(30);
       expect(x.center.bg, at).toBe(PANEL[appearance]);
+      // C3, C4: the search glyph at 16 px keeps its ring and handle against the WarpCenter's grey (#258)
+      expect(x.find.length, at).toBe(1);
+      for (const g of x.find) {
+        expect(g.width, at).toBe(16);
+        expect(contrast(g.ring, x.center.bg), `${at} ring ${g.ring}`).toBeGreaterThanOrEqual(3);
+        expect(contrast(g.handle, x.center.bg), `${at} handle ${g.handle}`).toBeGreaterThanOrEqual(3);
+      }
       // C3, C4: one window with the focus, its title bar blue; the others grey; all below the WarpCenter
       expect(x.windows.filter((w) => w.focused).length, at).toBe(1);
       for (const w of x.windows) {

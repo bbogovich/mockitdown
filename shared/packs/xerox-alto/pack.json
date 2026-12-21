@@ -3,7 +3,7 @@
   "name": "Xerox Alto",
   "framework": "Xerox Alto (1973): the Executive, Neptune, Bravo and Smalltalk-76, 1-bit",
   "version": "Alto, Executive/11",
-  "trademarks": "Xerox and Alto are trademarks of Xerox Corporation.",
+  "trademarks": "Xerox is a trademark of XRX Brandco LLC. The Alto was a computer of Xerox Corporation; Xerox's current trademark list does not include Alto.",
   "modules": [
     "XeroxAlto",
     "Alto",

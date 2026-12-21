@@ -1,8 +1,8 @@
 // The retro pack qnx-photon in a browser (R-PACK-053 TC-1): the pack's examples are rendered through the gallery page
 // (pages/packs.html) and checked through computed styles and geometry. Expected colours are written by hand from the
 // pack page's sources (GUIdebook's screenshots of QNX 6.2.1): the 1024 x 768 screen, the lavender desktop, the shelf
-// down the right edge, the taskbar along the bottom, the focused window's blue title bar and the pale one of the others;
-// in dark the greys turn round and the desktop and the blue title bars are kept (Photon had no dark mode).
+// down the right edge, the taskbar along the bottom, the focused window's blue title bar and the pale one of the
+// others; in dark the greys turn round and the desktop and the blue title bars are kept (Photon had no dark mode).
 import { expect, test } from "@playwright/test";
 import { open, renderPack } from "./gallery-helpers.mjs";
 
@@ -13,7 +13,8 @@ const PANEL = { light: "rgb(217, 217, 217)", dark: "rgb(38, 38, 38)" };
 
 /** Geometry and computed styles of the qnx-photon system examples, read in the page. */
 function readPhoton() {
-  const box = (e) => e && (({ left, right, top, bottom, width, height }) => ({ left, right, top, bottom, width, height }))(e.getBoundingClientRect());
+  const box = (e) => e && (({ left, right, top, bottom, width, height }) =>
+    ({ left, right, top, bottom, width, height }))(e.getBoundingClientRect());
   const host = (id) => document.querySelector(`.pattern[data-pattern="${id}"] mockitdown-mockup`)?.shadowRoot;
   const screen = (r) => {
     const frame = r?.querySelector(".mkd-frame");
@@ -28,7 +29,8 @@ function readPhoton() {
       shelf: { ...box(shelf), bg: getComputedStyle(shelf).backgroundColor },
       taskbar: { ...box(taskbar), bg: getComputedStyle(taskbar).backgroundColor },
       launch: box(root.querySelector('[data-el="LaunchMenu"]')),
-      menuOpen: [...root.querySelectorAll('[data-el="LaunchMenu"] [data-el="MenuItem"], [data-el="LaunchMenu"] .mkd-menuitem')]
+      menuOpen: [...root.querySelectorAll(
+        '[data-el="LaunchMenu"] [data-el="MenuItem"], [data-el="LaunchMenu"] .mkd-menuitem')]
         .filter((e) => e.getBoundingClientRect().height > 0).map((e) => e.textContent.trim()),
       windows: [...root.querySelectorAll('[data-el="Window"]')].map((w) => ({
         focused: w.getAttribute("data-state") === "focused",
@@ -44,7 +46,8 @@ function readPhoton() {
   };
 }
 
-test("TC-1: qnx-photon draws Photon's 1024 x 768 screen, the shelf, the taskbar and pwm's windows (R-PACK-053 C2-C5)", async ({ page }) => {
+test("TC-1: qnx-photon draws Photon's 1024 x 768 screen, the shelf, the taskbar and pwm's windows "
+  + "(R-PACK-053 C2-C5)", async ({ page }) => {
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 1400, height: 1000 });
   const errors = await open(page, "#pack=qnx-photon&tab=examples");

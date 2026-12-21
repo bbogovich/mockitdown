@@ -32,7 +32,8 @@ class GlobalViewPackTests(RetroPackChecks, unittest.TestCase):
              "Paragraph": "text", **FORMS}
     SAMPLED = ("Workspace", "MessageArea", "FreeDiskPages", "DesktopIcon", "Window", "WindowCommand",
                "PropertySheet", "OptionSheet", "PropertyField", "ChoiceButtons", "ColorChoice", "FolderList",
-               "PopUpMenu", "ScrollBar", "DocumentPage")
+               "PopUpMenu", "ScrollBar", "DocumentPage", "Desktop", "IconColumn", "FolderEntry", "MenuCommand",
+               "Heading", "Paragraph")
     EXAMPLE_NEEDLES = ("Workspace()", "MessageArea {", "FreeDiskPages(", "HelpFolder()", 'DesktopIcon("Inbasket"',
                        'DesktopIcon("Outbasket"', 'DesktopIcon("Floppy Drive"', 'DesktopIcon("Wastebasket"',
                        'Window("Projects"', "FolderList", "color: .violet")
@@ -137,6 +138,16 @@ class GlobalViewPackTests(RetroPackChecks, unittest.TestCase):
     def test_elements(self):  # C3, C5
         elements = self.pack["elements"]
         self.assertEqual({k: elements[k]["role"] for k in self.ROLES if k in elements}, self.ROLES)
+
+    def test_every_element_has_a_sample(self):  # R-PACK-013.C4, R-PACK-008.C4: a Reference sample each (#258)
+        elements = self.pack["elements"]
+        self.assertEqual([k for k, v in elements.items() if "sample" not in v], [])
+
+    def test_outbasket_colours(self):  # C3: on purple, a white name in a yellow outline, as the source (#258)
+        rule = re.search(r'\[data-el="DesktopIcon"\]\[data-color="purple"\] \{([^}]*)\}', self.css)
+        self.assertIsNotNone(rule)
+        self.assertIn("color: #ffffff", rule.group(1))
+        self.assertIn("border-color: #ffff00", rule.group(1))
 
     def test_form_names_accepted(self):  # C3: GlobalView's names as element names
         for name in FORMS:

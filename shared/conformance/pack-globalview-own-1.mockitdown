@@ -3,22 +3,30 @@ VStack(alignment: .leading, spacing: 12) {
   ChoiceButton("Single Line")
   ChoiceButtons(items: ["Overlapping", "Tiled"], selection: "Overlapping")
   ColorChoice("Violet", color: .violet).selected()
-  Desktop() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
+  Desktop() {
+  DesktopIcon("Inbasket", icon: "inbasket").position(x: 60, y: 48)
+  DesktopIcon("Wastebasket", icon: "wastebasket").position(x: 140, y: 48)
+}
+.frame(width: 200, height: 96)
   DesktopIcon("Inbasket", icon: "inbasket")
   DocumentPage() {
   Heading("Quarterly report")
   Paragraph("Sales rose in every region.")
 }
 .frame(width: 320)
-  FolderEntry("Title")
+  FolderEntry("Budget", icon: "document", detail: "6 Pages").frame(width: 260)
   FolderList() {
   FolderEntry("Budget", icon: "document", detail: "6 Pages")
   FolderEntry("Price list", icon: "spreadsheet", detail: "1 Page").selected()
 }
 .frame(width: 260)
   FreeDiskPages("60065")
-  Heading("Content")
+  Heading("Quarterly report")
   HelpFolder()
-  IconColumn() { Text("Content"); Button("Action") }
+  IconColumn() {
+  DesktopIcon("Inbasket", icon: "inbasket", color: .yellow)
+  DesktopIcon("Outbasket", icon: "outbasket", color: .purple)
+  DesktopIcon("Wastebasket", icon: "wastebasket")
+}
 }
 .padding()

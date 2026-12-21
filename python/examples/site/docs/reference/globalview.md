@@ -66,7 +66,11 @@ Another name for the Workspace, as the Star called it.
 <p class="ref-props">role <code>canvas</code></p>
 
 ```mockitdown pack="globalview" device="fit" source="true"
-Desktop() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
+Desktop() {
+  DesktopIcon("Inbasket", icon: "inbasket").position(x: 60, y: 48)
+  DesktopIcon("Wastebasket", icon: "wastebasket").position(x: 140, y: 48)
+}
+.frame(width: 200, height: 96)
 ```
 
 </div>
@@ -75,7 +79,7 @@ Desktop() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
 
 ### `DesktopIcon`
 
-An icon on the workspace: its pictogram over its name in a white tile with a black border; color: fills the tile with one of GlobalView's colours (the window it opens takes the same colour in its header); .selected() reverses it; .disabled() leaves the ghost of an open icon.
+An icon on the workspace: its pictogram over its name in a white tile with a black border; color: fills the tile with one of GlobalView's colours (the window it opens takes the same colour in its header), and on purple the name turns white and the border yellow, as GlobalView's Outbasket; .selected() reverses it; .disabled() leaves the ghost of an open icon.
 
 <p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;document&quot;</code></p>
 
@@ -112,7 +116,7 @@ A row of a FolderList: the object's small icon, its name and a detail (size, dat
 <p class="ref-props">role <code>listitem</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="globalview" device="fit" source="true"
-FolderEntry("Title")
+FolderEntry("Budget", icon: "document", detail: "6 Pages").frame(width: 260)
 ```
 
 </div>
@@ -158,7 +162,7 @@ A heading in a document.
 <p class="ref-props">role <code>text</code> · arguments <code>content</code> · defaults <code>font: &quot;title2&quot;</code></p>
 
 ```mockitdown pack="globalview" device="fit" source="true"
-Heading("Content")
+Heading("Quarterly report")
 ```
 
 </div>
@@ -186,7 +190,11 @@ A column of DesktopIcons, as GlobalView stacks them at the right of the workspac
 <p class="ref-props">role <code>vstack</code> · defaults <code>alignment: &quot;center&quot;</code>, <code>spacing: 8</code></p>
 
 ```mockitdown pack="globalview" device="fit" source="true"
-IconColumn() { Text("Content"); Button("Action") }
+IconColumn() {
+  DesktopIcon("Inbasket", icon: "inbasket", color: .yellow)
+  DesktopIcon("Outbasket", icon: "outbasket", color: .purple)
+  DesktopIcon("Wastebasket", icon: "wastebasket")
+}
 ```
 
 </div>
@@ -200,7 +208,7 @@ A command in a PopUpMenu.
 <p class="ref-props">role <code>menuitem</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="globalview" device="fit" source="true"
-MenuCommand("Label")
+MenuCommand("Full Screen")
 ```
 
 </div>
@@ -252,7 +260,7 @@ A paragraph in a document.
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
 ```mockitdown pack="globalview" device="fit" source="true"
-Paragraph("Content")
+Paragraph("Sales rose in every region; the price list follows on the next page.").frame(width: 280)
 ```
 
 </div>

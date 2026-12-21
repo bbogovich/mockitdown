@@ -64,6 +64,8 @@
 .mkd-pack-globalview .mkd-label[data-el="DesktopIcon"] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 65px; height: 55px; min-height: 0; padding: 2px 0; box-sizing: border-box; border: 2px solid var(--mkd-ink); background: var(--mkd-paper); color: var(--mkd-ink); font: 400 10px/11px var(--mkd-font); text-align: center; }
 /* on a colour, the name and pictogram stay black in both appearances */
 .mkd-pack-globalview .mkd-label[data-el="DesktopIcon"][data-color] { background: var(--gv-c); color: #000000; }
+/* on purple, the name white and the outline yellow, as the Outbasket in Toastytech's screenshot (#258) */
+.mkd-pack-globalview .mkd-label[data-el="DesktopIcon"][data-color="purple"] { border-color: #ffff00; color: #ffffff; }
 .mkd-pack-globalview .mkd-label[data-el="DesktopIcon"] > .mkd-label__icon { width: 24px; height: 24px; }
 .mkd-pack-globalview .mkd-label[data-el="DesktopIcon"] > .mkd-label__icon .mkd-icon { width: 24px; height: 24px; }
 .mkd-pack-globalview .mkd-icon [fill="#ffffff"] { fill: var(--mkd-paper); }

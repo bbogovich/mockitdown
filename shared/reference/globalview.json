@@ -121,7 +121,7 @@
    "variants": [],
    "doc": "Another name for the Workspace, as the Star called it.",
    "own": true,
-   "sample": "Desktop() { Text(\"Content\"); Button(\"Action\") }.frame(width: 160, height: 96)",
+   "sample": "Desktop() {\n  DesktopIcon(\"Inbasket\", icon: \"inbasket\").position(x: 60, y: 48)\n  DesktopIcon(\"Wastebasket\", icon: \"wastebasket\").position(x: 140, y: 48)\n}\n.frame(width: 200, height: 96)",
    "variants_sample": null
   },
   {
@@ -134,7 +134,7 @@
     "icon": "document"
    },
    "variants": [],
-   "doc": "An icon on the workspace: its pictogram over its name in a white tile with a black border; color: fills the tile with one of GlobalView's colours (the window it opens takes the same colour in its header); .selected() reverses it; .disabled() leaves the ghost of an open icon.",
+   "doc": "An icon on the workspace: its pictogram over its name in a white tile with a black border; color: fills the tile with one of GlobalView's colours (the window it opens takes the same colour in its header), and on purple the name turns white and the border yellow, as GlobalView's Outbasket; .selected() reverses it; .disabled() leaves the ghost of an open icon.",
    "own": true,
    "sample": "DesktopIcon(\"Inbasket\", icon: \"inbasket\")",
    "variants_sample": null
@@ -163,7 +163,7 @@
    "variants": [],
    "doc": "A row of a FolderList: the object's small icon, its name and a detail (size, date).",
    "own": true,
-   "sample": "FolderEntry(\"Title\")",
+   "sample": "FolderEntry(\"Budget\", icon: \"document\", detail: \"6 Pages\").frame(width: 260)",
    "variants_sample": null
   },
   {
@@ -204,7 +204,7 @@
    "variants": [],
    "doc": "A heading in a document.",
    "own": true,
-   "sample": "Heading(\"Content\")",
+   "sample": "Heading(\"Quarterly report\")",
    "variants_sample": null
   },
   {
@@ -233,7 +233,7 @@
    "variants": [],
    "doc": "A column of DesktopIcons, as GlobalView stacks them at the right of the workspace.",
    "own": true,
-   "sample": "IconColumn() { Text(\"Content\"); Button(\"Action\") }",
+   "sample": "IconColumn() {\n  DesktopIcon(\"Inbasket\", icon: \"inbasket\", color: .yellow)\n  DesktopIcon(\"Outbasket\", icon: \"outbasket\", color: .purple)\n  DesktopIcon(\"Wastebasket\", icon: \"wastebasket\")\n}",
    "variants_sample": null
   },
   {
@@ -246,7 +246,7 @@
    "variants": [],
    "doc": "A command in a PopUpMenu.",
    "own": true,
-   "sample": "MenuCommand(\"Label\")",
+   "sample": "MenuCommand(\"Full Screen\")",
    "variants_sample": null
   },
   {
@@ -285,7 +285,7 @@
    "variants": [],
    "doc": "A paragraph in a document.",
    "own": true,
-   "sample": "Paragraph(\"Content\")",
+   "sample": "Paragraph(\"Sales rose in every region; the price list follows on the next page.\").frame(width: 280)",
    "variants_sample": null
   },
   {

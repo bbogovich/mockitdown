@@ -2083,4 +2083,4 @@ ZStack() { Text("Content"); Button("Action") }
 
 ## Trademarks
 
-Xerox and Alto are trademarks of Xerox Corporation.
+Xerox is a trademark of XRX Brandco LLC. The Alto was a computer of Xerox Corporation; Xerox's current trademark list does not include Alto.

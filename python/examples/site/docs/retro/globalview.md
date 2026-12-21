@@ -108,6 +108,13 @@ Toastytech's first screenshot, the workspace as it first appears, is violet ("A 
 background?");[^gv-ws][^gv-tt] the guide's picture of the Workspace option sheet shows medium gray
 chosen.[^gv-ws] The pack takes violet.
 
+**The Outbasket.** Icons on a colour keep their black name, as most coloured icons in Toastytech's
+screenshots have it; the purple Outbasket is the exception. In the screenshot of a document being
+edited its name is white in a yellow outline, and in the screenshot of its property sheet the
+Outbasket's Name Color is white and its Outline Color yellow (GlobalView set both for each
+icon).[^gv-tt] The pack keeps the source's purple and draws a purple icon that way, which also reads
+better than black on purple.
+
 **What the sources do not settle.** The guide describes the Floating Items menu as a "box with three
 bars" and the Window menu as a "box with bar on top", and does not describe the Clipboard menu's
 icon;[^gv-ws] the pack draws all three in its own way. A vertical scroll bar's mark for the part of
@@ -336,4 +343,4 @@ Workspace() {
 [^gv-install]: "GLOBALVIEW Version 2.1 for Microsoft Windows Installation Guide", Xerox Corporation, publication 613P01192, January 1996: SVGA and ESVGA displays; the workspace window's size in GVWIN.INI, `WorkspaceWidth=1024` and `WorkspaceHeight=768`, or 800 and 600. Bitsavers copy. <https://bitsavers.org/pdf/xerox/globalView/613P01192_GlobalView_Ver_2.1_For_Microsoft_Windows_Installation_Guide_199601.pdf> (checked 2026-12-20).
 [^gv-ws]: "GLOBALVIEW for Microsoft Windows Workspace User Guide", Xerox Corporation, publication 613P01201, January 1996: the message area and Help folder "just below the title bar", the disk space in disk pages at its right, "60065 Free Disk Pages" (pages 3-3 to 3-5); the Workspace option sheet with "medium gray" chosen (3-12); scroll bars with "−" and "+" and a mark for the portion shown (7-6); a header with "the window title, commands, and menu icons", and control points (7-7); the common header commands Close, Close All, Edit, Redisplay, Reset, Save, Save & Edit, Show Next and Show Previous (7-9); the Floating Items menu, a "box with three bars", the Window menu, a "box with bar on top", with Move, Resize, Top, Bottom, Just Below Top and Full Screen, and the Clipboard menu (7-10); "Background Color: violet" in the User Profile, among nineteen colours (12-13). Bitsavers copy. <https://bitsavers.org/pdf/xerox/globalView/613P01201_GlobalView_for_Microsoft_Windows_Workspace_User_Guide_199601.pdf> (checked 2026-12-20).
 [^gv-tt]: Nathan Lineback, "Xerox GlobalView 2.1", Toastytech GUI gallery: "GlobalView 2.1, released in 1996, is the descendant of the Xerox Star ViewPoint desktop software"; runs under Windows 3.1, 95 and 98; the default desktop, "A purple background?"; a "resize" box in each corner, commands on the title bar, a single message area at the top, "no radio buttons or check boxes", documents read-only until Edit; screenshots of the workspace, windows, property sheets, documents and mail. Colours and sizes measured by the pack's author in these screenshots. <https://toastytech.com/guis/gv.html> (checked 2026-12-20).
-[^gv-tm]: "Website Terms of Use", Xerox: "Xerox® is a trademark of XRX Brandco LLC"; Xerox's list of its U.S. trademarks does not include GlobalView. <https://www.xerox.com/en-us/about/website-terms-of-use> and <https://www.xerox.com/downloads/usa/en/x/XeroxCorporationUSTrademarks.pdf> (checked 2026-12-20).
+[^gv-tm]: "Website Terms of Use", Xerox: "Xerox® is a trademark of XRX Brandco LLC"; Xerox's list of its U.S. trademarks does not include GlobalView. <https://www.xerox.com/en-us/about/website-terms-of-use> (revised May 2026) and <https://www.xerox.com/downloads/usa/en/x/XeroxCorporationUSTrademarks.pdf> (August 31, 2026) (checked 2026-12-21).

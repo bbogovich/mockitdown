@@ -30,7 +30,9 @@ class XeroxAltoPackTests(RetroPackChecks, unittest.TestCase):
                        "DP0:", 'NeptuneButton("Log")', "Bravo.run", "Neptune.run",
                        "Executive.run", "Laurel.run", ".selected()", "scrollCursor: true")
     PALETTE = {"#000000", "#ffffff"}  # C3, C11: one bit deep
-    NOTICE = "Xerox and Alto are trademarks of Xerox Corporation."  # C12
+    #: C12 as built (#258): Xerox's own pages name XRX Brandco LLC as the owner of Xerox; its list has no Alto.
+    NOTICE = ("Xerox is a trademark of XRX Brandco LLC. The Alto was a computer of Xerox Corporation; Xerox's current "
+              "trademark list does not include Alto.")
 
     @classmethod
     def setUpClass(cls):
@@ -115,6 +117,9 @@ class XeroxAltoPackTests(RetroPackChecks, unittest.TestCase):
         css = (SHARED / "packs" / "xerox-alto" / "pack.css").read_text(encoding="utf-8")
         self.assertNotRegex(css, r"(?i)logo")
         self.assertNotRegex(" ".join(self.pack["glyphs"]), r"(?i)logo")
+        page = (ROOT / "examples" / "site" / "docs" / "retro" / "xerox-alto.md").read_text(encoding="utf-8")
+        self.assertIn(self.NOTICE, " ".join(page.split()))
+        self.assertIn("https://www.xerox.com/en-us/about/website-terms-of-use", page)  # the owner, as Xerox names it
 
     def test_retro_group_place(self):  # C1, R-PACK-008.C9: directly after nls
         index = json.loads((SHARED / "reference" / "index.json").read_text(encoding="utf-8"))
