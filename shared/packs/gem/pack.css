@@ -213,6 +213,8 @@
 .mkd-pack-gem .mkd-dialog[data-variant="alert"] > .mkd-dialog__icon { grid-column: 1; grid-row: 1 / span 3; align-self: start; }
 .mkd-pack-gem .mkd-dialog[data-variant="alert"] > :is(.mkd-dialog__header, .mkd-dialog__message, .mkd-dialog__body, .mkd-dialog__actions) { grid-column: 2; }
 .mkd-pack-gem .mkd-dialog[data-variant="alert"] > .mkd-dialog__message { text-align: left; }
+/* An alert's title is the first line of its text, beside the icon and above the message (#251). */
+.mkd-pack-gem .mkd-dialog[data-variant="alert"] > .mkd-dialog__header { justify-content: flex-start; text-align: left; }
 .mkd-pack-gem .mkd-dialog[data-variant="about"] { width: 340px; max-width: 100%; align-items: center; text-align: center; }
 .mkd-pack-gem .mkd-dialog[data-variant="about"] > .mkd-dialog__header { order: 0; }
 .mkd-pack-gem .mkd-dialog[data-variant="about"] > .mkd-dialog__icon { order: 1; }

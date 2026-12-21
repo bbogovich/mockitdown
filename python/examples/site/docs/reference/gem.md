@@ -19,9 +19,9 @@ defaults and variants.
 
 ### `Alert`
 
-A GEM alert box: the exclamation, question or stop icon (icon:), the message and up to three exit buttons (buttons:, primary: the default, drawn with a thick border); centred on the screen
+A GEM alert box: the exclamation, question or stop icon (icon:), the title (the first argument) on the first line and the message (message:) under it, and up to three exit buttons (buttons:, primary: the default, drawn with a thick border); centred on the screen
 
-<p class="ref-props">role <code>dialog</code> · arguments <code>message</code> · defaults <code>icon: &quot;exclamation&quot;</code>, <code>variant: &quot;alert&quot;</code></p>
+<p class="ref-props">role <code>dialog</code> · arguments <code>title</code> · defaults <code>icon: &quot;exclamation&quot;</code>, <code>variant: &quot;alert&quot;</code></p>
 
 ```mockitdown pack="gem" device="fit" source="true"
 Alert(message: "The disk in drive A: is write protected.", icon: "exclamation", buttons: ["Cancel", "Retry"], primary: "Retry")

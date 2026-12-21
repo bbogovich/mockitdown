@@ -3,8 +3,10 @@
 The **xerox-alto** pack imitates the **Xerox Alto** (1973), the computer that first combined a bitmapped display, a
 mouse and much else that is now familiar in one small machine, and the standard software its disks preserve: the
 **Executive**, the **Neptune** file manager, the **Bravo** editor and **Smalltalk-76**. The display is drawn 606 ×
-808 points (PARC's 1979 report on the Alto counts 608 dots on each of its 808 lines), taller than wide, one bit
-deep, black on white. Each Alto program takes the whole screen, so there is no desktop, no window frame and no icon;
+808 points, the 606 points across and 808 down of the Alto Hardware Manual,[^alto-hw] taller than wide, one bit
+deep, black on white. PARC's 1979 report on the Alto counts 608 dots on each of its 808 lines:[^alto-csl] that is the
+width of a line of the bitmap in memory, 38 words of 16 bits, of which the manual shows 606; the pack follows the
+manual. Each Alto program takes the whole screen, so there is no desktop, no window frame and no icon;
 Neptune stands for the desktop. The fonts name the Alto's own (`TimesRoman`, `Helvetica`, `Gacha`) and fall back to
 a serif, a sans-serif and a fixed pitch font; nothing is downloaded.
 
@@ -236,3 +238,5 @@ SmalltalkScreen {
 ```
 
 [^alto-tm]: Xerox, "Website Terms of Use" (revised May 2026): Xerox® and the Xerox logo "are trademarks of XRX Brandco LLC in the United States and/or other countries", <https://www.xerox.com/en-us/about/website-terms-of-use>; Xerox Corporation, "US Trademarks List" (August 31, 2026), which names no Alto, <https://www.xerox.com/downloads/usa/en/x/XeroxCorporationUSTrademarks.pdf> (both checked 2026-12-21).
+[^alto-hw]: Xerox, "Alto: A Personal Computer System. Hardware Manual" (August 1976), §1.0: "a 606 by 808 point display"; §4.1: "The CRT contains 606 points horizontally, and 808 points vertically", while "38 16-bit words are required to represent each scan line". Bitsavers, <https://bitsavers.org/pdf/xerox/alto/Alto_Hardware_Manual_Aug76.pdf> (checked 2026-12-21).
+[^alto-csl]: C. P. Thacker, E. M. McCreight, B. W. Lampson, R. F. Sproull and D. R. Boggs, "Alto: A Personal Computer", Xerox PARC report CSL-79-11 (1979): "There are 808 visible scan lines, and 608 picture elements per line"; the full-screen bitmap "is 608 bits (38 words) wide". Copy kept by Butler Lampson. <https://bwlampson.site/25-Alto/25-AltoOCR.htm> (checked 2026-12-21).

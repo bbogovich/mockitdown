@@ -143,3 +143,21 @@ test("TC-2: the Paragraph Properties sheet of xerox-star-running holds its choic
   }
   expect(errors).toEqual([]);
 });
+
+// #251: a name written inside a document's, record file's or folder's pictogram breaks between its words ("Customers",
+// not "Custome / rs") in the pack's letters; in the wider letters of wide-fonts.mjs it still stays inside its pictogram.
+test("TC-2: names inside the xerox-star pictograms break between words and stay inside them (R-PACK-008 C14)", async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = await open(page);
+  const wider = await allWide(page);
+  for (const id of ["xerox-star-desktop", "xerox-star-running", "xerox-star-records"]) {
+    const code = readFileSync(new URL(`../../../shared/patterns/${id}.mockitdown`, import.meta.url), "utf8");
+    for (const wide of wider ? [false, true] : [false]) {
+      const found = await drawAlone(page, { pack: "xerox-star", code, wide, selector: '.mkd-label[data-el="DesktopIcon"]',
+        words: wide ? null : '.mkd-label[data-el="DesktopIcon"]:has(svg:is([data-icon$=":document"], [data-icon$=":recordfile"], [data-icon$=":folder"])) .mkd-label__title',
+        attrs: { device: "desktop", chrome: "none", height: "808" } });
+      expect(found, `${id}${wide ? ", wider letters" : ""}`).toEqual([]);
+    }
+  }
+  expect(errors).toEqual([]);
+});

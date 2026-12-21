@@ -40,12 +40,12 @@ document, are drawn side by side in four systems of different eras.
 
 ## Every dot in memory: one-bit screens
 
-The [Alto](research.md#the-xerox-alto), designed at Xerox PARC in 1973, kept every dot of its upright
-screen in memory. Its designers counted the cost: a full screen of 808 lines of 608 dots took about half the
-main memory of the standard machine, and showing it took about 60 percent of the processor's time. They kept
-to one bit per dot: a page in 256 levels of grey would have needed at least eight million bits, more than
-they could afford in 1973, while one bit at about 70 dots per inch took half a million, and that was enough
-for text. Black on white, like ink on paper, was the normal way round.[^alto]
+The [Alto](research.md#the-xerox-alto), designed at Xerox PARC in 1973, kept every dot of its upright screen
+in memory. Its designers counted the cost: a full screen of 808 lines of 608 dots (606 of them
+shown[^alto-hw]) took about half the main memory of the standard machine, and showing it took about 60 percent
+of the processor's time. They kept to one bit per dot: a page in 256 levels of grey would have needed at least
+eight million bits, more than they could afford in 1973, while one bit at about 70 dots per inch took half a
+million, and that was enough for text. Black on white, like ink on paper, was the normal way round.[^alto]
 
 The [Star](research.md#the-xerox-star), which Xerox announced in April 1981, kept the same choices. Its
 designers write that most display terminals of the time held only letters, to save display memory, and that
@@ -362,6 +362,7 @@ wanted to see as much as what the hardware could do.[^b8ux][^bigsur][^material-y
 ## Sources
 
 [^alto]: C. P. Thacker, E. M. McCreight, B. W. Lampson, R. F. Sproull and D. R. Boggs, "Alto: A Personal Computer", Xerox PARC report CSL-79-11 (1979): designed during early 1973; a full-screen bitmap of 808 lines of 608 dots takes about half the main storage of the standard machine, and displaying it about 60 percent of the processor's cycles; 256 grey levels would need at least eight million bits a page, more than could be afforded in 1973; one bit at about 70 dots per inch adequate, about half a million bits; black on white the normal polarity. Copy kept by Butler Lampson. <https://bwlampson.site/25-Alto/25-AltoOCR.htm> (checked 2026-12-17).
+[^alto-hw]: Xerox, "Alto: A Personal Computer System. Hardware Manual" (August 1976), §1.0: "a 606 by 808 point display"; §4.1: "The CRT contains 606 points horizontally, and 808 points vertically", while "38 16-bit words are required to represent each scan line". Bitsavers, <https://bitsavers.org/pdf/xerox/alto/Alto_Hardware_Manual_Aug76.pdf> (checked 2026-12-21).
 [^star]: David Canfield Smith, Charles Irby, Ralph Kimball, Bill Verplank and Eric Harslem, "Designing the Star User Interface", Byte, April 1982: Xerox announced the 8010 Star in April 1981; the Desktop's distinctive grey pattern, "restful", making the icons and windows stand out. Reprinted by GUIdebook. <https://guidebookgallery.org/articles/designingthestaruserinterface/> (checked 2026-12-17).
 [^star-retro]: Jeff Johnson, Teresa L. Roberts, William Verplank, David C. Smith, Charles H. Irby, Marian Beard and Kevin Mackey, "The Xerox Star: A Retrospective", IEEE Computer, September 1989: most display terminals character-mapped to save display memory; PARC's bet that memory would get cheaper; 72 dots per inch because there are 72 printer's points to the inch and legibility down to about eight points without the memory of a 300-dot screen; a bitmap display allowing proportionally spaced fonts and what-you-see-is-what-you-get; graphic designers hired for window headers, borders, the Desktop background, buttons, menus, property sheets and icons; four icon sets tested, the mostly white one chosen because the inverted selected icon stands out. Reprinted by GUIdebook. <https://guidebookgallery.org/articles/thexeroxstararetrospective> (checked 2026-12-17).
 [^byte-mac-team]: Phil Lemmons, "An Interview: The Macintosh Design Team", Byte, February 1984: the first design's screen of 384 by 256 pixels, to fit in 64K without spending a quarter of the memory on the screen; 512 dots across for 80 columns; Bill Atkinson: 22K bytes for the screen could not be afforded in a 64K machine, hence 128K. Internet Archive. <https://archive.org/details/byte-magazine-1984-02> (checked 2026-12-17).

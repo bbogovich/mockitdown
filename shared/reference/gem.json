@@ -76,14 +76,14 @@
    "name": "Alert",
    "role": "dialog",
    "params": [
-    "message"
+    "title"
    ],
    "defaults": {
     "icon": "exclamation",
     "variant": "alert"
    },
    "variants": [],
-   "doc": "A GEM alert box: the exclamation, question or stop icon (icon:), the message and up to three exit buttons (buttons:, primary: the default, drawn with a thick border); centred on the screen",
+   "doc": "A GEM alert box: the exclamation, question or stop icon (icon:), the title (the first argument) on the first line and the message (message:) under it, and up to three exit buttons (buttons:, primary: the default, drawn with a thick border); centred on the screen",
    "own": true,
    "sample": "Alert(message: \"The disk in drive A: is write protected.\", icon: \"exclamation\", buttons: [\"Cancel\", \"Retry\"], primary: \"Retry\")",
    "variants_sample": null

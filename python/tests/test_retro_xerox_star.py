@@ -64,6 +64,14 @@ class XeroxStarPackTests(RetroPackChecks, unittest.TestCase):
                 self.assertEqual([str(d) for d in res.diagnostics], [])
                 self.assertIn(f'data-icon="xerox-star:{glyph}"', res.html)
 
+    def test_pictogram_names_break_between_words(self):  # C14 (#251): "Customers", never "Custome / rs"
+        css = (SHARED / "packs" / "xerox-star" / "pack.css").read_text(encoding="utf-8")
+        rules = [r for r in css.splitlines() if ':folder"])) .mkd-label__title { position: absolute;' in r]
+        self.assertEqual(len(rules), 1)
+        self.assertIn("overflow-wrap: break-word", rules[0])
+        self.assertNotIn("anywhere", rules[0])
+        self.assertNotRegex(rules[0], r"word-break:\s*break-all")
+
     def test_retro_group_place(self):  # R-PACK-008.C9: after perq, before lisa
         index = json.loads((SHARED / "reference" / "index.json").read_text(encoding="utf-8"))
         retro = next(g["packs"] for g in index["groups"] if g["title"] == "Retro")

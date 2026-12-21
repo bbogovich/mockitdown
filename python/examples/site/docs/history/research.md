@@ -119,12 +119,12 @@ Xerox, then best known for its copiers, opened PARC in 1970.[^chm-altosrc] Early
 there designed the Alto, a computer for one person.[^alto] At a time when one computer was shared by
 many people, that was a bold bet: the first Alto cost Xerox $12,000.[^chm-alto]
 
-The Alto's screen stood upright and was almost exactly the size of a sheet of paper: 608 dots wide and
-808 high, drawn entirely from a bitmap. It had a mouse with three buttons and, like NLS, a five-key
-keyset, and Altos were linked to each other and to printers by a network, the Ethernet. By the summer
-of 1979 nearly a thousand were in use.[^alto] The Computer History Museum says the Alto was the first
-to combine these features, and others now familiar, in one small computer.[^chm-alto] Xerox never sold
-it as a product; about 1,500 were built.[^chm-altosrc]
+The Alto's screen stood upright and was almost exactly the size of a sheet of paper: 606 dots wide and
+808 high, drawn entirely from a bitmap whose lines were 608 bits long.[^alto-hw] It had a mouse with
+three buttons and, like NLS, a five-key keyset, and Altos were linked to each other and to printers by a
+network, the Ethernet. By the summer of 1979 nearly a thousand were in use.[^alto] The Computer History
+Museum says the Alto was the first to combine these features, and others now familiar, in one small
+computer.[^chm-alto] Xerox never sold it as a product; about 1,500 were built.[^chm-altosrc]
 
 ### Smalltalk: overlapping windows and pop-up menus
 
@@ -647,6 +647,7 @@ Each source was opened, and the fact it supports checked, on the date given.
 [^nls-interactive]: "1968 Demo Interactive", Doug Engelbart Institute: the mouse, the five-key keyset with 31 combinations, verb-noun commands such as "dw", single-stroke view specifications, and collaboration over video with Bill Paxton, ending in a "bug fight". <https://www.dougengelbart.org/content/view/374/464/> (checked 2026-12-16).
 [^chm-mouse]: "The Mouse", Revolution exhibition, Computer History Museum: conceived reportedly in 1961, first design in 1963, the wooden prototype built by Bill English, Telefunken's rolling-ball mouse of the mid-1960s; English moved to PARC in 1971. <https://www.computerhistory.org/revolution/input-output/14/350> (checked 2026-12-16).
 [^alto]: C. P. Thacker, E. M. McCreight, B. W. Lampson, R. F. Sproull and D. R. Boggs, "Alto: A Personal Computer", Xerox PARC report CSL-79-11 (1979): designed during early 1973; an upright display of 808 lines of 608 dots, the size of a sheet of paper; a three-button mouse and a five-finger keyset; the Ethernet; nearly a thousand in use in the summer of 1979. Copy kept by Butler Lampson. <https://bwlampson.site/25-Alto/25-AltoOCR.htm> (checked 2026-12-16).
+[^alto-hw]: Xerox, "Alto: A Personal Computer System. Hardware Manual" (August 1976), §1.0: "a 606 by 808 point display"; §4.1: "The CRT contains 606 points horizontally, and 808 points vertically", while "38 16-bit words are required to represent each scan line". Bitsavers, <https://bitsavers.org/pdf/xerox/alto/Alto_Hardware_Manual_Aug76.pdf> (checked 2026-12-21). The 1979 report counts the 608 bits of a line ("808 lines of 608 dots").
 [^chm-altosrc]: "Xerox Alto Source Code", Computer History Museum blog: punched cards and printouts weeks later in 1966; PARC established by Xerox in 1970; about 1,500 Altos built, never sold as a product. <https://computerhistory.org/blog/xerox-alto-source-code/> (checked 2026-12-16).
 [^star]: David Canfield Smith, Charles Irby, Ralph Kimball, Bill Verplank and Eric Harslem, "Designing the Star User Interface", Byte, April 1982: Xerox announced the 8010 Star in April 1981, for business professionals; hardware modelled on the Alto; the metaphor of a physical office, with in and out baskets and file drawers; universal commands with their own keys; property sheets; WYSIWYG; a two-button mouse; about thirty work-years on the interface, designed before the hardware was built. Reprinted by GUIdebook. <https://guidebookgallery.org/articles/designingthestaruserinterface/> (checked 2026-12-16).
 [^ieee-st]: David C. Brock, "Smalltalk Blew Steve Jobs's Mind", IEEE Spectrum, 1 March 2023: late in 1979 Jobs and colleagues from Apple were shown the Alto and Smalltalk at PARC. <https://spectrum.ieee.org/smalltalk> (checked 2026-12-16).

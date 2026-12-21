@@ -117,6 +117,16 @@ class GemPackTests(RetroPackChecks, unittest.TestCase):
             self.assertIn(f'data-icon="gem:{icon}"', res.html)
             self.assertIn('data-variant="primary"', res.html)
 
+    def test_alert_shows_its_title_and_its_message(self):  # C7 (#251): the first argument no longer replaces the message
+        res = render('Alert("Weather", message: "A storm warning moves the event.", icon: "stop")',
+                     RenderOptions(pack="gem", device="fit"))
+        self.assertEqual([str(d) for d in res.diagnostics], [])
+        self.assertIn(">Weather<", res.html)
+        self.assertIn("A storm warning moves the event.", res.html)
+        for src in ('Alert("Disk full")', 'Alert(message: "Disk full")'):
+            with self.subTest(src=src):
+                self.assertIn("Disk full", render(src, RenderOptions(pack="gem", device="fit")).html)
+
     def test_item_selector(self):  # C7
         sample = self.pack["elements"]["ItemSelector"]["sample"]
         res = render(sample, RenderOptions(pack="gem", device="fit"))

@@ -152,3 +152,30 @@ test("TC-1: gem shows applications running: a word processor with the Control Pa
   expect(s.basic.buttons).toBeGreaterThanOrEqual(10);
   expect(errors).toEqual([]);
 });
+
+// #251: an alert given a title and a message shows both, the title as the first line beside the icon, the message under it.
+test("TC-1: a gem alert shows its title and its message (R-PACK-022 C7)", async ({ page }) => {
+  const errors = await open(page);
+  const read = await page.evaluate(async () => {
+    const m = document.createElement("mockitdown-mockup");
+    m.setAttribute("pack", "gem");
+    m.setAttribute("device", "fit");
+    m.setAttribute("caption", "false");
+    m.code = 'Alert("Weather", message: "A storm warning moves the event.", icon: "stop", inline: true)';
+    document.body.append(m);
+    await m.rendered;
+    const r = m.shadowRoot;
+    const box = (e) => e && (({ left, right, top, bottom, width, height }) => ({ left, right, top, bottom, width, height }))(e.getBoundingClientRect());
+    const part = (sel) => { const e = r.querySelector(`.mkd-dialog[data-variant="alert"] ${sel}`); return e && { text: e.textContent.trim(), ...box(e) }; };
+    const out = { title: part(".mkd-dialog__title"), message: part(".mkd-dialog__message"), icon: part(".mkd-dialog__icon") };
+    m.remove();
+    return out;
+  });
+  expect(read.title.text).toBe("Weather");
+  expect(read.message.text).toBe("A storm warning moves the event.");
+  expect(read.message.height).toBeGreaterThan(0);
+  expect(read.message.top).toBeGreaterThanOrEqual(read.title.bottom - 1);
+  expect(Math.abs(read.message.left - read.title.left)).toBeLessThan(2);
+  expect(read.title.left).toBeGreaterThan(read.icon.right);
+  expect(errors).toEqual([]);
+});
