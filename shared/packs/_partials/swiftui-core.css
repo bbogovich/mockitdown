@@ -242,6 +242,8 @@
 .mkd-scope .mkd-button[data-icon-only="true"] { --mkd-badge-in: 4px; }
 /* a bar button with a badge leaves room for it before the next */
 .mkd-scope :is(.mkd-navbar__leading, .mkd-navbar__trailing) > .mkd-button:has(> .mkd-button__badge) { margin-inline-end: 12px; }
+/* on a Mac, a badge hanging over a drawn box's corner keeps clear of the view after it in a row (an avatar) */
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-hstack > .mkd-button:not([data-variant="plain"], [data-variant="borderless"], [data-variant="link"]):has(> .mkd-button__badge):has(+ :not(.mkd-button, .mkd-spacer)) { margin-inline-end: 6px; }
 /* in a bar at the top of the screen it hangs less far up, so the screen's edge does not cut it */
 .mkd-scope .mkd-frame :is(.mkd-navbar__leading, .mkd-navbar__trailing) > .mkd-button.mkd-button > .mkd-button__badge.mkd-badge { top: -4px; }
 .mkd-scope :where(.mkd-vstack) > .mkd-button[data-fill~="x"],

@@ -31,7 +31,9 @@ as they do in a Catalyst app.
 
 **The toolbar.** A Catalyst app has a unified toolbar only when it gives its window an `NSToolbar`. Write
 `NSToolbar()` first in the screen, before the root view: the navigation bars' titles and items move into the
-toolbar beside the traffic lights. Without it the navigation bar stays inside the window, below the title bar.
+toolbar beside the traffic lights. Without it the navigation bar stays inside the window, below the title bar. A badge on
+a button of the toolbar's glass capsule stands inside the button, after its symbol, as on an iPad and a Mac (see
+[SwiftUI for iOS and iPadOS](swiftui.md)); a row's badge in a sidebar or a table is the row's grey count at its end.
 
 ## The two idioms
 

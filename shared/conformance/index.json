@@ -3573,6 +3573,14 @@
       "area": "control"
     },
     {
+      "name": "control-list-row-badge",
+      "area": "control"
+    },
+    {
+      "name": "control-toolbar-watch-pinned",
+      "area": "control"
+    },
+    {
       "name": "present-alert",
       "area": "present"
     },

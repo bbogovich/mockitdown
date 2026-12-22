@@ -94,6 +94,9 @@ class ContainerRoles:
             else:
                 cls = "mkd-listitem mkd-listitem--wrap" if wrap == "list" else "mkd-form__row"
                 inner = self.view(c)
+                if inner and wrap == "list" and c.role == "text":
+                    # a Text's badge(_:) in a List row is the row's count, at its end (R-PACK-014.C5)
+                    inner += self.badge_html(c.attr("badge"), "mkd-badge mkd-listitem__badge")
                 sel = ' data-selected="true"' if wrap == "list" and self.list_selection is not None and \
                     _fmt(c.attr("tag", "content", "title", "label", "text")) == self.list_selection else ""
                 out.append(f'<div class="{cls}" data-child="{esc(c.role)}"{sel}>{inner}</div>' if inner else "")

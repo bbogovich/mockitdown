@@ -18,6 +18,12 @@
 .mkd-scope .mkd-frame:is([data-chrome="macos"], [data-platform="macos"]) :is(.mkd-navbar__leading, .mkd-navbar__trailing, .mkd-split__toolbar, .mkd-chrome__toolbar) > .mkd-button .mkd-icon { width: 17px; height: 17px; stroke-width: 1.8; }
 .mkd-scope .mkd-frame[data-chrome="ipados"] :is(.mkd-navbar__leading, .mkd-navbar__trailing, .mkd-split__toolbar, .mkd-chrome__toolbar) > .mkd-button .mkd-icon { width: 21px; height: 21px; }
 .mkd-scope .mkd-frame:is([data-chrome="macos"], [data-platform="macos"]) { --sw-glass-btn: 36px; }
+/* a badge on an item of the capsule follows its symbol, raised, inside the item, which widens to hold it: the capsule
+   keeps its even spacing and leaves no room after a badged item (#252) */
+.mkd-scope .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) :is(.mkd-navbar__leading, .mkd-navbar__trailing, .mkd-split__toolbar, .mkd-chrome__toolbar):not(:has(> :not(.mkd-button))) > .mkd-button:is([data-el]):not([data-variant="borderedProminent"], [data-variant="glassProminent"]):has(> .mkd-button__badge) { width: auto; margin-inline-end: 0; }
+.mkd-scope .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) :is(.mkd-navbar__leading, .mkd-navbar__trailing, .mkd-split__toolbar, .mkd-chrome__toolbar):not(:has(> :not(.mkd-button))) > .mkd-button:not([data-variant="borderedProminent"], [data-variant="glassProminent"]) > .mkd-button__badge.mkd-badge {
+  position: relative; top: auto; right: auto; left: auto; align-self: center; flex: none; margin: -16px 0 0 -2px; box-shadow: none;
+}
 
 /* macOS title bar: a centred title (32 points), or unified with the root's toolbar row (52 points) */
 .mkd-scope :is(.mkd-frame, .mkd-window)[data-titlebar="toolbar"] > .mkd-chrome--titlebar[data-chrome="macos"] { height: 52px; padding: 0 10px 0 20px; background: var(--mkd-bg); }

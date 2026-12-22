@@ -1,0 +1,2 @@
+// a Text's and a Label's badge in a List row are the row's count (#252)
+List { Text("Inbox").badge(4); Label("Drafts", systemImage: "doc").badge(10) }

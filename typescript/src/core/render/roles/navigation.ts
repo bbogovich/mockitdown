@@ -52,6 +52,7 @@ export const NavigationRoles: Record<string, RoleFn> = {
     leading += this.views(groups.leading);
     const principal = this.views(groups.principal);
     const trailing = this.views(groups.trailing);
+    const pinned = this.views(groups.pinned);
     const searchView = this.findMod(content, "searchable");
     let search = "";
     if (searchView !== null) {
@@ -78,7 +79,8 @@ export const NavigationRoles: Record<string, RoleFn> = {
         + `<div class="mkd-navbar__trailing">${trailing}</div></div>`
         + (mode === "large" ? `<div class="mkd-navbar__large">${titleHtml}`
           + (subtitle ? `<span class="mkd-navbar__subtitle">${subtitle}</span>` : "") + "</div>" : "")
-        + search + "</div>";
+        + search
+        + (pinned ? `<div class="mkd-navbar__pinned">${pinned}</div>` : "") + "</div>";
     }
     const bottom = this.views(groups.bottom);
     const bottomHtml = bottom ? `<div class="mkd-bottombar">${bottom}</div>` : "";
@@ -117,7 +119,7 @@ export const NavigationRoles: Record<string, RoleFn> = {
           for (const m of holder.modifiers) if (m.name === "toolbar" && m.content && m.content.length) tbViews.push(...m.content);
         }
         const groups = this.toolbarItems(tbViews);
-        const items = this.views([...groups.leading, ...groups.principal, ...groups.trailing]);
+        const items = this.views([...groups.leading, ...groups.principal, ...groups.trailing, ...groups.pinned]);
         if (titleHtml || items) {
           header = '<div class="mkd-split__header">'
             + (titleHtml ? `<span class="mkd-split__title">${titleHtml}</span>` : "")

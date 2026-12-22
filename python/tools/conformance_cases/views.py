@@ -221,6 +221,14 @@ def control_cases() -> list[Case]:
         Case("control-button-symbol-child", "a Button whose label is only Image(systemName:) is icon-only (#233)",
              'HStack { Button(action: {}) { Image(systemName: "gear") }\n'
              '  Button(action: {}) { Image(systemName: "gear"); Text("Settings") } }', {"device": "fit", "pack": "swiftui"}),
+        Case("control-list-row-badge", "a Text's and a Label's badge in a List row are the row's count (#252)",
+             'List { Text("Inbox").badge(4); Label("Drafts", systemImage: "doc").badge(10) }',
+             {"device": "phone", "pack": "swiftui"}),
+        Case("control-toolbar-watch-pinned", "on watchOS only the first automatic toolbar item shows, "
+             "pinned beneath the navigation bar (#252)",
+             'NavigationStack { List { Text("Inbox"); Text("Sent") }.navigationTitle("Mail").toolbar {\n'
+             '  ToolbarItem { Button("Inbox", systemImage: "tray").badge(3) }\n'
+             '  ToolbarItem { Button("Alerts", systemImage: "bell").badge(12) } } }', {"device": "watch", "pack": "swiftui"}),
     ]
     return out
 

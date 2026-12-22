@@ -50,7 +50,8 @@ for (const wide of [false, true]) test(`TC-1: a button's badge covers neither it
     if (code === TOOLBAR && target.device === "fit") continue;
     const attrs = { ...target, appearance }, r = await badges(page, code, attrs);
     expect(r.diagnostics, JSON.stringify(attrs)).toEqual([]);
-    expect(r.rows.length, JSON.stringify(attrs)).toBe(code === STACK ? BUTTONS.length : 2);
+    // a watch draws only the first of the two automatic toolbar items, pinned beneath the navigation bar (#252)
+    expect(r.rows.length, JSON.stringify(attrs)).toBe(code === STACK ? BUTTONS.length : target.device === "watch" ? 1 : 2);
     for (const row of r.rows) {
       const name = `${JSON.stringify(attrs)} ${row.button}`;
       expect(row.shown, name).toBe(true);

@@ -21,7 +21,14 @@ Caption 2 15 · Footnote 14).
 
 A `.borderedProminent` button is filled with the tint, watchOS's green unless `.tint(…)` sets another. The back button
 (`NavigationStack(back: true)`) and the toolbar's items are glass circles in the display's corners
-(`.topBarLeading`, `.topBarTrailing`, `.bottomBar`), and the time and title make room for them. A
+(`.topBarLeading`, `.topBarTrailing`, `.bottomBar`), and the time and title make room for them. Of the items placed
+`.automatic` (or without a placement) and `.primaryAction`, watchOS shows only the first, beneath the navigation bar, and so does
+the pack: a full-width button above the content, never over the time. Apple's documentation of
+[`ToolbarItemPlacement.automatic`](https://developer.apple.com/documentation/swiftui/toolbaritemplacement/automatic) says "On
+watchOS, only the first item appears, pinned beneath the navigation bar", and that of
+[`.primaryAction`](https://developer.apple.com/documentation/swiftui/toolbaritemplacement/primaryaction) places it beneath the
+navigation bar too; the [Human Interface Guidelines on toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars)
+put a watch's toolbar buttons in the top corners or along the bottom (checked 2026-12-21). A
 `NavigationSplitView` shows its sidebar alone. `.containerBackground(.blue.gradient, for: .navigation)` tints the display
 behind the content.
 

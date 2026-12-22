@@ -37,13 +37,20 @@ class NavigationRoles:
     }
 
     def _toolbar_items(self, views: list[View]) -> dict[str, list[View]]:
-        groups: dict[str, list[View]] = {"leading": [], "trailing": [], "principal": [], "bottom": []}
+        groups: dict[str, list[View]] = {"leading": [], "trailing": [], "principal": [], "bottom": [], "pinned": []}
+        watch = self.device == "watch"
         for item in views:
             if item.role == "toolbaritem":
-                where = self._PLACEMENT.get(_name(item.attr("placement")) or "automatic", "trailing")
+                key = _name(item.attr("placement")) or "automatic"
+                if watch and key in ("automatic", "primaryAction"):
+                    # watchOS shows only the first such item, pinned beneath the navigation bar (R-DEV-011.C25)
+                    groups["pinned"].extend(item.children)
+                    continue
+                where = self._PLACEMENT.get(key, "trailing")
                 groups[where].extend(item.children)
             else:
-                groups["trailing"].append(item)
+                groups["pinned" if watch else "trailing"].append(item)
+        groups["pinned"] = groups["pinned"][:1]
         return groups
 
     def r_navstack(self, v: View) -> str:
@@ -80,6 +87,7 @@ class NavigationRoles:
         leading += self.views(groups["leading"])
         principal = self.views(groups["principal"])
         trailing = self.views(groups["trailing"])
+        pinned = self.views(groups["pinned"])
         search_view = self._find_mod(content, "searchable")
         search = ""
         if search_view is not None:
@@ -107,7 +115,8 @@ class NavigationRoles:
                    + (f'<div class="mkd-navbar__large">{title_html}'
                       + (f'<span class="mkd-navbar__subtitle">{subtitle}</span>' if subtitle else "") + "</div>"
                       if mode == "large" else "")
-                   + search + "</div>")
+                   + search
+                   + (f'<div class="mkd-navbar__pinned">{pinned}</div>' if pinned else "") + "</div>")
         bottom = self.views(groups["bottom"])
         bottom_html = f'<div class="mkd-bottombar">{bottom}</div>' if bottom else ""
         return self.open(v, "navstack") + bar + f'<div class="mkd-navstack__content">{self.views(content)}</div>' \
@@ -148,7 +157,7 @@ class NavigationRoles:
                         if m.name == "toolbar" and m.content:
                             tb_views.extend(m.content)
                 groups = self._toolbar_items(tb_views)
-                items = self.views(groups["leading"] + groups["principal"] + groups["trailing"])
+                items = self.views(groups["leading"] + groups["principal"] + groups["trailing"] + groups["pinned"])
                 if title_html or items:
                     header = ('<div class="mkd-split__header">'
                               + (f'<span class="mkd-split__title">{title_html}</span>' if title_html else "")

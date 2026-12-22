@@ -38,6 +38,14 @@ Presentations use the real modifiers: `.alert`, `.confirmationDialog`, `.sheet`,
 `.inspector`, `.searchable`, `.toolbar`. Rows take `iconColor:` to draw the tinted icon squares of
 the Settings app.
 
+`.badge(_:)` on a row of a `List` (`Text("Inbox").badge(4)`, a `Label`) is the row's count: its number in the secondary
+text colour at the row's end, without a capsule, as Apple's
+[documentation of `badge(_:)`](https://developer.apple.com/documentation/swiftui/view/badge(_:)-8adyq) shows it in a list ("Badges
+appear in list rows, tab bars, toolbar items, and menus", checked 2026-12-21); on a tab and an app icon it stays the red
+capsule. On a button it hangs over the corner of the button's box; in the glass capsule that groups an iPad's or a Mac's
+toolbar buttons it stands inside its button, after the symbol, and the button widens to hold it, so the capsule keeps its
+even spacing.
+
 The custom components used below (`SettingsRow`, `SettingsToggle`, `TripRow`, `MetricCard`) live in
 [`mockups/swiftui/components.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/swiftui/components.mockitdown) and are [imported](../components.md#importing-a-component-library) with
 `import "swiftui/components"`.

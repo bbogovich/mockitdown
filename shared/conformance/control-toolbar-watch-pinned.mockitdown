@@ -1,0 +1,4 @@
+// on watchOS only the first automatic toolbar item shows, pinned beneath the navigation bar (#252)
+NavigationStack { List { Text("Inbox"); Text("Sent") }.navigationTitle("Mail").toolbar {
+  ToolbarItem { Button("Inbox", systemImage: "tray").badge(3) }
+  ToolbarItem { Button("Alerts", systemImage: "bell").badge(12) } } }

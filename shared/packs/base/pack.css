@@ -811,6 +811,8 @@
 .mkd-frame .mkd-listitem:where([data-selected="true"]) { background: var(--mkd-accent-soft); }
 .mkd-frame .mkd-listitem--wrap > * { flex: 1 1 auto; min-width: 0; }
 .mkd-frame .mkd-listitem--wrap > :where(.mkd-text, .mkd-label, .mkd-link) { flex: 1 1 auto; }
+/* a Text's badge(_:) in a List row: the row's count, at its end */
+.mkd-frame .mkd-listitem--wrap > .mkd-listitem__badge { flex: none; margin-inline-start: auto; }
 .mkd-frame .mkd-listitem__leading { display: flex; align-items: center; flex: none; }
 .mkd-frame .mkd-listitem__text { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; gap: 1px; }
 .mkd-frame .mkd-listitem__overline { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--mkd-fg-3); }

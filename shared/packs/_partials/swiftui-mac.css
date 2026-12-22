@@ -144,8 +144,8 @@
 .mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-listitem { gap: 10px; }
 .mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-listitem__subtitle,
 .mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-listitem__subtitle { font-size: 12px; }
-.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-listitem__badge,
-.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-listitem__badge { font-size: 12px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) :is(.mkd-listitem__badge, .mkd-listitem--wrap > .mkd-label > .mkd-label__badge),
+.mkd-scope .mkd-frame:is([data-device="wide"]) :is(.mkd-listitem__badge, .mkd-listitem--wrap > .mkd-label > .mkd-label__badge) { font-size: 12px; }
 .mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-listitem .mkd-avatar,
 .mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-listitem .mkd-avatar { width: 32px; height: 32px; font-size: 13px; }
 .mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-leading-icon .mkd-icon,

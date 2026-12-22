@@ -612,14 +612,21 @@ export class Renderer {
   }
 
   toolbarItems(views: readonly View[]): Record<string, View[]> {
-    const groups: Record<string, View[]> = { leading: [], trailing: [], principal: [], bottom: [] };
+    const groups: Record<string, View[]> = { leading: [], trailing: [], principal: [], bottom: [], pinned: [] };
+    const watch = this.device === "watch";
     for (const item of views) {
       if (item.role === "toolbaritem") {
         const key = name(at(item, "placement")) || "automatic";
+        if (watch && (key === "automatic" || key === "primaryAction")) {
+          // watchOS shows only the first such item, pinned beneath the navigation bar (R-DEV-011.C25)
+          groups.pinned.push(...item.children);
+          continue;
+        }
         const where = has(PLACEMENT, key) ? PLACEMENT[key] : "trailing";
         groups[where].push(...item.children);
-      } else groups.trailing.push(item);
+      } else groups[watch ? "pinned" : "trailing"].push(item);
     }
+    groups.pinned = groups.pinned.slice(0, 1);
     return groups;
   }
 
@@ -637,7 +644,9 @@ export class Renderer {
         out.push(this.view(c));
       } else {
         const cls = wrap === "list" ? "mkd-listitem mkd-listitem--wrap" : "mkd-form__row";
-        const inner = this.view(c);
+        let inner = this.view(c);
+        // a Text's badge(_:) in a List row is the row's count, at its end (R-PACK-014.C5)
+        if (inner && wrap === "list" && c.role === "text") inner += this.badgeHtml(at(c, "badge"), "mkd-badge mkd-listitem__badge");
         const sel = wrap === "list" && this.listSelection !== null
           && fmt(at(c, "tag", "content", "title", "label", "text")) === this.listSelection ? ' data-selected="true"' : "";
         out.push(inner ? `<div class="${cls}" data-child="${esc(c.role)}"${sel}>${inner}</div>` : "");

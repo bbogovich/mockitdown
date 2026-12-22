@@ -45,7 +45,9 @@
 .mkd-scope .mkd-listitem__trailing { gap: 6px; color: var(--mkd-fg-2); }
 .mkd-scope .mkd-listitem__detail { color: var(--mkd-fg-2); }
 .mkd-scope .mkd-listitem__chevron .mkd-icon { width: var(--sw-chevron); height: var(--sw-chevron); color: var(--mkd-chevron); stroke-width: 3; }
-.mkd-scope .mkd-listitem__badge { min-width: 0; height: auto; padding: 0; background: none; color: var(--mkd-fg-2); font-size: var(--mkd-fs-body); font-weight: 400; }
+/* a row's badge(_:) is a plain grey count at the row's end, as SwiftUI draws it in a list (View.badge(_:)) */
+.mkd-scope :is(.mkd-listitem__badge, .mkd-listitem--wrap > .mkd-label > .mkd-label__badge) { min-width: 0; height: auto; padding: 0; background: none; color: var(--mkd-fg-2); font-size: var(--mkd-fs-body); font-weight: 400; }
+.mkd-scope .mkd-listitem--wrap > .mkd-label > .mkd-label__badge { margin-inline-start: auto; }
 .mkd-scope .mkd-leading-icon { color: var(--mkd-accent); min-width: var(--sw-lead); }
 .mkd-scope .mkd-leading-icon .mkd-icon { width: 22px; height: 22px; }
 .mkd-scope .mkd-leading-icon[data-tinted="true"] { width: var(--sw-lead); height: var(--sw-lead); border-radius: 8px; background: var(--mkd-icon-tint); color: #fff; }
