@@ -2,8 +2,8 @@
 id: R-DEV-011
 title: watchOS, visionOS and tvOS forms
 status: active
-version: 0.26.23
-rev: 11
+version: 0.31.7
+rev: 12
 page: REND.2
 slot: reqs
 order: 999
@@ -11,7 +11,7 @@ source: [SRC-31]
 realizes: [F-10, F-3]
 constrained_by: [A-REND-2]
 requires: [R-DEV-001, R-DEV-005, R-DEV-010]
-hash: a7f4d485a1f6
+hash: dc801b2bde22
 refs: [ADR-16, R-DEV-001, R-DEV-005, R-DEV-007, R-PACK-047]
 pins: [specification@0.26.7]
 ---
@@ -40,7 +40,7 @@ C21: At `tv`, a `HomeDock` MUST be drawn as the Home Screen's top row of apps on
 C22: At `tv`, an `AppIcon` MUST be a 5:3 tile with rounded corners whose name is shown only when it is focused, its artwork's ground running from edge to edge and its glyph whole in the middle; a symbol without artwork of its own MUST be drawn white, four fifths of the tile's height.
 C23: `PosterCard` MUST have the variants `poster` (2:3, the default) and `landscape` (16:9), its artwork drawn from its content over a gradient in its tint colour, its title and subtitle always shown under it.
 C24: At `watch`, a `Button` of style `.borderedProminent` or `.glassProminent` MUST be a capsule filled with its tint, the pack's green when no `.tint(…)` applies, its text black on a light tint and white on a dark one; in a `List` it MUST stand without a platter; with the role `.destructive` it MUST be filled with the danger colour.
-C25: At `watch`, the back button and the items of the toolbar MUST be drawn as Liquid Glass circles 35 points in diameter, 15 points from the display's side and 18 from its top, in the leading and trailing corners, an item with an icon showing only its icon; items of the bottom bar MUST stand in the bottom corners, the middle one of three 46 points; the time and title MUST stand trailing beside a leading circle and centred when there is a trailing one.
+C25: At `watch`, the back button and the items of the toolbar MUST be drawn as Liquid Glass circles 35 points in diameter, 15 points from the display's side and 18 from its top, in the leading and trailing corners, an item with an icon showing only its icon; items of the bottom bar MUST stand in the bottom corners, the middle one of three 46 points; the time and title MUST stand trailing beside a leading circle and centred when there is a trailing one. Of the toolbar's items placed `.automatic` (and items without a placement) or `.primaryAction`, only the first MUST be drawn, pinned beneath the navigation bar as a watch button across the screen, above the content.
 C26: At `watch`, `.containerBackground(_:for:)` on the page shown MUST tint the whole display behind the content with its colour as a gradient darkening downwards, platters and buttons translucent over it; without it the display MUST stay black. In the other forms the modifier MUST be accepted and drawn as nothing.
 C27: At `watch`, the page indicator's dots MUST be 6 points, the selected one white; when the page shown scrolls (a `List`, `Form` or `ScrollView`), the selected one MUST be a track 21 points tall in the other dots' grey with a white thumb at its top.
 C28: At `watch`, a `NavigationSplitView` MUST be drawn as its sidebar alone in a navigation stack, the sidebar's title in the status row and its rows as platters.

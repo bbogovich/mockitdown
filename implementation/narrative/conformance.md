@@ -194,3 +194,4 @@ Key symbols: `build_cases`, `render_case(source, options)` (the harness), `resul
 | 0.3.239 | 2026-12-20 | `globalview-screen` from `globalview-desktop`, the `pack-globalview`, `pack-globalview-own-1` and `-2` cases; `diag-unknown-pack-option` lists `globalview` (975 cases) (#255) |
 | 0.3.240 | 2026-12-20 | `magic-cap-screen` from `magic-cap-desktop`, the `pack-magic-cap` and `pack-magic-cap-own-1` to `-3` cases; `diag-unknown-pack-option` lists `magic-cap` (980 cases) (#256) |
 | 0.3.241 | 2026-12-20 | `ms-bob-screen` from `ms-bob-desktop`, the `pack-ms-bob`, `pack-ms-bob-own-1` and `-2` cases; `diag-unknown-pack-option` lists `ms-bob` (984 cases) (#257) |
+| 0.3.244 | 2026-12-21 | `control-list-row-badge` and `control-toolbar-watch-pinned` (986 cases); no existing case changed (#252) |

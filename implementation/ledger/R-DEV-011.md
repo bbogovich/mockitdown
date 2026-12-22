@@ -2,9 +2,9 @@
 requirement: R-DEV-011
 title: watchOS, visionOS and tvOS forms
 status: implemented
-version: 0.26.23
-date: 2026-12-16
-issue: 215
+version: 0.31.7
+date: 2026-12-21
+issue: 252
 ---
 
 # R-DEV-011 — watchOS, visionOS and tvOS forms
@@ -13,6 +13,7 @@ issue: 215
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.31.7 | 2026-12-21 | implemented | #252 | C25 as built: at watch _toolbar_items / toolbarItems() gather .automatic, bare and .primaryAction items into the pinned group and keep the first; the navigation stack writes it in mkd-navbar__pinned under the title and swiftui-watch.css draws it as a watch button with its badge inline; the corner placements unchanged; test_swiftui_leftovers.py, swiftui-leftovers.spec.mjs, control-toolbar-watch-pinned, swiftui-small-faults.spec.mjs's watch count | [Packs: SwiftUI, AppKit and Catalyst](../narrative/architecture/packs-apple.md), [Testing](../narrative/testing.md), [Conformance corpus](../narrative/conformance.md) |
 | 0.26.23 | 2026-12-16 | implemented | #215 | C13: formVariants of swiftui draw a DatePicker of style .graphical as monthAndClock at desktop and wide (#215) | [Packs](../narrative/architecture/packs.md), [Rendering](../narrative/architecture/render.md) |
 | 0.26.20 | 2026-12-16 | implemented | #212 | C13: formVariants of swiftui for desktop and wide beside those for watch; IT-104 (#212) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.26.16 | 2026-12-15 | implemented | #196 | C10, C13 and C33 to C39: at watch the slider, the stepper, the date wheels, text fields, alerts, action sheets, sheets, progress views, .columns forms and the widths of a fit figure, in _partials/swiftui-watch-controls.css and render/roles/watch; formVariants of DatePicker; IT-105 (#196) | [Packs](../narrative/architecture/packs.md), [Rendering](../narrative/architecture/render.md), [Testing](../narrative/testing.md) |

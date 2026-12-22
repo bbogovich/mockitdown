@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.31.7 | 2026-12-21 | `PACK.1`, `REND.2` | as built (#252): a List row's badge is the row's grey trailing count (R-PACK-014.C5); a badge in the Mac and iPad toolbar capsule stands inside its item, a Mac badge keeps clear of a following view (C22); on watchOS the first automatic or primary-action toolbar item is pinned beneath the navigation bar (R-DEV-011.C25) |
 | 0.31.6 | 2026-12-21 | `PACK.1`, `PACK.5` | R-PACK-022.C7 and R-PACK-008.C14 as built (#251): gem's Alert shows its title and its message; a name inside a xerox-star pictogram breaks between its words |
 | 0.31.5 | 2026-12-21 | `PACK.5` | R-PACK-036 as built (#258): the xerox-alto notice names XRX Brandco LLC as the owner of Xerox and says Alto is not on Xerox's current trademark list |
 | 0.31.4 | 2026-12-20 | `PACK.5` | as built (#257): ms-bob pack, Microsoft Bob 1.0 (1995: general availability 10 March 1995 in Microsoft's support lifecycle, 31 March in stores in PC World), after irix and before win95; every device the 640 x 480 screen without chrome, 256 colours (1.00a README, Lineback), the colour cube as palette; Room, RoomObject, Ornament, Guide, GuideBalloon, program screens and the FrontDoor named; the guide a teapot of the pack's own; dark one cube step down, the guide's plate kept; examples ms-bob-desktop, ms-bob-running and ms-bob-front-door; notice from Microsoft's trademark list; no partial; TC-1, TC-M1 |

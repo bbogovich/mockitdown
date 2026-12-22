@@ -30,6 +30,11 @@ titles cut by their measured width show that the same title can be whole in the 
 shorter one whole beside the button) and the markup in both variants' unit tests (`test_the_title_and_background_of_the_page_shown`, `test_gauges_and_hands_only_at_watch`).
 Conformance cases `chrome-swiftui-watch-split`, `chrome-swiftui-watch-selected-tab`, `chrome-swiftui-watch-gauges`.
 
+C25's pinned item (#252): `python/tests/test_swiftui_leftovers.py` `WatchToolbar` (of two `.automatic` items, of bare items and of
+`.primaryAction` items only the first, beneath the navigation bar; the corner placements stay in the corners; no pinned item on the
+other forms) and the conformance case `control-toolbar-watch-pinned`; `typescript/tests/browser/swiftui-leftovers.spec.mjs`, in both
+letters and both appearances: one button, below the time and the title, inside the screen and above the list's rows, its badge inside it.
+
 visionOS (#169): `python/tests/test_swiftui_forms.py` (`VisionElements`: Ornament and VolumeView with their samples in
 every form, step 3; `VisionForm`: the room before the screen and the window bar after it, `.bottomOrnament` in the
 bottom toolbar (C15), the vision frame dark in both appearances (C12)) and `typescript/tests/unit/forms.test.ts` (the

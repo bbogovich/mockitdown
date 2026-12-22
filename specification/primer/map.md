@@ -99,7 +99,7 @@ R-DEV-007 | requirements | active | 0.12.9 r1 | REND.1 | Additional chrome kinds
 R-DEV-008 | requirements | active | 0.30.4 r6 | REND.2 | Fit frames: natural width and presentations
 R-DEV-009 | requirements | active | 0.27.2 r5 | REND.2 | The macOS menu bar
 R-DEV-010 | requirements | active | 0.26.15 r5 | REND.2 | Multi-platform chrome for SwiftUI
-R-DEV-011 | requirements | active | 0.26.23 r11 | REND.2 | watchOS, visionOS and tvOS forms
+R-DEV-011 | requirements | active | 0.31.7 r12 | REND.2 | watchOS, visionOS and tvOS forms
 R-DIAG-001 | requirements | active | 0.12.8 r1 | DIAG.1 | Diagnostic content
 R-DIAG-002 | requirements | active | 0.12.8 r1 | DIAG.1 | Collecting diagnostics
 R-DIAG-003 | requirements | active | 0.26.13 r4 | DIAG.1 | Diagnostic codes
@@ -162,7 +162,7 @@ R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.26.7 r2 | PACK.1 | Argument aliases
 R-PACK-012 | requirements | active | 0.31.0 r12 | PACK.1 | Pack reference gallery and site sections
 R-PACK-013 | requirements | active | 0.26.16 r6 | PACK.1 | Element samples
-R-PACK-014 | requirements | active | 0.30.5 r20 | PACK.1 | SwiftUI control styles
+R-PACK-014 | requirements | active | 0.31.7 r21 | PACK.1 | SwiftUI control styles
 R-PACK-015 | requirements | active | 0.27.1 r12 | PACK.1 | SwiftUI presentations and navigation
 R-PACK-016 | requirements | active | 0.23.4 r12 | PACK.3 | Role rules
 R-PACK-017 | requirements | active | 0.13.12 r6 | PACK.3 | Typed parameters and modifiers

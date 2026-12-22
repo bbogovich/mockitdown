@@ -90,7 +90,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-DEV-008 | Fit frames: natural width and presentations | 0.30.4 | 0.30.4 | 2026-12-18 | #235 |
 | R-DEV-009 | The macOS menu bar | 0.27.2 | 0.27.2 | 2026-12-16 | #216 |
 | R-DEV-010 | Multi-platform chrome for SwiftUI | 0.26.15 | 0.26.15 | 2026-12-15 | #195 |
-| R-DEV-011 | watchOS, visionOS and tvOS forms | 0.26.23 | 0.26.23 | 2026-12-16 | #215 |
+| R-DEV-011 | watchOS, visionOS and tvOS forms | 0.31.7 | 0.31.7 | 2026-12-21 | #252 |
 | R-DIAG-001 | Diagnostic content | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
 | R-DIAG-002 | Collecting diagnostics | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
 | R-DIAG-004 | The error box | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
@@ -121,7 +121,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-008 | Shipped packs | 0.31.6 | 0.31.6 | 2026-12-21 | #251 |
 | R-PACK-009 | The core vocabulary | 0.30.5 | 0.30.5 | 2026-12-18 | #233 |
 | R-PACK-013 | Element samples | 0.26.16 | 0.26.16 | 2026-12-15 | #196 |
-| R-PACK-014 | SwiftUI control styles | 0.30.5 | 0.30.5 | 2026-12-18 | #233 |
+| R-PACK-014 | SwiftUI control styles | 0.31.7 | 0.31.7 | 2026-12-21 | #252 |
 | R-PACK-015 | SwiftUI presentations and navigation | 0.27.1 | 0.27.1 | 2026-12-16 | #216 |
 | R-PACK-016 | Role rules | 0.23.4 | 0.23.4 | 2026-12-14 | #85 |
 | R-PACK-017 | Typed parameters and modifiers | 0.13.12 | 0.13.12 | 2026-11-28 | #33 |

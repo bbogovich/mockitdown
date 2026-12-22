@@ -40,3 +40,10 @@ every style and of every content (a word, a symbol and a word, `systemImage:` al
 toolbar buttons of a `NavigationStack`, on the forms `phone`, `tablet`, `desktop`, `watch`, `vision`, `tv`, at `fit` with and without
 `platform="macos"`, and in `catalyst` on `desktop` and `tablet`: the badge is shown, covers none of its button's symbol and words and
 none of another button, and lies inside the screen; `test_swiftui_small_faults.py` `PackRules` (the badge rule of `swiftui-core.css`).
+
+C5's row counts and C22's capsule items (#252): `python/tests/test_swiftui_leftovers.py` `ListRowBadge` (a `Text`'s and a `Label`'s
+badge in a `List` row, not outside a list) and `PackRules`, and the conformance case `control-list-row-badge`;
+`typescript/tests/browser/swiftui-leftovers.spec.mjs`, in both letters and both appearances: the counts grey, without a background and
+at the row's end on a `swiftui` phone, tablet and desktop, at `fit` with `platform="macos"` and in `catalyst` on `desktop` and
+`tablet`; on a Mac's and an iPad's toolbar capsule three items side by side with no gap, each badge inside its item and the
+capsule; in `admin-console` on the Mac forms the bell's badge at least 2 points clear of the avatar.

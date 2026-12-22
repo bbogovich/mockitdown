@@ -1,8 +1,8 @@
 ---
 title: "Appearance and devices"
-spec_version: 0.30.4
+spec_version: 0.31.7
 status: draft
-updated: 2026-12-18
+updated: 2026-12-21
 page_id: REND.2
 ---
 
@@ -632,6 +632,11 @@ titles cut by their measured width show that the same title can be whole in the 
 shorter one whole beside the button) and the markup in both variants' unit tests (`test_the_title_and_background_of_the_page_shown`, `test_gauges_and_hands_only_at_watch`).
 Conformance cases `chrome-swiftui-watch-split`, `chrome-swiftui-watch-selected-tab`, `chrome-swiftui-watch-gauges`.
 
+C25's pinned item (#252): `python/tests/test_swiftui_leftovers.py` `WatchToolbar` (of two `.automatic` items, of bare items and of
+`.primaryAction` items only the first, beneath the navigation bar; the corner placements stay in the corners; no pinned item on the
+other forms) and the conformance case `control-toolbar-watch-pinned`; `typescript/tests/browser/swiftui-leftovers.spec.mjs`, in both
+letters and both appearances: one button, below the time and the title, inside the screen and above the list's rows, its badge inside it.
+
 visionOS (#169): `python/tests/test_swiftui_forms.py` (`VisionElements`: Ornament and VolumeView with their samples in
 every form, step 3; `VisionForm`: the room before the screen and the window bar after it, `.bottomOrnament` in the
 bottom toolbar (C15), the vision frame dark in both appearances (C12)) and `typescript/tests/unit/forms.test.ts` (the
@@ -731,7 +736,7 @@ Human Interface Guidelines' pictures of that platform, and record the difference
 | C22 | At `tv`, an `AppIcon` MUST be a 5:3 tile with rounded corners whose name is shown only when it is focused, its artwork's ground running from edge to edge and its glyph whole in the middle; a symbol without artwork of its own MUST be drawn white, four fifths of the tile's height. |
 | C23 | `PosterCard` MUST have the variants `poster` (2:3, the default) and `landscape` (16:9), its artwork drawn from its content over a gradient in its tint colour, its title and subtitle always shown under it. |
 | C24 | At `watch`, a `Button` of style `.borderedProminent` or `.glassProminent` MUST be a capsule filled with its tint, the pack's green when no `.tint(…)` applies, its text black on a light tint and white on a dark one; in a `List` it MUST stand without a platter; with the role `.destructive` it MUST be filled with the danger colour. |
-| C25 | At `watch`, the back button and the items of the toolbar MUST be drawn as Liquid Glass circles 35 points in diameter, 15 points from the display's side and 18 from its top, in the leading and trailing corners, an item with an icon showing only its icon; items of the bottom bar MUST stand in the bottom corners, the middle one of three 46 points; the time and title MUST stand trailing beside a leading circle and centred when there is a trailing one. |
+| C25 | At `watch`, the back button and the items of the toolbar MUST be drawn as Liquid Glass circles 35 points in diameter, 15 points from the display's side and 18 from its top, in the leading and trailing corners, an item with an icon showing only its icon; items of the bottom bar MUST stand in the bottom corners, the middle one of three 46 points; the time and title MUST stand trailing beside a leading circle and centred when there is a trailing one. Of the toolbar's items placed `.automatic` (and items without a placement) or `.primaryAction`, only the first MUST be drawn, pinned beneath the navigation bar as a watch button across the screen, above the content. |
 | C26 | At `watch`, `.containerBackground(_:for:)` on the page shown MUST tint the whole display behind the content with its colour as a gradient darkening downwards, platters and buttons translucent over it; without it the display MUST stay black. In the other forms the modifier MUST be accepted and drawn as nothing. |
 | C27 | At `watch`, the page indicator's dots MUST be 6 points, the selected one white; when the page shown scrolls (a `List`, `Form` or `ScrollView`), the selected one MUST be a track 21 points tall in the other dots' grey with a white thumb at its top. |
 | C28 | At `watch`, a `NavigationSplitView` MUST be drawn as its sidebar alone in a navigation stack, the sidebar's title in the status row and its rows as platters. |
@@ -853,6 +858,7 @@ fills over the ground behind them, the glass over the room in visionOS, and leav
 
 | Version | Date | Change |
 |---|---|---|
+| 0.31.7 | 2026-12-21 | as built (#252): a Text's or Label's badge in a List row is the row's grey trailing count (R-PACK-014.C5); a badge on an item of the Mac and iPad toolbar capsule stands inside the item, and on a Mac a badged box keeps clear of a following view (C22); on watchOS only the first automatic or primary-action toolbar item is drawn, pinned beneath the navigation bar (R-DEV-011.C25) |
 | 0.30.4 | 2026-12-18 | as built (#235): a dialog's buttons inside its panel at any width; a button's badge over its corner with a ring; list-detail's last column kept on small screens; Star's property sheet whole; win31 names broken between words; win95's dark icon outlines; win1's dark inactive title; one source per History footnote label |
 | 0.27.3 | 2026-12-16 | as built (#217): names and values on a chart's colours read in every pack, light and dark, tinted or not, in the design system's pairing or white or black; android's third text colour reads on every surface, light and dark |
 | 0.27.2 | 2026-12-16 | as built (#216): the conformance case of a CommandMenu's shortcuts is named swiftui-mac-menu-keys, as a case naming a platform must be |
@@ -892,6 +898,7 @@ fills over the ground behind them, the glass over the room in visionOS, and leav
 | 0.7.0 | 2026-11-25 | SRC-9: scatter, bubble, heatmap and candlestick derive marks from values; no silent empty chart |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.30.4 | 2026-12-18 | as built (#235): a dialog's buttons inside its panel at any width; a button's badge over its corner with a ring; list-detail's last column kept on small screens; Star's property sheet whole; win31 names broken between words; win95's dark icon outlines; win1's dark inactive title; one source per History footnote label |
 | 0.27.3 | 2026-12-16 | as built (#217): names and values on a chart's colours read in every pack, light and dark, tinted or not, in the design system's pairing or white or black; android's third text colour reads on every surface, light and dark |
 | 0.27.2 | 2026-12-16 | as built (#216): the conformance case of a CommandMenu's shortcuts is named swiftui-mac-menu-keys, as a case naming a platform must be |
 | 0.27.1 | 2026-12-16 | as built (#216): page dots at the bottom of the pages, a date picker style on a container, a CommandMenu's shortcuts, a Mac ControlGroup, Accordion, List selection, grouped-form rows and GroupBox button, catalyst's colour well and spinner, scatter points by x, a Color view by its parts, the badge of a text button in riscos |
