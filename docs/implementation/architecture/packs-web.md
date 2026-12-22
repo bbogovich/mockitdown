@@ -1,6 +1,6 @@
 ---
 title: "Packs: the web component libraries"
-impl_version: 0.3.245
+impl_version: 0.3.246
 status: draft
 updated: 2026-12-21
 page_id: IMPL.PACKS.WEB
@@ -48,6 +48,8 @@ What the ten have in common, from `shared/packs/<id>/pack.json` and `pack.css`:
 - **pack.css** (974 lines, no import): the colours of `btn-*`, `text-bg-*` and the dark navbar are literals, as in the library. A section of utility classes works through `.class("…")`. Then layout, media, buttons, dropdowns, forms, badges, spinners and placeholders, alerts, cards, list groups, tables, progress, navs, tabs and pills, navbar, accordion, the overlays (modal, offcanvas, toasts, tooltips, popovers) and the rest.
 - **Page.** `packs/bootstrap.md` (9 fences). 8 own cases.
 
+**A title and a message (#259).** `Alert`'s params are `["message", "title"]`: `Alert("Saved")` is a message, and `Alert("Heads up", message: …)` takes the first argument as the title, since positional arguments fill only the parameters no label gives (R-EVAL-004.C2, C14). Before, the first argument replaced the message.
+
 ## IBM Carbon — `shared/packs/carbon/` (R-PACK-008.C1)
 
 `carbon` imitates IBM Carbon Design System v11 with `@carbon/react`: the White theme in light, g100 in dark, and the g10 and g90 zones through `Theme` (`version` "11"); `import Carbon` or `CarbonReact`. Chrome: a browser on `tablet`, `tablet-portrait`, `desktop` and `wide`, none on `phone` and `phone-landscape`.
@@ -67,6 +69,8 @@ What the ten have in common, from `shared/packs/<id>/pack.json` and `pack.css`:
 - **Elements.** 116, 24 with variants, among them MUI X's `DatePicker` and `DateCalendar`, `LoadingButton`, `SpeedDial`, `Masonry` and the transitions `Collapse`, `Fade`, `Grow`, `Slide` and `Zoom`. 36 have no `doc` line.
 - **pack.css** (871 lines). A `color` argument sets two private properties, `--mui-c` (the main colour) and `--mui-on` (the text on it), and the variants read them. The file uses no `:where()` or `:is()` comma lists, because the scoping test splits a selector at its commas. Two masks: the half star of a rating and the donut chart.
 - **Page.** `packs/mui.md` (8 fences). 10 own cases. `python/tests/test_pack_registry.py` builds a pack that extends `mui` (line 237) and lists it in the scoping loop (line 481); the gallery test TC-3 clicks `#pack=mui`.
+
+**A title and a message (#259).** `Alert`'s params are `["message", "title"]`: `Alert("Saved")` is a message, and `Alert("Heads up", message: …)` takes the first argument as the title, since positional arguments fill only the parameters no label gives (R-EVAL-004.C2, C14). Before, the first argument replaced the message. The reference sample is declared as `Alert("Message")`.
 
 ## PrimeVue Aura — `shared/packs/prime/` (R-PACK-008.C1)
 
@@ -115,9 +119,12 @@ What the ten have in common, from `shared/packs/<id>/pack.json` and `pack.css`:
 - **pack.css** (1026 lines). A component's `color` argument sets `--v-c` and `--v-on`; the six variants (elevated, flat, tonal, outlined, text, plain) are painted from them. `letter-spacing: 0.009375em`. The pagination's current page reads on its ground in light and dark (R-PACK-008.C48, described in [the system shells](packs-systems.md)).
 - **Page.** `packs/vuetify.md` (8 fences). 12 own cases. Test: `typescript/tests/browser/web-packs.spec.mjs`, "vuetify pagination current page reads on its ground in light and dark".
 
+`VChip`'s doc line no longer offers `label: true` (#259): Vuetify's label shape was never drawn, and the label would now replace the chip's text given positionally (R-EVAL-004.C14).
+
 ## Revision history
 
 | Version | Date | Change |
 |---|---|---|
 | 0.3.237 | 2026-12-18 | New page: sections for `angular-material`, `antd`, `bootstrap`, `carbon`, `mui`, `prime`, `primer`, `shadcn`, `tailwind` and `vuetify` (R-PACK-008.C1, #250) |
 | 0.3.245 | 2026-12-21 | Doc lines for every element (`shadcn` 90, `carbon` 62, `mui` 36, `primer` 35, `antd` 23 added; R-PACK-008.C4); one test file per pack, `test_web_<pack>.py` with `pack_particulars.py` (#253) |
+| 0.3.246 | 2026-12-21 | `bootstrap`'s and `mui`'s `Alert` take a first argument as the title beside `message:`; `vuetify`'s `VChip` doc without `label: true` (R-EVAL-004.C14, #259) |

@@ -117,7 +117,7 @@ R-EDIT-009 | requirements | active | 0.26.17 r11 | WEB.3 | Commands: wrap, unwra
 R-EVAL-001 | requirements | active | 0.12.9 r1 | LANG.2 | Evaluation always completes
 R-EVAL-002 | requirements | active | 0.12.9 r1 | LANG.2 | What a block renders
 R-EVAL-003 | requirements | active | 0.26.7 r5 | LANG.2 | Name resolution for views
-R-EVAL-004 | requirements | active | 0.26.7 r5 | LANG.2 | Binding element arguments
+R-EVAL-004 | requirements | active | 0.31.9 r6 | LANG.2 | Binding element arguments
 R-EVAL-005 | requirements | active | 0.26.7 r5 | LANG.2 | Instantiating struct components
 R-EVAL-006 | requirements | active | 0.26.7 r1 | LANG.2 | ForEach
 R-EVAL-007 | requirements | active | 0.26.7 r1 | LANG.2 | Conditionals and local bindings

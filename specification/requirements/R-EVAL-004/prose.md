@@ -29,3 +29,19 @@ example site lost the labels that never had an effect.
 their row of steps `Stepper`. An element of a pack replaces the inherited one of the same name, so a mockup written in the
 core vocabulary drew an empty row in those packs. The two are told apart by what the call gives: steps make a row of
 steps, a text or a value alone a number stepper.
+
+**A positional argument never silently replaces a labelled one (#259).** Labelled arguments are bound first;
+positional arguments then fill, in order, the parameters no label has given. A pack whose element has a title and a
+message (MUI's, Bootstrap's and IRIX's `Alert`, params `["message", "title"]`) thus reads
+`Alert("Heads up", message: "The import finished.")` as SwiftUI does, title first, while `Alert("Saved")` stays a
+message. Before, the positional argument was bound after the labels and replaced the message without a word, in six
+packs besides gem (fixed by its own params in #251). Where nothing is left for a positional argument — the classic Mac,
+Lisa and Apple II alerts have no title — it is dropped and warned, unless it repeats the labelled value:
+
+```text
+Alert("Heads up", message: "The import finished.")      // in pack lisa
+warning [argument] argument 1 of Alert is dropped in pack 'lisa': a labelled argument gives its parameter
+```
+
+Two labelled arguments that a pack's aliases rename to the same attribute (`title:` and `message:` on the
+classic Mac alert) are not covered: the last one wins, as any repeated label does.

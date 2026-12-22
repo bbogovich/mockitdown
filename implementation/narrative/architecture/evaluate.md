@@ -1,8 +1,8 @@
 ---
 title: Evaluation
-impl_version: 0.3.209
+impl_version: 0.3.246
 status: draft
-updated: 2026-12-16
+updated: 2026-12-21
 page_id: IMPL.EVAL
 ---
 
@@ -152,6 +152,14 @@ Closures are captured as `Thunk(closure, env)` and run only where views are expe
   arguments (slots); action closures are dropped (R-EVAL-004). Labels and the parameter name of a
   positional argument go through the same `attrs` maps, element first, then pack (R-PACK-011.C1,
   C3; `labelFor` in `evaluate.ts`).
+- Labelled arguments are bound first; the positional ones are collected and then fill, in order, the `params`
+  whose attribute (after the renames) no label set (R-EVAL-004.C2, C14, #259). A positional argument within
+  the number of `params` with no parameter left is dropped with the `argument` warning "argument <n> of
+  <Element> is dropped in pack '<id>': a labelled argument gives its parameter", at the value's location, unless
+  the label set its own parameter to an equal value (Python `==`, TypeScript `pyEq`) (C15). Before #259 the
+  positional arguments were bound after the labels and replaced them silently: `Alert("Heads up", message: …)`
+  lost its message in apple2-desktop, bootstrap, irix, lisa, mac-classic and mui. Two labels the aliases send
+  to one attribute (mac-classic's `title:` and `message:`) still meet silently; the last wins.
 - First `_number_stepper(el, call, values)` (TypeScript `numberStepper`) may swap the element definition: where the
   pack's element has role `steps` and the lineage holds one of the same name with role `stepper`, a call with a text, or
   with only `label:` or `value:`, is bound to that one (R-EVAL-004.C13). The argument values are therefore evaluated
@@ -261,3 +269,4 @@ Where they relied on a label being dropped, the fix went where the label belonge
 | 0.3.174 | 2026-12-15 | `_number_stepper`, `numberStepper`: the core's number stepper where a pack's `Stepper` is a row of steps (R-EVAL-004.C13, #181) |
 | 0.3.190 | 2026-12-15 | The built-in string and sequence methods and the member lookups moved from `Evaluator` into `core/builtins.ts`; `evaluate.ts` 821 to 790 lines; behaviour unchanged (#205) |
 | 0.3.209 | 2026-12-16 | `inherit.py`, `inherit.ts`: a modifier with `roles` reaches the descendants of those roles (R-PACK-009.C2, #216) |
+| 0.3.246 | 2026-12-21 | `_element_view`, `elementView`: labelled arguments first, positional ones fill the free `params`, a positional argument left over dropped and warned (R-EVAL-004.C2, C14, C15, #259) |

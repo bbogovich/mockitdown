@@ -4,7 +4,7 @@ title: Shipped packs
 status: implemented
 version: 0.31.8
 date: 2026-12-21
-issue: 253
+issue: 259
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,6 +13,7 @@ issue: 253
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.31.8 | 2026-12-21 | implemented | #259 | Alert params [message, title] in bootstrap, mui and irix, so Alert(title, message:) keeps both; TextField params [text, placeholder] in lisa and mac-classic; declared samples Alert("Message") and TextField("Text"); fluent-web Toolbar sample iconOnly: false, vuetify VChip doc without label: true; catalogue regenerated | [Packs: the web component libraries](../narrative/architecture/packs-web.md), [Packs: the period and retro packs](../narrative/architecture/packs-retro.md), [Packs: the later retro packs](../narrative/architecture/packs-retro-later.md), [Fluent UI React — `shared/packs/fluent-web/`](../narrative/architecture/fluent-web.md) |
 | 0.31.8 | 2026-12-21 | implemented | #253 | Every element of every pack has a doc line (420 added in 12 packs) and a test for it (C4, TC-1 step 7); one test file per web and themed pack (TC-1 step 8); themed screen and variant conformance cases (#253) | [Packs](../narrative/architecture/packs.md), [Packs: the web component libraries](../narrative/architecture/packs-web.md), [Packs: the themed and fictional packs](../narrative/architecture/packs-themed.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |
 | 0.31.6 | 2026-12-21 | implemented | #251 | C14 as built: a name inside a xerox-star document's, record file's or folder's pictogram is 10 points high in a 50-point line and wraps with overflow-wrap: break-word (was anywhere at 11 points in 46), so 'Customers' and 'Blank Document' stay whole in all three examples; test_retro_xerox_star.py and retro-xerox-star.spec.mjs (pack's letters, and wider letters for containment); C24's win31 Setup icon checked in dark: its black outline drops on the High Contrast Black desktop as every program icon's does, unchanged | [Packs: the period and retro packs](../narrative/architecture/packs-retro.md), [Testing](../narrative/testing.md) |
 | 0.3.237 | 2026-12-18 | implemented | #250 | C1: sections for angular-material, antd, bootstrap, carbon, mui, prime, primer, shadcn, tailwind, vuetify (new page packs-web.md), qt (packs-systems.md) and sketch (packs-themed.md), from their pack.json, pack.css and tests; documents only | [Packs: the web component libraries](../narrative/architecture/packs-web.md), [Packs: the system shells and the shared examples](../narrative/architecture/packs-systems.md), [Packs: the themed and fictional packs](../narrative/architecture/packs-themed.md), [Packs](../narrative/architecture/packs.md) |

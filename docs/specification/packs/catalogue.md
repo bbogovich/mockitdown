@@ -41,6 +41,7 @@ section of the published site (R-PACK-012).
 | `flutter` | Flutter · Material 3 and Cupertino | Flutter 3.50 | phone · android | `pack="flutter"`, `import Flutter`, `import FlutterMaterial`, `import FlutterCupertino` | 79 |
 | `gem` | Atari ST GEM Desktop, TOS 1.0–1.04 (1985–1989), medium resolution 640 × 200 in four colours / monochrome high resolution | TOS 1.04 | desktop · none | `pack="gem"`, `import GEM`, `import AtariST`, `import TOS`, `import GEMDesktop` | 20 |
 | `geos` | GEOS 64 2.0 on the Commodore 64 (Berkeley Softworks, 1988), the deskTop on the 320 × 200 high-resolution screen | GEOS 64 2.0 | desktop · none | `pack="geos"`, `import GEOS`, `import GEOS64`, `import deskTop` | 22 |
+| `globalview` | Xerox GlobalView 2.1 · the Star's ViewPoint desktop in colour on a PC: the message area across the top of the workspace, icons in colour, windows with their commands in the header and a resize box in each corner, property sheets and option sheets with choices drawn as buttons, documents read-only until Edit | GlobalView 2.1 | desktop · window | `pack="globalview"`, `import GlobalView`, `import ViewPoint` | 24 |
 | `gsos` | Apple IIgs GS/OS System 6 Finder (super hi-res 640 mode, 1988–1993) | System 6.0.1 | desktop · window | `pack="gsos"`, `import GSOS`, `import AppleIIgs`, `import IIgs` | 59 |
 | `gtk` | GTK 4 with libadwaita and the Adwaita stylesheet (GNOME 48/49) | GTK 4.18 · libadwaita 1.7/1.8 | desktop · gnome | `pack="gtk"`, `import Gtk`, `import Adwaita`, `import Libadwaita`, `import GNOME` | 132 |
 | `ionic` | Ionic Framework 9 · iOS and Material modes | 9 | phone · ios | `pack="ionic"`, `import Ionic`, `import IonicReact`, `import IonicAngular`, `import IonicVue` | 64 |
@@ -49,13 +50,16 @@ section of the published site (R-PACK-012).
 | `lisa` | Apple Lisa Office System (Lisa 7/7), 1983 – 1985, 1-bit | Office System 3.1 | desktop · none | `pack="lisa"`, `import Lisa`, `import LisaOffice` | 39 |
 | `mac-classic` | Classic Macintosh system software, System 1 – System 6 (1984 – 1991), 1-bit | System 6.0.8 | desktop · none | `pack="mac-classic"`, `import MacClassic`, `import System6`, `import Macintosh` | 49 |
 | `macos9` | Mac OS 8 / 9 Platinum appearance (Appearance Manager, 1997–2001) | Mac OS 9.2 | desktop · window | `pack="macos9"`, `import MacOS9`, `import Platinum`, `import MacOS8` | 59 |
+| `magic-cap` | General Magic's Magic Cap 1.0 (1994) on the Sony Magic Link and the Motorola Envoy: the Desk, the Hallway and Downtown, the name bar along the top and the control bar of tools along the bottom, on the 480 × 320 screen in four levels of grey | Magic Cap 1.0 | phone · none | `pack="magic-cap"`, `import MagicCap`, `import GeneralMagic` | 26 |
 | `mantine` | Mantine 9 · React | 9 | desktop · browser | `pack="mantine"`, `import Mantine`, `import MantineCore`, `import MantineReact` | 124 |
+| `ms-bob` | Microsoft Bob 1.0 (1995), Microsoft's social interface for Windows 3.1: the rooms of a house with an object for each program, a guide speaking in balloons, the letter writer, calendar, checkbook and address book, and the front door with its knocker, on the 640 × 480 screen in 256 colours | Microsoft Bob 1.0 | desktop · none | `pack="ms-bob"`, `import MicrosoftBob`, `import Bob` | 22 |
 | `mui` | Material UI (MUI Core + MUI X) · React, default theme | v9 | desktop · browser | `pack="mui"`, `import MaterialUI`, `import MUI` | 116 |
 | `news` | Sun NeWS 1.1 (1988), the Network extensible Window System, on a Sun-3's 1152 × 900 colour screen: the Lite toolkit's windows and pull-right menus | NeWS 1.1 | desktop · none | `pack="news"`, `import NeWS`, `import SunNeWS`, `import LiteToolkit` | 23 |
 | `newton` | Newton OS 2.1 on the MessagePad 2000/2100 (Apple, 1997): the Notepad, the Extras drawer and the button bar on the 320 × 480 greyscale screen | Newton OS 2.1 | phone · none | `pack="newton"`, `import Newton`, `import NewtonOS`, `import NewtonScript` | 23 |
 | `nextstep` | NeXTSTEP 3.x Application Kit · Workspace Manager on the MegaPixel display's four greys (1989–1995) | NeXTSTEP 3.3 | desktop · window | `pack="nextstep"`, `import NeXTSTEP`, `import AppKitNeXT` | 79 |
 | `nls` | oN-Line System, SRI Augmentation Research Center — as shown at the Fall Joint Computer Conference, 9 December 1968 | NLS on the SDS 940, 1968 | desktop · none | `pack="nls"`, `import NLS`, `import OnLineSystem`, `import ARC` | 30 |
 | `openstep` | OPENSTEP 4.2 for Mach · Application Kit and Workspace Manager on a colour display (1997) | OPENSTEP 4.2 | desktop · window | `pack="openstep"`, `import OpenStep` | 79 |
+| `os2` | OS/2 Warp 4 · the Workplace Shell: the WarpCenter along the top, objects on the desktop, folders in icon, tree and details views, settings notebooks, the Presentation Manager controls | OS/2 Warp 4 | desktop · window | `pack="os2"`, `import OS2`, `import WorkplaceShell`, `import PresentationManager` | 32 |
 | `palm` | Palm OS 3.5 on the Palm V (Palm Computing, 1999): the Launcher, forms under their title tabs and the Graffiti silkscreen on the 160 × 160 greyscale screen | Palm OS 3.5 | phone · none | `pack="palm"`, `import PalmOS`, `import Palm`, `import PalmPilot` | 24 |
 | `perq` | Three Rivers (ICL) PERQ (1980): the PERQ Operating System, its command screen, DP, Pepper and the Font Editor, 1-bit | POS F.1 | desktop · none | `pack="perq"`, `import PERQ`, `import POS` | 32 |
 | `prime` | PrimeVue 4 / PrimeNG 18+ / PrimeReact (styled mode) · Aura theme preset | PrimeVue 4 · @primeuix/themes Aura | desktop · browser | `pack="prime"`, `import PrimeVue`, `import PrimeNG`, `import PrimeReact`, `import Prime` | 123 |
@@ -216,16 +220,16 @@ the [Role catalogue](../rendering/roles.md).
 | Element | Role | Arguments | Defaults | Notes |
 |---|---|---|---|---|
 | `AddressBar` | hstack |  |  | An address field: File Explorer's breadcrumbs, Microsoft Edge's address: AddressBar { Image(systemName: "explorer.home") BreadcrumbBar(["Home"]) } |
-| `AnimatedVisualPlayer` | placeholder | label | icon: "sparkles" |  |
+| `AnimatedVisualPlayer` | placeholder | label | icon: "sparkles" | AnimatedVisualPlayer: plays an animation such as a Lottie file; drawn as a placeholder |
 | `AppBarButton` | button | label | variant: "appBar" | AppBarButton("Share", icon: "Share") inside a CommandBar |
-| `AppBarElementContainer` | group |  |  |  |
-| `AppBarSeparator` | divider |  |  |  |
+| `AppBarElementContainer` | group |  |  | AppBarElementContainer: puts any element (a ComboBox, a search box) among a CommandBar's commands |
+| `AppBarSeparator` | divider |  |  | AppBarSeparator: a vertical line between groups of commands in a CommandBar |
 | `AppBarToggleButton` | button | label | variant: "appBar" | selected: true = IsChecked |
 | `AppCategory` | card | title |  | A category of All in category view, four app icons over its name: AppCategory("Productivity") { Image(systemName: "word") … } |
 | `AppRail` | vstack |  |  | Outlook's app bar down the left edge: AppRailItem… |
 | `AppRailItem` | button | label |  | An app of Outlook's app bar, its colour icon over its name; .selected() |
 | `AutoSuggestBox` | textfield | placeholder | kind: "search" | AutoSuggestBox("Search", text:) — query icon on the right |
-| `BitmapIcon` | icon | name |  |  |
+| `BitmapIcon` | icon | name |  | BitmapIcon: an icon from a bitmap, tinted with the foreground colour |
 | `Border` | vstack |  | alignment: "leading" | A container; style it with .padding / .background / .cornerRadius / .border |
 | `BreadcrumbBar` | breadcrumb | items |  | BreadcrumbBar(["System", "Display"]) · .variant(.title) for a page title |
 | `Button` | button | label | variant: "standard" | Button("Save", icon:) · .buttonStyle(.accent / .subtle) |
@@ -234,63 +238,63 @@ the [Role catalogue](../rendering/roles.md).
 | `Canvas` | zstack |  |  | Overlapping layers |
 | `CheckBox` | checkbox | label |  | CheckBox("Remember me", checked: true / .indeterminate) |
 | `Clock` | listitem | title |  | The time over the date at the taskbar's right: Clock("3:05 PM", subtitle: "11/29/2026") |
-| `ColorPicker` | placeholder | label | icon: "palette" |  |
+| `ColorPicker` | placeholder | label | icon: "palette" | ColorPicker: a colour spectrum with sliders and input fields; drawn as a labelled placeholder |
 | `ComboBox` | select | header |  | ComboBox("Size", items: ["S", "M"], selection: "M", placeholder:, open: true) |
-| `ComboBoxItem` | text | content |  |  |
+| `ComboBoxItem` | text | content |  | ComboBoxItem: an item in a ComboBox's list |
 | `CommandBar` | toolbar |  | placement: "right" | CommandBar { AppBarButton… } · .defaultLabelPosition(.bottom / .right / .collapsed); AppBarButton(icon: "More") for the overflow button |
-| `CommandBarFlyout` | menu | label |  |  |
+| `CommandBarFlyout` | menu | label |  | CommandBarFlyout: a flyout of primary commands in a row with a menu of secondary commands below |
 | `ContentDialog` | dialog | title |  | ContentDialog("Save?", buttons: ["Save", "Don't save", "Cancel"], primary: "Save") { content } |
 | `DataGrid` | table |  |  | Community Toolkit DataGrid(columns: [...], rows: [[...]]) |
-| `DataGridTemplateColumn` | tablecolumn | title |  |  |
-| `DataGridTextColumn` | tablecolumn | title |  |  |
+| `DataGridTemplateColumn` | tablecolumn | title |  | DataGridTemplateColumn (Windows Community Toolkit DataGrid): a column whose cells use a template |
+| `DataGridTextColumn` | tablecolumn | title |  | DataGridTextColumn (Windows Community Toolkit DataGrid): a column of text cells, its header the title |
 | `DatePicker` | datepicker | header | format: "long", variant: "fields" | DatePicker("Birthday", date: "2026-11-23") |
 | `Desktop` | canvas |  |  | The Windows 11 desktop with the Bloom wallpaper drawn in the stylesheet (never the picture); place windows, icons and the Start menu with .position(x:y:) |
 | `DesktopIcon` | label | title |  | DesktopIcon("Recycle Bin", systemImage: "recycle.bin") — a 32 px icon over a white label; .selected() |
-| `DockPanel` | vstack |  | alignment: "stretch" |  |
+| `DockPanel` | vstack |  | alignment: "stretch" | DockPanel (Windows Community Toolkit): children docked to the panel's edges; children stack vertically |
 | `DropDownButton` | button | label | dropdown: true, variant: "standard" | Button with a chevron that opens a flyout |
 | `Expander` | accordion | header |  | Expander("Header", isExpanded: true) { content } |
-| `FlipView` | placeholder | label | icon: "photo" |  |
+| `FlipView` | placeholder | label | icon: "photo" | FlipView: one item at a time with arrows to flip to the next; drawn as a placeholder |
 | `Flyout` | card | title | variant: "flyout" | A light-dismiss surface; place it with .overlay(alignment:) |
 | `FolderTile` | listitem | title |  | A folder or drive tile of File Explorer: FolderTile("Desktop", subtitle: "Stored locally", systemImage: "user.desktop"); a drive's capacity bar as its child |
 | `FontIcon` | icon | name |  | FontIcon("Mail") — Fluent / Segoe Fluent Icons name |
 | `Frame` | group |  |  | Navigation host — renders its content |
 | `Grid` | grid |  |  | Grid(columns: 3) { … } — column count, or GridRow children |
 | `GridView` | grid |  | columns: 4 | GridView(columns: 4) { GridViewItem… } |
-| `GridViewItem` | vstack |  | alignment: "stretch" |  |
+| `GridViewItem` | vstack |  | alignment: "stretch" | GridViewItem: an item of a GridView, its content in a tile |
 | `GroupHeader` | text | content |  | A section heading of File Explorer's views: GroupHeader("Quick access") |
 | `HeaderedContentControl` | section | header |  | Header text above content |
-| `Hyperlink` | link | label, destination |  |  |
+| `Hyperlink` | link | label, destination |  | Hyperlink: a link inline in a text block: Hyperlink("Privacy statement", destination:) |
 | `HyperlinkButton` | button | label | variant: "hyperlink" | Link-styled button |
-| `ImageIcon` | icon | name |  |  |
+| `ImageIcon` | icon | name |  | ImageIcon: an icon from an image file, used where an IconElement is expected |
 | `InfoBadge` | badge | value | variant: "attention" | InfoBadge(5) or InfoBadge() dot; .variant(.critical) |
 | `InfoBar` | alert | title | isClosable: true, severity: "informational" | InfoBar("Title", message:, severity: .informational/.success/.warning/.error) { … } actions: { Button } |
-| `ItemsRepeater` | vstack |  | alignment: "stretch" |  |
-| `ItemsView` | grid |  | columns: 3 |  |
+| `ItemsRepeater` | vstack |  | alignment: "stretch" | ItemsRepeater: repeats an item template with a layout and no chrome of its own; children stack vertically |
+| `ItemsView` | grid |  | columns: 3 | ItemsView: shows a collection with a layout (a stack, a grid, LinedFlowLayout) and selection; drawn as a 3-column grid |
 | `ListView` | list |  |  | ListView { ListViewItem… } — selection with .selected() |
-| `ListViewHeaderItem` | text | content |  |  |
+| `ListViewHeaderItem` | text | content |  | ListViewHeaderItem: the header of a group of items in a grouped ListView |
 | `ListViewItem` | listitem | title |  | ListViewItem("Title", subtitle:, detail:, icon:, avatar:) |
-| `MapControl` | placeholder | label | icon: "map" |  |
-| `MediaPlayerElement` | placeholder | label | icon: "play" |  |
+| `MapControl` | placeholder | label | icon: "map" | MapControl: an interactive map (Windows App SDK 1.5, Azure Maps); drawn as a placeholder |
+| `MediaPlayerElement` | placeholder | label | icon: "play" | MediaPlayerElement: plays audio and video with transport controls; drawn as a placeholder |
 | `MenuBar` | toolbar |  | variant: "menubar" | MenuBar { MenuBarItem("File") { … } } |
 | `MenuBarItem` | menu | label | caret: false, variant: "menubar" | MenuBarItem("Edit", open: true) { MenuFlyoutItem… } |
 | `MenuFlyout` | menu | label |  | MenuFlyout { MenuFlyoutItem… } — open popup; with a label it is a button (open: true) |
 | `MenuFlyoutItem` | menuitem | label |  | MenuFlyoutItem("Copy", icon: "Copy", shortcut: "Ctrl+C") |
-| `MenuFlyoutSeparator` | divider |  |  |  |
+| `MenuFlyoutSeparator` | divider |  |  | MenuFlyoutSeparator: a line between groups of items in a MenuFlyout |
 | `MenuFlyoutSubItem` | menuitem | label |  | Item with a submenu chevron (children) |
 | `NavigationView` | split |  | variant: "left" | NavigationView { pane items } content: { page } · .paneDisplayMode(.leftCompact / .top) |
 | `NavigationViewItem` | navitem | label |  | NavigationViewItem("Home", icon: "Home", badge: 3) · .selected() |
-| `NavigationViewItemHeader` | text | content |  |  |
-| `NavigationViewItemSeparator` | divider |  |  |  |
+| `NavigationViewItemHeader` | text | content |  | NavigationViewItemHeader: a heading among a NavigationView's menu items |
+| `NavigationViewItemSeparator` | divider |  |  | NavigationViewItemSeparator: a line between groups of a NavigationView's menu items |
 | `NewTabButton` | button | label | systemImage: "plus" | The + after the title-bar tabs |
 | `NotificationArea` | hstack |  |  | The tray at the taskbar's right: TrayIcon… Clock |
 | `NumberBox` | textfield | header | kind: "number", trailingIcon: "chevron.up.down" | NumberBox("Quantity", text: "3") · .spinButtonPlacementMode(.inline / .compact) |
 | `PasswordBox` | textfield | header | kind: "password", reveal: true | PasswordBox("Password", text: "secret") |
-| `PathIcon` | icon | name |  |  |
+| `PathIcon` | icon | name |  | PathIcon: an icon drawn from vector path data |
 | `PersonPicture` | avatar | name |  | PersonPicture("Ana Diaz", image:, initials:, badge:, size: .small/.large) |
 | `PinnedApp` | label | title |  | A pinned app, its icon over its name: PinnedApp("Edge", systemImage: "edge") |
 | `PipsPager` | pagination |  | variant: "pips" | PipsPager(count: 5, page: 2) |
 | `Pivot` | tabs |  | placement: "top", variant: "pivot" | Pivot { PivotItem("All") { … } } |
-| `PivotItem` | tab | label |  |  |
+| `PivotItem` | tab | label |  | PivotItem: a page of a Pivot, its header in the Pivot's header row |
 | `PowerButton` | button | label | systemImage: "power" | Power at the Start menu's foot |
 | `ProgressBar` | progress | label |  | ProgressBar(value: 0.6) — no value = indeterminate; .state(.paused / .error) |
 | `ProgressRing` | progress | label | variant: "ring" | ProgressRing() indeterminate, or value: 0.7 |
@@ -300,15 +304,15 @@ the [Role catalogue](../rendering/roles.md).
 | `RangeSelector` | slider | label |  | Community Toolkit: value: [20, 80] |
 | `RatingControl` | rating | value |  | RatingControl(3.5, max: 5, label:) |
 | `RecommendedItem` | listitem | title |  | A recommended file or app: RecommendedItem("Budget 2027.xlsx", subtitle: "Yesterday at 6:40 PM", systemImage: "excel.file") |
-| `RelativePanel` | zstack |  |  |  |
-| `RepeatButton` | button | label | variant: "standard" |  |
+| `RelativePanel` | zstack |  |  | RelativePanel: places children relative to the panel and to each other; drawn as overlapping layers |
+| `RepeatButton` | button | label | variant: "standard" | RepeatButton: a button that raises Click again and again while it is held down |
 | `RichEditBox` | textfield | header | kind: "multiline" | Multi-line rich text editor (rows:) |
-| `RichTextBlock` | text | content |  |  |
+| `RichTextBlock` | text | content |  | RichTextBlock: read-only formatted text in paragraphs |
 | `ScrollView` | scroll | axes |  | WinUI 1.5 ScrollView (static) |
 | `ScrollViewer` | scroll | axes |  | Scrolling region (static) |
 | `Segmented` | segmented | items |  | Community Toolkit Segmented(items:, selection:) |
 | `SelectorBar` | tabs |  | placement: "top", variant: "selector" | SelectorBar { SelectorBarItem("Recent") … } |
-| `SelectorBarItem` | tab | label |  |  |
+| `SelectorBarItem` | tab | label |  | SelectorBarItem: an item of a SelectorBar, which switches between a few views |
 | `SettingsCard` | listitem | title |  | SettingsCard("Header", description:, icon:, chevron:) { control } — Community Toolkit |
 | `SettingsExpander` | accordion | header |  | SettingsExpander("Header", description:, icon:, expanded:) { SettingsCard… } trailing: { control } |
 | `Slider` | slider | label |  | Slider("Volume", value: 40, in: 0...100, ticks: 10) |
@@ -323,7 +327,7 @@ the [Role catalogue](../rendering/roles.md).
 | `StatusBar` | hstack |  |  | A window's status line: StatusBar { TextBlock("6 items") } |
 | `SymbolIcon` | icon | name |  | SymbolIcon("Accept") — Symbol enum name |
 | `TabView` | tabs |  | placement: "top", variant: "document" | TabView(selection:) { TabViewItem("Doc.txt", icon:) { … } } — tabs with close buttons and “+” |
-| `TabViewItem` | tab | label |  |  |
+| `TabViewItem` | tab | label |  | TabViewItem: a tab of a TabView, with its header, icon and close button |
 | `Taskbar` | hstack |  |  | The 48 px taskbar: WidgetsButton at the left, TaskbarApps centred, NotificationArea at the right |
 | `TaskbarApps` | hstack |  |  | The centred group: StartButton, TaskbarSearch, TaskbarPin… TaskbarButton… |
 | `TaskbarButton` | button | label |  | A running app's taskbar button, its icon over the indicator; the label is the window's title; .selected() for the active window (the longer accent indicator) |
@@ -338,17 +342,17 @@ the [Role catalogue](../rendering/roles.md).
 | `ToggleMenuFlyoutItem` | menuitem | label | checked: false | checked: true |
 | `ToggleSplitButton` | button | label | split: true, variant: "standard" | SplitButton whose primary part toggles (selected:) |
 | `ToggleSwitch` | toggle | label | offText: "Off", onText: "On" | ToggleSwitch("Wi-Fi", isOn: true, onText:, offText:) — label is the Header |
-| `TokenizingTextBox` | textfield | header |  |  |
+| `TokenizingTextBox` | textfield | header |  | TokenizingTextBox (Windows Community Toolkit): a text box that turns each entry into a token: TokenizingTextBox(header:) |
 | `ToolTip` | tooltip | text |  | ToolTip("Hint") { target } |
 | `TrayIcon` | icon | name |  | A tray icon: TrayIcon("wifi") |
 | `TreeView` | list |  | variant: "tree" | TreeView { TreeViewItem("Docs", icon:, expanded: true) { … } } |
-| `TreeViewItem` | navitem | label |  |  |
-| `TreeViewNode` | navitem | label |  |  |
+| `TreeViewItem` | navitem | label |  | TreeViewItem: an item of a TreeView, expandable when it has children |
+| `TreeViewNode` | navitem | label |  | TreeViewNode: a node of a TreeView's content, drawn as its item |
 | `TwoPaneView` | split |  |  | TwoPaneView { pane1 } content: { pane2 } |
 | `UniformGrid` | grid |  |  | Community Toolkit UniformGrid(columns: n) |
 | `UserButton` | button | label |  | The account at the Start menu's foot: UserButton("Nathan Lee", systemImage: "user.picture") |
-| `Viewbox` | zstack |  |  |  |
-| `WebView2` | placeholder | label | icon: "globe" |  |
+| `Viewbox` | zstack |  |  | Viewbox: scales its single child to fill the space it is given |
+| `WebView2` | placeholder | label | icon: "globe" | WebView2: web content shown by Microsoft Edge (Chromium); drawn as a placeholder |
 | `WidgetsButton` | listitem | title |  | The weather at the taskbar's left: WidgetsButton("72°F", subtitle: "Sunny", systemImage: "weather") |
 | `Window` | card | title |  | A Windows 11 window drawn inside a Desktop, Mica with an 8 px corner and the minimize, maximize and close buttons: Window("Notepad", systemImage: "windows.notepad") { … } · .variant(.inactive); a window whose first child is WindowTabs holds the tabs in its title bar; .snapped() for a window in a snap layout, without the round corners |
 | `WindowTab` | button | label |  | A title-bar tab with its icon and close button; .selected() for the current one |
@@ -376,35 +380,35 @@ the [Role catalogue](../rendering/roles.md).
 | `BottomSheet` | dialog | title | variant: "sheet" | Adw.BottomSheet (1.6) |
 | `Box` | vstack |  | alignment: "stretch" | Box(orientation: .horizontal, spacing: 6) { … } · .variant(.linked) joins buttons |
 | `BoxedList` | list |  | variant: "boxedList" | ListBox styled .boxed-list — rows in a rounded card |
-| `BreakpointBin` | group |  |  |  |
+| `BreakpointBin` | group |  |  | Adw.BreakpointBin: a container whose child's layout changes at its size breakpoints; draws its child |
 | `Button` | button | label |  | Button("Save", icon:) · .variant(.suggested / .destructive / .flat / .pill / .circular / .osd) |
 | `ButtonRow` | listitem | title |  | ButtonRow("Add Account", icon:) · .variant(.suggested / .destructive) — 1.6 |
 | `Calendar` | calendar |  |  | Calendar(selection: "2026-11-24", marked: […]) |
 | `Carousel` | scroll |  | axes: "horizontal" | Carousel { pages } — horizontal pages |
 | `CarouselIndicatorDots` | pagination |  | variant: "dots" | CarouselIndicatorDots(pages: 4, position: 2) |
-| `CarouselIndicatorLines` | pagination |  | variant: "lines" |  |
+| `CarouselIndicatorLines` | pagination |  | variant: "lines" | Adw.CarouselIndicatorLines: a line per page of a Carousel, the current one bright: (pages: 4, position: 2) |
 | `CenterBox` | hstack |  |  | start / center / end widgets in a row |
 | `CheckButton` | checkbox | label |  | CheckButton("Label", active: true) |
 | `Clamp` | vstack |  | alignment: "stretch" | Clamp { … } — limits its child to 600 px (maximumSize:) and centres it |
-| `ClampScrollable` | vstack |  | alignment: "stretch" |  |
+| `ClampScrollable` | vstack |  | alignment: "stretch" | Adw.ClampScrollable: an Adw.Clamp for a scrolling list, keeping its child to a readable width |
 | `ColorDialogButton` | swatches |  |  | colors: [..], selection: |
 | `ColumnView` | table |  |  | ColumnView(columns: ["Name", "Size"], rows: [[…]]) — Gtk.ColumnView data table |
-| `ColumnViewColumn` | tablecolumn | title |  |  |
+| `ColumnViewColumn` | tablecolumn | title |  | Gtk.ColumnViewColumn: a column of a ColumnView, its title in the header |
 | `ComboRow` | listitem | title | chevron: true | ComboRow("Title", subtitle:, selected: "Current value") |
 | `Dash` | hstack |  |  | The dash at the bottom of the overview: Dash { DashItem…; ShowAppsButton() } |
 | `DashItem` | button | label | variant: "pinned" | An application in the Dash, its icon alone: DashItem("Files", icon: "gnome.files") · .variant(.running) adds the dot |
 | `Dialog` | dialog | title |  | Adw.Dialog("Title") { ToolbarView … } |
 | `DropDown` | select | label |  | DropDown(model: ["A", "B"], selected: "A", open:) |
-| `EditableLabel` | textfield | text |  |  |
+| `EditableLabel` | textfield | text |  | Gtk.EditableLabel: a label that becomes an entry when clicked to edit it |
 | `EditorText` | text | content |  | The text of Text Editor in the monospace font, its line breaks kept, the cursor at its end |
 | `Entry` | textfield | placeholder |  | Entry("Placeholder", text:, icon:) · .state(.focused / .error) |
 | `EntryRow` | textfield | title |  | EntryRow("Title", text:) — the title floats above the text |
 | `ExpanderRow` | accordion | title |  | ExpanderRow("Title", subtitle:, expanded: true) { nested rows } |
 | `FlowBox` | grid |  | columns: 4 | FlowBox(columns: 5) { FlowBoxChild … } |
-| `FlowBoxChild` | vstack |  |  |  |
+| `FlowBoxChild` | vstack |  |  | Gtk.FlowBoxChild: one child of a FlowBox, which flows its children into rows |
 | `FolderGrid` | grid |  | columns: 4 | The icon view of Files: FolderGrid(columns: 4) { FolderIcon… } |
 | `FolderIcon` | label | title | icon: "gnome.folder" | A folder of Files, its icon over its name: FolderIcon("Music", icon: "gnome.folder.music") |
-| `FontDialogButton` | button | label | variant: "font" |  |
+| `FontDialogButton` | button | label | variant: "font" | Gtk.FontDialogButton: a button showing the chosen font that opens the font chooser |
 | `Frame` | card | title |  | Gtk.Frame — a bordered box |
 | `GnomeLogo` | icon |  | name: "gnome.logo" | The GNOME foot, drawn in the pack's own files; also Image(systemName: "gnome"). Today's GNOME Shell shows it on neither the desktop nor the overview |
 | `GridView` | grid |  | columns: 5 | GridView(columns: 6) { … } — Nautilus-style icon grid |
@@ -414,12 +418,12 @@ the [Role catalogue](../rendering/roles.md).
 | `LevelBar` | progress | label | variant: "levelbar" | LevelBar(value: 0.7) · .color(.warning / .error / .success) for the low/high offsets |
 | `LinkButton` | link | label, destination |  | LinkButton("Website", uri:) |
 | `ListBox` | list |  |  | ListBox { rows } · .variant(.boxedList / .navigationSidebar / .richList) |
-| `ListBoxRow` | listitem | title |  |  |
-| `ListView` | list |  |  |  |
+| `ListBoxRow` | listitem | title |  | Gtk.ListBoxRow: a row of a ListBox: ListBoxRow("Title") { … } |
+| `ListView` | list |  |  | Gtk.ListView: a scrolling list of rows from a model · .variant(.richList / .navigationSidebar / .plain) |
 | `LocationBar` | label | title | icon: "gnome.symbol.home" | The location in the header bar of Files 48, with its menu's three dots: LocationBar("Home") |
 | `MenuButton` | menu | label |  | MenuButton(icon: "open-menu", open: true) { MenuItem … } |
 | `MenuItem` | menuitem | label |  | MenuItem("Preferences", shortcut: "Ctrl+,", checked:) |
-| `MessageDialog` | dialog | title | variant: "alert" |  |
+| `MessageDialog` | dialog | title | variant: "alert" | Adw.MessageDialog (deprecated since libadwaita 1.6 for AlertDialog): heading:, body:, responses: [..], defaultResponse: |
 | `MiniCalendar` | calendar |  |  | The month in the sidebar of GNOME Calendar: MiniCalendar(selection: "2026-11-23", firstWeekday: 1) |
 | `MonthDay` | card | title |  | A day of a MonthView with its MonthEvent…: MonthDay("23").variant(.today) |
 | `MonthEvent` | listitem | title, detail | variant: "blue" | An event in its calendar's colour: MonthEvent("Design review", "14:20").variant(.green) |
@@ -430,15 +434,15 @@ the [Role catalogue](../rendering/roles.md).
 | `NavigationSidebar` | sidebar | title |  | ListBox.navigation-sidebar — NavigationSidebar(selection:) { SidebarItem("Wi-Fi", icon:) … } |
 | `NavigationSplitView` | split |  |  | NavigationSplitView { sidebar page } content: { content page } |
 | `NavigationView` | vstack |  | alignment: "stretch", spacing: 0 | Navigation stack — shows its (top) page |
-| `Overlay` | zstack |  |  |  |
+| `Overlay` | zstack |  |  | Gtk.Overlay: a main child with overlay children on top of it; position them with alignment |
 | `OverlaySplitView` | split |  |  | OverlaySplitView { sidebar } content: { … } |
 | `Overview` | vstack |  | spacing: 0 | The Activities overview: Overview { OverviewSearch(); Workspaces { Workspace { … }; Workspace() }; Dash { … } } |
 | `OverviewSearch` | label | title | icon: "gnome.symbol.search", title: "Type to search" | The search entry at the top of the overview |
 | `Paned` | split |  |  | Paned { start } content: { end } |
-| `PasswordEntry` | textfield | placeholder | kind: "password", reveal: true |  |
+| `PasswordEntry` | textfield | placeholder | kind: "password", reveal: true | Gtk.PasswordEntry: an entry that hides its text, with the eye icon that shows it |
 | `PasswordEntryRow` | textfield | title | kind: "password", reveal: true | PasswordEntryRow("Password", text:) |
 | `PathBar` | breadcrumb | items |  | Nautilus path bar: PathBar(["Home", "Projects"]) |
-| `Picture` | image | name |  |  |
+| `Picture` | image | name |  | Gtk.Picture: an image shown at its own aspect, scaled to the space it has |
 | `Popover` | card | title | variant: "popover" | A popover surface; place it with .overlay(alignment:) |
 | `PopoverMenu` | menu | label |  | PopoverMenu { MenuItem … } — an open menu popover |
 | `PreferencesDialog` | dialog | title | variant: "preferences" | PreferencesDialog("Preferences") { PreferencesPage … } |
@@ -448,12 +452,12 @@ the [Role catalogue](../rendering/roles.md).
 | `PreviewIcon` | icon | name |  | The application's icon over the lower edge of its window in the overview: PreviewIcon("gnome.files").position(x:y:) |
 | `ProgressBar` | progress | label |  | ProgressBar(fraction: 0.6, showText:) — none = pulsing |
 | `RadioButton` | radio | label |  | CheckButton in a group — RadioButton("Label", active: true) |
-| `Revealer` | group |  |  |  |
+| `Revealer` | group |  |  | Gtk.Revealer: shows or hides its child with an animation; drawn revealed |
 | `Scale` | slider | label |  | Scale(value: 40, in: 0...100, marks: …) |
 | `ScrolledWindow` | scroll | axes |  | Scrolling region (static) |
 | `SearchBar` | toolbar |  | variant: "searchbar" | SearchBar { SearchEntry(…) } — revealed under the HeaderBar |
 | `SearchEntry` | textfield | placeholder | kind: "search" | SearchEntry("Search", text:) |
-| `Separator` | divider |  |  |  |
+| `Separator` | divider |  |  | Gtk.Separator: a thin line, horizontal or vertical (orientation:) |
 | `Shell` | vstack |  | alignment: "stretch", spacing: 0 | The GNOME Shell screen: Shell { TopBar { … }; Workspace { ShellWindow… } } for the desktop, Shell { TopBar { … }; Overview { … } } for the Activities overview |
 | `ShellWindow` | vstack |  | alignment: "stretch", spacing: 0 | An application's window on a Workspace: ShellWindow { ToolbarView { HeaderBar… } }.frame(width:height:).position(x:y:) · .variant(.backdrop) for a window without the focus |
 | `ShortcutLabel` | kbd | keys |  | ShortcutLabel(["Ctrl", "S"]) |
@@ -465,10 +469,10 @@ the [Role catalogue](../rendering/roles.md).
 | `Spinner` | progress |  | variant: "spinner" | Adw.Spinner — indeterminate |
 | `SplitButton` | button | label | split: true | SplitButton("Open") — button + dropdown arrow |
 | `Stack` | tabs |  | variant: "stack" | Stack(selection:) { StackPage("Name") { … } } — shows the selected page |
-| `StackPage` | tab | title |  |  |
+| `StackPage` | tab | title |  | Gtk.StackPage: a page of a Stack, with its title: StackPage("Albums") { … } |
 | `StackSwitcher` | segmented | items |  | StackSwitcher(items: ["A", "B"], selection: "A") — linked buttons |
 | `StatusPage` | emptystate | title |  | StatusPage("No Results", icon: "system-search", description:) { Button(…).variant(.pill) } |
-| `Statusbar` | toolbar |  | variant: "statusbar" |  |
+| `Statusbar` | toolbar |  | variant: "statusbar" | Gtk.Statusbar (deprecated since GTK 4.10): a bar of status text along the bottom of a window |
 | `Switch` | toggle | label |  | Switch(active: true) |
 | `SwitchRow` | toggle | title |  | SwitchRow("Title", subtitle:, active: true) |
 | `SystemStatus` | hstack |  |  | The status icons at the right of the TopBar: SystemStatus { Image(systemName: "gnome.symbol.volume") … } |
@@ -483,14 +487,14 @@ the [Role catalogue](../rendering/roles.md).
 | `ToolbarView` | vstack |  | alignment: "stretch", spacing: 0 | ToolbarView { HeaderBar(…); content; bottom bar } — content between the bars fills the space |
 | `TopBar` | hstack |  |  | The black bar along the top of the screen, part of the overview's background there: TopBar { ActivitiesButton(); TopBarClock(…); SystemStatus { … } } |
 | `TopBarClock` | listitem | title, detail |  | The date and time in the middle of the TopBar: TopBarClock("Nov 23", "5:30 PM") |
-| `TreeExpander` | treeitem | label |  |  |
-| `TreeListView` | tree |  |  |  |
+| `TreeExpander` | treeitem | label |  | Gtk.TreeExpander: a tree row's indentation and its expander arrow before the label |
+| `TreeListView` | tree |  |  | A Gtk.ListView over a Gtk.TreeListModel, its rows TreeExpanders (GTK has no class of this name) |
 | `ViewStack` | tabs |  | variant: "stack" | ViewStack(selection:) { ViewStackPage("Albums", icon:) { … } } — the selected page only |
 | `ViewStackPage` | tab | title |  | ViewStackPage("Albums", icon: "photo", badge: 3) { … } |
 | `ViewSwitcher` | tabs |  | placement: "top", variant: "switcher" | ViewSwitcher(selection:) { ViewSwitcherItem("World", icon:) … } — wide switcher for a HeaderBar titleWidget |
 | `ViewSwitcherBar` | tabs |  | placement: "bottom", variant: "switcherBar" | ViewSwitcherBar(selection:) { ViewSwitcherItem … } — the narrow/mobile bottom bar |
-| `ViewSwitcherItem` | tab | title |  |  |
-| `Viewport` | group |  |  |  |
+| `ViewSwitcherItem` | tab | title |  | A button of an Adw.ViewSwitcher or ViewSwitcherBar, one per page: ViewSwitcherItem("World", icon:) |
+| `Viewport` | group |  |  | Gtk.Viewport: lets a ScrolledWindow scroll a child that cannot scroll itself; draws its child |
 | `Window` | vstack |  | alignment: "stretch", spacing: 0 | Adw.Window / Gtk.Window |
 | `WindowTitle` | listitem | title, subtitle |  | WindowTitle("Document", "~/Notes") — title + subtitle for a HeaderBar titleWidget |
 | `Workspace` | canvas |  |  | A workspace with the wallpaper; ShellWindow… and PreviewIcon… placed with .position(x:y:). In a Shell it fills the screen under the TopBar |
@@ -559,7 +563,7 @@ the [Role catalogue](../rendering/roles.md).
 | `Slider` | slider | value |  | QSlider(value: 40, minimum: 0, maximum: 100, tickPosition: .ticksBelow) |
 | `SpinBox` | textfield | value | kind: "spin" | QSpinBox(value: 3, prefix:, suffix: " px") — up/down buttons at the right |
 | `Splitter` | hstack |  | spacing: 0 | QSplitter(orientation: .horizontal/.vertical) — panes separated by a handle; size panes with .frame(width:) |
-| `StackedLayout` | vstack |  | alignment: "stretch" |  |
+| `StackedLayout` | vstack |  | alignment: "stretch" | QStackedLayout: widgets on top of one another, only the current one shown; put the shown page inside |
 | `StackedWidget` | vstack |  | alignment: "stretch" | QStackedWidget: holds the current page only |
 | `StatusBar` | toolbar |  | variant: "statusBar" | QStatusBar { Label("Ready"); Spacer(); Label("Ln 1, Col 1") } — size grip at the right |
 | `TabBar` | tabs | items | placement: "top", variant: "tabBar" | QTabBar(items: [..], selection:) |
@@ -590,11 +594,11 @@ the [Role catalogue](../rendering/roles.md).
 
 | Element | Role | Arguments | Defaults | Notes |
 |---|---|---|---|---|
-| `AccessText` | text | content |  |  |
+| `AccessText` | text | content |  | AccessText: text whose access key follows an underscore: AccessText("_Save") |
 | `AutoCompleteBox` | select | label | variant: "autocomplete" | AutoCompleteBox(text: "Lis", items: ["Lisbon", "Lismore"], isDropDownOpen: true, placeholderText:) |
 | `Border` | vstack |  | alignment: "stretch" | A decorator: style with .padding / .background / .cornerRadius / .border |
 | `Button` | button | label | variant: "default" | Button("Save", icon:) · classes: "accent" (Classes="accent") for the accent button |
-| `ButtonSpinner` | textfield | text | kind: "number", trailingIcon: "chevron.up.down" |  |
+| `ButtonSpinner` | textfield | text | kind: "number", trailingIcon: "chevron.up.down" | ButtonSpinner: content with up and down spin buttons (NumericUpDown is built on it): ButtonSpinner("12") |
 | `Calendar` | calendar |  | showToday: true | Calendar(selectedDate: "2026-11-18") — today (Nov 23) has the accent fill, the selection an accent ring |
 | `CalendarDatePicker` | datepicker | label | format: "numeric" | CalendarDatePicker(selectedDate: "2026-11-23", placeholderText:) — a TextBox with a calendar button |
 | `Canvas` | canvas |  |  | Absolute positioning: place children with .position(x:y:) (Canvas.Left/Top) |
@@ -602,28 +606,28 @@ the [Role catalogue](../rendering/roles.md).
 | `CartesianChart` | chart |  | kind: "line" | LiveCharts2 CartesianChart(kind: .line/.bar/.area, series:, labels:) |
 | `CheckBox` | checkbox | label |  | CheckBox("Remember me", isChecked: true / .indeterminate) — IsThreeState shows the dash |
 | `ColorPicker` | swatches | label | variant: "picker" | ColorPicker(colors: ["#0078d7"], selection: 0) — the drop-down button with its colour preview |
-| `ColorSlider` | slider | label |  |  |
-| `ColorSpectrum` | placeholder | label | systemImage: "sun" |  |
+| `ColorSlider` | slider | label |  | ColorSlider: a slider for one colour component (hue, saturation, alpha): ColorSlider("Hue") |
+| `ColorSpectrum` | placeholder | label | systemImage: "sun" | ColorSpectrum: the two-dimensional colour area of a ColorView or ColorPicker; drawn as a placeholder |
 | `ColorView` | swatches | label |  | ColorView palette: colors: [..], selection: |
 | `ComboBox` | select | label |  | ComboBox(items: ["S", "M"], selectedItem: "M", placeholderText:, isDropDownOpen: true) or ComboBoxItem children |
-| `ComboBoxItem` | text | content |  |  |
+| `ComboBoxItem` | text | content |  | ComboBoxItem: an item in a ComboBox's drop-down list |
 | `CommandBar` | toolbar |  | variant: "commandBar" | CommandBar { CommandBarButton("Save", icon: "Save") · CommandBarSeparator() · CommandBarToggleButton(…) } — 12: 48px bar on ChromeMedium, labels below the icons |
 | `CommandBarButton` | button | label | variant: "commandBar" | CommandBarButton("Save", icon: "Save") — 68 x 40, the 11px label below the icon |
-| `CommandBarSeparator` | divider |  |  |  |
+| `CommandBarSeparator` | divider |  |  | CommandBarSeparator: a vertical line between groups of a CommandBar's commands |
 | `CommandBarToggleButton` | button | label | variant: "commandBar" | CommandBarToggleButton("Bold", icon:, isChecked: true) — checked on the accent |
 | `ContentControl` | group |  |  | Hosts one piece of content |
-| `ContentPresenter` | group |  |  |  |
+| `ContentPresenter` | group |  |  | ContentPresenter: shows a content object through its data template; draws its child |
 | `ContextMenu` | menu |  |  | ContextMenu { MenuItem… } — an open popup (place it with .padding / .position) |
 | `DataGrid` | table |  | variant: "dataGrid" | Avalonia.Controls.DataGrid(columns: [...], rows: [[...]], selected: [1]) or DataGrid*Column children |
-| `DataGridCheckBoxColumn` | tablecolumn | title |  |  |
-| `DataGridTemplateColumn` | tablecolumn | title |  |  |
-| `DataGridTextColumn` | tablecolumn | title |  |  |
+| `DataGridCheckBoxColumn` | tablecolumn | title |  | DataGridCheckBoxColumn: a DataGrid column of check boxes: DataGridCheckBoxColumn(header: "Done") |
+| `DataGridTemplateColumn` | tablecolumn | title |  | DataGridTemplateColumn: a DataGrid column whose cells use a template |
+| `DataGridTextColumn` | tablecolumn | title |  | DataGridTextColumn: a DataGrid column of text cells: DataGridTextColumn(header: "Name") |
 | `DatePicker` | datepicker | label | format: "long", variant: "fields" | DatePicker(selectedDate: "2026-11-23") — month · day · year segments |
-| `Decorator` | group |  |  |  |
+| `Decorator` | group |  |  | Decorator: a base control holding one child (Border is one); draws its child |
 | `Dialog` | dialog | title | closable: true | A modal child Window (ShowDialog): Dialog("Title") { content } actions: { Button… } |
 | `DockPanel` | vstack |  | alignment: "stretch", spacing: 0 | DockPanel { top docks… ; fill } — docked children in order; put a left/right dock and the fill in an HStack |
 | `DropDownButton` | button | label | dropdown: true, variant: "default" | Button with a chevron that opens a Flyout |
-| `Ellipse` | shape |  | shape: "ellipse" |  |
+| `Ellipse` | shape |  | shape: "ellipse" | Ellipse: an ellipse shape filling its size; .fill(…), .stroke(…) |
 | `Expander` | accordion | header |  | Expander("Header", isExpanded: true) { content } |
 | `FlexPanel` | hstack |  | wrap: true | FlexPanel(columnSpacing: 8) { children } — 12.2's CSS-flexbox panel, laid out as a wrapping row |
 | `Flyout` | card | title | variant: "flyout" | A light-dismiss popup surface; place with .overlay(alignment:) or .position |
@@ -636,7 +640,7 @@ the [Role catalogue](../rendering/roles.md).
 | `ItemsControl` | vstack |  | alignment: "stretch" | Repeats an item template: use ForEach inside |
 | `ItemsRepeater` | vstack |  | alignment: "stretch" | Avalonia.Controls.ItemsRepeater: ForEach inside; .orientation(.horizontal) for a row |
 | `Label` | text | content |  | Label("Name:") — a ContentControl caption for an input (Target:) |
-| `LayoutTransformControl` | group |  |  |  |
+| `LayoutTransformControl` | group |  |  | LayoutTransformControl: applies a transform (a rotation, a scale) to its child before layout; draws the child |
 | `ListBox` | list |  | variant: "listBox" | ListBox { ListBoxItem… } — selection uses the accent list brush; .selected() on an item |
 | `ListBoxItem` | listitem | title |  | ListBoxItem("Title", subtitle:, detail:, icon:) or a custom item template as children |
 | `MaskedTextBox` | textfield | text |  | MaskedTextBox(mask: "(000) 000-0000") — the mask shows when empty |
@@ -647,21 +651,21 @@ the [Role catalogue](../rendering/roles.md).
 | `NotificationCard` | toast | title | inline: true, severity: "information" | NotificationCard("Saved", message:, type: .information/.success/.warning/.error) — put inside WindowNotificationManager |
 | `NumericUpDown` | textfield | value | kind: "number", trailingIcon: "chevron.up.down" | NumericUpDown(value: 3, minimum:, maximum:, formatString:) — spinner on the right |
 | `Panel` | zstack |  |  | Children overlap (Panel stacks them on top of each other) |
-| `Path` | shape |  | shape: "rectangle" |  |
+| `Path` | shape |  | shape: "rectangle" | Path: a shape drawn from geometry data; drawn as its bounding rectangle |
 | `PathIcon` | icon | name |  | PathIcon("Settings") — a geometry icon (FluentIcons names work) |
 | `PieChart` | chart |  | kind: "donut" | LiveCharts2 PieChart(values:, labels:) |
 | `PipsPager` | pagination |  | variant: "pips" | PipsPager(numberOfPages: 5, page: 2) — 12: 12 x 24 pips with 4px dots (6px current) between the previous and next buttons |
 | `PolarChart` | chart |  | kind: "radar" | LiveCharts2 PolarChart(series:, labels:) |
-| `Popup` | card | title | variant: "flyout" |  |
+| `Popup` | card | title | variant: "flyout" | Popup: content in a layer above the window at a placement target: Popup("Title") { … }, drawn as a flyout panel |
 | `ProgressBar` | progress | label | total: 100 | ProgressBar(value: 60) — 0…100 (Maximum:); no value = indeterminate; showProgressText: true |
 | `RadioButton` | radio | label |  | RadioButton("Small", isChecked: true, groupName:) |
-| `Rectangle` | shape |  | shape: "rectangle" |  |
+| `Rectangle` | shape |  | shape: "rectangle" | Rectangle: a rectangle shape; .fill(…), .stroke(…), .cornerRadius(…) |
 | `RefreshContainer` | vstack |  | alignment: "stretch" | Pull-to-refresh host; refreshing: true shows the visualizer |
 | `RefreshVisualizer` | progress |  | kind: "circular" | The pull-to-refresh spinner |
-| `RelativePanel` | zstack |  |  |  |
+| `RelativePanel` | zstack |  |  | RelativePanel: places children relative to the panel and to each other; drawn as overlapping layers |
 | `RepeatButton` | button | label | variant: "default" | Fires repeatedly while pressed |
-| `ReversibleStackPanel` | vstack |  | alignment: "stretch" |  |
-| `Run` | text | content |  |  |
+| `ReversibleStackPanel` | vstack |  | alignment: "stretch" | ReversibleStackPanel: a StackPanel that can lay out its children in reverse order; children stack vertically |
+| `Run` | text | content |  | Run: a span of text inside a TextBlock's Inlines: Run("Hello") |
 | `ScrollViewer` | scroll | axes |  | Scrolling region (static; Fluent overlay scroll bars are hidden at rest) |
 | `SelectableTextBlock` | text | content |  | Text the user can select and copy |
 | `Separator` | divider |  |  | A horizontal rule (menus, stack panels) |
@@ -671,11 +675,11 @@ the [Role catalogue](../rendering/roles.md).
 | `StackPanel` | vstack |  | alignment: "stretch" | StackPanel(spacing: 8, orientation: .horizontal) { … } — vertical by default, children stretch across |
 | `SymbolIcon` | icon | name |  | FluentIcons.Avalonia SymbolIcon(symbol: "Home") |
 | `TabControl` | tabs |  | placement: "top", variant: "tabControl" | TabControl(selectedIndex: 0) { TabItem("General") { … } } — 24 px SemiLight headers with the accent pipe |
-| `TabItem` | tab | label |  |  |
+| `TabItem` | tab | label |  | TabItem: a tab of a TabControl: TabItem(header: "General") { content } |
 | `TabStrip` | tabs | items | placement: "top", variant: "tabStrip" | TabStrip(items: [..], selectedIndex:) — headers only |
-| `TabStripItem` | tab | label |  |  |
+| `TabStripItem` | tab | label |  | TabStripItem: a header of a TabStrip: TabStripItem("Recent") |
 | `TableView` | table |  | variant: "tableView" | TableView(columns: [...], rows: [[...]], selected: [1]) or TableViewColumn children — 12.1's read-only table |
-| `TableViewColumn` | tablecolumn | title |  |  |
+| `TableViewColumn` | tablecolumn | title |  | A column of 12.1's TableView: TableViewColumn(header: "Name") |
 | `TextBlock` | text | content |  | TextBlock("Hi", classes: "h2") — Text; .font(.title2), FontWeight via .bold() |
 | `TextBox` | textfield | text |  | TextBox("text", placeholderText: "Hint", label:) · .passwordChar("•") · .acceptsReturn() (rows:) · classes: "clearButton" / "revealPasswordButton" — watermark: is 11's name, still accepted |
 | `TextEditor` | code | code |  | AvaloniaEdit TextEditor("…", language:, lineNumbers:, highlight: [3]) — ShowLineNumbers |
@@ -691,7 +695,7 @@ the [Role catalogue](../rendering/roles.md).
 | `UniformGrid` | grid |  |  | UniformGrid(columns: n) { … } |
 | `UserControl` | vstack |  | alignment: "stretch", spacing: 0 | A reusable view's root |
 | `Viewbox` | zstack |  |  | Scales its child (static) |
-| `VirtualizingStackPanel` | vstack |  | alignment: "stretch" |  |
+| `VirtualizingStackPanel` | vstack |  | alignment: "stretch" | VirtualizingStackPanel: a StackPanel that creates only the visible items; children stack vertically |
 | `Window` | vstack |  | alignment: "stretch", spacing: 0 | Window { … } — the top-level window's content (title and decorations come from the fence's title/chrome) |
 | `WindowNotificationManager` | vstack |  | alignment: "stretch", position: "topRight", spacing: 8 | Hosts NotificationCards in a window corner (position: .topRight/.bottomRight/.topLeft/.bottomLeft) |
 | `WrapPanel` | hstack |  | wrap: true | Children left to right, wrapping |
@@ -863,8 +867,8 @@ the [Role catalogue](../rendering/roles.md).
 | Element | Role | Arguments | Defaults | Notes |
 |---|---|---|---|---|
 | `Accordion` | accordion | title |  | Accordion("General settings", subtitle:, expanded: true) { details } |
-| `AccordionDetails` | vstack |  | alignment: "stretch" |  |
-| `Alert` | alert | message | severity: "success", variant: "standard" | Alert("Saved", severity: "info", title: "Info", variant: "filled", closable: true) |
+| `AccordionDetails` | vstack |  | alignment: "stretch" | The content of an Accordion, shown when it is expanded |
+| `Alert` | alert | message, title | severity: "success", variant: "standard" | Alert("Saved", severity: "info", title: "Info", variant: "filled", closable: true); Alert("Info", message: "Saved") takes the first argument as the title |
 | `AlertTitle` | text | content |  | Bold first line inside an Alert |
 | `AppBar` | appbar | title |  | AppBar(title: "Dashboard", menu: true, avatar: "Ana", search: "Search…") { IconButton(…) } · color: "default" |
 | `Autocomplete` | select | label | variant: "outlined" | Autocomplete("Movie", value: "Inception") · value: [..] renders chips (multiple) |
@@ -874,7 +878,7 @@ the [Role catalogue](../rendering/roles.md).
 | `Badge` | badge | content |  | Badge(4, color: "error") { SvgIcon("mail") } — or .badge(4) on IconButton/Tab/ListItem |
 | `BarChart` | chart |  | kind: "bar" | MUI X BarChart(series: [[..], [..]], labels: [..], height: 200) |
 | `BottomNavigation` | tabs |  | placement: "bottom" | BottomNavigation(value: 0) { BottomNavigationAction("Recents", icon: "restore") … } |
-| `BottomNavigationAction` | tab | label |  |  |
+| `BottomNavigationAction` | tab | label |  | An action of a BottomNavigation bar, its icon over its label: BottomNavigationAction("Recents", icon:) |
 | `Box` | vstack |  | alignment: "stretch" | Generic container (a column that stretches its children) |
 | `Breadcrumbs` | breadcrumb | items |  | Breadcrumbs(["Home", "Catalog", "Shoes"]) or Link children |
 | `Button` | button | label | variant: "text" | Button("Save", variant: "contained", color: "secondary", size: "small", startIcon: "send") |
@@ -887,39 +891,39 @@ the [Role catalogue](../rendering/roles.md).
 | `Checkbox` | checkbox | label |  | Checkbox("Remember me", checked: true, color:) |
 | `Chip` | chip | label | variant: "filled" | Chip("Active", color: "success", variant: "outlined", onDelete: true, icon:, avatar:) |
 | `CircularProgress` | progress |  | kind: "circular" | CircularProgress(value: 75, color:) |
-| `Collapse` | group |  |  |  |
+| `Collapse` | group |  |  | The Collapse transition: expands its child from the top; drawn with the child shown |
 | `Container` | vstack |  | alignment: "stretch" | Centered, max-width 1200 column with 24px gutters |
 | `DataGrid` | table |  |  | MUI X DataGrid(columns:, rows:, checkboxSelection: true, selectedRows: [1], pagination: "…") |
 | `DateCalendar` | calendar |  |  | MUI X DateCalendar(value: "2026-11-23", showToday: true) |
 | `DatePicker` | datepicker | label | format: "numeric", variant: "outlined" | MUI X DatePicker("Start date", value: "2026-11-23") |
-| `DateTimePicker` | datepicker | label | format: "numeric", kind: "datetime", variant: "outlined" |  |
+| `DateTimePicker` | datepicker | label | format: "numeric", kind: "datetime", variant: "outlined" | MUI X DateTimePicker: a field for date and time with a picker button: DateTimePicker("Start") |
 | `Dialog` | dialog | title |  | Dialog(title:, message:) { content } actions: { Button("Cancel") … } |
 | `DialogActions` | hstack |  |  | Right-aligned row of dialog buttons |
-| `DialogContent` | vstack |  | alignment: "stretch" |  |
+| `DialogContent` | vstack |  | alignment: "stretch" | The scrolling body of a Dialog, between DialogTitle and DialogActions |
 | `DialogContentText` | text | content |  | Secondary body text of a Dialog |
 | `DialogTitle` | text | content |  | Dialog heading (or use Dialog(title:)) |
 | `Divider` | divider |  |  | Divider(variant: "inset") · Divider(label: "OR") |
 | `Drawer` | sidebar | title | variant: "permanent" | Drawer(title: "Acme") { ListItemButton("Inbox", icon: "inbox").selected() … } · variant: "temporary" floats over a backdrop |
 | `Fab` | fab | icon |  | Fab("add", color: "primary") · Fab("navigation", label: "Navigate", variant: "extended") — floats bottom-right; inline: true to place it |
-| `Fade` | group |  |  |  |
-| `FilledInput` | textfield | placeholder | variant: "filled" |  |
-| `FormControl` | vstack |  | alignment: "stretch" |  |
+| `Fade` | group |  |  | The Fade transition: fades its child in; drawn with the child shown |
+| `FilledInput` | textfield | placeholder | variant: "filled" | The bare input of the filled TextField, without its label: FilledInput("Amount") |
+| `FormControl` | vstack |  | alignment: "stretch" | FormControl: groups an input with its InputLabel and FormHelperText; children stack vertically |
 | `FormControlLabel` | checkbox | label |  | Checkbox with a label (use Switch(label) for a switch) |
 | `FormGroup` | vstack |  | alignment: "leading" | Column of Checkbox / Switch controls; orientation: .horizontal for row |
 | `FormHelperText` | text | content |  | Caption under a control; error: true |
 | `FormLabel` | text | content |  | Label of a RadioGroup / FormGroup |
-| `Gauge` | progress | value | kind: "circular" |  |
+| `Gauge` | progress | value | kind: "circular" | MUI X Charts Gauge: a value shown on an arc: Gauge(value: 60) |
 | `Grid` | grid | columns |  | Grid(spacing: 16) { Grid(size: 4) { … } } — 12-column grid, items span size: |
-| `Grow` | group |  |  |  |
+| `Grow` | group |  |  | The Grow transition: expands and fades its child in from the centre; drawn with the child shown |
 | `IconButton` | button | icon | iconOnly: true | IconButton("delete", color: "primary", size: "small") |
 | `ImageList` | grid | columns |  | ImageList(columns: 3) { ImageListItem("photo.svg") … } |
-| `ImageListItem` | image | src |  |  |
-| `Input` | textfield | placeholder | variant: "standard" |  |
-| `InputBase` | textfield | placeholder | variant: "base" |  |
-| `InputLabel` | text | content |  |  |
-| `LineChart` | chart |  | kind: "line" |  |
+| `ImageListItem` | image | src |  | A tile of an ImageList: ImageListItem(src: "…") |
+| `Input` | textfield | placeholder | variant: "standard" | The bare input of the standard (underlined) TextField: Input("Amount") |
+| `InputBase` | textfield | placeholder | variant: "base" | InputBase: an input without any border or underline, for custom fields such as a search bar |
+| `InputLabel` | text | content |  | The label of a FormControl's input: InputLabel("Age") |
+| `LineChart` | chart |  | kind: "line" | MUI X Charts LineChart: LineChart(values: [..], labels: [..]) or series: |
 | `LinearProgress` | progress |  |  | LinearProgress(value: 60) · no value = indeterminate |
-| `Link` | link | label, href |  |  |
+| `Link` | link | label, href |  | Link("Terms", href: "…") — a Typography link in the primary colour; .variant(.always/.hover/.none) is MUI's underline: |
 | `List` | list |  |  | List { ListItem(…) … } · .dense() · List(header: "Folders") |
 | `ListItem` | listitem | primary |  | ListItem("Inbox", secondary: "…", icon: "inbox", avatar: "Ana") { secondary action } |
 | `ListItemAvatar` | avatar | name |  | Leading avatar of a ListItem |
@@ -928,56 +932,56 @@ the [Role catalogue](../rendering/roles.md).
 | `ListItemText` | listitem | primary |  | ListItemText(primary:, secondary:) inside a ListItem |
 | `ListSubheader` | text | content |  | Section heading inside a List |
 | `LoadingButton` | button | label | loading: true, variant: "contained" | Button with a progress spinner (Button loading:) |
-| `Masonry` | grid | columns |  |  |
+| `Masonry` | grid | columns |  | MUI Lab Masonry: children in columns of varying height: Masonry(columns: 3) { … } |
 | `Menu` | menu | label |  | Menu(icon: "more_vert", open: true) { MenuItem("Edit", icon: "edit") … } |
 | `MenuItem` | menuitem | label |  | MenuItem("Profile", icon:, shortcut: "⌘P").selected() |
 | `MenuList` | menu |  |  | A standalone menu surface |
 | `MobileStepper` | pagination |  |  | MobileStepper(count: 4, page: 2) — dots with Back/Next |
-| `Modal` | dialog | title |  |  |
-| `NativeSelect` | select | label | variant: "standard" |  |
-| `OutlinedInput` | textfield | placeholder | variant: "outlined" |  |
+| `Modal` | dialog | title |  | Modal: the low-level layer under Dialog, a backdrop with content over it; drawn as a dialog |
+| `NativeSelect` | select | label | variant: "standard" | NativeSelect: a select drawn by the browser's native <select>, underlined: NativeSelect("Age") |
+| `OutlinedInput` | textfield | placeholder | variant: "outlined" | The bare input of the outlined TextField, without its label: OutlinedInput("Amount") |
 | `Pagination` | pagination |  |  | Pagination(count: 10, page: 2, color: "primary", shape: "rounded") |
 | `Paper` | card |  | elevation: 1 | Paper(elevation: 3) { … } — surface with no padding; variant: "outlined" |
 | `PieChart` | chart |  | kind: "pie" | MUI X PieChart(values: [..], labels: [..]) |
-| `Placeholder` | placeholder | label |  |  |
-| `Popover` | menu | label |  |  |
-| `Radio` | radio | label |  |  |
+| `Placeholder` | placeholder | label |  | A labelled grey box for content to come (not an MUI component): Placeholder("Map") |
+| `Popover` | menu | label |  | Popover: content in a floating paper anchored to an element: Popover("Options") { … } |
+| `Radio` | radio | label |  | A single radio button: Radio("Female", checked: true); use in a RadioGroup with FormControlLabel |
 | `RadioGroup` | radiogroup | label |  | RadioGroup("Gender", options: [..], value: "Female") · orientation: .horizontal for row |
 | `Rating` | rating | value |  | Rating(value: 3.5, max: 5, size: "small") |
 | `Select` | select | label | variant: "outlined" | Select("Age", options: ["Ten", "Twenty"], value: "Twenty", open: true) |
 | `Skeleton` | shape |  | shape: "rectangle", variant: "text" | Skeleton(variant: "circular").frame(width: 40, height: 40) |
-| `Slide` | group |  |  |  |
+| `Slide` | group |  |  | The Slide transition: slides its child in from an edge; drawn with the child shown |
 | `Slider` | slider |  |  | Slider(value: 30, min: 0, max: 100, color:) · value: [20, 37] for a range |
 | `Snackbar` | toast | message |  | Snackbar("Note archived", action: "UNDO", closable: true) · position: .bottomCenter |
-| `SparkLineChart` | chart |  | kind: "sparkline" |  |
-| `SpeedDial` | fab | icon | color: "primary" |  |
+| `SparkLineChart` | chart |  | kind: "sparkline" | MUI X Charts SparkLineChart: a small line chart without axes: SparkLineChart(values: [..]) |
+| `SpeedDial` | fab | icon | color: "primary" | SpeedDial: a floating action button that opens a set of related actions: SpeedDial(icon: "add") |
 | `Stack` | vstack |  | alignment: "stretch" | Stack(spacing: 16) · orientation: .horizontal for direction="row" (spacing in px) |
-| `StaticDatePicker` | calendar |  |  |  |
+| `StaticDatePicker` | calendar |  |  | MUI X StaticDatePicker: the date picker's calendar shown inline, without a field |
 | `Step` | text | label |  | Stepper { Step("Shipping") … } (or steps: [..]) |
-| `StepLabel` | text | label |  |  |
+| `StepLabel` | text | label |  | The label of a Step in a Stepper: StepLabel("Select campaign settings") |
 | `Stepper` | steps | steps |  | Stepper(["Shipping", "Payment", "Review"], activeStep: 1) · orientation: .vertical |
 | `SvgIcon` | icon | name |  | Material icon by name: SvgIcon("inbox") |
-| `SwipeableDrawer` | sidebar | title | variant: "temporary" |  |
+| `SwipeableDrawer` | sidebar | title | variant: "temporary" | SwipeableDrawer: a temporary Drawer that can be opened and closed by swiping: SwipeableDrawer("Menu") { … } |
 | `Switch` | toggle | label |  | Switch("Wi-Fi", checked: true) · labelPlacement: .start |
 | `Tab` | tab | label |  | Tab("Favorites", icon: "favorite") { panel } |
-| `TabList` | tabs | items | placement: "top" |  |
-| `TabPanel` | vstack |  | alignment: "stretch" |  |
+| `TabList` | tabs | items | placement: "top" | MUI Lab TabList: the Tabs of a TabContext: TabList(["Item One", "Item Two"], selection:) |
+| `TabPanel` | vstack |  | alignment: "stretch" | MUI Lab TabPanel: the content of one tab inside a TabContext |
 | `Table` | table |  |  | Table(columns: [..], rows: [[..]], size: "small") or TableRow { TableCell … } children |
 | `TableCell` | text | content |  | Cell inside TableRow |
 | `TableContainer` | card |  | elevation: 1 | Paper around a Table |
 | `TablePagination` | pagination | summary |  | TablePagination("Rows per page: 10 ▾    1–10 of 100") — the label, then prev/next |
-| `TableRow` | tablerow |  |  |  |
+| `TableRow` | tablerow |  |  | A row of a Table: TableRow { TableCell(…) … } |
 | `Tabs` | tabs | items | placement: "top" | Tabs(["Account", "Security"], value: 0) or Tabs { Tab("One") { panel } } |
 | `TextField` | textfield | label | variant: "outlined" | TextField("Email", value: "…", helperText:, error: true, prefix: "$", size: "small", multiline via kind: .multiline) |
-| `TextareaAutosize` | textfield | placeholder | kind: "multiline", variant: "outlined" |  |
-| `TimePicker` | datepicker | label | kind: "time", variant: "outlined" |  |
-| `Timeline` | steps | steps | orientation: "vertical" |  |
+| `TextareaAutosize` | textfield | placeholder | kind: "multiline", variant: "outlined" | TextareaAutosize: a textarea that grows with its text: TextareaAutosize("Minimum 3 rows") |
+| `TimePicker` | datepicker | label | kind: "time", variant: "outlined" | MUI X TimePicker: a field with a clock button that opens a time view: TimePicker("Basic time picker") |
+| `Timeline` | steps | steps | orientation: "vertical" | MUI Lab Timeline: events down a line with dots: Timeline(["Eat", "Code", "Sleep"]) |
 | `ToggleButton` | button | label |  | ToggleButton(icon: "format_bold").selected() |
 | `ToggleButtonGroup` | segmented | items |  | ToggleButtonGroup(["Web", "Android", "iOS"], value: "Web") — items may be ["icon": …] dicts |
 | `Toolbar` | toolbar |  |  | Toolbar { IconButton; Typography; Spacer(); Button } |
 | `Tooltip` | tooltip | title |  | Tooltip("Delete") { IconButton("delete") } · placement: .bottom |
 | `Typography` | text | content | variant: "body1" | Typography("Title", variant: "h5", color: "text.secondary") |
-| `Zoom` | group |  |  |  |
+| `Zoom` | group |  |  | The Zoom transition: scales its child in from the centre; drawn with the child shown |
 
 <!-- end catalogue: mui -->
 
@@ -1228,7 +1232,7 @@ the [Role catalogue](../rendering/roles.md).
 |---|---|---|---|---|
 | `Accordion` | vstack |  | alignment: "stretch", spacing: 0 | Accordion { AccordionItem… } · .flush() |
 | `AccordionItem` | accordion | title |  | AccordionItem("Item #1", expanded: true) { body } |
-| `Alert` | alert | message | showIcon: false, variant: "primary" | Alert("Saved!", variant: "success", title:, dismissible: true) { AlertLink… } |
+| `Alert` | alert | message, title | showIcon: false, variant: "primary" | Alert("Saved!", variant: "success", title:, dismissible: true) { AlertLink… }; Alert("Heads up!", message: "…") takes the first argument as the title |
 | `AlertHeading` | text | content | font: "h4" | An alert heading |
 | `AlertLink` | link | label |  | A bold link coloured for its alert |
 | `Badge` | badge | text | color: "primary" | Badge("New").bg(.success) · .pill() · variant: "subtle" (bg-*-subtle text-*-emphasis) |
@@ -1323,16 +1327,16 @@ the [Role catalogue](../rendering/roles.md).
 | `Accordion` | vstack |  | alignment: "stretch", spacing: 0 | Accordion { AccordionItem(…) … } |
 | `AccordionItem` | accordion | title |  | AccordionItem("Is it accessible?", expanded: true) { Text(…) } |
 | `Alert` | alert | title | variant: "default" | Alert("Heads up!", description: "…", systemImage: "terminal", variant: .destructive) |
-| `AlertDescription` | text | content |  |  |
+| `AlertDescription` | text | content |  | AlertDescription: the text of an Alert |
 | `AlertDialog` | dialog | title | variant: "alertDialog" | AlertDialog("Are you absolutely sure?", description: "…") { } actions: { AlertDialogCancel(); AlertDialogAction() } |
-| `AlertDialogAction` | button | label | label: "Continue", variant: "default" |  |
-| `AlertDialogCancel` | button | label | label: "Cancel", variant: "outline" |  |
-| `AlertTitle` | text | content |  |  |
+| `AlertDialogAction` | button | label | label: "Continue", variant: "default" | AlertDialogAction: the dialog's confirming button (default label "Continue") |
+| `AlertDialogCancel` | button | label | label: "Cancel", variant: "outline" | AlertDialogCancel: the outline button that dismisses the dialog (default label "Cancel") |
+| `AlertTitle` | text | content |  | AlertTitle: the title of an Alert |
 | `AspectRatio` | zstack |  |  | Use with .aspectRatio(16/9, contentMode: .fill) |
 | `Avatar` | avatar | name |  | Avatar("Shad CN", image: "…") — falls back to initials |
-| `AvatarFallback` | avatar | name |  |  |
+| `AvatarFallback` | avatar | name |  | AvatarFallback: the initials shown when the Avatar's image is missing: AvatarFallback("CN") |
 | `Badge` | badge | text | variant: "default" | Badge("New", variant: .secondary) |
-| `Breadcrumb` | breadcrumb | items |  |  |
+| `Breadcrumb` | breadcrumb | items |  | Breadcrumb: the path to the current page: Breadcrumb(["Home", "Components", "Breadcrumb"]) |
 | `Button` | button | label | variant: "default" | Button("Save", variant: .outline, size: .sm) · size default/sm/lg/icon · systemImage: lucide name |
 | `ButtonGroup` | toolbar |  | variant: "group" | Joined outline buttons |
 | `Calendar` | calendar |  |  | Calendar(selection: "2026-11-23") · range: [start, end] |
@@ -1343,137 +1347,137 @@ the [Role catalogue](../rendering/roles.md).
 | `CardFooter` | hstack |  |  | Card footer row |
 | `CardHeader` | vstack |  | alignment: "leading", spacing: 6 | Title + description column |
 | `CardTitle` | text | content |  | Card title (leading-none font-semibold) |
-| `Carousel` | hstack |  | spacing: 16 |  |
-| `CarouselContent` | hstack |  | spacing: 16 |  |
-| `CarouselItem` | card | title |  |  |
-| `CarouselNext` | button |  | iconOnly: true, systemImage: "arrow-right", variant: "outline" |  |
-| `CarouselPrevious` | button |  | iconOnly: true, systemImage: "arrow-left", variant: "outline" |  |
+| `Carousel` | hstack |  | spacing: 16 | Carousel: an Embla carousel: Carousel { CarouselContent { CarouselItem … }; CarouselPrevious(); CarouselNext() } |
+| `CarouselContent` | hstack |  | spacing: 16 | CarouselContent: the row of CarouselItems |
+| `CarouselItem` | card | title |  | CarouselItem: a slide of a Carousel |
+| `CarouselNext` | button |  | iconOnly: true, systemImage: "arrow-right", variant: "outline" | CarouselNext: the round outline button that scrolls to the next slide |
+| `CarouselPrevious` | button |  | iconOnly: true, systemImage: "arrow-left", variant: "outline" | CarouselPrevious: the round outline button that scrolls to the previous slide |
 | `Chart` | chart |  |  | Chart(kind: .area/.bar/.line/.pie/.donut, values:, series:, labels:) — chart-1…5 |
-| `ChartContainer` | chart |  |  |  |
+| `ChartContainer` | chart |  |  | ChartContainer: wraps a Recharts chart with its config and the chart-1…5 colours |
 | `Checkbox` | checkbox | label |  | Checkbox("Accept terms", checked: true) |
-| `Collapsible` | accordion | title |  |  |
+| `Collapsible` | accordion | title |  | Collapsible: a panel that expands and collapses: Collapsible("Repositories") { … } |
 | `Combobox` | select | placeholder | trailingIcon: "chevrons-up-down" | Popover + Command pattern; trigger is an outline button with chevrons-up-down |
 | `Command` | menu |  |  | Command { CommandInput(…); CommandGroup("Suggestions") { CommandItem(…) } } |
 | `CommandDialog` | dialog |  | variant: "command" | A Command palette in a modal |
-| `CommandEmpty` | text | content |  |  |
+| `CommandEmpty` | text | content |  | CommandEmpty: the text shown when no item matches: CommandEmpty("No results found.") |
 | `CommandGroup` | section | title |  | CommandGroup("Settings") { … } (heading:) |
-| `CommandInput` | textfield | placeholder | kind: "search" |  |
+| `CommandInput` | textfield | placeholder | kind: "search" | CommandInput: the search input of a Command: CommandInput("Type a command or search…") |
 | `CommandItem` | menuitem | label |  | CommandItem("Profile", systemImage: "user", shortcut: "⌘P") |
-| `CommandList` | group |  |  |  |
-| `CommandSeparator` | divider |  |  |  |
+| `CommandList` | group |  |  | CommandList: the scrolling list of a Command's groups and items |
+| `CommandSeparator` | divider |  |  | CommandSeparator: a rule between CommandGroups |
 | `ContextMenu` | menu |  |  | An open context menu (standalone popup); place it with .offset |
-| `ContextMenuCheckboxItem` | menuitem | label | checked: false |  |
-| `ContextMenuItem` | menuitem | label |  |  |
-| `ContextMenuLabel` | text | content |  |  |
-| `ContextMenuSeparator` | divider |  |  |  |
+| `ContextMenuCheckboxItem` | menuitem | label | checked: false | ContextMenuCheckboxItem: an item with a check mark |
+| `ContextMenuItem` | menuitem | label |  | An item of a ContextMenu: ContextMenuItem("Back") |
+| `ContextMenuLabel` | text | content |  | ContextMenuLabel: a heading inside a ContextMenu |
+| `ContextMenuSeparator` | divider |  |  | ContextMenuSeparator: a rule between groups of items |
 | `DataTable` | table |  | selectable: true | Bordered table with row selection; toolbar: { … } footer: { … } · sortColumn: |
 | `DatePicker` | datepicker | label | placeholder: "Pick a date" | Outline button with a calendar icon; selection: "2026-11-23" |
 | `Dialog` | dialog | title | closable: true | Dialog("Edit profile", description: "…") { body } footer: { Button("Save changes") } |
-| `DialogClose` | button | label | label: "Close", variant: "outline" |  |
+| `DialogClose` | button | label | label: "Close", variant: "outline" | DialogClose: a button that closes the Dialog (default label "Close", outline) |
 | `Drawer` | dialog | title | variant: "sheet" | Bottom drawer (Vaul) with a drag handle |
 | `DropdownMenu` | menu | label | variant: "outline" | DropdownMenu("Open", open: true) { DropdownMenuLabel(…); DropdownMenuItem(…) } · trigger: { … } |
-| `DropdownMenuCheckboxItem` | menuitem | label | checked: false |  |
-| `DropdownMenuContent` | group |  |  |  |
-| `DropdownMenuGroup` | group |  |  |  |
+| `DropdownMenuCheckboxItem` | menuitem | label | checked: false | DropdownMenuCheckboxItem: an item with a check mark: DropdownMenuCheckboxItem("Status Bar", checked: true) |
+| `DropdownMenuContent` | group |  |  | DropdownMenuContent: the panel of a DropdownMenu that holds its items |
+| `DropdownMenuGroup` | group |  |  | DropdownMenuGroup: groups related DropdownMenuItems |
 | `DropdownMenuItem` | menuitem | label |  | systemImage:, shortcut: "⇧⌘P", destructive: true |
-| `DropdownMenuLabel` | text | content |  |  |
-| `DropdownMenuRadioItem` | menuitem | label | checked: false |  |
-| `DropdownMenuSeparator` | divider |  |  |  |
-| `DropdownMenuShortcut` | text | content |  |  |
-| `DropdownMenuSub` | menuitem | label |  |  |
-| `Empty` | vstack |  | spacing: 12 |  |
+| `DropdownMenuLabel` | text | content |  | DropdownMenuLabel: a heading inside a DropdownMenu |
+| `DropdownMenuRadioItem` | menuitem | label | checked: false | DropdownMenuRadioItem: one choice of a DropdownMenuRadioGroup, a dot when chosen |
+| `DropdownMenuSeparator` | divider |  |  | DropdownMenuSeparator: a rule between groups of items |
+| `DropdownMenuShortcut` | text | content |  | DropdownMenuShortcut: the muted shortcut at an item's end: DropdownMenuShortcut("⌘S") |
+| `DropdownMenuSub` | menuitem | label |  | DropdownMenuSub: an item that opens a submenu (its trigger has a chevron) |
+| `Empty` | vstack |  | spacing: 12 | Empty: an empty state with its media, title, description and actions |
 | `Field` | vstack |  | alignment: "stretch", spacing: 8 | Field { FieldLabel; Input; FieldDescription } |
-| `FieldDescription` | text | content |  |  |
-| `FieldGroup` | vstack |  | alignment: "stretch", spacing: 24 |  |
-| `FieldLabel` | text | content |  |  |
-| `FieldLegend` | text | content |  |  |
-| `FieldSeparator` | divider | label |  |  |
-| `FieldSet` | vstack |  | alignment: "stretch", spacing: 16 |  |
-| `Form` | form |  |  |  |
-| `FormDescription` | text | content |  |  |
-| `FormItem` | vstack |  | alignment: "stretch", spacing: 8 |  |
-| `FormLabel` | text | content |  |  |
-| `FormMessage` | text | content |  |  |
+| `FieldDescription` | text | content |  | FieldDescription: muted help text of a Field or FieldSet |
+| `FieldGroup` | vstack |  | alignment: "stretch", spacing: 24 | FieldGroup: stacks Fields and FieldSets |
+| `FieldLabel` | text | content |  | FieldLabel: the label of a Field |
+| `FieldLegend` | text | content |  | FieldLegend: the legend of a FieldSet |
+| `FieldSeparator` | divider | label |  | FieldSeparator: a rule between fields, with optional text: FieldSeparator("Or continue with") |
+| `FieldSet` | vstack |  | alignment: "stretch", spacing: 16 | FieldSet: a <fieldset> of fields with a FieldLegend |
+| `Form` | form |  |  | Form: a react-hook-form form; FormField { FormItem { FormLabel; …; FormDescription; FormMessage } } |
+| `FormDescription` | text | content |  | FormDescription: muted help text under a form control |
+| `FormItem` | vstack |  | alignment: "stretch", spacing: 8 | FormItem: one field of a Form with its label, control, description and message |
+| `FormLabel` | text | content |  | FormLabel: a form field's label (red when the field is invalid) |
+| `FormMessage` | text | content |  | FormMessage: a field's validation message in the destructive colour |
 | `HoverCard` | card | title |  | Floating preview card (w-64) |
 | `Input` | textfield | placeholder |  | Input("m@example.com", label: "Email", text:, description:, type: .password) |
 | `InputGroup` | textfield | placeholder |  | Input with leading icon (systemImage:) / prefix: / suffix: |
 | `InputOTP` | segmented | items |  | InputOTP(items: ["1", "2", "", …], selection: 2) — one slot per item, the selected one focused |
 | `Item` | listitem | title |  | Item("Title", description:, systemImage:) { actions } |
 | `Kbd` | text | content |  | Kbd("⌘K") |
-| `KbdGroup` | hstack |  | spacing: 4 |  |
+| `KbdGroup` | hstack |  | spacing: 4 | KbdGroup: keys side by side: KbdGroup { Kbd("⌘"); Kbd("K") } |
 | `Label` | label | title |  | Form label (text-sm font-medium) |
 | `Menubar` | toolbar |  |  | Menubar { MenubarMenu("File", open: true) { MenubarItem(…) } … } |
-| `MenubarCheckboxItem` | menuitem | label | checked: false |  |
-| `MenubarItem` | menuitem | label |  |  |
-| `MenubarMenu` | menu | label | caret: false, variant: "ghost" |  |
-| `MenubarSeparator` | divider |  |  |  |
-| `MenubarShortcut` | text | content |  |  |
-| `NativeSelect` | select | placeholder |  |  |
+| `MenubarCheckboxItem` | menuitem | label | checked: false | MenubarCheckboxItem: a menubar item with a check mark |
+| `MenubarItem` | menuitem | label |  | An item of a MenubarMenu: MenubarItem("New Tab") |
+| `MenubarMenu` | menu | label | caret: false, variant: "ghost" | MenubarMenu: a top-level menu of a Menubar: MenubarMenu("File", open: true) { … } |
+| `MenubarSeparator` | divider |  |  | MenubarSeparator: a rule between groups of items |
+| `MenubarShortcut` | text | content |  | MenubarShortcut: the muted shortcut at an item's end: MenubarShortcut("⌘T") |
+| `NativeSelect` | select | placeholder |  | NativeSelect: a styled browser <select>: NativeSelect("Select status") |
 | `NavigationMenu` | toolbar |  |  | NavigationMenu { NavigationMenuItem("Getting started") { … }; NavigationMenuLink("Docs") } |
-| `NavigationMenuItem` | menu | label | variant: "ghost" |  |
-| `NavigationMenuLink` | button | label | variant: "ghost" |  |
+| `NavigationMenuItem` | menu | label | variant: "ghost" | NavigationMenuItem: a top-level entry whose trigger opens its content: NavigationMenuItem("Components") { … } |
+| `NavigationMenuLink` | button | label | variant: "ghost" | NavigationMenuLink: a link of a NavigationMenu: NavigationMenuLink("Docs") |
 | `Pagination` | pagination |  |  | Pagination(count: 10, page: 2) — Previous / numbers / Next |
 | `Popover` | card | title |  | Floating panel (w-72 p-4 shadow-md); position it with .offset or an overlay |
-| `PopoverContent` | card | title |  |  |
+| `PopoverContent` | card | title |  | PopoverContent: the floating panel of a Popover: PopoverContent("Dimensions") { … } |
 | `Progress` | progress | value |  | Progress(value: 60) of 100 |
 | `RadioGroup` | radiogroup | label |  | RadioGroup(selection: "Comfortable") { RadioGroupItem("Default") … } |
-| `RadioGroupItem` | radio | label |  |  |
+| `RadioGroupItem` | radio | label |  | An option of a RadioGroup with its label: RadioGroupItem("Default") |
 | `ResizableHandle` | divider |  |  | Drag handle between panels (drawn withHandle) |
-| `ResizablePanel` | vstack |  | alignment: "stretch", spacing: 0 |  |
+| `ResizablePanel` | vstack |  | alignment: "stretch", spacing: 0 | ResizablePanel: a panel of a ResizablePanelGroup |
 | `ResizablePanelGroup` | hstack |  | alignment: "stretch", spacing: 0 | ResizablePanelGroup { ResizablePanel { … }; ResizableHandle(); ResizablePanel { … } } |
-| `ScrollArea` | scroll | axes |  |  |
+| `ScrollArea` | scroll | axes |  | ScrollArea: a region with custom scroll bars: ScrollArea(.vertical) { … } |
 | `Select` | select | placeholder |  | Select("Theme", selection: "Dark") { SelectItem("Light") … } · open: true shows SelectContent |
-| `SelectGroup` | group |  |  |  |
-| `SelectItem` | menuitem | label |  |  |
-| `SelectLabel` | text | content |  |  |
+| `SelectGroup` | group |  |  | SelectGroup: a group of SelectItems, under a SelectLabel |
+| `SelectItem` | menuitem | label |  | An option of a Select: SelectItem("Light") |
+| `SelectLabel` | text | content |  | SelectLabel: the heading of a SelectGroup |
 | `Separator` | divider |  |  | Horizontal, or vertical inside an HStack |
 | `Sheet` | dialog | title | closable: true, placement: "right", variant: "drawer" | Side panel; .side(.left/.right/.top/.bottom) |
 | `Sidebar` | sidebar | title |  | Sidebar(variant: .inset) { SidebarGroup("Platform") { SidebarMenuButton(…) } } header: { … } footer: { … } |
-| `SidebarContent` | group |  |  |  |
-| `SidebarFooter` | vstack |  | alignment: "stretch", spacing: 8 |  |
-| `SidebarGroup` | section | title |  |  |
-| `SidebarGroupLabel` | text | content |  |  |
-| `SidebarHeader` | vstack |  | alignment: "stretch", spacing: 8 |  |
-| `SidebarInset` | vstack |  | alignment: "stretch", spacing: 0 |  |
-| `SidebarMenu` | group |  |  |  |
-| `SidebarMenuBadge` | badge | text |  |  |
+| `SidebarContent` | group |  |  | SidebarContent: the scrolling middle of a Sidebar, its SidebarGroups |
+| `SidebarFooter` | vstack |  | alignment: "stretch", spacing: 8 | SidebarFooter: the bottom of a Sidebar, below its content |
+| `SidebarGroup` | section | title |  | SidebarGroup: a section of a Sidebar: SidebarGroup("Platform") { SidebarMenu { … } } |
+| `SidebarGroupLabel` | text | content |  | SidebarGroupLabel: the label of a SidebarGroup |
+| `SidebarHeader` | vstack |  | alignment: "stretch", spacing: 8 | SidebarHeader: the top of a Sidebar, above its content |
+| `SidebarInset` | vstack |  | alignment: "stretch", spacing: 0 | SidebarInset: the main content beside an inset Sidebar |
+| `SidebarMenu` | group |  |  | SidebarMenu: the list of SidebarMenuItems |
+| `SidebarMenuBadge` | badge | text |  | SidebarMenuBadge: a count at a SidebarMenuItem's end: SidebarMenuBadge("24") |
 | `SidebarMenuButton` | navitem | label |  | SidebarMenuButton("Dashboard", systemImage: "layout-dashboard", selected:) |
-| `SidebarMenuItem` | navitem | label |  |  |
-| `SidebarMenuSub` | group |  |  |  |
-| `SidebarMenuSubItem` | navitem | label |  |  |
+| `SidebarMenuItem` | navitem | label |  | SidebarMenuItem: an entry of a SidebarMenu: SidebarMenuItem("Dashboard") |
+| `SidebarMenuSub` | group |  |  | SidebarMenuSub: a nested list under a SidebarMenuItem |
+| `SidebarMenuSubItem` | navitem | label |  | SidebarMenuSubItem: an entry of a SidebarMenuSub |
 | `SidebarProvider` | hstack |  | alignment: "stretch", spacing: 0 | App shell: SidebarProvider { Sidebar(…); SidebarInset { … } } |
-| `SidebarSeparator` | divider |  |  |  |
-| `SidebarTrigger` | button |  | iconOnly: true, size: "icon", systemImage: "panel-left", variant: "ghost" |  |
+| `SidebarSeparator` | divider |  |  | SidebarSeparator: a rule inside a Sidebar |
+| `SidebarTrigger` | button |  | iconOnly: true, size: "icon", systemImage: "panel-left", variant: "ghost" | SidebarTrigger: the ghost icon button that opens and closes the Sidebar |
 | `Skeleton` | shape |  | shape: "rounded" | Skeleton().frame(width: 250, height: 16) · shape: .circle |
 | `Slider` | slider |  |  | Slider(value: 50, in: 0...100) · value: [25, 75] for a range |
 | `Sonner` | toast | message | position: "bottom-right" | Sonner("Event has been created") — message: { … } for title + description; action: "Undo" |
-| `Spinner` | progress |  | variant: "spinner" |  |
+| `Spinner` | progress |  | variant: "spinner" | Spinner: a loading indicator (the lucide loader icon, spinning) |
 | `Switch` | toggle | label |  | Switch("Airplane Mode", isOn: true, description:) |
 | `Table` | table |  |  | Table(columns: ["Invoice", …], rows: [[…]]) or TableRow children |
-| `TableCell` | text | content |  |  |
-| `TableHead` | tablecolumn | title |  |  |
-| `TableRow` | tablerow |  |  |  |
+| `TableCell` | text | content |  | TableCell: a cell of a TableRow: TableCell("INV001") |
+| `TableHead` | tablecolumn | title |  | TableHead: a header cell of a Table: TableHead("Invoice") |
+| `TableRow` | tablerow |  |  | A row of a Table: TableRow { TableCell(…) … } |
 | `Tabs` | tabs | items | placement: "top" | Tabs(selection: "Account") { TabsContent("Account") { … } TabsContent("Password") { … } } |
-| `TabsContent` | tab | label |  |  |
-| `TabsTrigger` | tab | label |  |  |
+| `TabsContent` | tab | label |  | TabsContent: a tab's panel; its label names its trigger: TabsContent("Account") { … } |
+| `TabsTrigger` | tab | label |  | TabsTrigger: a tab of a TabsList: TabsTrigger("Account") |
 | `Textarea` | textfield | placeholder | kind: "multiline" | Textarea("Type your message here.", rows: 4) |
-| `Toast` | toast | message | position: "bottom-right" |  |
-| `Toaster` | toast | message | position: "bottom-right" |  |
+| `Toast` | toast | message | position: "bottom-right" | Toast: the older shadcn toast (deprecated for Sonner): Toast("Scheduled: Catch up") |
+| `Toaster` | toast | message | position: "bottom-right" | Toaster: renders the app's toasts, bottom right: Toaster("Your message has been sent.") |
 | `Toggle` | toggle | label | variant: "button" | Pressable toggle button: Toggle("B", isOn: true) or Toggle { Image(systemName:) } |
 | `ToggleGroup` | segmented | items |  | ToggleGroup(items: ["B", "I", "U"], selection: "B") or ToggleGroupItem children |
 | `ToggleGroupItem` | label | title |  | ToggleGroupItem("Bold") or (systemImage:) |
 | `Tooltip` | tooltip | text |  | Tooltip("Add to library") { Button(…) } · placement: |
-| `TypographyBlockquote` | text | content |  |  |
-| `TypographyH1` | text | content | style: "h1" |  |
-| `TypographyH2` | text | content | style: "h2" |  |
-| `TypographyH3` | text | content | style: "h3" |  |
-| `TypographyH4` | text | content | style: "h4" |  |
-| `TypographyInlineCode` | text | content |  |  |
-| `TypographyLarge` | text | content | style: "large" |  |
-| `TypographyLead` | text | content | style: "lead" |  |
-| `TypographyMuted` | text | content | style: "muted" |  |
-| `TypographyP` | text | content | style: "p" |  |
-| `TypographySmall` | text | content | style: "small" |  |
+| `TypographyBlockquote` | text | content |  | The blockquote style of shadcn's Typography: italic, a border on the left |
+| `TypographyH1` | text | content | style: "h1" | The h1 style of shadcn's Typography: 4xl, extra bold |
+| `TypographyH2` | text | content | style: "h2" | The h2 style of shadcn's Typography: 3xl, semibold, a rule beneath |
+| `TypographyH3` | text | content | style: "h3" | The h3 style of shadcn's Typography: 2xl, semibold |
+| `TypographyH4` | text | content | style: "h4" | The h4 style of shadcn's Typography: xl, semibold |
+| `TypographyInlineCode` | text | content |  | The inline code style of shadcn's Typography: monospaced on a muted background |
+| `TypographyLarge` | text | content | style: "large" | The large style of shadcn's Typography: lg, semibold |
+| `TypographyLead` | text | content | style: "lead" | The lead style of shadcn's Typography: xl, muted, for an introduction |
+| `TypographyMuted` | text | content | style: "muted" | The muted style of shadcn's Typography: sm in the muted colour |
+| `TypographyP` | text | content | style: "p" | The paragraph style of shadcn's Typography |
+| `TypographySmall` | text | content | style: "small" | The small style of shadcn's Typography: sm, medium |
 
 <!-- end catalogue: shadcn -->
 
@@ -1485,7 +1489,7 @@ the [Role catalogue](../rendering/roles.md).
 |---|---|---|---|---|
 | `Alert` | alert | title | showIcon: false | Alert(message: "Saved", description: "…", type: "success"/"info"/"warning"/"error", showIcon: true, closable: true, action: { … }) |
 | `Anchor` | list |  |  | Anchor { AnchorLink("Basic") … } — in-page nav with the ink rail |
-| `AnchorLink` | listitem | title |  |  |
+| `AnchorLink` | listitem | title |  | An entry of an Anchor's link list: AnchorLink(title: "Section"); .selected() marks the ink |
 | `App` | group |  |  | App wrapper (renders its content) |
 | `AutoComplete` | select | placeholder |  | AutoComplete("Search…", value:, options: [..], open: true) |
 | `Avatar` | avatar | name |  | Avatar("Ana Lima", src: "…", icon: "UserOutlined", shape: "square", size: "small"/"large") |
@@ -1515,7 +1519,7 @@ the [Role catalogue](../rendering/roles.md).
 | `DatePicker` | datepicker | placeholder | format: "iso" | DatePicker(value: "2026-11-24", placeholder: "Select date", open: true) |
 | `Descriptions` | section | title |  | Descriptions(title: "User Info", column: 3, bordered: true, size: "small", extra: { … }) { DescriptionsItem("Name", "Ana") … } |
 | `DescriptionsItem` | labeled | label, value |  | DescriptionsItem("Status") { Badge(status:, text:) } · span: 2 |
-| `DirectoryTree` | tree |  | variant: "directory" |  |
+| `DirectoryTree` | tree |  | variant: "directory" | Tree.DirectoryTree: a Tree with folder and file icons, a whole row selected |
 | `Divider` | divider |  |  | Divider() · Divider(label: "Text", orientation: "left") · type: "vertical" · dashed: true |
 | `Dragger` | dropzone | label | icon: "InboxOutlined" | Alias of UploadDragger |
 | `Drawer` | dialog | title | closable: true, variant: "drawer" | Drawer(title: "Order #1024", placement: .right, width: 420) { … } footer: { Button … } |
@@ -1529,7 +1533,7 @@ the [Role catalogue](../rendering/roles.md).
 | `FooterToolbar` | toolbar |  | variant: "footer" | FooterToolbar { Button … } — the fixed bottom action bar |
 | `Form` | form |  | variant: "horizontal" | Form(layout: "horizontal"/"vertical"/"inline") { FormItem(…) { … } · Input(label:) … } — horizontal puts right-aligned labels with a colon left |
 | `FormItem` | labeled | label |  | FormItem("Notifications", required: true, help: "…") { Switch() } — label + any control |
-| `GridContent` | vstack |  | alignment: "stretch", spacing: 24 |  |
+| `GridContent` | vstack |  | alignment: "stretch", spacing: 24 | ProLayout's GridContent: the page content area; children stack with a 24px gap |
 | `Header` | appbar | title | variant: "dark" | Layout.Header — 64 px bar, #001529 (theme: "light" for white); children go to the right |
 | `Icon` | icon | name |  | Ant icon by component name: Icon("SettingOutlined") |
 | `Image` | image | src |  | Image(src: "…", width: …) |
@@ -1538,16 +1542,16 @@ the [Role catalogue](../rendering/roles.md).
 | `InputOTP` | segmented | items | variant: "otp" | Input.OTP(items: ["4", "8", "1", "", "", ""]) |
 | `InputPassword` | textfield | placeholder | kind: "password", reveal: true | Input.Password with the eye toggle |
 | `InputSearch` | textfield | placeholder | kind: "search" | Input.Search("Search orders", enterButton: true) |
-| `Kbd` | kbd | keys |  |  |
+| `Kbd` | kbd | keys |  | Typography.Text keyboard: keys in the keyboard style: Kbd("Ctrl") |
 | `Layout` | vstack |  | alignment: "stretch", spacing: 0 | Layout { Header; Layout { Sider; Content }; Footer } — colorBgLayout background; hasSider: true for a row |
 | `LayoutHeader` | appbar | title | variant: "dark" | Alias of Header |
 | `LightFilter` | hstack |  | spacing: 8 | LightFilter { Select(…, variant: "borderless") … } — compact inline filters |
 | `List` | list |  |  | List(header: "Activity", bordered: true, size: "small") { ListItem(…) } · itemLayout: "vertical" |
 | `ListItem` | listitem | title |  | List.Item with Meta: ListItem("Title", description: "…", avatar: "Ana") actions: { Link("edit") } |
-| `ListItemMeta` | listitem | title |  |  |
+| `ListItemMeta` | listitem | title |  | List.Item.Meta: an item's avatar, title and description: ListItemMeta(title: "…", description:) |
 | `Mentions` | textfield | placeholder | kind: "multiline" | Mentions — a TextArea that suggests @names |
 | `Menu` | sidebar |  | variant: "light" | Menu(mode: "inline"/"vertical"/"horizontal", theme: "dark", selection: "Orders") { MenuItem(…); SubMenu(…) { … } } |
-| `MenuDivider` | divider |  |  |  |
+| `MenuDivider` | divider |  |  | A divider between Menu items ({ type: 'divider' }) |
 | `MenuItem` | navitem | label |  | MenuItem("Orders", icon: "ShoppingCartOutlined").selected() · danger via .badge / DropdownItem |
 | `MenuItemGroup` | section | title |  | Menu.ItemGroup — grey caption above a group of items |
 | `Message` | toast | message | icon: "InfoCircleFilled", position: "top", variant: "info" | message.success(…): Message("Saved successfully", type: "success") — a small card at the top centre |
@@ -1557,25 +1561,25 @@ the [Role catalogue](../rendering/roles.md).
 | `PageContainer` | card | title |  | PageContainer(title: "Basic list", subtitle:) header: { Breadcrumb([..]) } extra: { Button … } { content } |
 | `PageHeader` | card | title | variant: "header" | PageHeader(title:, subTitle:, onBack: true) extra: { … } |
 | `Pagination` | pagination |  |  | Pagination(total: 85, current: 2, showTotal: "Total 85 items", pageSize: 10, size: "small") — count is pages |
-| `Panel` | accordion | title |  |  |
+| `Panel` | accordion | title |  | Collapse.Panel (before items:): Panel(header: "This is panel header", extra:) { … } |
 | `Paragraph` | text | content |  | Typography.Paragraph — body text with 1em bottom margin; type: "secondary" |
-| `Password` | textfield | placeholder | kind: "password", reveal: true |  |
+| `Password` | textfield | placeholder | kind: "password", reveal: true | Input.Password: an input that hides its text, with the eye to show it: Password("input password") |
 | `Popconfirm` | tooltip | title |  | Popconfirm(title: "Delete the task", description: "Are you sure?") { Button(…) } actions: { … } |
 | `Popover` | tooltip | title |  | Popover(title: "Title", content: "…") { Button(…) } — white card bubble |
 | `ProCard` | card | title |  | ProCard(title: "Trend", extra: { … }, bordered: true, headerBordered: true, split: "vertical") { … } |
 | `ProDescriptions` | section | title |  | ProDescriptions(title:, column: 2) { DescriptionsItem … } |
 | `ProForm` | form |  | variant: "vertical" | ProForm(layout: "vertical") { ProFormText(…) … } actions: { Button("Submit", type: "primary") } |
-| `ProFormCheckbox` | checkbox | label |  |  |
-| `ProFormDatePicker` | datepicker | label | format: "iso" |  |
-| `ProFormDateRangePicker` | datepicker | label | format: "iso", kind: "range" |  |
-| `ProFormDigit` | textfield | label | kind: "number", trailingIcon: "chevron.up.down" |  |
-| `ProFormPassword` | textfield | label | kind: "password", reveal: true |  |
-| `ProFormRadioGroup` | radiogroup | label | orientation: "horizontal" |  |
+| `ProFormCheckbox` | checkbox | label |  | ProForm check box field: ProFormCheckbox("Agree") |
+| `ProFormDatePicker` | datepicker | label | format: "iso" | ProForm date field: ProFormDatePicker("Date") |
+| `ProFormDateRangePicker` | datepicker | label | format: "iso", kind: "range" | ProForm date range field: ProFormDateRangePicker("Period") |
+| `ProFormDigit` | textfield | label | kind: "number", trailingIcon: "chevron.up.down" | ProForm number field (an InputNumber): ProFormDigit("Quantity") |
+| `ProFormPassword` | textfield | label | kind: "password", reveal: true | ProForm password field (ProFormText.Password): ProFormPassword("Password") |
+| `ProFormRadioGroup` | radiogroup | label | orientation: "horizontal" | ProForm radio group field: ProFormRadioGroup("Plan", radioType: "button") |
 | `ProFormSelect` | select | label |  | ProFormSelect("Status", options: [..], value:) |
-| `ProFormSwitch` | toggle | label |  |  |
+| `ProFormSwitch` | toggle | label |  | ProForm switch field: ProFormSwitch("Enabled") |
 | `ProFormText` | textfield | label |  | ProFormText("Name", placeholder:, required: true, width: "md") |
-| `ProFormTextArea` | textfield | label | kind: "multiline" |  |
-| `ProFormUploadDragger` | dropzone | label | icon: "InboxOutlined" |  |
+| `ProFormTextArea` | textfield | label | kind: "multiline" | ProForm text area field with its label: ProFormTextArea("Remarks") |
+| `ProFormUploadDragger` | dropzone | label | icon: "InboxOutlined" | ProForm drag-and-drop upload field (an Upload.Dragger): ProFormUploadDragger("Attachments") |
 | `ProHeader` | appbar | title | variant: "pro" | ProLayout global header (56 px): ProHeader(title:, search:, notifications: 3, avatar: "Serati Ma") { actions } |
 | `ProLayout` | hstack |  | alignment: "stretch", spacing: 0 | ProLayout(layout: "side"/"mix"/"top") { ProSider(…) { MenuItem … }; VStack { ProHeader(…); PageContainer(…) { … } } } |
 | `ProList` | list |  |  | ProList(headerTitle: "Members") { ListItem … } |
@@ -1584,14 +1588,14 @@ the [Role catalogue](../rendering/roles.md).
 | `Progress` | progress | percent | showValue: true | Progress(percent: 30, type: "circular", status: "exception"/"success"/"active", size: "small", strokeColor:, showInfo: false) |
 | `QRCode` | placeholder | label | icon: "square.grid.3x3" | QRCode(value:) — a QR placeholder |
 | `QueryFilter` | form |  | variant: "query" | QueryFilter { ProFormText(…) … } actions: { Button("Reset"); Button("Query", type: "primary") } — the 3-column search form above a ProTable |
-| `Radio` | radio | label |  |  |
-| `RadioButton` | radio | label |  |  |
+| `Radio` | radio | label |  | Radio: a single radio button: Radio("A", checked: true); use in a Radio.Group |
+| `RadioButton` | radio | label |  | Radio.Button: a radio drawn as a button in a button-style Radio.Group |
 | `RadioGroup` | radiogroup | label | orientation: "horizontal" | Radio.Group(options: ["Daily", "Weekly"], value: "Weekly", optionType: "button", buttonStyle: "solid") |
 | `RangePicker` | datepicker | placeholder | format: "iso", kind: "range" | DatePicker.RangePicker(value: "2026-11-01  →  2026-11-30") |
 | `Rate` | rating | value |  | Rate(value: 3.5, count: 5) |
 | `Result` | emptystate | title | icon: "checkmark.circle", kind: "success" | Result(status: "success", title: "Successfully Purchased!", subTitle: "Order 2017…") { Button("Go Console", type: "primary") } |
 | `Row` | grid |  | columns: 24 | Row(gutter: 16) { Col(span: 8) { … } … } — the 24-column grid |
-| `Search` | textfield | placeholder | kind: "search" |  |
+| `Search` | textfield | placeholder | kind: "search" | Input.Search as destructured (const { Search } = Input): Search("input search text", enterButton: true) |
 | `Segmented` | segmented | options |  | Segmented(options: ["Daily", "Weekly", "Monthly"], value: "Weekly", block: true, size:) |
 | `Select` | select | placeholder |  | Select("Status", value: "Active", options: [..], open: true) · mode: "multiple" with value: [..] renders tags |
 | `Sider` | sidebar | title | variant: "dark" | Layout.Sider(width: 200, theme: "light", collapsed: true) { MenuItem … } |
@@ -1610,18 +1614,18 @@ the [Role catalogue](../rendering/roles.md).
 | `TabPane` | tab | label |  | TabPane("Details", icon:) { panel } |
 | `Table` | table |  |  | Table(columns: [..], rows: [[..]], rowSelection: true, selectedRows: [1], sortColumn: 2, size: "middle"/"small", bordered: true, pagination: "…") — cells may be views |
 | `Tabs` | tabs | items | placement: "top" | Tabs(items: ["Overview", "Logs"], selection: 0, type: "card", size: "small") or Tabs { TabPane("One") { … } } |
-| `TabsItem` | tab | label |  |  |
+| `TabsItem` | tab | label |  | A tab of Tabs (an entry of items): TabsItem("Tab 1") { content } |
 | `Tag` | chip | label |  | Tag("processing", color: "blue"/"success"/"processing"/"error"/"warning"/"magenta"…, icon:, closable: true, bordered: false) |
 | `Text` | text | content |  | Typography.Text: Text("Note", type: "secondary"/"success"/"warning"/"danger") · .strong() .code() .mark() .keyboard() .delete() .underline() |
 | `TextArea` | textfield | placeholder | kind: "multiline" | Input.TextArea(rows: 4, showCount: true, maxLength: 100) |
-| `TimePicker` | datepicker | placeholder | kind: "time" |  |
+| `TimePicker` | datepicker | placeholder | kind: "time" | TimePicker: an input that opens a time panel: TimePicker("Select time") |
 | `Timeline` | timeline |  |  | Timeline { TimelineItem("Created", color: "green", label: "2026-11-01") … } · pending: |
 | `TimelineItem` | timelineitem | title |  | TimelineItem("Shipped", color: "green"/"blue"/"red"/"gray", description:, dot: "ClockCircleOutlined") |
 | `Title` | text | content | level: 1 | Title("Dashboard", level: 3) — Typography.Title h1–h5 (38/30/24/20/16 px) |
 | `Tooltip` | tooltip | title |  | Tooltip("prompt text", placement: .bottom) { Button(…) } |
 | `Tour` | tooltip | title |  | Tour step bubble: Tour("Upload file", description: "…") { target } |
 | `Transfer` | hstack |  | alignment: "center", spacing: 8 | Transfer { TransferList("Source") { … }; TransferOperation(); TransferList("Target") { … } } |
-| `TransferItem` | listitem | title | checked: false |  |
+| `TransferItem` | listitem | title | checked: false | An item of a Transfer list with its check box: TransferItem(title: "content1", checked:) |
 | `TransferList` | card | title |  | TransferList("Source", subtitle: "2/8 items") { TransferItem("Content 1", checked: true) } |
 | `TransferOperation` | vstack |  | spacing: 4 | The two arrow buttons between TransferLists (pass children to override) |
 | `Tree` | tree |  |  | Tree { TreeNode("parent", expanded: true) { TreeNode("leaf") } } · showLine · checkable |
@@ -1759,13 +1763,13 @@ the [Role catalogue](../rendering/roles.md).
 | Element | Role | Arguments | Defaults | Notes |
 |---|---|---|---|---|
 | `Accordion` | vstack |  | alignment: "stretch", spacing: 0 | Accordion { AccordionItem(title:, open: true) { … } } |
-| `AccordionItem` | accordion | title |  |  |
+| `AccordionItem` | accordion | title |  | A section of an Accordion: AccordionItem(title: "Section 1", open: true) { … } |
 | `ActionableNotification` | alert | title | closable: true, severity: "error" | Inline notification with an action: ActionableNotification(…) actions: { Button("Undo", kind: "tertiary", size: "sm") } |
-| `AreaChart` | chart |  | kind: "area" |  |
-| `AspectRatio` | zstack |  |  |  |
+| `AreaChart` | chart |  | kind: "area" | Carbon Charts AreaChart: AreaChart(values: [..], labels: [..]) |
+| `AspectRatio` | zstack |  |  | Carbon's AspectRatio box (16x9, 4x3, 1x1 …); here its children are layered at their own size |
 | `Breadcrumb` | breadcrumb | items |  | Breadcrumb(["Home", "Projects", "Atlas"]) or BreadcrumbItem children |
-| `BreadcrumbItem` | link | label, href |  |  |
-| `BubbleChart` | chart |  | kind: "bubble" |  |
+| `BreadcrumbItem` | link | label, href |  | An item of a Breadcrumb: BreadcrumbItem("Projects", href:, isCurrentPage:) |
+| `BubbleChart` | chart |  | kind: "bubble" | Carbon Charts BubbleChart: BubbleChart(points: [[x, y, size], …]) |
 | `Button` | button | label | variant: "primary" | Button("Create", kind: "secondary", size: "sm" / "md" / "lg" / "xl", renderIcon: "Add") — icon sits at the trailing edge |
 | `ButtonSet` | toolbar |  | variant: "set" | Buttons side by side with no gap (secondary + primary) |
 | `Checkbox` | checkbox | label |  | Checkbox("Email me", checked: true) · checked: "mixed" |
@@ -1773,138 +1777,138 @@ the [Role catalogue](../rendering/roles.md).
 | `ClickableTile` | card | title | variant: "clickable" | Whole tile is a link (arrow at the bottom right) |
 | `CodeSnippet` | code | code | lineNumbers: false | CodeSnippet("npm install @carbon/react", type: "single") — copy button at the end |
 | `Column` | vstack |  | alignment: "stretch" | Grid column: Column(lg: 8) spans 8 of 16 columns |
-| `ComboBox` | select | label |  |  |
+| `ComboBox` | select | label |  | ComboBox: a dropdown whose input filters its items: ComboBox(titleText:, selectedItem:, helperText:) |
 | `ComboButton` | menu | label |  | Primary action with a chevron menu |
-| `ComboChart` | chart |  | kind: "combo" |  |
+| `ComboChart` | chart |  | kind: "combo" | Carbon Charts ComboChart: bars and a line together: ComboChart(values: [[..], [..]], labels:) |
 | `ComposedModal` | dialog | title |  | ComposedModal(title:) { ModalBody { … } } actions: { Button(kind: "secondary"); Button } |
 | `Content` | vstack |  | alignment: "stretch" | UI Shell main content area (32px padding) |
 | `ContentSwitcher` | segmented | items |  | ContentSwitcher(selectedIndex: 0) { Switch("All"); Switch("Active") } · size: "sm" / "lg" |
-| `CopyButton` | button | icon | icon: "doc.on.doc", iconOnly: true, variant: "ghost" |  |
+| `CopyButton` | button | icon | icon: "doc.on.doc", iconOnly: true, variant: "ghost" | CopyButton: an icon button that copies text, showing "Copied!" feedback |
 | `DataTable` | table |  |  | DataTable(columns: [..], rows: [[..]], selectable: true, selectedRows: [1], sortColumn: 0, size: "md") — or TableRow/TableExpandRow children |
-| `DataTableSkeleton` | skeleton |  | lines: 6 |  |
+| `DataTableSkeleton` | skeleton |  | lines: 6 | DataTableSkeleton: a DataTable's skeleton while its rows load: DataTableSkeleton(rowCount: 6) |
 | `DatePicker` | datepicker | label | format: "numeric", placeholder: "mm/dd/yyyy" | DatePicker("Start date", value: "2026-11-23") |
-| `DatePickerInput` | datepicker | label | format: "numeric", placeholder: "mm/dd/yyyy" |  |
-| `DefinitionTooltip` | tooltip | text |  |  |
-| `DismissibleTag` | chip | label | color: "gray", removable: true |  |
-| `DonutChart` | chart |  | kind: "donut" |  |
+| `DatePickerInput` | datepicker | label | format: "numeric", placeholder: "mm/dd/yyyy" | The input of a DatePicker, with its calendar icon: DatePickerInput(labelText: "Date") |
+| `DefinitionTooltip` | tooltip | text |  | DefinitionTooltip: a term with a dotted underline whose definition shows on hover: DefinitionTooltip(definition: "…") |
+| `DismissibleTag` | chip | label | color: "gray", removable: true | DismissibleTag: a tag with a close button: DismissibleTag(text: "Filter", type: "blue") |
+| `DonutChart` | chart |  | kind: "donut" | Carbon Charts DonutChart: DonutChart(values: [..], labels: [..], centerLabel:) |
 | `Dropdown` | select | label |  | Dropdown("Plan", items: ["Lite", "Standard"], selectedItem: "Standard", open: true) |
-| `ExpandableSearch` | textfield | placeholder | kind: "search" |  |
+| `ExpandableSearch` | textfield | placeholder | kind: "search" | ExpandableSearch: a search icon that opens into a Search field; drawn expanded |
 | `ExpandableTile` | card | title | variant: "expandable" | Chevron at the bottom right; include TileBelowTheFoldContent to show it expanded |
 | `FileUploader` | card | title |  | FileUploader(labelTitle: "Upload files", labelDescription: "Max 500 kB") { FileUploaderButton("Add file"); FileUploaderItem("a.png", status: "complete") } |
-| `FileUploaderButton` | button | label | size: "sm", variant: "primary" |  |
+| `FileUploaderButton` | button | label | size: "sm", variant: "primary" | FileUploaderButton: a button that opens the file chooser: FileUploaderButton(labelText: "Add file", buttonKind: "primary") |
 | `FileUploaderDropContainer` | dropzone | label |  | Dashed drop area: FileUploaderDropContainer("Drag and drop files here or click to upload") |
 | `FileUploaderItem` | chip | label | removable: true, variant: "edit" | Uploaded file row: FileUploaderItem("report.pdf", status: "complete") |
-| `FilterableMultiSelect` | select | label |  |  |
-| `FlexGrid` | vstack |  | alignment: "stretch" |  |
+| `FilterableMultiSelect` | select | label |  | FilterableMultiSelect: a MultiSelect with a filter input: FilterableMultiSelect(titleText:, selectedItems:) |
+| `FlexGrid` | vstack |  | alignment: "stretch" | FlexGrid: Carbon's flexbox grid, Row and Column inside; children stack vertically |
 | `Form` | form |  |  | Form { TextInput … } · fields stack with 24px gaps |
 | `FormGroup` | section | title |  | FormGroup(legendText: "Contact") { … } |
-| `FormItem` | vstack |  | alignment: "stretch" |  |
+| `FormItem` | vstack |  | alignment: "stretch" | FormItem: wraps one form control with its label and helper text |
 | `FormLabel` | text | content |  | 12px label-01 field label |
-| `GaugeChart` | chart |  | kind: "gauge" |  |
+| `GaugeChart` | chart |  | kind: "gauge" | Carbon Charts GaugeChart: GaugeChart(value: 42) |
 | `Grid` | grid | columns |  | 16-column CSS Grid: Grid { Column(lg: 4) { … } } · .narrow() / .condensed() |
 | `GroupedBarChart` | chart |  | kind: "bar" | GroupedBarChart(series: [[..], [..]], seriesNames:, labels:) |
 | `Header` | appbar | subtitle |  | UI Shell header (48px, g100): Header("Cloud Console", prefix: "Acme", menu: true) { HeaderGlobalAction("Notification") } center: { HeaderNavigation { … } } |
 | `HeaderGlobalAction` | button | icon | iconOnly: true | 48×48 header icon button: HeaderGlobalAction("Notification").badge(true) |
 | `HeaderGlobalBar` | toolbar |  |  | Right-hand group of HeaderGlobalAction icons |
 | `HeaderMenu` | menu | label |  | HeaderMenu("Manage", open: true) { HeaderMenuItem … } |
-| `HeaderMenuButton` | button | icon | icon: "line.3.horizontal", iconOnly: true |  |
+| `HeaderMenuButton` | button | icon | icon: "line.3.horizontal", iconOnly: true | The UI Shell header's menu button (the hamburger) that opens the SideNav |
 | `HeaderMenuItem` | button | label |  | Header link; .selected() / isCurrentPage: true marks the current page |
 | `HeaderName` | text | content |  | Header product name (or use Header(prefix:)) |
 | `HeaderNavigation` | toolbar |  |  | HeaderNavigation { HeaderMenuItem("Catalog").selected() … } |
 | `HeaderPanel` | sidebar | title | variant: "panel" | Right-hand panel under the header (e.g. Switcher) |
 | `Heading` | text | content | font: "heading03" | Heading("Deployments") — heading-03 (20px); font: "heading-05" etc. for other productive headings |
-| `HeatmapChart` | chart |  | kind: "heatmap" |  |
+| `HeatmapChart` | chart |  | kind: "heatmap" | Carbon Charts HeatmapChart: HeatmapChart(matrix: [[..], …], labels:, yLabels:) |
 | `HelperText` | text | content |  | 12px helper text under a control |
-| `HistogramChart` | chart |  | kind: "histogram" |  |
+| `HistogramChart` | chart |  | kind: "histogram" | Carbon Charts HistogramChart: HistogramChart(values: [..], labels: [..]) |
 | `IconButton` | button | icon | iconOnly: true, variant: "primary" | IconButton("Edit", kind: "ghost", size: "sm") |
-| `InlineLoading` | progress | label | kind: "circular", size: "small" |  |
+| `InlineLoading` | progress | label | kind: "circular", size: "small" | InlineLoading: a small spinner with a description: InlineLoading(description: "Loading…") |
 | `InlineNotification` | alert | title | closable: true, severity: "error" | InlineNotification(title: "Error", subtitle: "…", kind: "error" / "success" / "warning" / "info", lowContrast: true) |
 | `Layer` | vstack |  | alignment: "stretch" | Raises nested components one layer (layer-02 / field-02) |
-| `LineChart` | chart |  | kind: "line" |  |
+| `LineChart` | chart |  | kind: "line" | Carbon Charts LineChart: LineChart(values: [..], labels: [..]) or series: |
 | `Link` | link | label, href |  | Link("Learn more", icon: "ArrowRight") · size: "sm" / "lg" |
 | `Loading` | progress |  | kind: "circular" | Spinner; size: "small" |
 | `MenuButton` | menu | label |  | MenuButton("Actions", kind: "primary", open: true) { MenuItem … } |
 | `MeterChart` | progress | label |  | Carbon Charts meter: a labelled proportion bar |
 | `Modal` | dialog | title |  | Modal("Delete project?", buttons: ["Cancel", "Delete"], destructive: "Delete", closable: true) { body } |
-| `ModalBody` | vstack |  | alignment: "stretch" |  |
+| `ModalBody` | vstack |  | alignment: "stretch" | The body of a Modal, between ModalHeader and ModalFooter |
 | `MultiSelect` | select | label |  | MultiSelect("Tags", selectedItems: ["api", "web"]) — selected values show as tags |
 | `NumberInput` | stepper | label |  | NumberInput("Replicas", value: 3) — field with − / + buttons |
-| `OperationalTag` | chip | label | color: "gray" |  |
+| `OperationalTag` | chip | label | color: "gray" | OperationalTag: a clickable tag, for example to open details: OperationalTag(text: "Tag", type:) |
 | `OrderedList` | list |  |  | OrderedList { ListItem("…") } — numbered |
 | `OverflowMenu` | menu |  | icon: "ellipsis.vertical" | OverflowMenu(open: true) { OverflowMenuItem("Edit"); OverflowMenuItem("Delete", isDelete: true) } |
-| `OverflowMenuItem` | menuitem | label |  |  |
+| `OverflowMenuItem` | menuitem | label |  | An item of an OverflowMenu: OverflowMenuItem(itemText: "Delete", isDelete: true) |
 | `Pagination` | pagination | summary | rowsPerPage: 10 | Carbon's bar: Pagination("31–40 of 97 items", page: 4, count: 10, pageSize: 10) |
 | `PaginationNav` | pagination |  |  | Numbered page links: PaginationNav(page: 3, totalItems: 12) |
-| `PasswordInput` | textfield | label | kind: "password", trailingIcon: "eye" |  |
-| `PieChart` | chart |  | kind: "pie" |  |
+| `PasswordInput` | textfield | label | kind: "password", trailingIcon: "eye" | PasswordInput: a TextInput that hides its text, with the show-password button: PasswordInput(labelText:, helperText:, invalidText:) |
+| `PieChart` | chart |  | kind: "pie" | Carbon Charts PieChart: PieChart(values: [..], labels: [..]) |
 | `ProgressBar` | progress | label |  | ProgressBar("Uploading", value: 60, showValue: true) · size: "small" |
 | `ProgressIndicator` | steps | steps |  | ProgressIndicator(currentIndex: 1) { ProgressStep("Details") … } · errors: [2] |
 | `ProgressStep` | text | label |  | Step of a ProgressIndicator: ProgressStep("Details", secondaryLabel: "Optional") |
-| `RadarChart` | chart |  | kind: "radar" |  |
-| `RadioButton` | radio | label |  |  |
+| `RadarChart` | chart |  | kind: "radar" | Carbon Charts RadarChart: RadarChart(values: [..], labels: [..]) |
+| `RadioButton` | radio | label |  | A radio button of a RadioButtonGroup: RadioButton(labelText: "Standard", checked: true) |
 | `RadioButtonGroup` | radiogroup | label |  | RadioButtonGroup(legendText: "Plan", options: [..], valueSelected: "Lite", orientation: .vertical) |
 | `RadioTile` | card | title | variant: "radio" | Radio at the top right; .selected() |
-| `ScatterChart` | chart |  | kind: "scatter" |  |
+| `ScatterChart` | chart |  | kind: "scatter" | Carbon Charts ScatterChart: ScatterChart(points: [[x, y], …]) |
 | `Search` | textfield | placeholder | kind: "search" | Search("Search", size: "lg") · value: shows the clear button |
 | `Select` | select | label |  | Select("Region", value: "US South") { SelectItem("US South") … } |
 | `SelectItem` | text | text |  | Option of a Select: SelectItem("US South") |
 | `SelectableTag` | chip | label |  | SelectableTag("Python").selected() |
 | `SelectableTile` | card | title | variant: "selectable" | Checkbox at the top right; .selected() outlines it |
 | `SideNav` | sidebar | title |  | SideNav { SideNavLink("Dashboard", icon: "Dashboard").selected(); SideNavMenu("Manage") { SideNavMenuItem … } } |
-| `SideNavDivider` | divider |  |  |  |
-| `SideNavItems` | group |  |  |  |
-| `SideNavLink` | navitem | label |  |  |
+| `SideNavDivider` | divider |  |  | A rule between groups of SideNav links |
+| `SideNavItems` | group |  |  | The list of links inside a SideNav |
+| `SideNavLink` | navitem | label |  | A link in the SideNav: SideNavLink("Overview", renderIcon: "Dashboard", isActive: true) |
 | `SideNavMenu` | navitem | label |  | Expandable SideNav category; expands when a child is selected or expanded: true |
-| `SideNavMenuItem` | navitem | label |  |  |
+| `SideNavMenuItem` | navitem | label |  | A link inside a SideNavMenu: SideNavMenuItem("Link", isActive:) |
 | `SimpleBarChart` | chart |  | kind: "bar" | Carbon Charts: SimpleBarChart(values: [..], labels: [..]) |
-| `SkeletonPlaceholder` | skeleton |  | lines: 0, shape: "rectangle" |  |
-| `SkeletonText` | skeleton |  | lines: 3 |  |
+| `SkeletonPlaceholder` | skeleton |  | lines: 0, shape: "rectangle" | SkeletonPlaceholder: a grey block where an image or other content will load |
+| `SkeletonText` | skeleton |  | lines: 3 | SkeletonText: grey bars where text will load: SkeletonText(lineCount: 3) |
 | `Slider` | slider |  | showValue: true | Slider(labelText: "Budget", value: 40, min: 0, max: 100, minLabel: "0", maxLabel: "100") |
 | `Stack` | vstack |  | alignment: "stretch" | Stack(gap: 16) · orientation: .horizontal for a row |
-| `StackedAreaChart` | chart |  | kind: "area", stacked: true |  |
-| `StackedBarChart` | chart |  | kind: "bar", stacked: true |  |
+| `StackedAreaChart` | chart |  | kind: "area", stacked: true | Carbon Charts StackedAreaChart: StackedAreaChart(series: [[..], [..]], seriesNames:, labels:) |
+| `StackedBarChart` | chart |  | kind: "bar", stacked: true | Carbon Charts StackedBarChart: StackedBarChart(series: [[..], [..]], seriesNames:, labels:) |
 | `StructuredList` | table | columns |  | StructuredList(columns: [..]) { StructuredListRow { StructuredListCell("…") } } · selection: true for radio rows |
 | `StructuredListCell` | text | content |  | Cell of a StructuredListRow; head: true for a header cell |
-| `StructuredListRow` | tablerow |  |  |  |
-| `StructuredListWrapper` | table | columns |  |  |
+| `StructuredListRow` | tablerow |  |  | A row of a StructuredList: StructuredListRow { StructuredListCell(…) … } |
+| `StructuredListWrapper` | table | columns |  | StructuredList: rows of information in columns, without the DataTable's tools: StructuredListWrapper(columns:) |
 | `Switch` | text | text |  | Segment of a ContentSwitcher: Switch("Active") |
-| `Switcher` | group |  |  |  |
-| `SwitcherDivider` | divider |  |  |  |
-| `SwitcherItem` | navitem | label |  |  |
-| `Tab` | tab | label |  |  |
-| `TabList` | tabs | items | placement: "top" |  |
-| `TabPanel` | vstack |  | alignment: "stretch" |  |
-| `Table` | table |  |  |  |
-| `TableBatchAction` | button | label |  |  |
+| `Switcher` | group |  |  | Switcher: the list of products or apps in the UI Shell's right HeaderPanel |
+| `SwitcherDivider` | divider |  |  | A rule between groups of SwitcherItems |
+| `SwitcherItem` | navitem | label |  | An entry of a Switcher: SwitcherItem("Link 1") |
+| `Tab` | tab | label |  | A tab of a TabList: Tab("Dashboard", renderIcon:) |
+| `TabList` | tabs | items | placement: "top" | The row of Tabs of a Tabs: TabList(["Dashboard", "Monitoring"], selectedIndex: 0) |
+| `TabPanel` | vstack |  | alignment: "stretch" | The content of one Tab, inside TabPanels |
+| `Table` | table |  |  | Table: the table of a DataTable: Table(headers: [..]) { TableRow … } |
+| `TableBatchAction` | button | label |  | A button of the batch-action bar shown when rows are selected: TableBatchAction("Delete", renderIcon:) |
 | `TableBatchActions` | toolbar | title |  | Blue batch bar shown when rows are selected: TableBatchActions("3 items selected") { TableBatchAction("Delete", renderIcon: "TrashCan"); Button("Cancel") } |
 | `TableCell` | text | content |  | Cell inside TableRow / StructuredListRow |
 | `TableContainer` | card | title |  | TableContainer(title: "Deployments", description: "…") { TableToolbar { … }; DataTable(…) } |
 | `TableExpandRow` | tablerow |  | status: "collapsed" | Row with an expand chevron; follow it with TableExpandedRow { … } to show it expanded |
 | `TableExpandedRow` | tablerow |  | status: "detail" | Full-width detail row under a TableExpandRow |
-| `TableHeader` | tablecolumn | title |  |  |
-| `TableRow` | tablerow |  |  |  |
+| `TableHeader` | tablecolumn | title |  | A header cell of a Table: TableHeader("Name") |
+| `TableRow` | tablerow |  |  | A row of a Table: TableRow { TableCell(…) … } |
 | `TableToolbar` | toolbar |  |  | 48px toolbar above a DataTable: search, icon actions, primary button |
-| `TableToolbarAction` | menuitem | label |  |  |
-| `TableToolbarContent` | hstack |  | spacing: 0 |  |
-| `TableToolbarMenu` | menu |  | icon: "gear" |  |
-| `TableToolbarSearch` | textfield | placeholder | kind: "search", placeholder: "Search" |  |
+| `TableToolbarAction` | menuitem | label |  | An item of a TableToolbarMenu: TableToolbarAction("Action 1") |
+| `TableToolbarContent` | hstack |  | spacing: 0 | The tools on the right of a DataTable's TableToolbar |
+| `TableToolbarMenu` | menu |  | icon: "gear" | The overflow menu of a TableToolbar (its settings icon): TableToolbarMenu { TableToolbarAction(…) } |
+| `TableToolbarSearch` | textfield | placeholder | kind: "search", placeholder: "Search" | The expandable search field of a TableToolbar |
 | `Tabs` | tabs | items | placement: "top" | Tabs(selectedIndex: 0) { Tab("Overview") { panel } … } · .contained() |
 | `Tag` | chip | label | color: "gray" | Tag("Running", type: "green") — red, magenta, purple, blue, cyan, teal, green, gray, cool-gray, warm-gray, high-contrast, outline · size: "sm" |
 | `TextArea` | textfield | label | kind: "multiline" | TextArea("Notes", value:, rows: 4) |
 | `TextInput` | textfield | label |  | TextInput("Email", placeholder:, helperText:, invalidText: "…", size: "sm" / "md" / "lg") |
 | `Theme` | vstack | variant | alignment: "stretch" | Zoned theme: Theme("g100") { … } renders its content in that theme |
 | `Tile` | card | title |  | Tile(title:) { … } — layer-01 surface, 16px padding, square |
-| `TileAboveTheFoldContent` | vstack |  | alignment: "stretch" |  |
+| `TileAboveTheFoldContent` | vstack |  | alignment: "stretch" | The part of an ExpandableTile shown while it is collapsed |
 | `TileBelowTheFoldContent` | vstack |  | alignment: "stretch" | Present = ExpandableTile shown expanded |
 | `TileGroup` | vstack |  | alignment: "stretch" | Group of RadioTiles |
-| `TimePicker` | datepicker | label | kind: "time", placeholder: "hh:mm" |  |
+| `TimePicker` | datepicker | label | kind: "time", placeholder: "hh:mm" | TimePicker: a time input (hh:mm), usually with TimePickerSelects for AM/PM and the zone |
 | `ToastNotification` | toast | title | closable: true, position: "topTrailing", severity: "error" | ToastNotification(title:, subtitle:, kind:) { Text("caption") } — top-right; inline: true to place it |
 | `Toggle` | toggle | label | offText: "Off", onText: "On" | Toggle("Notifications", toggled: true, size: "sm") |
-| `Toggletip` | tooltip | text |  |  |
+| `Toggletip` | tooltip | text |  | Toggletip: a tip opened by clicking its button, which may hold links and actions |
 | `Tooltip` | tooltip | text |  | Tooltip("Copy") { IconButton … } · align: .bottom |
-| `TreeNode` | treeitem | label |  |  |
-| `TreeView` | tree | label |  |  |
-| `TreemapChart` | chart |  | kind: "treemap" |  |
+| `TreeNode` | treeitem | label |  | A node of a TreeView: TreeNode("Folder", renderIcon:, isExpanded: true) { … } |
+| `TreeView` | tree | label |  | TreeView: a hierarchy of TreeNodes: TreeView(label: "Files") |
+| `TreemapChart` | chart |  | kind: "treemap" | Carbon Charts TreemapChart: TreemapChart(values: [..], labels: [..]) |
 | `UnorderedList` | list |  |  | UnorderedList { ListItem("…") } — en-dash bullets |
 
 <!-- end catalogue: carbon -->
@@ -1916,41 +1920,41 @@ the [Role catalogue](../rendering/roles.md).
 | Element | Role | Arguments | Defaults | Notes |
 |---|---|---|---|---|
 | `ActionList` | list |  |  | ActionList { ActionListItem("Edit", leadingVisual: "pencil", description:) ; ActionListDivider() } |
-| `ActionListDivider` | divider |  |  |  |
+| `ActionListDivider` | divider |  |  | ActionList.Divider: a rule between groups of an ActionList |
 | `ActionListGroup` | section | title |  | ActionList.Group("Assignees") { items } |
-| `ActionListGroupHeading` | text | content |  |  |
+| `ActionListGroupHeading` | text | content |  | ActionList.GroupHeading: the heading of an ActionList.Group |
 | `ActionListItem` | listitem | title |  | ActionList.Item(label, leadingVisual:, trailingVisual: text, description:, selected:, variant: .danger) |
-| `ActionListLinkItem` | listitem | title |  |  |
+| `ActionListLinkItem` | listitem | title |  | ActionList.LinkItem: an item that is a link: ActionListLinkItem("Settings", leadingVisual:, description:) |
 | `ActionMenu` | menu | label | variant: "default" | ActionMenu("Sort", open: true) { ActionMenuItem("Newest", checked: true) … } — anchor + overlay |
 | `ActionMenuButton` | button | label | trailingIcon: "triangle-down", variant: "default" | ActionMenu.Button (closed menu trigger) |
-| `ActionMenuDivider` | divider |  |  |  |
+| `ActionMenuDivider` | divider |  |  | An ActionList.Divider inside an ActionMenu |
 | `ActionMenuItem` | menuitem | label |  | Item inside an open ActionMenu: leadingVisual:, trailingVisual: "⌘C", checked:, variant: .danger |
 | `Autocomplete` | select | placeholder | variant: "autocomplete" | Autocomplete("Search users", text: "mo", open: true) { AutocompleteItem("mona") } |
-| `AutocompleteItem` | label | title |  |  |
+| `AutocompleteItem` | label | title |  | An item of Autocomplete.Menu: AutocompleteItem("octocat", leadingVisual:) |
 | `Avatar` | avatar | name |  | Avatar("Mona Lin", image:, size: 20…64, square: true for orgs/bots) |
 | `AvatarPair` | zstack |  |  | Large avatar with a small one at the bottom right |
 | `AvatarStack` | hstack |  | spacing: 0 | Overlapping avatars: AvatarStack { Avatar … } |
 | `AvatarToken` | chip | text |  | AvatarToken("mona", avatar: "Mona Lin") |
 | `Banner` | alert | title |  | Banner("Title", description:, variant: .info/.success/.warning/.critical/.upsell) { actions } |
 | `Blankslate` | emptystate | title |  | Blankslate("No issues", systemImage: "issue-opened", description:, border: true) { primary / secondary actions } |
-| `BlobView` | code | code |  |  |
-| `Blockquote` | text | content |  |  |
+| `BlobView` | code | code |  | GitHub's file view with line numbers (not a Primer component): BlobView("code") |
+| `Blockquote` | text | content |  | A quotation with GitHub Markdown's muted text and grey left border (not a Primer React component) |
 | `BorderBox` | card | title | variant: "borderbox" | Box with border and rounded corners; header: title; children are rows (Box-row) |
 | `Box` | vstack |  |  | Generic container (Box): style it with modifiers; children stack vertically |
 | `BoxRow` | hstack |  | spacing: 8 | A Box-row inside a BorderBox (bordered row) |
 | `BranchName` | text | content |  | BranchName("feature/login") — monospace accent chip |
 | `Breadcrumbs` | breadcrumb | items |  | Breadcrumbs(items: ["acme", "rocket", "src"]) |
-| `BreadcrumbsItem` | link | label |  |  |
+| `BreadcrumbsItem` | link | label |  | Breadcrumbs.Item: a link of Breadcrumbs; .selected() for the current page |
 | `Button` | button | label | variant: "default" | Button("Save", variant: .primary, size: .small/.medium/.large, leadingVisual: "plus", count: 3, trailingAction: "triangle-down") |
 | `ButtonGroup` | toolbar |  | variant: "group" | Joined buttons: ButtonGroup { Button; IconButton } |
 | `Checkbox` | checkbox | label |  | Checkbox("Require review", checked: true) |
-| `CheckboxGroup` | vstack |  | alignment: "leading", spacing: 8 |  |
+| `CheckboxGroup` | vstack |  | alignment: "leading", spacing: 8 | CheckboxGroup: Checkboxes under one label (CheckboxGroup.Label) |
 | `CircleBadge` | avatar | name |  | Round badge with an icon (systemImage:) |
 | `CodeView` | code | code |  | Blob view: CodeView("…", language: "ts", highlight: [4], title: "src/app.ts") |
-| `CommentBox` | card | title | variant: "comment" |  |
+| `CommentBox` | card | title | variant: "comment" | GitHub's comment box with its header (not a Primer component): CommentBox("octocat commented") { … } |
 | `ConfirmationDialog` | dialog | title | variant: "confirmation" | ConfirmationDialog("Delete branch?", buttons: ["Cancel", "Delete"], destructive: "Delete") { body } |
 | `Counter` | badge | text | variant: "secondary" | Counter(12) or Counter(count: 3, scheme: .primary) |
-| `CounterLabel` | badge | text | variant: "secondary" |  |
+| `CounterLabel` | badge | text | variant: "secondary" | CounterLabel: a count in a rounded badge: CounterLabel("12", scheme: "primary"/"secondary") |
 | `DataTable` | table |  |  | DataTable(columns: […], rows: [[…]]) — bordered Primer table; title: and footer: |
 | `Details` | accordion | title |  | Details/summary disclosure |
 | `Dialog` | dialog | title | closable: true | Dialog("Title", subtitle:) { body } footer: { Button … } |
@@ -1959,7 +1963,7 @@ the [Role catalogue](../rendering/roles.md).
 | `DiffHunk` | hstack |  | spacing: 0, variant: "hunk" | @@ hunk header row: DiffHunk { DiffNumber(""); DiffNumber(""); DiffCode("@@ -10,6 +10,8 @@") } |
 | `DiffLine` | hstack |  | spacing: 0, variant: "context" | One diff row: DiffLine(variant: .addition) { DiffNumber(""); DiffNumber("14"); DiffCode("+ …") } |
 | `DiffNumber` | text | content |  | Line-number gutter cell of a DiffLine |
-| `Disclosure` | accordion | title |  |  |
+| `Disclosure` | accordion | title |  | A details/summary disclosure (Primer's Details): a title that shows its content: Disclosure("More") { … } |
 | `Flash` | alert | title |  | Flash("Saved", variant: .default/.success/.warning/.danger, full: true) |
 | `FormControl` | vstack |  | alignment: "stretch", spacing: 4 | FormControl { FormControlLabel("Name"); TextInput(…); FormControlCaption("…") } |
 | `FormControlCaption` | text | content |  | FormControl.Caption (12px muted) |
@@ -1972,16 +1976,16 @@ the [Role catalogue](../rendering/roles.md).
 | `IconButton` | button | icon | iconOnly: true, variant: "default" | IconButton("kebab-horizontal", variant: .invisible, "aria-label" via label:) |
 | `InlineMessage` | text | content |  | InlineMessage("Check your token", variant: .critical/.warning/.success/.unavailable) |
 | `IssueLabel` | badge | text | color: "gray", variant: "issue" | Repository label: IssueLabel("bug", color: .red) — tinted pill (named colours) |
-| `IssueLabelToken` | badge | text | color: "gray", variant: "issue" |  |
+| `IssueLabelToken` | badge | text | color: "gray", variant: "issue" | IssueLabelToken: an issue label in its colour: IssueLabelToken("bug", fillColor: "#d73a4a") |
 | `Kbd` | kbd | keys |  | Keyboard key: Kbd("/") |
 | `Label` | badge | text | variant: "default" | Label("Public", variant: .success, size: .small/.large) |
 | `Link` | link | label, destination |  | Link("Docs", muted: true) or variant: .muted |
 | `LinkButton` | button | label | variant: "default" | A link styled as a Button |
 | `Markdown` | vstack |  | alignment: "leading", spacing: 16 | Rendered Markdown body (markdown-body): spacing 16, headings with rules |
 | `NavList` | vstack |  | alignment: "stretch", spacing: 2 | NavList { NavListItem("General", leadingVisual: "gear").selected(); NavListGroup("Access") { … } } |
-| `NavListDivider` | divider |  |  |  |
+| `NavListDivider` | divider |  |  | NavList.Divider: a rule between groups of a NavList |
 | `NavListGroup` | section | title |  | NavList.Group("Code and automation") { items } |
-| `NavListGroupHeading` | text | content |  |  |
+| `NavListGroupHeading` | text | content |  | The heading of a NavList.Group |
 | `NavListItem` | navitem | label |  | NavList.Item(label, leadingVisual:, trailingVisual: count, selected:) — nested items = SubNav |
 | `Octicon` | icon | name |  | Octicon("git-branch", size: 16) — Octicon names are aliased |
 | `Overlay` | card | title | variant: "overlay" | Floating overlay surface |
@@ -1989,14 +1993,14 @@ the [Role catalogue](../rendering/roles.md).
 | `PageHeaderActions` | hstack |  | spacing: 8 | Right-aligned actions of the title row |
 | `PageHeaderContextArea` | hstack |  | spacing: 8 | Parent link / breadcrumbs above the title |
 | `PageHeaderDescription` | hstack |  | spacing: 8 | Muted metadata row under the title |
-| `PageHeaderLeadingAction` | hstack |  | spacing: 4 |  |
-| `PageHeaderLeadingVisual` | hstack |  | spacing: 4 |  |
+| `PageHeaderLeadingAction` | hstack |  | spacing: 4 | PageHeader.LeadingAction: an action before the title, such as a back button |
+| `PageHeaderLeadingVisual` | hstack |  | spacing: 4 | PageHeader.LeadingVisual: an icon or avatar before the title |
 | `PageHeaderNavigation` | vstack |  | alignment: "stretch", spacing: 0 | Holds an UnderlineNav under the header |
 | `PageHeaderParentLink` | link | label | systemImage: "arrow-left" | Back link in the context area |
 | `PageHeaderTitle` | text | content | style: "titleMedium" | PageHeader.Title (variant: .large / .medium / .subtitle) |
 | `PageHeaderTitleArea` | hstack |  | spacing: 8 | Title row: leading visual, title, trailing visual, actions |
-| `PageHeaderTrailingAction` | hstack |  | spacing: 4 |  |
-| `PageHeaderTrailingVisual` | hstack |  | spacing: 4 |  |
+| `PageHeaderTrailingAction` | hstack |  | spacing: 4 | PageHeader.TrailingAction: an action right after the title, such as an edit button |
+| `PageHeaderTrailingVisual` | hstack |  | spacing: 4 | PageHeader.TrailingVisual: an icon or label after the title |
 | `PageLayout` | vstack |  | alignment: "stretch", spacing: 0 | PageLayout { PageLayoutHeader; PageLayoutContentRow { PageLayoutPane; PageLayoutContent } } |
 | `PageLayoutContent` | vstack |  | alignment: "stretch", spacing: 16 | PageLayout.Content |
 | `PageLayoutContentRow` | hstack |  | alignment: "top", spacing: 0 | Row holding the pane and the content (pane on either side) |
@@ -2006,18 +2010,18 @@ the [Role catalogue](../rendering/roles.md).
 | `Pagination` | pagination |  |  | Pagination(pageCount: 12, currentPage: 3) — Previous / pages / Next |
 | `Popover` | card | title | variant: "popover" | Popover with caret |
 | `ProgressBar` | progress | value |  | ProgressBar(progress: 60) of 100 |
-| `Radio` | radio | label |  |  |
-| `RadioGroup` | radiogroup | label |  |  |
+| `Radio` | radio | label |  | Radio: a radio button, with FormControl for its label: Radio("Public", checked: true) |
+| `RadioGroup` | radiogroup | label |  | RadioGroup: Radios under one label (RadioGroup.Label): RadioGroup("Visibility") { … } |
 | `RelativeTime` | text | content |  | RelativeTime("3 days ago") — muted, dotted hover underline |
 | `SegmentedControl` | segmented | items |  | SegmentedControl { SegmentedControlButton("Preview").selected(); … } or items:, selection: |
 | `SegmentedControlButton` | label | title |  | SegmentedControl.Button("Raw", leadingIcon:, selected:) |
 | `SegmentedControlIconButton` | label | icon | labelStyle: "iconOnly" | SegmentedControl.IconButton(icon: "eye", ariaLabel via title:) |
 | `Select` | select | placeholder |  | Native select: Select(selection: "main") { SelectOption("main") } |
-| `SelectOption` | text | content |  |  |
+| `SelectOption` | text | content |  | An option of a Select |
 | `SelectPanel` | menu | label | variant: "default" | Filterable selection overlay: SelectPanel("Labels", open: true) { TextInput; ActionMenuItem(checked:) } |
-| `SkeletonAvatar` | skeleton |  | shape: "circle" |  |
-| `SkeletonBox` | skeleton |  | shape: "rectangle" |  |
-| `SkeletonText` | skeleton |  | lines: 1 |  |
+| `SkeletonAvatar` | skeleton |  | shape: "circle" | SkeletonAvatar: a placeholder circle where an avatar will load |
+| `SkeletonBox` | skeleton |  | shape: "rectangle" | SkeletonBox: a placeholder block where content will load |
+| `SkeletonText` | skeleton |  | lines: 1 | SkeletonText: a placeholder line where text will load |
 | `Snippet` | code | code | lineNumbers: false | Clipboard-copy snippet (markdown code block) |
 | `Spinner` | progress |  | variant: "spinner" | Spinner(size: .small/.medium/.large) |
 | `SplitPageLayout` | hstack |  | alignment: "top", spacing: 0 | SplitPageLayout { SplitPageLayoutPane; SplitPageLayoutContent } (settings pages) |
@@ -2028,20 +2032,20 @@ the [Role catalogue](../rendering/roles.md).
 | `StackItem` | vstack |  |  | Stack.Item |
 | `StateLabel` | badge | text | variant: "open" | StateLabel("Open", status: .issueOpened / .issueClosed / .pullOpened / .pullMerged / .pullClosed / .draft, size: .small) |
 | `SubNav` | toolbar |  | variant: "subnav" | Joined pill links: SubNav { SubNavLink("Labels").selected() } |
-| `SubNavLink` | button | label | variant: "subnav" |  |
+| `SubNavLink` | button | label | variant: "subnav" | SubNav.Link: a link of a SubNav, a row of joined links: SubNavLink("Labels", leadingVisual:) |
 | `TabNav` | tabs | items | placement: "top", variant: "tabnav" | Boxed tabs (TabNav): TabNav(items: ["Write", "Preview"], selection: "Write") |
-| `TabNavLink` | tab | label |  |  |
-| `Table` | table |  |  |  |
-| `TableContainer` | vstack |  | alignment: "stretch", spacing: 8 |  |
-| `TableSubtitle` | text | content |  |  |
-| `TableTitle` | text | content |  |  |
-| `Terminal` | code | code | variant: "terminal" |  |
+| `TabNavLink` | tab | label |  | TabNav.Link: a tab of a TabNav (deprecated for UnderlineNav) |
+| `Table` | table |  |  | Table (Primer's DataTable family): a table of rows and cells |
+| `TableContainer` | vstack |  | alignment: "stretch", spacing: 8 | Table.Container: holds a Table with its Table.Title, Table.Subtitle and actions |
+| `TableSubtitle` | text | content |  | Table.Subtitle: the line under a Table's title |
+| `TableTitle` | text | content |  | Table.Title: the title above a Table |
+| `Terminal` | code | code | variant: "terminal" | A terminal block in GitHub's dark style (not a Primer component): Terminal("$ gh repo clone …") |
 | `Text` | text | content |  | Text("…", size: .small/.medium/.large, weight: .light/.normal/.medium/.semibold) · .foregroundStyle(.secondary) |
 | `TextInput` | textfield | placeholder |  | TextInput("Find a file…", value:, leadingVisual: "search", size: .small/.medium/.large) |
 | `TextInputWithTokens` | select | placeholder |  | TextInputWithTokens("Add topics", selection: ["react", "css"]) |
 | `Textarea` | textfield | placeholder | kind: "multiline" | Textarea("Leave a comment", value:, rows: 5) |
 | `Timeline` | timeline |  |  | Timeline { TimelineItem("…", systemImage: "git-commit", time:) } |
-| `TimelineBreak` | divider |  |  |  |
+| `TimelineBreak` | divider |  |  | Timeline.Break: a gap in a Timeline between groups of items |
 | `TimelineComment` | card | title | variant: "comment" | Issue/PR comment box: TimelineComment("**mona** commented 2 days ago", avatar: "Mona") { body } action: { … } |
 | `TimelineItem` | timelineitem | title |  | Timeline.Item(title, systemImage: octicon, time:, description:, status: .open/.closed/.merged/.done, variant: .condensed) |
 | `ToggleSwitch` | toggle | label | offText: "Off", onText: "On" | ToggleSwitch("Notifications", checked: true) — On/Off text, size: .small |
@@ -2049,12 +2053,12 @@ the [Role catalogue](../rendering/roles.md).
 | `Tooltip` | tooltip | text | placement: "top" | Tooltip("Copy", direction: .s) { IconButton } |
 | `TreeView` | tree |  |  | TreeView { TreeViewItem("src", folder: true) { TreeViewItem("index.ts", systemImage: "file") } } |
 | `TreeViewItem` | treeitem | label |  | TreeView.Item(label, folder:, expanded:, leadingVisual:, current: true) |
-| `TreeViewSubTree` | group |  |  |  |
+| `TreeViewSubTree` | group |  |  | TreeView.SubTree: the children of a TreeView.Item |
 | `Truncate` | text | content |  | Single-line text cut with an ellipsis (maxWidth via .frame) |
 | `UnderlineNav` | tabs | items | placement: "top", variant: "underline" | UnderlineNav { UnderlineNavItem("Code", leadingVisual: "code", counter: 3).selected() } |
 | `UnderlineNavItem` | tab | label |  | UnderlineNav.Item(label, leadingVisual:, counter:, selected:) |
 | `UnderlinePanels` | tabs | items | placement: "top", variant: "underline" | Tabs with panels: UnderlinePanels { UnderlinePanelsTab("Code") { panel } } |
-| `UnderlinePanelsTab` | tab | label |  |  |
+| `UnderlinePanelsTab` | tab | label |  | UnderlinePanels.Tab: a tab of UnderlinePanels: UnderlinePanelsTab("Code", counter: 3, leadingVisual:) |
 
 <!-- end catalogue: primer -->
 
@@ -2095,7 +2099,7 @@ the [Role catalogue](../rendering/roles.md).
 | `VCarouselItem` | image | src |  | VCarouselItem(src: "photo.svg") |
 | `VCheckbox` | checkbox | label |  | VCheckbox("Remember me", modelValue: true, color: "primary", density: "compact") |
 | `VCheckboxBtn` | checkbox | label |  | The bare checkbox control (no label) |
-| `VChip` | chip | label | variant: "tonal" | VChip("Active", color: "success", variant: "tonal" / "flat" / "outlined" / "elevated" / "text", size: "small", closable: true, prependIcon:, label: true) |
+| `VChip` | chip | label | variant: "tonal" | VChip("Active", color: "success", variant: "tonal" / "flat" / "outlined" / "elevated" / "text", size: "small", closable: true, prependIcon:) |
 | `VChipGroup` | hstack |  | spacing: 8 | VChipGroup(selectedClass: "text-primary", column: true) { VChip … } |
 | `VCode` | code | code |  | Inline code |
 | `VCol` | vstack | size | alignment: "stretch" | VCol(cols: 6) — column spanning cols/12 of a VRow (cols: 0 = auto grow) |
@@ -2367,7 +2371,7 @@ the [Role catalogue](../rendering/roles.md).
 | `Complication` | card | title | variant: "circular" | A complication of a WatchFace or a widget of a SmartStack, in its family: .circular (default; the title small under the content), .rectangular (the title in the accent colour over the content), .corner, .inline (one line of text); on the watch, a Gauge in it is drawn as watchOS draws it: .gaugeStyle(.accessoryCircular) an open arc with a marker, .accessoryCircularCapacity a closed ring, .accessoryLinearCapacity a bar (in a .corner one, an arc along the dial), in its .tint(…) or .tint(Gradient(colors: […])): Complication("UV") { Text("3") } |
 | `ConcentricRectangle` | shape |  | shape: "rounded" | iOS 26 concentric shape |
 | `ConfirmationDialog` | dialog | title | variant: "action-sheet" | ConfirmationDialog("Discard?", message: "…") { Button("Discard", role: .destructive); Button("Cancel", role: .cancel) } — action sheet on iPhone, alert-style on iPad and Mac · prefer .confirmationDialog(…) |
-| `ContainerRelativeShape` | shape |  | shape: "rounded" |  |
+| `ContainerRelativeShape` | shape |  | shape: "rounded" | A shape that takes the rounded corners of its container, such as a widget's; drawn as a rounded rectangle |
 | `ContentUnavailableView` | dialog | title | inline: true, variant: "unavailable" | ContentUnavailableView("No Mail", systemImage: "tray", description: Text("…")) { actions }  |
 | `ControlGroup` | toolbar | label | variant: "automatic" | ControlGroup { Button … } — joined capsule of buttons |
 | `DatePicker` | datepicker | label | variant: "automatic" | DatePicker("Starts", selection: "2026-11-23") — compact grey capsule; .datePickerStyle(.graphical) for the calendar, on a Mac a small month beside a clock |
@@ -2460,7 +2464,7 @@ the [Role catalogue](../rendering/roles.md).
 | `ToolbarItemGroup` | toolbaritem |  |  | ToolbarItemGroup(placement: .bottomBar) { … } |
 | `ToolbarSpacer` | spacer |  |  | iOS 26: separates toolbar glass groups (.fixed / .flexible) |
 | `TopShelf` | card | title |  | The Top Shelf of the Apple TV Home Screen: drawn artwork (the content, over a gradient in the tint colour) across the top of the screen with the title and subtitle at its bottom leading corner and the page dots; on the TV it runs to the screen's edges, elsewhere it is a wide banner: TopShelf("Harbour Lights", subtitle: "New episodes Fridays") { … } |
-| `UnevenRoundedRectangle` | shape |  | shape: "rounded" |  |
+| `UnevenRoundedRectangle` | shape |  | shape: "rounded" | A rectangle with a radius per corner (iOS 17): UnevenRoundedRectangle(topLeadingRadius: 12, …); drawn with even corners |
 | `UtilityWindow` | card | title |  | A floating tool window: UtilityWindow("Photo Info") { … } — a low title bar with a centred title; it cannot be minimised |
 | `VSplitView` | vstack |  |  | macOS vertical split |
 | `VideoPlayer` | placeholder | label | systemImage: "play" | AVKit video placeholder with play button |
@@ -2732,7 +2736,7 @@ the [Role catalogue](../rendering/roles.md).
 | `StaticText` | text | content |  | Static text |
 | `StationeryPad` | label | title | kind: "stationery" | A stationery pad: tear off a new document |
 | `StopAlert` | dialog | message | severity: "stop", variant: "alert" | Alert with the stop symbol |
-| `TextField` | textfield | text |  | A typing field: an underlined area |
+| `TextField` | textfield | text, placeholder |  | A typing field: an underlined area; its first argument is its text, or with text: the field's name |
 | `Tool` | button | kind | iconOnly: true | A palette tool drawn as a 1-bit glyph: Tool(.rect); .selected() inverts it |
 | `ToolPalette` | grid |  | columns: 2 | A two-column tool palette |
 | `ToolWindow` | card | title | variant: "tool" | A window without scroll bars |
@@ -2792,7 +2796,7 @@ the [Role catalogue](../rendering/roles.md).
 | `StaticText` | text | content |  | Static text item of a dialog |
 | `StopAlert` | dialog | message | severity: "stop", variant: "alert" | Alert with the stop icon (an octagon with a raised hand) |
 | `TextEdit` | textfield | text |  | TextEdit field (multi-line with kind: .multiline) |
-| `TextField` | textfield | text |  | Editable text box |
+| `TextField` | textfield | text, placeholder |  | Editable text box; its first argument is its text, or with text: the field's name |
 | `Tool` | button | kind | iconOnly: true | A palette tool drawn as a 1-bit glyph: Tool(.pencil); .selected() inverts it |
 | `ToolPalette` | grid |  | columns: 2 | A drawing program's tool palette (two columns of tools) |
 | `Window` | card | title | variant: "document" | A window: .document (title bar, scroll bars, grow box), .noGrow, .dBox, .plainDBox, .altDBox, .rDoc (rounded desk accessory), .finder |
@@ -3078,14 +3082,14 @@ the [Role catalogue](../rendering/roles.md).
 
 | Element | Role | Arguments | Defaults | Notes |
 |---|---|---|---|---|
-| `AUTOCHECKBOX` | checkbox | label |  |  |
-| `AUTORADIOBUTTON` | radio | label |  |  |
+| `AUTOCHECKBOX` | checkbox | label |  | Resource-script spelling of AutoCheckBox |
+| `AUTORADIOBUTTON` | radio | label |  | Resource-script spelling of AutoRadioButton |
 | `ApplicationWindow` | card | title | kind: "window", variant: "active" | Same as Window |
-| `AutoCheckBox` | checkbox | label |  |  |
-| `AutoRadioButton` | radio | label |  |  |
+| `AutoCheckBox` | checkbox | label |  | An AUTOCHECKBOX control: a check box that ticks itself when clicked: AutoCheckBox("Wrap", checked: true) |
+| `AutoRadioButton` | radio | label |  | An AUTORADIOBUTTON control: a radio button that selects itself and clears the others of its group |
 | `Button` | button | label | variant: "push" | PUSHBUTTON; .variant(.default) is the DEFPUSHBUTTON with the heavy outline; .state(.focused) draws the dotted focus rectangle |
 | `CHECKBOX` | checkbox | label |  | Resource-script spelling |
-| `COMBOBOX` | select | label | variant: "dropdown" |  |
+| `COMBOBOX` | select | label | variant: "dropdown" | Resource-script COMBOBOX (CBS_DROPDOWN): an edit box with the drop-down arrow button |
 | `CTEXT` | text | content | kind: "ctext" | Centred static text |
 | `CalcKey` | button | label | variant: "calc" | A Calculator key; .foregroundStyle(.red) for C/CE like the original |
 | `Calculator` | card | title | kind: "window", title: "Calculator", variant: "active" | Calculator window: an Edit display and a grid of CalcKeys |
@@ -3098,7 +3102,7 @@ the [Role catalogue](../rendering/roles.md).
 | `ComboBox` | select | label | variant: "dropdown" | ComboBox(items:, selection:, open:) — edit plus the separate drop-down arrow box |
 | `ControlPanel` | card | title | kind: "window", title: "Control Panel", variant: "active" | Control Panel window: a grid of ProgramItems (Color, Fonts, Ports, …) |
 | `DEFPUSHBUTTON` | button | label | variant: "default" | Resource-script spelling |
-| `DIALOG` | dialog | title | inline: true, variant: "dialog" |  |
+| `DIALOG` | dialog | title | inline: true, variant: "dialog" | Resource-script DIALOG: a dialog box drawn in place, with its caption and controls |
 | `DefPushButton` | button | label | variant: "default" | BS_DEFPUSHBUTTON — the default button |
 | `Desktop` | zstack |  | alignment: "topLeading" | The desktop (light grey in the Windows Default scheme); place windows with .offset(x:y:) (top-left anchored) |
 | `DesktopIcon` | label | title | icon: "app", variant: "minimized" | A minimised application on the desktop: its icon above its name, DesktopIcon("Program Manager", icon: "ProgramManager") |
@@ -3111,7 +3115,7 @@ the [Role catalogue](../rendering/roles.md).
 | `DropDownList` | select | label | variant: "dropdownList" | CBS_DROPDOWNLIST — no editing |
 | `EDITTEXT` | textfield | text |  | Resource-script spelling |
 | `Edit` | textfield | text |  | Edit("C:\\WINDOWS", label:) — single-line edit; kind: .multiline for MultiLineEdit |
-| `EditText` | textfield | text |  |  |
+| `EditText` | textfield | text |  | An EDITTEXT control: a single-line edit box with a black border: EditText("README.TXT") |
 | `Felt` | zstack |  | alignment: "topLeading", kind: "felt" | Solitaire's green table; place PlayingCards with .offset(x:y:) |
 | `FileItem` | listitem | title | icon: "doc", kind: "document" | FileItem("win.com", kind: .program/.document/.file/.folder, detail: "50,904") |
 | `FileList` | list |  | variant: "files" | FileList { FileItem("win.ini") … } — the right pane of a directory window |
@@ -3119,10 +3123,10 @@ the [Role catalogue](../rendering/roles.md).
 | `GROUPBOX` | card | title | variant: "groupbox" | Resource-script spelling |
 | `Gauge` | progress | value | variant: "gauge" | The Setup percentage gauge (value 0…1) |
 | `GroupBox` | card | title | variant: "groupbox" | GroupBox("Orientation") { RadioButton… } — a black frame with the caption breaking the top line |
-| `ICON` | icon | name |  |  |
+| `ICON` | icon | name |  | Resource-script ICON: a 32 × 32 icon in a dialog box: ICON("…") |
 | `Icon` | icon | name |  | An icon glyph |
 | `IndexCard` | stickynote | title, text | color: "white", variant: "card" | IndexCard("Brown, Ana", "555-0134") — white card with the index line |
-| `LISTBOX` | list |  | variant: "listbox" |  |
+| `LISTBOX` | list |  | variant: "listbox" | Resource-script LISTBOX: a list box with a scroll bar; ListBoxItem children |
 | `LTEXT` | text | content |  | Left-aligned static text |
 | `LineSizeBox` | color |  | variant: "linesize" | Paintbrush's line-size box below the Toolbox: five widths, the chosen one marked |
 | `ListBox` | list |  | variant: "listbox" | ListBox { ListBoxItem("Arial").selected() … } |
@@ -3135,7 +3139,7 @@ the [Role catalogue](../rendering/roles.md).
 | `Menu` | menu | label | caret: false, variant: "menubar" | Menu("File", open: true) { MenuItem("Open...", shortcut: "Ctrl+O") } |
 | `MenuBar` | toolbar |  | variant: "menubar" | MenuBar { Menu("File") { MenuItem… } } — first letters are underlined as mnemonics |
 | `MenuItem` | menuitem | label |  | MenuItem("Save As...", shortcut:, checked:, disabled:) |
-| `MenuSeparator` | divider |  |  |  |
+| `MenuSeparator` | divider |  |  | MENUITEM SEPARATOR: the line between groups of menu commands |
 | `MessageBox` | dialog | title | icon: "info.circle", inline: true, variant: "information" | MessageBox("Program Manager", message:, icon: .stop/.exclamation/.information/.question, buttons: ["OK", "Cancel"], primary: "OK") |
 | `ModalDialog` | dialog | title | variant: "dialog" | A DialogBox presented over the screen |
 | `MultiLineEdit` | textfield | text | kind: "multiline" | ES_MULTILINE edit (rows:) |
@@ -3157,7 +3161,7 @@ the [Role catalogue](../rendering/roles.md).
 | `RADIOBUTTON` | radio | label |  | Resource-script spelling |
 | `RTEXT` | text | content | kind: "rtext" | Right-aligned static text |
 | `RadioButton` | radio | label |  | RadioButton("Portrait", checked: true) |
-| `SCROLLBAR` | slider |  | orientation: "horizontal", variant: "scrollbar" |  |
+| `SCROLLBAR` | slider |  | orientation: "horizontal", variant: "scrollbar" | Resource-script SCROLLBAR: a scroll bar control with its arrows and thumb |
 | `ScrollBar` | slider |  | orientation: "horizontal", variant: "scrollbar" | ScrollBar(value: 0.3, orientation: .vertical) — arrow boxes and a square thumb |
 | `Static` | text | content |  | A static text control (bold System font) |
 | `StatusBar` | toolbar |  | variant: "statusbar" | StatusBar { StatusBarPane("Selected 1 file(s)") } |
@@ -4137,7 +4141,7 @@ the [Role catalogue](../rendering/roles.md).
 | `Toast` | toast | message |  | Toast: intent .info, .success, .warning or .error; title, body:, subtitle:, action: |
 | `ToggleButton` | button | label | kind: "toggle", variant: "secondary" | Toggle button: checked: true draws it pressed |
 | `Toolbar` | toolbar |  | variant: "fluent" | Toolbar: ToolbarButton, ToolbarToggleButton and ToolbarDivider children; size .small, .medium or .large |
-| `ToolbarButton` | button | label | iconOnly: true, variant: "subtle" | Toolbar button: an icon button of a Toolbar (label: true shows its name) |
+| `ToolbarButton` | button | label | iconOnly: true, variant: "subtle" | Toolbar button: an icon button of a Toolbar (iconOnly: false shows its name) |
 | `ToolbarDivider` | divider |  | orientation: "vertical" | Toolbar divider: a vertical line between groups of a Toolbar |
 | `ToolbarToggleButton` | button | label | iconOnly: true, kind: "toggle", variant: "subtle" | Toolbar toggle button: checked: true draws it pressed |
 | `Tooltip` | tooltip | content |  | Tooltip: content over its trigger; appearance .normal or .inverted (default), withArrow: true |
@@ -4240,7 +4244,7 @@ the [Role catalogue](../rendering/roles.md).
 
 | Element | Role | Arguments | Defaults | Notes |
 |---|---|---|---|---|
-| `Alert` | dialog | message | icon: "exclamation", variant: "alert" | A GEM alert box: the exclamation, question or stop icon (icon:), the message and up to three exit buttons (buttons:, primary: the default, drawn with a thick border); centred on the screen |
+| `Alert` | dialog | title | icon: "exclamation", variant: "alert" | A GEM alert box: the exclamation, question or stop icon (icon:), the title (the first argument) on the first line and the message (message:) under it, and up to three exit buttons (buttons:, primary: the default, drawn with a thick border); centred on the screen |
 | `ControlPanel` | card | title | title: "Control Panel", variant: "accessory" | The Control Panel desk accessory: time and date, the key-repeat and double-click sliders, the palette's colour boxes with their red, green and blue sliders, the key click and bell switches |
 | `DefaultButton` | button | label | variant: "default" | The default exit button (Return chooses it): a thick border |
 | `Desktop` | canvas |  |  | The GEM Desktop: the green desktop (dark: the grey dither of the monochrome monitor) under the MenuBar; unpositioned DriveIcon stack down the left from the top, the TrashIcon at the bottom left; place windows and other icons with .position(x:y:) |
@@ -4374,7 +4378,7 @@ the [Role catalogue](../rendering/roles.md).
 | Element | Role | Arguments | Defaults | Notes |
 |---|---|---|---|---|
 | `AboutIrix` | card | title | title: "About This System" | The About This System window: the SGI logo at its top left, then the machine, its processor and memory, and the IRIX version |
-| `Alert` | dialog | message | buttons: ["OK"], icon: "info", primary: "OK", severity: "info", title: "Desktop", variant: "alert" | A Motif message box in a 4Dwm frame: its icon at the left (icon: info, warning, error, help), the message, the buttons along the bottom; inline: true draws it in place |
+| `Alert` | dialog | message, title | buttons: ["OK"], icon: "info", primary: "OK", severity: "info", title: "Desktop", variant: "alert" | A Motif message box in a 4Dwm frame titled by title: (or by the first argument when message: is given): its icon at the left (icon: info, warning, error, help), the message, the buttons along the bottom; inline: true draws it in place |
 | `CameraIcon` | label | title | icon: "camera", kind: "device", title: "camera" | The video capture tool on the desktop: the camera over its name; .iconSize(_:) scales it |
 | `CdromIcon` | label | title | icon: "cdrom", kind: "device", title: "CDROM" | The CD-ROM drive on the desktop: the drive with its disc over the name; .iconSize(_:) scales it |
 | `ContentViewer` | vstack |  |  | The Content Viewer pane at the bottom of a Directory View: a dark grey pane previewing the selected file |

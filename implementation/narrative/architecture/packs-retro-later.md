@@ -1,6 +1,6 @@
 ---
 title: "Packs: the later retro packs"
-impl_version: 0.3.242
+impl_version: 0.3.246
 status: draft
 updated: 2026-12-21
 page_id: IMPL.PACKS.RETRO2
@@ -473,6 +473,8 @@ front of the home folder's Directory View) and `irix-system-manager` (Hardware a
 page also shows the running desktop and System Manager. The stylesheet repeats no
 six-line run of another pack's, so it includes no partial (R-PACK-033.C12).
 
+**Alert's title (#259).** `Alert`'s params are `["message", "title"]` as in `mui`: `Alert("Heads up", message: …)` titles the 4Dwm frame and keeps the message (R-EVAL-004.C14); before, the first argument replaced the message. `apple2-desktop`'s alert has no title: there the message wins and the first argument is dropped with a warning (C15).
+
 ## Xerox Alto — `shared/packs/xerox-alto/` (R-PACK-036)
 
 The Alto's display, 606 × 808 portrait and one bit deep, with the four programs people know it by. Sizes are read from
@@ -714,3 +716,4 @@ The period: the 216 colours of the cube as palette, `imagery: dither-palette`, `
 | 0.3.241 | 2026-12-20 | `ms-bob`: Microsoft Bob 1.0 (R-PACK-057, #257) |
 | 0.3.242 | 2026-12-21 | Leftovers of #254 and #255: `os2`'s magnifier in the ink colour, `globalview`'s purple icons with a white name in a yellow border and samples for its last six elements, `xerox-alto`'s notice naming XRX Brandco LLC (R-PACK-054, R-PACK-055, R-PACK-036, R-PACK-013.C4, #258) |
 | 0.3.243 | 2026-12-21 | `gem`'s alert keeps its title and its message; the Alto's width settled from the Hardware Manual (606 shown, 608 stored) (#251) |
+| 0.3.246 | 2026-12-21 | `irix`'s `Alert` takes a first argument as its title beside `message:`; `apple2-desktop`'s drops it with a warning (R-EVAL-004.C14, C15, #259) |

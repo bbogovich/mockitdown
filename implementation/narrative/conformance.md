@@ -1,6 +1,6 @@
 ---
 title: Conformance corpus
-impl_version: 0.3.245
+impl_version: 0.3.246
 status: draft
 updated: 2026-12-21
 page_id: IMPL.CONF
@@ -64,7 +64,7 @@ repository path.
 | `present-` | the SwiftUI Alert, ConfirmationDialog, Popover, Sheet, Tab, TabView and NavigationSplitView from their declared samples and every TabView and NavigationSplitView variant; Button children as alert and confirmation actions; a confirmation dialog on a tablet; a lone Tab; unlabelled two- and three-column split views; a content closure on a tablet; the `.popover` arrow |
 | `image-` | data URI, remote, protocol-relative, placeholder, icons, avatar, modifiers |
 | `lang-` | let/if, ForEach, inline Markdown, fonts, layout modifiers, colours, escaping; operators, a ternary over three lines and the text of values (`lang-expressions`, R-LANG-006, R-EVAL-008) |
-| `eval-` | name resolution (R-EVAL-003.TC-2, pack `antd`): `eval-dotted-names` (`Badge.Ribbon` beside `BadgeRibbon`, `Color.red`), `-unknown` (`Nope.Thing` under its dotted name), `-variable` (a `let Badge` makes a member access); `eval-number-stepper` (R-EVAL-004.C13, pack `mantine`): `Stepper` as the number stepper and as a row of steps |
+| `eval-` | name resolution (R-EVAL-003.TC-2, pack `antd`): `eval-dotted-names` (`Badge.Ribbon` beside `BadgeRibbon`, `Color.red`), `-unknown` (`Nope.Thing` under its dotted name), `-variable` (a `let Badge` makes a member access); `eval-number-stepper` (R-EVAL-004.C13, pack `mantine`): `Stepper` as the number stepper and as a row of steps; `eval-positional-label-clash` (pack `mui`) and `-dropped` (pack `lisa`) (R-EVAL-004.TC-3): positional arguments fill the parameters no label gives, one left over warned |
 | `template-` | components as templates (R-IMP-009.C5): `template-slots`, `AppShell` with a `content` slot, a defaulted `sidebar`, an optional `toolbar` and a defaulted `title`, called once filling all of them and once filling only `content` (`template_cases()`, `APP_SHELL`) |
 | `edit-` | edit-mode rendering (`edit: true`, R-EDIT-004.C9): nested stacks and a bare identifier, a list of cards, modifier chains with a view in an overlay, labelled closures and a view-valued argument, an alert and a sheet, `ForEach` (with an `if` inside), `if`/`else` and `else if`, a struct with passed content, a string literal and variables, an imported component, marks with the Elements table and the source |
 | `period-` | a pack's period rules (R-PACK-031, ADR-25), in `win1`: icons through its map, its own glyphs, pictures drawn through its palette dither, light and dark |
@@ -197,3 +197,4 @@ Key symbols: `build_cases`, `render_case(source, options)` (the harness), `resul
 | 0.3.241 | 2026-12-20 | `ms-bob-screen` from `ms-bob-desktop`, the `pack-ms-bob`, `pack-ms-bob-own-1` and `-2` cases; `diag-unknown-pack-option` lists `ms-bob` (984 cases) (#257) |
 | 0.3.244 | 2026-12-21 | `control-list-row-badge` and `control-toolbar-watch-pinned` (986 cases); no existing case changed (#252) |
 | 0.3.245 | 2026-12-21 | `hologram-screen`, `lcars-screen`, `phosphor-screen`, `sketch-screen` and the `pack-<id>-variants-<n>` cases of those four (`themed_cases()`, `THEMED_SCREENS`; 998 cases); no existing case changed (#253) |
+| 0.3.246 | 2026-12-21 | `eval-positional-label-clash`, `eval-positional-label-dropped`; `pack-lisa`, `pack-mac-classic` (TextField's text shown) and `pack-fluent-web-own-8` (the Toolbar's Share named) regenerated (1000 cases) (#259) |

@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.31.9 | 2026-12-21 | `LANG.2` | As built (#259): R-EVAL-004 positional arguments fill the parameters no labelled argument gives, and one left without a parameter is dropped and warned (C2, C10, C14, C15, V4, TC-3); pack catalogue regenerated |
 | 0.31.8 | 2026-12-21 | `PACK.1` | R-PACK-008.C4 and TC-1 as built (#253): every element of every pack has a doc line; TC-1 steps 7 and 8 |
 | 0.31.7 | 2026-12-21 | `PACK.1`, `REND.2` | as built (#252): a List row's badge is the row's grey trailing count (R-PACK-014.C5); a badge in the Mac and iPad toolbar capsule stands inside its item, a Mac badge keeps clear of a following view (C22); on watchOS the first automatic or primary-action toolbar item is pinned beneath the navigation bar (R-DEV-011.C25) |
 | 0.31.6 | 2026-12-21 | `PACK.1`, `PACK.5` | R-PACK-022.C7 and R-PACK-008.C14 as built (#251): gem's Alert shows its title and its message; a name inside a xerox-star pictogram breaks between its words |

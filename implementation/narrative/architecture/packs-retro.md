@@ -1,8 +1,8 @@
 ---
 title: "Packs: the period and retro packs"
-impl_version: 0.3.235
+impl_version: 0.3.246
 status: draft
-updated: 2026-12-18
+updated: 2026-12-21
 page_id: IMPL.PACKS.RETRO
 ---
 
@@ -185,6 +185,8 @@ ending above y 288. `python/examples/site/docs/retro/lisa.md` opens with all thr
 `DeskIcons` now stands along the bottom. The notice names Apple, the Apple logo, Lisa, LisaWrite, LisaCalc,
 LisaDraw, LisaGraph, LisaList, LisaProject and ProFile. Tests: IT-75, IT-77, IT-78.
 
+**Alerts and text fields (#259).** The Lisa's and the classic Mac's alerts have no title (`title:` is an alias of `message`), so in `Alert("Heads up", message: …)` the message wins and the first argument is dropped with a warning (R-EVAL-004.C15). `TextField`'s params are `["text", "placeholder"]`: `TextField("Email", text: "ana.lima@example.com")` shows the text and keeps the name as the placeholder and the field's accessible name, where before the name replaced the text; the patterns `sign-in`, `settings` and `wizard` and the `Sheet` sample now show their fields' values. The reference sample is declared as `TextField("Text")`.
+
 ## Black-and-white Macintosh, System 1 – 6 — `shared/packs/mac-classic/` (R-PACK-008.C18, C19)
 
 The pack has no requirement of its own; R-PACK-008 names its examples and period. Like `lisa` it includes
@@ -217,6 +219,8 @@ menu pulled down; also the conformance case `mac-classic-screen`), `mac-classic-
 `python/examples/site/docs/retro/mac-classic.md` opens with all four in place of its former Finder
 section. The notice names Apple, the Apple logo, Macintosh, Finder, MacPaint, MacWrite and HyperCard.
 Tests: IT-75, IT-77, IT-78.
+
+The alerts and text fields follow the same binding as `lisa`'s (#259, above).
 
 ## Windows 2.x — `shared/packs/win2/` (R-PACK-008.C20, C21)
 
@@ -611,3 +615,4 @@ with; 1105 lines.
 | 0.3.233 | 2026-12-18 | `win1` and `win2` share 94 rules through `_partials/win-ega.css` (#245) |
 | 0.3.235 | 2026-12-18 | `winxp` and `vista` share 69 more rules through `_partials/win-button.css` (now 70); renders unchanged (R-PACK-018.C9, #247) |
 | 0.3.243 | 2026-12-21 | `xerox-star`'s names inside the pictograms break between words, at 10 points (#251) |
+| 0.3.246 | 2026-12-21 | `lisa`'s and `mac-classic`'s `TextField` take `text:` beside a first argument, which becomes the placeholder; their alerts drop a first argument beside `message:` with a warning (R-EVAL-004.C14, C15, #259) |

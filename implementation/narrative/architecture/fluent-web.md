@@ -1,8 +1,8 @@
 ---
 title: Fluent UI React (fluent-web)
-impl_version: 0.3.168
+impl_version: 0.3.246
 status: draft
-updated: 2026-12-14
+updated: 2026-12-21
 page_id: IMPL.FLUENTWEB
 ---
 
@@ -110,6 +110,8 @@ The `@fluentui/svg-icons` tarball carries no licence file; `LICENSE.md` holds th
 | `Badge`, `CounterBadge`, `Tag`, `InteractionTag` | filled, tint, outline and ghost in the status colours; the counter red; tags on the subtle grey with a dismiss icon |
 | `Card`, `DataGrid`, `Tree`, `Accordion`, `Nav`, `NavDrawer`, `Drawer`, `MessageBar`, `Toast`, `Dialog`, `Menu`, `Popover`, `TeachingPopover`, `Tooltip`, `Carousel` | Fluent's shapes and shadows: 8-point cards on `shadow-2`, 44-point grid rows on the divider, a selected nav item with its brand bar, the accordion's chevron first, the message bar's status tints, the dialog on `shadow-64`, the carousel's dots between its arrows |
 
+The `Toolbar` sample names its Share button with `iconOnly: false` (#259): `label: true`, which it used before, never worked, because the positional label replaced it, and would now replace the label (R-EVAL-004.C14).
+
 ## Hosts (C6)
 
 | Element | How it is drawn |
@@ -134,3 +136,4 @@ Verdana).
 |---|---|---|
 | 0.3.167 | 2026-12-14 | Page written: the fluent-web pack, its tokens, the kit's shortfalls, icons, controls, hosts and the Teams tab (#174) |
 | 0.3.168 | 2026-12-14 | The Office add-in and administration examples; `OfficeShell`'s page on its canvas and the task pane beside it; a switch's label after it in a form; the calendar's selected day and a stat's fall readable in dark; TC-2 (#175) |
+| 0.3.246 | 2026-12-21 | The `Toolbar` sample's Share button named with `iconOnly: false` instead of `label: true` (R-EVAL-004.C14, #259) |
