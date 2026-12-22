@@ -36,6 +36,8 @@ HStack(alignment: .top, spacing: 24) {
 
 ### `ActionListDivider`
 
+ActionList.Divider: a rule between groups of an ActionList
+
 <p class="ref-props">role <code>divider</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -61,6 +63,8 @@ ActionListGroup("Title") { Text("First item"); Text("Second item") }
 <div class="ref-card" markdown>
 
 ### `ActionListGroupHeading`
+
+ActionList.GroupHeading: the heading of an ActionList.Group
 
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
@@ -90,6 +94,8 @@ HStack(alignment: .top, spacing: 24) {
 <div class="ref-card" markdown>
 
 ### `ActionListLinkItem`
+
+ActionList.LinkItem: an item that is a link: ActionListLinkItem("Settings", leadingVisual:, description:)
 
 <p class="ref-props">role <code>listitem</code> · arguments <code>title</code></p>
 
@@ -131,6 +137,8 @@ ActionMenuButton("Label")
 
 ### `ActionMenuDivider`
 
+An ActionList.Divider inside an ActionMenu
+
 <p class="ref-props">role <code>divider</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -170,6 +178,8 @@ Autocomplete("Placeholder", options: ["Small", "Medium", "Large"], selection: "M
 <div class="ref-card" markdown>
 
 ### `AutocompleteItem`
+
+An item of Autocomplete.Menu: AutocompleteItem("octocat", leadingVisual:)
 
 <p class="ref-props">role <code>label</code> · arguments <code>title</code></p>
 
@@ -267,6 +277,8 @@ Blankslate("Title")
 
 ### `BlobView`
 
+GitHub's file view with line numbers (not a Primer component): BlobView("code")
+
 <p class="ref-props">role <code>code</code> · arguments <code>code</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -278,6 +290,8 @@ BlobView("let total = items.count")
 <div class="ref-card" markdown>
 
 ### `Blockquote`
+
+A quotation with GitHub Markdown's muted text and grey left border (not a Primer React component)
 
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
@@ -361,6 +375,8 @@ Breadcrumbs(["One", "Two", "Three"])
 
 ### `BreadcrumbsItem`
 
+Breadcrumbs.Item: a link of Breadcrumbs; .selected() for the current page
+
 <p class="ref-props">role <code>link</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -421,6 +437,8 @@ Checkbox("Label")
 
 ### `CheckboxGroup`
 
+CheckboxGroup: Checkboxes under one label (CheckboxGroup.Label)
+
 <p class="ref-props">role <code>vstack</code> · defaults <code>alignment: &quot;leading&quot;</code>, <code>spacing: 8</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -460,6 +478,8 @@ CodeView("let total = items.count")
 <div class="ref-card" markdown>
 
 ### `CommentBox`
+
+GitHub's comment box with its header (not a Primer component): CommentBox("octocat commented") { … }
 
 <p class="ref-props">role <code>card</code> · arguments <code>title</code> · defaults <code>variant: &quot;comment&quot;</code></p>
 
@@ -503,6 +523,8 @@ HStack(alignment: .top, spacing: 24) {
 <div class="ref-card ref-card--wide" markdown>
 
 ### `CounterLabel`
+
+CounterLabel: a count in a rounded badge: CounterLabel("12", scheme: "primary"\|"secondary")
 
 <p class="ref-props">role <code>badge</code> · arguments <code>text</code> · defaults <code>variant: &quot;secondary&quot;</code> · variants <code>primary</code>, <code>secondary</code></p>
 
@@ -634,6 +656,8 @@ DiffNumber("Content")
 <div class="ref-card" markdown>
 
 ### `Disclosure`
+
+A details/summary disclosure (Primer's Details): a title that shows its content: Disclosure("More") { … }
 
 <p class="ref-props">role <code>accordion</code> · arguments <code>title</code></p>
 
@@ -825,6 +849,8 @@ IssueLabel("Text")
 
 ### `IssueLabelToken`
 
+IssueLabelToken: an issue label in its colour: IssueLabelToken("bug", fillColor: "#d73a4a")
+
 <p class="ref-props">role <code>badge</code> · arguments <code>text</code> · defaults <code>color: &quot;gray&quot;</code>, <code>variant: &quot;issue&quot;</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -939,6 +965,8 @@ NavList() { Text("Content"); Button("Action") }
 
 ### `NavListDivider`
 
+NavList.Divider: a rule between groups of a NavList
+
 <p class="ref-props">role <code>divider</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -964,6 +992,8 @@ NavListGroup("Title") { Text("First item"); Text("Second item") }
 <div class="ref-card" markdown>
 
 ### `NavListGroupHeading`
+
+The heading of a NavList.Group
 
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
@@ -1075,6 +1105,8 @@ PageHeaderDescription() { Text("Content"); Button("Action") }
 
 ### `PageHeaderLeadingAction`
 
+PageHeader.LeadingAction: an action before the title, such as a back button
+
 <p class="ref-props">role <code>hstack</code> · defaults <code>spacing: 4</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -1086,6 +1118,8 @@ PageHeaderLeadingAction() { Text("Content"); Button("Action") }
 <div class="ref-card" markdown>
 
 ### `PageHeaderLeadingVisual`
+
+PageHeader.LeadingVisual: an icon or avatar before the title
 
 <p class="ref-props">role <code>hstack</code> · defaults <code>spacing: 4</code></p>
 
@@ -1159,6 +1193,8 @@ PageHeaderTitleArea() { Text("Content"); Button("Action") }
 
 ### `PageHeaderTrailingAction`
 
+PageHeader.TrailingAction: an action right after the title, such as an edit button
+
 <p class="ref-props">role <code>hstack</code> · defaults <code>spacing: 4</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -1170,6 +1206,8 @@ PageHeaderTrailingAction() { Text("Content"); Button("Action") }
 <div class="ref-card" markdown>
 
 ### `PageHeaderTrailingVisual`
+
+PageHeader.TrailingVisual: an icon or label after the title
 
 <p class="ref-props">role <code>hstack</code> · defaults <code>spacing: 4</code></p>
 
@@ -1309,6 +1347,8 @@ ProgressBar(60)
 
 ### `Radio`
 
+Radio: a radio button, with FormControl for its label: Radio("Public", checked: true)
+
 <p class="ref-props">role <code>radio</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -1320,6 +1360,8 @@ Radio("Label")
 <div class="ref-card" markdown>
 
 ### `RadioGroup`
+
+RadioGroup: Radios under one label (RadioGroup.Label): RadioGroup("Visibility") { … }
 
 <p class="ref-props">role <code>radiogroup</code> · arguments <code>label</code></p>
 
@@ -1403,6 +1445,8 @@ Select("Placeholder", options: ["Small", "Medium", "Large"], selection: "Medium"
 
 ### `SelectOption`
 
+An option of a Select
+
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -1429,6 +1473,8 @@ SelectPanel("Label") { Button("Open"); Button("Save"); Divider(); Button("Close"
 
 ### `SkeletonAvatar`
 
+SkeletonAvatar: a placeholder circle where an avatar will load
+
 <p class="ref-props">role <code>skeleton</code> · defaults <code>shape: &quot;circle&quot;</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -1441,6 +1487,8 @@ SkeletonAvatar().frame(width: 160, height: 96)
 
 ### `SkeletonBox`
 
+SkeletonBox: a placeholder block where content will load
+
 <p class="ref-props">role <code>skeleton</code> · defaults <code>shape: &quot;rectangle&quot;</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -1452,6 +1500,8 @@ SkeletonBox().frame(width: 160, height: 96)
 <div class="ref-card" markdown>
 
 ### `SkeletonText`
+
+SkeletonText: a placeholder line where text will load
 
 <p class="ref-props">role <code>skeleton</code> · defaults <code>lines: 1</code></p>
 
@@ -1614,6 +1664,8 @@ SubNav() { Button("Save"); Button("Share") }
 
 ### `SubNavLink`
 
+SubNav.Link: a link of a SubNav, a row of joined links: SubNavLink("Labels", leadingVisual:)
+
 <p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>variant: &quot;subnav&quot;</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -1640,6 +1692,8 @@ TabNav(["One", "Two", "Three"]) { Text("First tab").tabItem { Text("One") }; Tex
 
 ### `TabNavLink`
 
+TabNav.Link: a tab of a TabNav (deprecated for UnderlineNav)
+
 <p class="ref-props">role <code>tab</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -1651,6 +1705,8 @@ TabView { TabNavLink("Inbox") { Text("Inbox content") }; TabNavLink("Archive") {
 <div class="ref-card ref-card--wide" markdown>
 
 ### `Table`
+
+Table (Primer's DataTable family): a table of rows and cells
 
 <p class="ref-props">role <code>table</code></p>
 
@@ -1664,6 +1720,8 @@ Table(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor",
 
 ### `TableContainer`
 
+Table.Container: holds a Table with its Table.Title, Table.Subtitle and actions
+
 <p class="ref-props">role <code>vstack</code> · defaults <code>alignment: &quot;stretch&quot;</code>, <code>spacing: 8</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -1675,6 +1733,8 @@ TableContainer() { Text("Content"); Button("Action") }
 <div class="ref-card" markdown>
 
 ### `TableSubtitle`
+
+Table.Subtitle: the line under a Table's title
 
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
@@ -1688,6 +1748,8 @@ TableSubtitle("Content")
 
 ### `TableTitle`
 
+Table.Title: the title above a Table
+
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -1699,6 +1761,8 @@ TableTitle("Content")
 <div class="ref-card ref-card--wide" markdown>
 
 ### `Terminal`
+
+A terminal block in GitHub's dark style (not a Primer component): Terminal("$ gh repo clone …")
 
 <p class="ref-props">role <code>code</code> · arguments <code>code</code> · defaults <code>variant: &quot;terminal&quot;</code></p>
 
@@ -1781,6 +1845,8 @@ Timeline() { TimelineItem("Created"); TimelineItem("Shipped") }
 <div class="ref-card" markdown>
 
 ### `TimelineBreak`
+
+Timeline.Break: a gap in a Timeline between groups of items
 
 <p class="ref-props">role <code>divider</code></p>
 
@@ -1895,6 +1961,8 @@ TreeViewItem("Label")
 
 ### `TreeViewSubTree`
 
+TreeView.SubTree: the children of a TreeView.Item
+
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -1963,6 +2031,8 @@ UnderlinePanels(["One", "Two", "Three"]) { Text("First tab").tabItem { Text("One
 
 ### `UnderlinePanelsTab`
 
+UnderlinePanels.Tab: a tab of UnderlinePanels: UnderlinePanelsTab("Code", counter: 3, leadingVisual:)
+
 <p class="ref-props">role <code>tab</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -1981,6 +2051,8 @@ TabView { UnderlinePanelsTab("Inbox") { Text("Inbox content") }; UnderlinePanels
 
 ### `Accordion`
 
+A titled section that expands to show its content: Accordion("Shipping", expanded: true) { … }
+
 <p class="ref-props">role <code>accordion</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -1992,6 +2064,8 @@ Accordion("Title") { Text("Content"); Button("Action") }
 <div class="ref-card ref-card--wide" markdown>
 
 ### `Alert`
+
+A short modal alert with a title, a message and its buttons: Alert("Delete?", message:, actions: { … })
 
 <p class="ref-props">role <code>dialog</code> · arguments <code>title</code> · defaults <code>variant: &quot;alert&quot;</code></p>
 
@@ -2005,6 +2079,8 @@ Alert("Delete this draft?", message: "The draft and its attachments will be remo
 
 ### `AppBar`
 
+A bar across the top of a screen with its title and actions: AppBar("Inbox", leading:, trailing:)
+
 <p class="ref-props">role <code>appbar</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2016,6 +2092,8 @@ AppBar("Title") { Text("Content"); Button("Action") }
 <div class="ref-card ref-card--wide" markdown>
 
 ### `AreaChart`
+
+An area chart: AreaChart(values: [..], labels: [..], title:) or series:
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;area&quot;</code></p>
 
@@ -2029,6 +2107,8 @@ AreaChart(values: [12, 18, 15, 24, 21, 30], labels: ["Jan", "Feb", "Mar", "Apr",
 
 ### `AsyncImage`
 
+An image loaded from a URL: AsyncImage(url: "https://…"); drawn as its image or a placeholder
+
 <p class="ref-props">role <code>image</code> · arguments <code>url</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2041,6 +2121,8 @@ AsyncImage().frame(width: 160, height: 96)
 
 ### `Badge`
 
+A small count or label: Badge("New") or Badge(3); .badge(3) puts one on another view
+
 <p class="ref-props">role <code>badge</code> · arguments <code>text</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2052,6 +2134,8 @@ Badge("Text")
 <div class="ref-card ref-card--wide" markdown>
 
 ### `BarChart`
+
+A bar chart: BarChart(values: [..], labels: [..], title:) or series: [[..], [..]]
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;bar&quot;</code></p>
 
@@ -2093,6 +2177,8 @@ BoardColumn("Title") { KanbanCard("Write copy"); KanbanCard("Review") }
 
 ### `Breadcrumb`
 
+The path to the current page: Breadcrumb(["Home", "Projects", "Atlas"])
+
 <p class="ref-props">role <code>breadcrumb</code> · arguments <code>items</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2105,6 +2191,8 @@ Breadcrumb(["One", "Two", "Three"])
 
 ### `BubbleChart`
 
+Points sized by a third value: BubbleChart(points: [[x, y, size], …])
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;bubble&quot;</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2116,6 +2204,8 @@ BubbleChart(points: [[1, 3, 4], [2, 6, 9], [4, 4, 2], [5, 8, 6], [6, 5, 3]], xLa
 <div class="ref-card ref-card--wide" markdown>
 
 ### `Calendar`
+
+A month of days with one selected: Calendar(selection: "2026-11-23") · range:, events:
 
 <p class="ref-props">role <code>calendar</code></p>
 
@@ -2143,6 +2233,8 @@ Callout(1, "Text")
 
 ### `CandlestickChart`
 
+Open, high, low and close per period: CandlestickChart(points: [[o, h, l, c], …], labels:)
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;candlestick&quot;</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2169,6 +2261,8 @@ Canvas() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
 
 ### `Capsule`
 
+A rectangle whose short sides are half-circles; .fill(…), .frame(…)
+
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;capsule&quot;</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2180,6 +2274,8 @@ Capsule().frame(width: 160, height: 96)
 <div class="ref-card" markdown>
 
 ### `Card`
+
+A framed group of content: Card("Title", subtitle:) { … } footer: { … }
 
 <p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
 
@@ -2207,6 +2303,8 @@ Chart(values: [42, 58, 35, 64], labels: ["Q1", "Q2", "Q3", "Q4"])
 
 ### `Chip`
 
+A compact item for a choice, filter or entity: Chip("Design", systemImage:, removable: true)
+
 <p class="ref-props">role <code>chip</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2219,6 +2317,8 @@ Chip("Label")
 
 ### `Circle`
 
+A circle filling the smaller side of its frame; .fill(…), .stroke(…)
+
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;circle&quot;</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2230,6 +2330,8 @@ Circle().frame(width: 160, height: 96)
 <div class="ref-card ref-card--wide" markdown>
 
 ### `CodeBlock`
+
+Code in a monospaced block: CodeBlock("let x = 1", language: "swift", lineNumbers: true)
 
 <p class="ref-props">role <code>code</code> · arguments <code>code</code> · defaults <code>lineNumbers: False</code></p>
 
@@ -2257,6 +2359,8 @@ CodeEditor("let total = items.count")
 
 ### `Color`
 
+A colour as a view, filling the space it is given: Color(.blue) or Color("#0a84ff")
+
 <p class="ref-props">role <code>color</code> · arguments <code>color</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2282,6 +2386,8 @@ ColorSwatches()
 <div class="ref-card ref-card--wide" markdown>
 
 ### `ComboChart`
+
+Bars and a line together: ComboChart(values: [[..], [..]], labels:, seriesNames:)
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;combo&quot;</code></p>
 
@@ -2309,6 +2415,8 @@ Comment("Text")
 
 ### `ControlGroup`
 
+Related controls joined into one group: ControlGroup { Button(…); Button(…) }
+
 <p class="ref-props">role <code>toolbar</code> · defaults <code>variant: &quot;group&quot;</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2335,6 +2443,8 @@ DatePicker("Starts", selection: "2026-11-23")
 
 ### `DisclosureGroup`
 
+A row with a disclosure triangle that shows or hides its content: DisclosureGroup("Advanced", isExpanded: true) { … }
+
 <p class="ref-props">role <code>accordion</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2346,6 +2456,8 @@ DisclosureGroup("Title") { Text("Content"); Button("Action") }
 <div class="ref-card" markdown>
 
 ### `Divider`
+
+A thin rule: horizontal in a VStack or a list, vertical in an HStack
 
 <p class="ref-props">role <code>divider</code></p>
 
@@ -2359,6 +2471,8 @@ Divider()
 
 ### `DonutChart`
 
+A ring chart: DonutChart(values: [..], labels: [..], centerLabel:)
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;donut&quot;</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2371,6 +2485,8 @@ DonutChart(values: [45, 30, 25], labels: ["Direct", "Search", "Social"])
 
 ### `Dropzone`
 
+An area to drop files on: Dropzone("Drop files here", description:, systemImage:)
+
 <p class="ref-props">role <code>dropzone</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2382,6 +2498,8 @@ Dropzone("Label")
 <div class="ref-card" markdown>
 
 ### `Ellipse`
+
+An ellipse filling its frame; .fill(…), .stroke(…)
 
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;ellipse&quot;</code></p>
 
@@ -2409,6 +2527,8 @@ EmptyState("Title")
 
 ### `FloatingActionButton`
 
+The screen's main action floating over the content: FloatingActionButton("plus", label:)
+
 <p class="ref-props">role <code>fab</code> · arguments <code>icon</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2421,6 +2541,8 @@ FloatingActionButton("star")
 
 ### `Form`
 
+SwiftUI's Form: grouped Sections of controls, as a settings screen
+
 <p class="ref-props">role <code>form</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2432,6 +2554,8 @@ Form() { TextField("Name"); Toggle("Notifications", isOn: true) }
 <div class="ref-card ref-card--wide" markdown>
 
 ### `FunnelChart`
+
+Stages that narrow down: FunnelChart(values: [..], labels: [..])
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;funnel&quot;</code></p>
 
@@ -2459,6 +2583,8 @@ Gantt(tasks: [("Design", 0, 3), ("Build", 2, 5)])
 
 ### `Gauge`
 
+A value within a range: Gauge(value: 0.7, label:, currentValueLabel:)
+
 <p class="ref-props">role <code>progress</code> · arguments <code>value</code> · defaults <code>variant: &quot;gauge&quot;</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2470,6 +2596,8 @@ Gauge(60)
 <div class="ref-card ref-card--wide" markdown>
 
 ### `GaugeChart`
+
+A dial for one value: GaugeChart(value: 72, unit: "%")
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;gauge&quot;</code></p>
 
@@ -2497,6 +2625,8 @@ Grid() { Text("Content"); Button("Action") }
 
 ### `GridRow`
 
+A row of a Grid: GridRow { Text("Name"); Text("Size") }, one cell per child
+
 <p class="ref-props">role <code>gridrow</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2509,6 +2639,8 @@ GridRow() { Text("Content"); Button("Action") }
 
 ### `Group`
 
+Groups views without drawing anything: its children are laid out by the enclosing container
+
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2520,6 +2652,8 @@ Group() { Text("Content"); Button("Action") }
 <div class="ref-card" markdown>
 
 ### `GroupBox`
+
+SwiftUI's GroupBox: a titled box around related content: GroupBox("Settings") { … }
 
 <p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
 
@@ -2547,6 +2681,8 @@ HStack() { Text("Content"); Button("Action") }
 
 ### `Heatmap`
 
+A grid of cells shaded by value: Heatmap(matrix: [[..], …], labels:, yLabels:)
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;heatmap&quot;</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2559,6 +2695,8 @@ Heatmap(matrix: [[1, 4, 2, 5, 3], [3, 6, 4, 2, 5], [5, 2, 7, 3, 1]], labels: ["M
 
 ### `Histogram`
 
+Counts by bin: Histogram(values: [..], labels: [..], xLabel:)
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;histogram&quot;</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2570,6 +2708,8 @@ Histogram(values: [2, 6, 11, 14, 9, 4], labels: ["0", "10", "20", "30", "40", "5
 <div class="ref-card" markdown>
 
 ### `Icon`
+
+A symbol on its own: Icon("star") — an icon name of the pack, or a core icon name
 
 <p class="ref-props">role <code>icon</code> · arguments <code>name</code></p>
 
@@ -2611,6 +2751,8 @@ KanbanCard("Title")
 
 ### `LabeledContent`
 
+A label and its value on one row: LabeledContent("Version", value: "2.1")
+
 <p class="ref-props">role <code>labeled</code> · arguments <code>label</code>, <code>value</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2623,6 +2765,8 @@ LabeledContent("Label", "Value") { Text("Content"); Button("Action") }
 
 ### `LazyHGrid`
 
+SwiftUI's grid that fills its rows first and grows sideways (rows: [GridItem]); drawn as a grid of its children
+
 <p class="ref-props">role <code>grid</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2634,6 +2778,8 @@ LazyHGrid() { Text("Content"); Button("Action") }
 <div class="ref-card" markdown>
 
 ### `LazyHStack`
+
+A horizontal stack that SwiftUI builds lazily; drawn like HStack. spacing:, alignment:
 
 <p class="ref-props">role <code>hstack</code></p>
 
@@ -2661,6 +2807,8 @@ LazyVGrid() { Text("Content"); Button("Action") }
 
 ### `LazyVStack`
 
+A vertical stack that SwiftUI builds lazily; drawn like VStack. spacing:, alignment:
+
 <p class="ref-props">role <code>vstack</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2672,6 +2820,8 @@ LazyVStack() { Text("Content"); Button("Action") }
 <div class="ref-card ref-card--wide" markdown>
 
 ### `LineChart`
+
+A line chart: LineChart(values: [..], labels: [..], title:) or series:
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;line&quot;</code></p>
 
@@ -2699,6 +2849,8 @@ List() { Text("First item"); Text("Second item") }
 
 ### `ListItem`
 
+A row of a List: ListItem("Title", subtitle:, detail:, systemImage:)
+
 <p class="ref-props">role <code>listitem</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2725,6 +2877,8 @@ Map().frame(width: 160, height: 96)
 
 ### `Menu`
 
+A button that opens a menu of commands: Menu("Sort", open: true) { MenuItem(…) }
+
 <p class="ref-props">role <code>menu</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2736,6 +2890,8 @@ Menu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
 <div class="ref-card" markdown>
 
 ### `MenuItem`
+
+A command of a Menu: MenuItem("Rename", systemImage:, shortcut:, destructive:)
 
 <p class="ref-props">role <code>menuitem</code> · arguments <code>label</code></p>
 
@@ -2763,6 +2919,8 @@ MessageBubble("Running ten minutes late because the train stopped outside the st
 
 ### `NavItem`
 
+An entry of a Sidebar: NavItem("Inbox", systemImage: "tray", badge: 3).selected()
+
 <p class="ref-props">role <code>navitem</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2774,6 +2932,8 @@ NavItem("Label")
 <div class="ref-card" markdown>
 
 ### `NavigationLink`
+
+A row that opens another screen, a chevron at its end: NavigationLink("Account") { … }
 
 <p class="ref-props">role <code>listitem</code> · arguments <code>title</code> · defaults <code>chevron: True</code></p>
 
@@ -2823,6 +2983,8 @@ NavigationStack() { Text("Content"); Button("Action") }
 
 ### `NavigationView`
 
+SwiftUI's older navigation container (NavigationStack replaces it); the content's .navigationTitle forms the bar
+
 <p class="ref-props">role <code>navstack</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2848,6 +3010,8 @@ Picker("Size", selection: "Medium") { Text("Small"); Text("Medium"); Text("Large
 <div class="ref-card ref-card--wide" markdown>
 
 ### `PieChart`
+
+A pie chart: PieChart(values: [..], labels: [..])
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;pie&quot;</code></p>
 
@@ -2903,6 +3067,8 @@ ProgressView("Label")
 
 ### `RadarChart`
 
+Values on spokes around a centre: RadarChart(values: [..], labels: [..])
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;radar&quot;</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2914,6 +3080,8 @@ RadarChart(values: [4, 3, 5, 2, 4], labels: ["Speed", "Power", "Range", "Cost", 
 <div class="ref-card" markdown>
 
 ### `RadioButton`
+
+One choice of a set, a filled circle when chosen: RadioButton("Monthly", checked: true)
 
 <p class="ref-props">role <code>radio</code> · arguments <code>label</code></p>
 
@@ -2927,6 +3095,8 @@ RadioButton("Label")
 
 ### `Rating`
 
+Stars for a score: Rating(value: 4) of max: (5)
+
 <p class="ref-props">role <code>rating</code> · arguments <code>value</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2939,6 +3109,8 @@ Rating(60)
 
 ### `Rectangle`
 
+A filled rectangle shape; .fill(…), .stroke(…), .frame(…)
+
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;rectangle&quot;</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -2950,6 +3122,8 @@ Rectangle().frame(width: 160, height: 96)
 <div class="ref-card" markdown>
 
 ### `RoundedRectangle`
+
+A rectangle with rounded corners: RoundedRectangle(cornerRadius: 8)
 
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;rounded&quot;</code></p>
 
@@ -2977,6 +3151,8 @@ Row("Title")
 
 ### `ScatterChart`
 
+Points on two axes: ScatterChart(points: [[x, y], …], xLabel:, yLabel:)
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;scatter&quot;</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -3003,6 +3179,8 @@ Schedule()
 
 ### `ScrollView`
 
+A scrolling region: ScrollView(.horizontal) { … }; the default axis is vertical
+
 <p class="ref-props">role <code>scroll</code> · arguments <code>axes</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -3014,6 +3192,8 @@ ScrollView() { Text("Content"); Button("Action") }
 <div class="ref-card" markdown>
 
 ### `SearchField`
+
+A text field with a magnifier for searching: SearchField("Search", text:)
 
 <p class="ref-props">role <code>textfield</code> · arguments <code>placeholder</code> · defaults <code>kind: &quot;search&quot;</code></p>
 
@@ -3041,6 +3221,8 @@ Section("Title") { Text("First item"); Text("Second item") }
 
 ### `SecureField`
 
+A text field whose text is hidden: SecureField("Password", text: "secret")
+
 <p class="ref-props">role <code>textfield</code> · arguments <code>placeholder</code> · defaults <code>kind: &quot;password&quot;</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -3067,6 +3249,8 @@ SelectionRect()
 
 ### `Sheet`
 
+A modal sheet over the screen: Sheet("New reminder", message:, actions: { … }) { … }
+
 <p class="ref-props">role <code>dialog</code> · arguments <code>title</code> · defaults <code>variant: &quot;sheet&quot;</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -3081,6 +3265,8 @@ Sheet("New reminder", message: "It is added to your Today list.", actions: { But
 <div class="ref-card ref-card--wide" markdown>
 
 ### `Sidebar`
+
+A navigation column beside the content: Sidebar("Mail") { NavItem(…) } header: footer:
 
 <p class="ref-props">role <code>sidebar</code> · arguments <code>title</code></p>
 
@@ -3122,6 +3308,8 @@ Slider()
 
 ### `Spacer`
 
+Flexible space that pushes its neighbours apart along a stack's axis; minLength:
+
 <p class="ref-props">role <code>spacer</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -3133,6 +3321,8 @@ Spacer()
 <div class="ref-card ref-card--wide" markdown>
 
 ### `Sparkline`
+
+A small line without axes, for inline trends: Sparkline([3, 5, 4, 6])
 
 <p class="ref-props">role <code>chart</code> · arguments <code>values</code> · defaults <code>kind: &quot;sparkline&quot;</code></p>
 
@@ -3174,6 +3364,8 @@ Stat("Label", 60)
 
 ### `Stepper`
 
+A value with − and + buttons: Stepper("Quantity", value: 2)
+
 <p class="ref-props">role <code>stepper</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -3185,6 +3377,8 @@ Stepper("Label")
 <div class="ref-card" markdown>
 
 ### `Steps`
+
+The steps of a process, the current one marked: Steps(["Cart", "Address", "Pay"], current: 1)
 
 <p class="ref-props">role <code>steps</code> · arguments <code>steps</code></p>
 
@@ -3258,6 +3452,8 @@ TableColumn("Title")
 
 ### `TableRow`
 
+A row of a Table: TableRow { Text("…"); Text("…") }, one cell per child
+
 <p class="ref-props">role <code>tablerow</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -3269,6 +3465,8 @@ TableRow() { Text("Ana Lima"); Text("Active") }
 <div class="ref-card ref-card--wide" markdown>
 
 ### `Tabs`
+
+A row of tabs, one selected: Tabs(["Overview", "Activity"], selection: "Overview")
 
 <p class="ref-props">role <code>tabs</code> · arguments <code>items</code> · defaults <code>placement: &quot;top&quot;</code></p>
 
@@ -3282,6 +3480,8 @@ Tabs(["One", "Two", "Three"]) { Text("First tab").tabItem { Text("One") }; Text(
 
 ### `Tag`
 
+A label for a category or keyword: Tag("bug") — a Chip under another name
+
 <p class="ref-props">role <code>chip</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -3293,6 +3493,8 @@ Tag("Label")
 <div class="ref-card" markdown>
 
 ### `TextEditor`
+
+A multi-line text area: TextEditor(text: "…")
 
 <p class="ref-props">role <code>textfield</code> · arguments <code>text</code> · defaults <code>kind: &quot;multiline&quot;</code></p>
 
@@ -3320,6 +3522,8 @@ TextField("Placeholder")
 
 ### `Toast`
 
+A brief message over the content: Toast("Message sent", description:, action: "Undo")
+
 <p class="ref-props">role <code>toast</code> · arguments <code>message</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -3346,6 +3550,8 @@ Toggle("Label")
 
 ### `Toolbar`
 
+A row of tool buttons: Toolbar { Button(…); Divider(); Button(…) }
+
 <p class="ref-props">role <code>toolbar</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -3371,6 +3577,8 @@ ToolbarItem() { Text("Content"); Button("Action") }
 <div class="ref-card" markdown>
 
 ### `ToolbarItemGroup`
+
+Several toolbar items at one placement: ToolbarItemGroup(placement: .bottomBar) { … }
 
 <p class="ref-props">role <code>toolbaritem</code></p>
 
@@ -3412,6 +3620,8 @@ TreeItem("Label")
 
 ### `Treemap`
 
+Rectangles sized by value: Treemap(values: [..], labels: [..])
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;treemap&quot;</code></p>
 
 ```mockitdown pack="primer" device="fit" source="true"
@@ -3451,6 +3661,8 @@ VideoPlayer().frame(width: 160, height: 96)
 <div class="ref-card ref-card--wide" markdown>
 
 ### `Whiteboard`
+
+A dotted board for free placement: place children with .position(x:y:); grid: .lines\|.dots
 
 <p class="ref-props">role <code>canvas</code> · defaults <code>grid: &quot;dots&quot;</code></p>
 

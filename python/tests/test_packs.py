@@ -169,6 +169,16 @@ class PackTests(unittest.TestCase):
         css = stylesheet(None)
         self.assertGreater(len(css), 1000)
 
+    def test_every_element_has_a_doc_line(self):
+        """R-PACK-008.C4, TC-1 step 7: every element of every pack, the base pack and the hidden ones too, says in
+        its doc line what it is in its framework; the reference and the Reference pages show it."""
+        import json
+        for path in sorted(SHARED_PACKS.glob("*/pack.json")):
+            pack = json.loads(path.read_text(encoding="utf-8"))
+            missing = [n for n, el in pack.get("elements", {}).items() if not str(el.get("doc", "")).strip()]
+            with self.subTest(pack=pack["id"]):
+                self.assertEqual(missing, [])
+
 
 #: R-PACK-008: the listed packs (C1, C7, C8) are those of tools/pack_groups.py; the hidden ones are named here.
 LISTED_PACKS = set(LISTED)

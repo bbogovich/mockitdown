@@ -526,6 +526,8 @@ HStack(alignment: .top, spacing: 24) {
 
 ### `Accordion`
 
+A titled section that expands to show its content: Accordion("Shipping", expanded: true) { … }
+
 <p class="ref-props">role <code>accordion</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -537,6 +539,8 @@ Accordion("Title") { Text("Content"); Button("Action") }
 <div class="ref-card ref-card--wide" markdown>
 
 ### `Alert`
+
+A short modal alert with a title, a message and its buttons: Alert("Delete?", message:, actions: { … })
 
 <p class="ref-props">role <code>dialog</code> · arguments <code>title</code> · defaults <code>variant: &quot;alert&quot;</code></p>
 
@@ -550,6 +554,8 @@ Alert("Delete this draft?", message: "The draft and its attachments will be remo
 
 ### `AppBar`
 
+A bar across the top of a screen with its title and actions: AppBar("Inbox", leading:, trailing:)
+
 <p class="ref-props">role <code>appbar</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -561,6 +567,8 @@ AppBar("Title") { Text("Content"); Button("Action") }
 <div class="ref-card ref-card--wide" markdown>
 
 ### `AreaChart`
+
+An area chart: AreaChart(values: [..], labels: [..], title:) or series:
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;area&quot;</code></p>
 
@@ -574,6 +582,8 @@ AreaChart(values: [12, 18, 15, 24, 21, 30], labels: ["Jan", "Feb", "Mar", "Apr",
 
 ### `AsyncImage`
 
+An image loaded from a URL: AsyncImage(url: "https://…"); drawn as its image or a placeholder
+
 <p class="ref-props">role <code>image</code> · arguments <code>url</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -585,6 +595,8 @@ AsyncImage().frame(width: 160, height: 96)
 <div class="ref-card" markdown>
 
 ### `Avatar`
+
+A person's picture, or their initials in a circle: Avatar("Ana Lima", image:, status:)
 
 <p class="ref-props">role <code>avatar</code> · arguments <code>name</code></p>
 
@@ -598,6 +610,8 @@ Avatar("Ana Lima")
 
 ### `Badge`
 
+A small count or label: Badge("New") or Badge(3); .badge(3) puts one on another view
+
 <p class="ref-props">role <code>badge</code> · arguments <code>text</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -610,6 +624,8 @@ Badge("Text")
 
 ### `Banner`
 
+A message across the content: Banner("Update available", description:, severity: "warning")
+
 <p class="ref-props">role <code>alert</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -621,6 +637,8 @@ Banner("Title")
 <div class="ref-card ref-card--wide" markdown>
 
 ### `BarChart`
+
+A bar chart: BarChart(values: [..], labels: [..], title:) or series: [[..], [..]]
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;bar&quot;</code></p>
 
@@ -662,6 +680,8 @@ BoardColumn("Title") { KanbanCard("Write copy"); KanbanCard("Review") }
 
 ### `Breadcrumb`
 
+The path to the current page: Breadcrumb(["Home", "Projects", "Atlas"])
+
 <p class="ref-props">role <code>breadcrumb</code> · arguments <code>items</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -673,6 +693,8 @@ Breadcrumb(["One", "Two", "Three"])
 <div class="ref-card ref-card--wide" markdown>
 
 ### `BubbleChart`
+
+Points sized by a third value: BubbleChart(points: [[x, y, size], …])
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;bubble&quot;</code></p>
 
@@ -700,6 +722,8 @@ Button("Label")
 
 ### `Calendar`
 
+A month of days with one selected: Calendar(selection: "2026-11-23") · range:, events:
+
 <p class="ref-props">role <code>calendar</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -725,6 +749,8 @@ Callout(1, "Text")
 <div class="ref-card ref-card--wide" markdown>
 
 ### `CandlestickChart`
+
+Open, high, low and close per period: CandlestickChart(points: [[o, h, l, c], …], labels:)
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;candlestick&quot;</code></p>
 
@@ -752,6 +778,8 @@ Canvas() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
 
 ### `Capsule`
 
+A rectangle whose short sides are half-circles; .fill(…), .frame(…)
+
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;capsule&quot;</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -763,6 +791,8 @@ Capsule().frame(width: 160, height: 96)
 <div class="ref-card" markdown>
 
 ### `Card`
+
+A framed group of content: Card("Title", subtitle:) { … } footer: { … }
 
 <p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
 
@@ -790,6 +820,8 @@ Chart(values: [42, 58, 35, 64], labels: ["Q1", "Q2", "Q3", "Q4"])
 
 ### `Checkbox`
 
+A box to tick: Checkbox("Remember me", checked: true)
+
 <p class="ref-props">role <code>checkbox</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -801,6 +833,8 @@ Checkbox("Label")
 <div class="ref-card" markdown>
 
 ### `Chip`
+
+A compact item for a choice, filter or entity: Chip("Design", systemImage:, removable: true)
 
 <p class="ref-props">role <code>chip</code> · arguments <code>label</code></p>
 
@@ -814,6 +848,8 @@ Chip("Label")
 
 ### `Circle`
 
+A circle filling the smaller side of its frame; .fill(…), .stroke(…)
+
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;circle&quot;</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -825,6 +861,8 @@ Circle().frame(width: 160, height: 96)
 <div class="ref-card ref-card--wide" markdown>
 
 ### `CodeBlock`
+
+Code in a monospaced block: CodeBlock("let x = 1", language: "swift", lineNumbers: true)
 
 <p class="ref-props">role <code>code</code> · arguments <code>code</code> · defaults <code>lineNumbers: False</code></p>
 
@@ -852,6 +890,8 @@ CodeEditor("let total = items.count")
 
 ### `Color`
 
+A colour as a view, filling the space it is given: Color(.blue) or Color("#0a84ff")
+
 <p class="ref-props">role <code>color</code> · arguments <code>color</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -877,6 +917,8 @@ ColorSwatches()
 <div class="ref-card ref-card--wide" markdown>
 
 ### `ComboChart`
+
+Bars and a line together: ComboChart(values: [[..], [..]], labels:, seriesNames:)
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;combo&quot;</code></p>
 
@@ -904,6 +946,8 @@ Comment("Text")
 
 ### `ControlGroup`
 
+Related controls joined into one group: ControlGroup { Button(…); Button(…) }
+
 <p class="ref-props">role <code>toolbar</code> · defaults <code>variant: &quot;group&quot;</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -930,6 +974,8 @@ DatePicker("Starts", selection: "2026-11-23")
 
 ### `Dialog`
 
+A modal dialog with a title, message, content and actions: Dialog("Rename", message:, actions: { … }) { … }
+
 <p class="ref-props">role <code>dialog</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -941,6 +987,8 @@ Dialog("Rename file", message: "Enter a new name for the report.", actions: { Bu
 <div class="ref-card" markdown>
 
 ### `DisclosureGroup`
+
+A row with a disclosure triangle that shows or hides its content: DisclosureGroup("Advanced", isExpanded: true) { … }
 
 <p class="ref-props">role <code>accordion</code> · arguments <code>title</code></p>
 
@@ -954,6 +1002,8 @@ DisclosureGroup("Title") { Text("Content"); Button("Action") }
 
 ### `Divider`
 
+A thin rule: horizontal in a VStack or a list, vertical in an HStack
+
 <p class="ref-props">role <code>divider</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -965,6 +1015,8 @@ Divider()
 <div class="ref-card ref-card--wide" markdown>
 
 ### `DonutChart`
+
+A ring chart: DonutChart(values: [..], labels: [..], centerLabel:)
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;donut&quot;</code></p>
 
@@ -978,6 +1030,8 @@ DonutChart(values: [45, 30, 25], labels: ["Direct", "Search", "Social"])
 
 ### `Dropzone`
 
+An area to drop files on: Dropzone("Drop files here", description:, systemImage:)
+
 <p class="ref-props">role <code>dropzone</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -989,6 +1043,8 @@ Dropzone("Label")
 <div class="ref-card" markdown>
 
 ### `Ellipse`
+
+An ellipse filling its frame; .fill(…), .stroke(…)
 
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;ellipse&quot;</code></p>
 
@@ -1016,6 +1072,8 @@ EmptyState("Title")
 
 ### `FloatingActionButton`
 
+The screen's main action floating over the content: FloatingActionButton("plus", label:)
+
 <p class="ref-props">role <code>fab</code> · arguments <code>icon</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1028,6 +1086,8 @@ FloatingActionButton("star")
 
 ### `Form`
 
+SwiftUI's Form: grouped Sections of controls, as a settings screen
+
 <p class="ref-props">role <code>form</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1039,6 +1099,8 @@ Form() { TextField("Name"); Toggle("Notifications", isOn: true) }
 <div class="ref-card ref-card--wide" markdown>
 
 ### `FunnelChart`
+
+Stages that narrow down: FunnelChart(values: [..], labels: [..])
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;funnel&quot;</code></p>
 
@@ -1066,6 +1128,8 @@ Gantt(tasks: [("Design", 0, 3), ("Build", 2, 5)])
 
 ### `Gauge`
 
+A value within a range: Gauge(value: 0.7, label:, currentValueLabel:)
+
 <p class="ref-props">role <code>progress</code> · arguments <code>value</code> · defaults <code>variant: &quot;gauge&quot;</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1077,6 +1141,8 @@ Gauge(60)
 <div class="ref-card ref-card--wide" markdown>
 
 ### `GaugeChart`
+
+A dial for one value: GaugeChart(value: 72, unit: "%")
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;gauge&quot;</code></p>
 
@@ -1104,6 +1170,8 @@ Grid() { Text("Content"); Button("Action") }
 
 ### `GridRow`
 
+A row of a Grid: GridRow { Text("Name"); Text("Size") }, one cell per child
+
 <p class="ref-props">role <code>gridrow</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1116,6 +1184,8 @@ GridRow() { Text("Content"); Button("Action") }
 
 ### `Group`
 
+Groups views without drawing anything: its children are laid out by the enclosing container
+
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1127,6 +1197,8 @@ Group() { Text("Content"); Button("Action") }
 <div class="ref-card" markdown>
 
 ### `GroupBox`
+
+SwiftUI's GroupBox: a titled box around related content: GroupBox("Settings") { … }
 
 <p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
 
@@ -1154,6 +1226,8 @@ HStack() { Text("Content"); Button("Action") }
 
 ### `Heatmap`
 
+A grid of cells shaded by value: Heatmap(matrix: [[..], …], labels:, yLabels:)
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;heatmap&quot;</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1165,6 +1239,8 @@ Heatmap(matrix: [[1, 4, 2, 5, 3], [3, 6, 4, 2, 5], [5, 2, 7, 3, 1]], labels: ["M
 <div class="ref-card ref-card--wide" markdown>
 
 ### `Histogram`
+
+Counts by bin: Histogram(values: [..], labels: [..], xLabel:)
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;histogram&quot;</code></p>
 
@@ -1178,6 +1254,8 @@ Histogram(values: [2, 6, 11, 14, 9, 4], labels: ["0", "10", "20", "30", "40", "5
 
 ### `Icon`
 
+A symbol on its own: Icon("star") — an icon name of the pack, or a core icon name
+
 <p class="ref-props">role <code>icon</code> · arguments <code>name</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1189,6 +1267,8 @@ Icon("star")
 <div class="ref-card" markdown>
 
 ### `IconButton`
+
+A button with only an icon: IconButton("trash"); give it a label: for its accessible name
 
 <p class="ref-props">role <code>button</code> · arguments <code>icon</code> · defaults <code>iconOnly: True</code></p>
 
@@ -1258,6 +1338,8 @@ Label("Title")
 
 ### `LabeledContent`
 
+A label and its value on one row: LabeledContent("Version", value: "2.1")
+
 <p class="ref-props">role <code>labeled</code> · arguments <code>label</code>, <code>value</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1270,6 +1352,8 @@ LabeledContent("Label", "Value") { Text("Content"); Button("Action") }
 
 ### `LazyHGrid`
 
+SwiftUI's grid that fills its rows first and grows sideways (rows: [GridItem]); drawn as a grid of its children
+
 <p class="ref-props">role <code>grid</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1281,6 +1365,8 @@ LazyHGrid() { Text("Content"); Button("Action") }
 <div class="ref-card" markdown>
 
 ### `LazyHStack`
+
+A horizontal stack that SwiftUI builds lazily; drawn like HStack. spacing:, alignment:
 
 <p class="ref-props">role <code>hstack</code></p>
 
@@ -1308,6 +1394,8 @@ LazyVGrid() { Text("Content"); Button("Action") }
 
 ### `LazyVStack`
 
+A vertical stack that SwiftUI builds lazily; drawn like VStack. spacing:, alignment:
+
 <p class="ref-props">role <code>vstack</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1320,6 +1408,8 @@ LazyVStack() { Text("Content"); Button("Action") }
 
 ### `LineChart`
 
+A line chart: LineChart(values: [..], labels: [..], title:) or series:
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;line&quot;</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1331,6 +1421,8 @@ LineChart(values: [18, 22, 19, 27, 25, 31], labels: ["Jan", "Feb", "Mar", "Apr",
 <div class="ref-card" markdown>
 
 ### `Link`
+
+A text link: Link("Docs", destination: "https://…")
 
 <p class="ref-props">role <code>link</code> · arguments <code>label</code>, <code>destination</code></p>
 
@@ -1358,6 +1450,8 @@ List() { Text("First item"); Text("Second item") }
 
 ### `ListItem`
 
+A row of a List: ListItem("Title", subtitle:, detail:, systemImage:)
+
 <p class="ref-props">role <code>listitem</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1384,6 +1478,8 @@ Map().frame(width: 160, height: 96)
 
 ### `Menu`
 
+A button that opens a menu of commands: Menu("Sort", open: true) { MenuItem(…) }
+
 <p class="ref-props">role <code>menu</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1395,6 +1491,8 @@ Menu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
 <div class="ref-card" markdown>
 
 ### `MenuItem`
+
+A command of a Menu: MenuItem("Rename", systemImage:, shortcut:, destructive:)
 
 <p class="ref-props">role <code>menuitem</code> · arguments <code>label</code></p>
 
@@ -1422,6 +1520,8 @@ MessageBubble("Running ten minutes late because the train stopped outside the st
 
 ### `NavItem`
 
+An entry of a Sidebar: NavItem("Inbox", systemImage: "tray", badge: 3).selected()
+
 <p class="ref-props">role <code>navitem</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1433,6 +1533,8 @@ NavItem("Label")
 <div class="ref-card" markdown>
 
 ### `NavigationLink`
+
+A row that opens another screen, a chevron at its end: NavigationLink("Account") { … }
 
 <p class="ref-props">role <code>listitem</code> · arguments <code>title</code> · defaults <code>chevron: True</code></p>
 
@@ -1482,6 +1584,8 @@ NavigationStack() { Text("Content"); Button("Action") }
 
 ### `NavigationView`
 
+SwiftUI's older navigation container (NavigationStack replaces it); the content's .navigationTitle forms the bar
+
 <p class="ref-props">role <code>navstack</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1493,6 +1597,8 @@ NavigationView() { Text("Content"); Button("Action") }
 <div class="ref-card" markdown>
 
 ### `Pagination`
+
+Page links: Pagination(count: 10, page: 2)
 
 <p class="ref-props">role <code>pagination</code></p>
 
@@ -1519,6 +1625,8 @@ Picker("Size", selection: "Medium") { Text("Small"); Text("Medium"); Text("Large
 <div class="ref-card ref-card--wide" markdown>
 
 ### `PieChart`
+
+A pie chart: PieChart(values: [..], labels: [..])
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;pie&quot;</code></p>
 
@@ -1574,6 +1682,8 @@ ProgressView("Label")
 
 ### `RadarChart`
 
+Values on spokes around a centre: RadarChart(values: [..], labels: [..])
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;radar&quot;</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1585,6 +1695,8 @@ RadarChart(values: [4, 3, 5, 2, 4], labels: ["Speed", "Power", "Range", "Cost", 
 <div class="ref-card" markdown>
 
 ### `RadioButton`
+
+One choice of a set, a filled circle when chosen: RadioButton("Monthly", checked: true)
 
 <p class="ref-props">role <code>radio</code> · arguments <code>label</code></p>
 
@@ -1598,6 +1710,8 @@ RadioButton("Label")
 
 ### `RadioGroup`
 
+A set of RadioButtons of which one is chosen: RadioGroup("Plan", options: [..], selection:)
+
 <p class="ref-props">role <code>radiogroup</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1609,6 +1723,8 @@ RadioGroup("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
 <div class="ref-card" markdown>
 
 ### `Rating`
+
+Stars for a score: Rating(value: 4) of max: (5)
 
 <p class="ref-props">role <code>rating</code> · arguments <code>value</code></p>
 
@@ -1622,6 +1738,8 @@ Rating(60)
 
 ### `Rectangle`
 
+A filled rectangle shape; .fill(…), .stroke(…), .frame(…)
+
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;rectangle&quot;</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1633,6 +1751,8 @@ Rectangle().frame(width: 160, height: 96)
 <div class="ref-card" markdown>
 
 ### `RoundedRectangle`
+
+A rectangle with rounded corners: RoundedRectangle(cornerRadius: 8)
 
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;rounded&quot;</code></p>
 
@@ -1660,6 +1780,8 @@ Row("Title")
 
 ### `ScatterChart`
 
+Points on two axes: ScatterChart(points: [[x, y], …], xLabel:, yLabel:)
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;scatter&quot;</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1686,6 +1808,8 @@ Schedule()
 
 ### `ScrollView`
 
+A scrolling region: ScrollView(.horizontal) { … }; the default axis is vertical
+
 <p class="ref-props">role <code>scroll</code> · arguments <code>axes</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1697,6 +1821,8 @@ ScrollView() { Text("Content"); Button("Action") }
 <div class="ref-card" markdown>
 
 ### `SearchField`
+
+A text field with a magnifier for searching: SearchField("Search", text:)
 
 <p class="ref-props">role <code>textfield</code> · arguments <code>placeholder</code> · defaults <code>kind: &quot;search&quot;</code></p>
 
@@ -1724,6 +1850,8 @@ Section("Title") { Text("First item"); Text("Second item") }
 
 ### `SecureField`
 
+A text field whose text is hidden: SecureField("Password", text: "secret")
+
 <p class="ref-props">role <code>textfield</code> · arguments <code>placeholder</code> · defaults <code>kind: &quot;password&quot;</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1735,6 +1863,8 @@ SecureField("Placeholder")
 <div class="ref-card" markdown>
 
 ### `SegmentedControl`
+
+A row of joined segments of which one is chosen: SegmentedControl(["Day", "Week"], selection: "Day")
 
 <p class="ref-props">role <code>segmented</code> · arguments <code>items</code></p>
 
@@ -1762,6 +1892,8 @@ SelectionRect()
 
 ### `Sheet`
 
+A modal sheet over the screen: Sheet("New reminder", message:, actions: { … }) { … }
+
 <p class="ref-props">role <code>dialog</code> · arguments <code>title</code> · defaults <code>variant: &quot;sheet&quot;</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1776,6 +1908,8 @@ Sheet("New reminder", message: "It is added to your Today list.", actions: { But
 <div class="ref-card ref-card--wide" markdown>
 
 ### `Sidebar`
+
+A navigation column beside the content: Sidebar("Mail") { NavItem(…) } header: footer:
 
 <p class="ref-props">role <code>sidebar</code> · arguments <code>title</code></p>
 
@@ -1817,6 +1951,8 @@ Slider()
 
 ### `Spacer`
 
+Flexible space that pushes its neighbours apart along a stack's axis; minLength:
+
 <p class="ref-props">role <code>spacer</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1828,6 +1964,8 @@ Spacer()
 <div class="ref-card ref-card--wide" markdown>
 
 ### `Sparkline`
+
+A small line without axes, for inline trends: Sparkline([3, 5, 4, 6])
 
 <p class="ref-props">role <code>chart</code> · arguments <code>values</code> · defaults <code>kind: &quot;sparkline&quot;</code></p>
 
@@ -1869,6 +2007,8 @@ Stat("Label", 60)
 
 ### `Stepper`
 
+A value with − and + buttons: Stepper("Quantity", value: 2)
+
 <p class="ref-props">role <code>stepper</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1880,6 +2020,8 @@ Stepper("Label")
 <div class="ref-card" markdown>
 
 ### `Steps`
+
+The steps of a process, the current one marked: Steps(["Cart", "Address", "Pay"], current: 1)
 
 <p class="ref-props">role <code>steps</code> · arguments <code>steps</code></p>
 
@@ -1967,6 +2109,8 @@ TableColumn("Title")
 
 ### `TableRow`
 
+A row of a Table: TableRow { Text("…"); Text("…") }, one cell per child
+
 <p class="ref-props">role <code>tablerow</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1979,6 +2123,8 @@ TableRow() { Text("Ana Lima"); Text("Active") }
 
 ### `Tabs`
 
+A row of tabs, one selected: Tabs(["Overview", "Activity"], selection: "Overview")
+
 <p class="ref-props">role <code>tabs</code> · arguments <code>items</code> · defaults <code>placement: &quot;top&quot;</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -1990,6 +2136,8 @@ Tabs(["One", "Two", "Three"]) { Text("First tab").tabItem { Text("One") }; Text(
 <div class="ref-card" markdown>
 
 ### `Tag`
+
+A label for a category or keyword: Tag("bug") — a Chip under another name
 
 <p class="ref-props">role <code>chip</code> · arguments <code>label</code></p>
 
@@ -2031,6 +2179,8 @@ Text("Content")
 
 ### `TextEditor`
 
+A multi-line text area: TextEditor(text: "…")
+
 <p class="ref-props">role <code>textfield</code> · arguments <code>text</code> · defaults <code>kind: &quot;multiline&quot;</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -2056,6 +2206,8 @@ TextField("Placeholder")
 <div class="ref-card ref-card--wide" markdown>
 
 ### `Timeline`
+
+Events down a line: Timeline { TimelineItem("Shipped", time:) … }
 
 <p class="ref-props">role <code>timeline</code></p>
 
@@ -2083,6 +2235,8 @@ TimelineItem("Title")
 
 ### `Toast`
 
+A brief message over the content: Toast("Message sent", description:, action: "Undo")
+
 <p class="ref-props">role <code>toast</code> · arguments <code>message</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -2108,6 +2262,8 @@ Toggle("Label")
 <div class="ref-card" markdown>
 
 ### `Toolbar`
+
+A row of tool buttons: Toolbar { Button(…); Divider(); Button(…) }
 
 <p class="ref-props">role <code>toolbar</code></p>
 
@@ -2135,6 +2291,8 @@ ToolbarItem() { Text("Content"); Button("Action") }
 
 ### `ToolbarItemGroup`
 
+Several toolbar items at one placement: ToolbarItemGroup(placement: .bottomBar) { … }
+
 <p class="ref-props">role <code>toolbaritem</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -2146,6 +2304,8 @@ ToolbarItemGroup() { Text("Content"); Button("Action") }
 <div class="ref-card" markdown>
 
 ### `Tooltip`
+
+A short hint shown beside the view it wraps: Tooltip("Share") { Button(…) }
 
 <p class="ref-props">role <code>tooltip</code> · arguments <code>text</code></p>
 
@@ -2187,6 +2347,8 @@ TreeItem("Label")
 
 ### `Treemap`
 
+Rectangles sized by value: Treemap(values: [..], labels: [..])
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;treemap&quot;</code></p>
 
 ```mockitdown pack="qnx-photon" device="fit" source="true"
@@ -2226,6 +2388,8 @@ VideoPlayer().frame(width: 160, height: 96)
 <div class="ref-card ref-card--wide" markdown>
 
 ### `Whiteboard`
+
+A dotted board for free placement: place children with .position(x:y:); grid: .lines\|.dots
 
 <p class="ref-props">role <code>canvas</code> · defaults <code>grid: &quot;dots&quot;</code></p>
 

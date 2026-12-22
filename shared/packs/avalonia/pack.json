@@ -460,10 +460,12 @@
       "doc": "Hosts one piece of content"
     },
     "ContentPresenter": {
-      "role": "group"
+      "role": "group",
+      "doc": "ContentPresenter: shows a content object through its data template; draws its child"
     },
     "Decorator": {
-      "role": "group"
+      "role": "group",
+      "doc": "Decorator: a base control holding one child (Border is one); draws its child"
     },
     "TransitioningContentControl": {
       "role": "group",
@@ -503,13 +505,15 @@
       "role": "vstack",
       "defaults": {
         "alignment": "stretch"
-      }
+      },
+      "doc": "VirtualizingStackPanel: a StackPanel that creates only the visible items; children stack vertically"
     },
     "ReversibleStackPanel": {
       "role": "vstack",
       "defaults": {
         "alignment": "stretch"
-      }
+      },
+      "doc": "ReversibleStackPanel: a StackPanel that can lay out its children in reverse order; children stack vertically"
     },
     "DockPanel": {
       "role": "vstack",
@@ -543,14 +547,16 @@
       "doc": "Children overlap (Panel stacks them on top of each other)"
     },
     "RelativePanel": {
-      "role": "zstack"
+      "role": "zstack",
+      "doc": "RelativePanel: places children relative to the panel and to each other; drawn as overlapping layers"
     },
     "Viewbox": {
       "role": "zstack",
       "doc": "Scales its child (static)"
     },
     "LayoutTransformControl": {
-      "role": "group"
+      "role": "group",
+      "doc": "LayoutTransformControl: applies a transform (a rotation, a scale) to its child before layout; draws the child"
     },
     "Border": {
       "role": "vstack",
@@ -660,7 +666,8 @@
       ],
       "attrs": {
         "text": "content"
-      }
+      },
+      "doc": "AccessText: text whose access key follows an underscore: AccessText(\"_Save\")"
     },
     "Run": {
       "role": "text",
@@ -669,7 +676,8 @@
       ],
       "attrs": {
         "text": "content"
-      }
+      },
+      "doc": "Run: a span of text inside a TextBlock's Inlines: Run(\"Hello\")"
     },
     "PathIcon": {
       "role": "icon",
@@ -705,19 +713,22 @@
       "role": "shape",
       "defaults": {
         "shape": "ellipse"
-      }
+      },
+      "doc": "Ellipse: an ellipse shape filling its size; .fill(…), .stroke(…)"
     },
     "Rectangle": {
       "role": "shape",
       "defaults": {
         "shape": "rectangle"
-      }
+      },
+      "doc": "Rectangle: a rectangle shape; .fill(…), .stroke(…), .cornerRadius(…)"
     },
     "Path": {
       "role": "shape",
       "defaults": {
         "shape": "rectangle"
-      }
+      },
+      "doc": "Path: a shape drawn from geometry data; drawn as its bounding rectangle"
     },
     "Button": {
       "role": "button",
@@ -928,7 +939,8 @@
       "defaults": {
         "kind": "number",
         "trailingIcon": "chevron.up.down"
-      }
+      },
+      "doc": "ButtonSpinner: content with up and down spin buttons (NumericUpDown is built on it): ButtonSpinner(\"12\")"
     },
     "AutoCompleteBox": {
       "role": "select",
@@ -961,7 +973,8 @@
       ],
       "attrs": {
         "text": "content"
-      }
+      },
+      "doc": "ComboBoxItem: an item in a ComboBox's drop-down list"
     },
     "ListBox": {
       "role": "list",
@@ -1012,7 +1025,8 @@
       ],
       "attrs": {
         "header": "title"
-      }
+      },
+      "doc": "DataGridTextColumn: a DataGrid column of text cells: DataGridTextColumn(header: \"Name\")"
     },
     "TableView": {
       "role": "table",
@@ -1031,7 +1045,8 @@
       ],
       "attrs": {
         "header": "title"
-      }
+      },
+      "doc": "A column of 12.1's TableView: TableViewColumn(header: \"Name\")"
     },
     "DataGridCheckBoxColumn": {
       "role": "tablecolumn",
@@ -1040,7 +1055,8 @@
       ],
       "attrs": {
         "header": "title"
-      }
+      },
+      "doc": "DataGridCheckBoxColumn: a DataGrid column of check boxes: DataGridCheckBoxColumn(header: \"Done\")"
     },
     "DataGridTemplateColumn": {
       "role": "tablecolumn",
@@ -1049,7 +1065,8 @@
       ],
       "attrs": {
         "header": "title"
-      }
+      },
+      "doc": "DataGridTemplateColumn: a DataGrid column whose cells use a template"
     },
     "TabControl": {
       "role": "tabs",
@@ -1066,7 +1083,8 @@
       ],
       "attrs": {
         "header": "label"
-      }
+      },
+      "doc": "TabItem: a tab of a TabControl: TabItem(header: \"General\") { content }"
     },
     "TabStrip": {
       "role": "tabs",
@@ -1086,7 +1104,8 @@
       ],
       "attrs": {
         "content": "label"
-      }
+      },
+      "doc": "TabStripItem: a header of a TabStrip: TabStripItem(\"Recent\")"
     },
     "Expander": {
       "role": "accordion",
@@ -1203,7 +1222,8 @@
       ],
       "defaults": {
         "variant": "flyout"
-      }
+      },
+      "doc": "Popup: content in a layer above the window at a placement target: Popup(\"Title\") { … }, drawn as a flyout panel"
     },
     "ToolTip": {
       "role": "tooltip",
@@ -1284,13 +1304,15 @@
       ],
       "defaults": {
         "systemImage": "sun"
-      }
+      },
+      "doc": "ColorSpectrum: the two-dimensional colour area of a ColorView or ColorPicker; drawn as a placeholder"
     },
     "ColorSlider": {
       "role": "slider",
       "params": [
         "label"
-      ]
+      ],
+      "doc": "ColorSlider: a slider for one colour component (hue, saturation, alpha): ColorSlider(\"Hue\")"
     },
     "TextEditor": {
       "role": "code",
@@ -1365,7 +1387,8 @@
       }
     },
     "CommandBarSeparator": {
-      "role": "divider"
+      "role": "divider",
+      "doc": "CommandBarSeparator: a vertical line between groups of a CommandBar's commands"
     }
   }
 }

@@ -1,0 +1,22 @@
+// sketch: a screen that uses every element of its own
+@Screen(title: "Landing page")
+VStack(alignment: .leading, spacing: 16) {
+  HStack {
+    Highlight("Acme")
+    Spacer()
+    Button("Sign up")
+  }
+  CrossedImage("Hero image").frame(height: 160)
+  Text("Plan trips together").font(.title)
+  Lorem()
+  HStack(alignment: .top, spacing: 16) {
+    Scribble().frame(width: 200, height: 80)
+    Squiggle().frame(width: 200, height: 24)
+  }
+  HStack {
+    Annotation("Copy from marketing")
+    Arrow("opens the form")
+    Note("Ask about pricing")
+  }
+}
+.padding()

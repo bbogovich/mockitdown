@@ -1,0 +1,17 @@
+// hologram variants: Panel, Reticle, Scanner
+VStack(alignment: .leading, spacing: 16) {
+  HStack(alignment: .top, spacing: 24) {
+    VStack(alignment: .leading, spacing: 4) { Panel("Title") { Text("Content"); Button("Action") }.variant("standard"); Text("standard").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Panel("Title") { Text("Content"); Button("Action") }.variant("plain"); Text("plain").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Panel("Title") { Text("Content"); Button("Action") }.variant("alert"); Text("alert").font(.caption).foregroundStyle(.secondary) }
+  }
+  HStack(alignment: .top, spacing: 24) {
+    VStack(alignment: .leading, spacing: 4) { Reticle().variant("standard").frame(width: 160, height: 96); Text("standard").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Reticle().variant("lock").frame(width: 160, height: 96); Text("lock").font(.caption).foregroundStyle(.secondary) }
+  }
+  HStack(alignment: .top, spacing: 24) {
+    VStack(alignment: .leading, spacing: 4) { Scanner().variant("sweep").frame(width: 160, height: 96); Text("sweep").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Scanner().variant("grid").frame(width: 160, height: 96); Text("grid").font(.caption).foregroundStyle(.secondary) }
+  }
+}
+.padding()

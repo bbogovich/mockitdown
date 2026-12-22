@@ -1,0 +1,32 @@
+// phosphor: a screen that uses every element of its own
+@Screen(title: "Payroll")
+Screen("PAYROLL SYSTEM") {
+  StatusLine("PAY01  BATCH 0412") { Button("F1 HELP"); Button("F3 EXIT") }
+  Header("Payroll run 12 of 2026")
+  Caption("Operator ALIMA, terminal 3")
+  Banner("Batch open")
+  Priority("Two records rejected")
+  HStack(alignment: .top, spacing: 16) {
+    MenuList() {
+      MenuOption("Employees")
+      MenuOption("Time sheets")
+      MenuOption("Close period")
+    }
+    Box("Totals") {
+      Readout("Gross", "184,220.00")
+      DataTable(columns: ["Item", "Amount"], rows: [["Tax", "41,300.00"], ["Net", "142,920.00"]])
+    }
+  }
+  Rule("Detail")
+  Ledger(columns: ["Employee", "Hours", "Pay"], rows: [["Lima", 160, 5120], ["Okafor", 152, 4864]])
+  LoadBar("Posting", value: 0.45)
+  HStack(spacing: 16) {
+    Plot(values: [3, 5, 2, 6, 4])
+    VectorPlot(values: [4, 2, 6, 3, 5])
+    Wireframe().frame(width: 160, height: 96)
+  }
+  Panel("Messages") { Log("PAY014 2 RECORDS REJECTED") }
+  Console("Job") { Cursor("RUN PAY01") }
+  Prompt("Employee number")
+  CommandLine("SUBMIT BATCH")
+}

@@ -721,13 +721,15 @@
       "role": "hstack",
       "defaults": {
         "spacing": 4
-      }
+      },
+      "doc": "PageHeader.LeadingAction: an action before the title, such as a back button"
     },
     "PageHeaderLeadingVisual": {
       "role": "hstack",
       "defaults": {
         "spacing": 4
-      }
+      },
+      "doc": "PageHeader.LeadingVisual: an icon or avatar before the title"
     },
     "PageHeaderTitle": {
       "role": "text",
@@ -748,13 +750,15 @@
       "role": "hstack",
       "defaults": {
         "spacing": 4
-      }
+      },
+      "doc": "PageHeader.TrailingVisual: an icon or label after the title"
     },
     "PageHeaderTrailingAction": {
       "role": "hstack",
       "defaults": {
         "spacing": 4
-      }
+      },
+      "doc": "PageHeader.TrailingAction: an action right after the title, such as an edit button"
     },
     "PageHeaderActions": {
       "role": "hstack",
@@ -865,7 +869,8 @@
       "role": "text",
       "params": [
         "content"
-      ]
+      ],
+      "doc": "A quotation with GitHub Markdown's muted text and grey left border (not a Primer React component)"
     },
     "Button": {
       "role": "button",
@@ -982,7 +987,8 @@
       ],
       "attrs": {
         "scheme": "variant"
-      }
+      },
+      "doc": "CounterLabel: a count in a rounded badge: CounterLabel(\"12\", scheme: \"primary\"|\"secondary\")"
     },
     "Label": {
       "role": "badge",
@@ -1028,7 +1034,8 @@
       },
       "attrs": {
         "fillColor": "color"
-      }
+      },
+      "doc": "IssueLabelToken: an issue label in its colour: IssueLabelToken(\"bug\", fillColor: \"#d73a4a\")"
     },
     "StateLabel": {
       "role": "badge",
@@ -1152,7 +1159,8 @@
       "attrs": {
         "counter": "badge",
         "leadingVisual": "systemImage"
-      }
+      },
+      "doc": "UnderlinePanels.Tab: a tab of UnderlinePanels: UnderlinePanelsTab(\"Code\", counter: 3, leadingVisual:)"
     },
     "TabNav": {
       "role": "tabs",
@@ -1169,7 +1177,8 @@
       "role": "tab",
       "params": [
         "label"
-      ]
+      ],
+      "doc": "TabNav.Link: a tab of a TabNav (deprecated for UnderlineNav)"
     },
     "SubNav": {
       "role": "toolbar",
@@ -1189,7 +1198,8 @@
       "attrs": {
         "leadingVisual": "systemImage",
         "trailingVisual": "trailingIcon"
-      }
+      },
+      "doc": "SubNav.Link: a link of a SubNav, a row of joined links: SubNavLink(\"Labels\", leadingVisual:)"
     },
     "SegmentedControl": {
       "role": "segmented",
@@ -1248,13 +1258,15 @@
       "doc": "NavList.Group(\"Code and automation\") { items }"
     },
     "NavListDivider": {
-      "role": "divider"
+      "role": "divider",
+      "doc": "NavList.Divider: a rule between groups of a NavList"
     },
     "NavListGroupHeading": {
       "role": "text",
       "params": [
         "content"
-      ]
+      ],
+      "doc": "The heading of a NavList.Group"
     },
     "Breadcrumbs": {
       "role": "breadcrumb",
@@ -1267,7 +1279,8 @@
       "role": "link",
       "params": [
         "label"
-      ]
+      ],
+      "doc": "Breadcrumbs.Item: a link of Breadcrumbs; .selected() for the current page"
     },
     "Pagination": {
       "role": "pagination",
@@ -1314,7 +1327,8 @@
         "leadingVisual": "systemImage",
         "trailingVisual": "detail",
         "description": "subtitle"
-      }
+      },
+      "doc": "ActionList.LinkItem: an item that is a link: ActionListLinkItem(\"Settings\", leadingVisual:, description:)"
     },
     "ActionListGroup": {
       "role": "section",
@@ -1327,10 +1341,12 @@
       "role": "text",
       "params": [
         "content"
-      ]
+      ],
+      "doc": "ActionList.GroupHeading: the heading of an ActionList.Group"
     },
     "ActionListDivider": {
-      "role": "divider"
+      "role": "divider",
+      "doc": "ActionList.Divider: a rule between groups of an ActionList"
     },
     "ActionMenu": {
       "role": "menu",
@@ -1366,7 +1382,8 @@
       "doc": "Item inside an open ActionMenu: leadingVisual:, trailingVisual: \"⌘C\", checked:, variant: .danger"
     },
     "ActionMenuDivider": {
-      "role": "divider"
+      "role": "divider",
+      "doc": "An ActionList.Divider inside an ActionMenu"
     },
     "SelectPanel": {
       "role": "menu",
@@ -1394,7 +1411,8 @@
       "doc": "TreeView.Item(label, folder:, expanded:, leadingVisual:, current: true)"
     },
     "TreeViewSubTree": {
-      "role": "group"
+      "role": "group",
+      "doc": "TreeView.SubTree: the children of a TreeView.Item"
     },
     "Timeline": {
       "role": "timeline",
@@ -1416,7 +1434,8 @@
       "doc": "Timeline.Item(title, systemImage: octicon, time:, description:, status: .open|.closed|.merged|.done, variant: .condensed)"
     },
     "TimelineBreak": {
-      "role": "divider"
+      "role": "divider",
+      "doc": "Timeline.Break: a gap in a Timeline between groups of items"
     },
     "Flash": {
       "role": "alert",
@@ -1553,19 +1572,22 @@
       "role": "skeleton",
       "defaults": {
         "lines": 1
-      }
+      },
+      "doc": "SkeletonText: a placeholder line where text will load"
     },
     "SkeletonBox": {
       "role": "skeleton",
       "defaults": {
         "shape": "rectangle"
-      }
+      },
+      "doc": "SkeletonBox: a placeholder block where content will load"
     },
     "SkeletonAvatar": {
       "role": "skeleton",
       "defaults": {
         "shape": "circle"
-      }
+      },
+      "doc": "SkeletonAvatar: a placeholder circle where an avatar will load"
     },
     "Details": {
       "role": "accordion",
@@ -1578,7 +1600,8 @@
       "role": "accordion",
       "params": [
         "title"
-      ]
+      ],
+      "doc": "A details/summary disclosure (Primer's Details): a title that shows its content: Disclosure(\"More\") { … }"
     },
     "FormControl": {
       "role": "vstack",
@@ -1658,7 +1681,8 @@
       "role": "text",
       "params": [
         "content"
-      ]
+      ],
+      "doc": "An option of a Select"
     },
     "Checkbox": {
       "role": "checkbox",
@@ -1672,19 +1696,22 @@
       "defaults": {
         "spacing": 8,
         "alignment": "leading"
-      }
+      },
+      "doc": "CheckboxGroup: Checkboxes under one label (CheckboxGroup.Label)"
     },
     "Radio": {
       "role": "radio",
       "params": [
         "label"
-      ]
+      ],
+      "doc": "Radio: a radio button, with FormControl for its label: Radio(\"Public\", checked: true)"
     },
     "RadioGroup": {
       "role": "radiogroup",
       "params": [
         "label"
-      ]
+      ],
+      "doc": "RadioGroup: Radios under one label (RadioGroup.Label): RadioGroup(\"Visibility\") { … }"
     },
     "Autocomplete": {
       "role": "select",
@@ -1707,33 +1734,38 @@
       ],
       "attrs": {
         "leadingVisual": "systemImage"
-      }
+      },
+      "doc": "An item of Autocomplete.Menu: AutocompleteItem(\"octocat\", leadingVisual:)"
     },
     "DataTable": {
       "role": "table",
       "doc": "DataTable(columns: […], rows: [[…]]) — bordered Primer table; title: and footer:"
     },
     "Table": {
-      "role": "table"
+      "role": "table",
+      "doc": "Table (Primer's DataTable family): a table of rows and cells"
     },
     "TableContainer": {
       "role": "vstack",
       "defaults": {
         "spacing": 8,
         "alignment": "stretch"
-      }
+      },
+      "doc": "Table.Container: holds a Table with its Table.Title, Table.Subtitle and actions"
     },
     "TableTitle": {
       "role": "text",
       "params": [
         "content"
-      ]
+      ],
+      "doc": "Table.Title: the title above a Table"
     },
     "TableSubtitle": {
       "role": "text",
       "params": [
         "content"
-      ]
+      ],
+      "doc": "Table.Subtitle: the line under a Table's title"
     },
     "CodeView": {
       "role": "code",
@@ -1746,7 +1778,8 @@
       "role": "code",
       "params": [
         "code"
-      ]
+      ],
+      "doc": "GitHub's file view with line numbers (not a Primer component): BlobView(\"code\")"
     },
     "Snippet": {
       "role": "code",
@@ -1810,7 +1843,8 @@
       ],
       "defaults": {
         "variant": "terminal"
-      }
+      },
+      "doc": "A terminal block in GitHub's dark style (not a Primer component): Terminal(\"$ gh repo clone …\")"
     },
     "TimelineComment": {
       "role": "card",
@@ -1829,7 +1863,8 @@
       ],
       "defaults": {
         "variant": "comment"
-      }
+      },
+      "doc": "GitHub's comment box with its header (not a Primer component): CommentBox(\"octocat commented\") { … }"
     }
   }
 }

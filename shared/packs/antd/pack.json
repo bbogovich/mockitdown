@@ -1340,7 +1340,8 @@
    "doc": "Menu.ItemGroup — grey caption above a group of items"
   },
   "MenuDivider": {
-   "role": "divider"
+   "role": "divider",
+   "doc": "A divider between Menu items ({ type: 'divider' })"
   },
   "Breadcrumb": {
    "role": "breadcrumb",
@@ -1422,7 +1423,8 @@
    "role": "listitem",
    "params": [
     "title"
-   ]
+   ],
+   "doc": "An entry of an Anchor's link list: AnchorLink(title: \"Section\"); .selected() marks the ink"
   },
   "Tabs": {
    "role": "tabs",
@@ -1460,7 +1462,8 @@
    "role": "tab",
    "params": [
     "label"
-   ]
+   ],
+   "doc": "A tab of Tabs (an entry of items): TabsItem(\"Tab 1\") { content }"
   },
   "Form": {
    "role": "form",
@@ -1528,7 +1531,8 @@
    },
    "attrs": {
     "status": "state"
-   }
+   },
+   "doc": "Input.Password: an input that hides its text, with the eye to show it: Password(\"input password\")"
   },
   "InputSearch": {
    "role": "textfield",
@@ -1555,7 +1559,8 @@
    "attrs": {
     "status": "state",
     "enterButton": "density"
-   }
+   },
+   "doc": "Input.Search as destructured (const { Search } = Input): Search(\"input search text\", enterButton: true)"
   },
   "TextArea": {
    "role": "textfield",
@@ -1661,7 +1666,8 @@
    "role": "radio",
    "params": [
     "label"
-   ]
+   ],
+   "doc": "Radio: a single radio button: Radio(\"A\", checked: true); use in a Radio.Group"
   },
   "RadioGroup": {
    "role": "radiogroup",
@@ -1686,7 +1692,8 @@
    "role": "radio",
    "params": [
     "label"
-   ]
+   ],
+   "doc": "Radio.Button: a radio drawn as a button in a button-style Radio.Group"
   },
   "Switch": {
    "role": "toggle",
@@ -1744,7 +1751,8 @@
    },
    "attrs": {
     "status": "state"
-   }
+   },
+   "doc": "TimePicker: an input that opens a time panel: TimePicker(\"Select time\")"
   },
   "ColorPicker": {
    "role": "swatches",
@@ -1817,7 +1825,8 @@
    ],
    "defaults": {
     "checked": false
-   }
+   },
+   "doc": "An item of a Transfer list with its check box: TransferItem(title: \"content1\", checked:)"
   },
   "TransferOperation": {
    "role": "vstack",
@@ -1941,7 +1950,8 @@
    "attrs": {
     "header": "title",
     "extra": "trailing"
-   }
+   },
+   "doc": "Collapse.Panel (before items:): Panel(header: \"This is panel header\", extra:) { … }"
   },
   "Descriptions": {
    "role": "section",
@@ -2021,7 +2031,8 @@
    "role": "listitem",
    "params": [
     "title"
-   ]
+   ],
+   "doc": "List.Item.Meta: an item's avatar, title and description: ListItemMeta(title: \"…\", description:)"
   },
   "Popover": {
    "role": "tooltip",
@@ -2182,7 +2193,8 @@
    "role": "tree",
    "defaults": {
     "variant": "directory"
-   }
+   },
+   "doc": "Tree.DirectoryTree: a Tree with folder and file icons, a whole row selected"
   },
   "TreeNode": {
    "role": "treeitem",
@@ -2462,7 +2474,8 @@
    "defaults": {
     "alignment": "stretch",
     "spacing": 24
-   }
+   },
+   "doc": "ProLayout's GridContent: the page content area; children stack with a 24px gap"
   },
   "ProCard": {
    "role": "card",
@@ -2572,7 +2585,8 @@
    },
    "attrs": {
     "status": "state"
-   }
+   },
+   "doc": "ProForm text area field with its label: ProFormTextArea(\"Remarks\")"
   },
   "ProFormPassword": {
    "role": "textfield",
@@ -2585,7 +2599,8 @@
    },
    "attrs": {
     "status": "state"
-   }
+   },
+   "doc": "ProForm password field (ProFormText.Password): ProFormPassword(\"Password\")"
   },
   "ProFormDigit": {
    "role": "textfield",
@@ -2598,7 +2613,8 @@
    },
    "attrs": {
     "status": "state"
-   }
+   },
+   "doc": "ProForm number field (an InputNumber): ProFormDigit(\"Quantity\")"
   },
   "ProFormSelect": {
    "role": "select",
@@ -2620,7 +2636,8 @@
    },
    "attrs": {
     "status": "state"
-   }
+   },
+   "doc": "ProForm date field: ProFormDatePicker(\"Date\")"
   },
   "ProFormDateRangePicker": {
    "role": "datepicker",
@@ -2633,19 +2650,22 @@
    },
    "attrs": {
     "status": "state"
-   }
+   },
+   "doc": "ProForm date range field: ProFormDateRangePicker(\"Period\")"
   },
   "ProFormSwitch": {
    "role": "toggle",
    "params": [
     "label"
-   ]
+   ],
+   "doc": "ProForm switch field: ProFormSwitch(\"Enabled\")"
   },
   "ProFormCheckbox": {
    "role": "checkbox",
    "params": [
     "label"
-   ]
+   ],
+   "doc": "ProForm check box field: ProFormCheckbox(\"Agree\")"
   },
   "ProFormRadioGroup": {
    "role": "radiogroup",
@@ -2657,7 +2677,8 @@
    },
    "attrs": {
     "radioType": "variant"
-   }
+   },
+   "doc": "ProForm radio group field: ProFormRadioGroup(\"Plan\", radioType: \"button\")"
   },
   "ProFormUploadDragger": {
    "role": "dropzone",
@@ -2666,7 +2687,8 @@
    ],
    "defaults": {
     "icon": "InboxOutlined"
-   }
+   },
+   "doc": "ProForm drag-and-drop upload field (an Upload.Dragger): ProFormUploadDragger(\"Attachments\")"
   },
   "ProDescriptions": {
    "role": "section",
@@ -2712,7 +2734,8 @@
    "role": "kbd",
    "params": [
     "keys"
-   ]
+   ],
+   "doc": "Typography.Text keyboard: keys in the keyboard style: Kbd(\"Ctrl\")"
   }
  }
 }

@@ -1,0 +1,43 @@
+// lcars: a screen that uses every element of its own
+@Screen(title: "Operations")
+HStack(alignment: .top, spacing: 12) {
+  VStack(spacing: 6) {
+    Elbow().frame(width: 120, height: 64)
+    SidebarButton("Main")
+    SidebarButton("Sensors")
+    Pill("Comms")
+    ConsoleButton("Engineering").variant("block")
+    Bar().frame(width: 120, height: 24)
+    Elbow().variant("bottomLeading").frame(width: 120, height: 64)
+  }
+  VStack(alignment: .leading, spacing: 10) {
+    Header("Operations")
+    Cascade("47 11 2366 0592 2104 18 66")
+    Caption("Stardate 47634.4")
+    RedAlert("Red alert")
+    Alert("Warp core breach imminent", message: "Eject the core.")
+    HStack { Indicator("Online"); StatusLight("Shields up"); Readout("Warp", "6.2") }
+    Divider()
+    ConsoleFrame("Sensors") {
+      HStack { SensorSweep().frame(width: 140, height: 96); SensorGrid().frame(width: 140, height: 96) }
+      SensorTable(columns: ["Contact", "Bearing"], rows: [["Shuttle", "210 mark 4"], ["Probe", "045 mark 12"]])
+    }
+    Frame("Systems") {
+      Gauge(72)
+      Meter("Power", value: 0.55)
+      SegmentedBar(40)
+      ConsoleToggle("Auto pilot", isOn: true)
+    }
+    Panel("Crew") {
+      ListItem("Ana Lima, helm")
+      DataGrid(columns: ["Deck", "Status"], rows: [["3", "Sealed"], ["4", "Normal"]])
+    }
+    ConsoleTabs(["Log", "Notes"]) {
+      Text("Shuttle bay doors opened").tabItem { Text("Log") }
+      Text("No notes").tabItem { Text("Notes") }
+    }
+    ConsoleLog("Shuttle bay doors opened")
+    HStack { Button("Acknowledge"); Button("Cancel").variant("secondary") }
+  }
+}
+.padding()

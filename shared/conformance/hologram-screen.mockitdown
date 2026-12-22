@@ -1,0 +1,24 @@
+// hologram: a screen that uses every element of its own
+@Screen(title: "Tactical")
+HStack(alignment: .top, spacing: 16) {
+  VStack(alignment: .leading, spacing: 12) {
+    Header("Tactical overview")
+    Caption("Sector 7G, sweep 14")
+    Rule("Contacts")
+    Scanner().frame(width: 220, height: 140)
+    HStack { Reticle().frame(width: 104, height: 80); TargetLock().frame(width: 104, height: 80) }
+    HStack { HexBadge("3 new"); HUDButton("Engage"); HUDButton("Hold").variant("ghost") }
+  }
+  VStack(alignment: .leading, spacing: 12) {
+    Alert("Shield harmonics drifting", message: "Recalibrate within 4 minutes.")
+    Critical("Hull breach on deck 3")
+    HStack { Readout("Velocity", "0.82 c"); Ring(74); RadialGauge("Reactor", value: 0.62) }
+    SegmentBar("Shields", value: 0.8)
+    HUDFrame("Telemetry") { Telemetry(values: [3, 5, 4, 7, 6, 8]) }
+    Panel("Comms") { Waveform(values: [2, 6, 3, 7, 2, 5, 4]) }
+    DataPanel("Crew") {
+      DataTable(columns: ["Name", "Station"], rows: [["Ana Lima", "Helm"], ["Ben Okafor", "Science"]])
+    }
+  }
+}
+.padding()

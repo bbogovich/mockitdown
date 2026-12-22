@@ -1,0 +1,24 @@
+// phosphor variants: Banner, Box, Console, Panel
+VStack(alignment: .leading, spacing: 16) {
+  HStack(alignment: .top, spacing: 24) {
+    VStack(alignment: .leading, spacing: 4) { Banner("Title").variant("priority"); Text("priority").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Banner("Title").variant("notice"); Text("notice").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Banner("Title").variant("inverse"); Text("inverse").font(.caption).foregroundStyle(.secondary) }
+  }
+  HStack(alignment: .top, spacing: 24) {
+    VStack(alignment: .leading, spacing: 4) { Box("Title") { Text("Content"); Button("Action") }.variant("single"); Text("single").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Box("Title") { Text("Content"); Button("Action") }.variant("double"); Text("double").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Box("Title") { Text("Content"); Button("Action") }.variant("bare"); Text("bare").font(.caption).foregroundStyle(.secondary) }
+  }
+  HStack(alignment: .top, spacing: 24) {
+    VStack(alignment: .leading, spacing: 4) { Console("Title") { Text("Content"); Button("Action") }.variant("double"); Text("double").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Console("Title") { Text("Content"); Button("Action") }.variant("single"); Text("single").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Console("Title") { Text("Content"); Button("Action") }.variant("bare"); Text("bare").font(.caption).foregroundStyle(.secondary) }
+  }
+  HStack(alignment: .top, spacing: 24) {
+    VStack(alignment: .leading, spacing: 4) { Panel("Title") { Text("Content"); Button("Action") }.variant("single"); Text("single").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Panel("Title") { Text("Content"); Button("Action") }.variant("double"); Text("double").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Panel("Title") { Text("Content"); Button("Action") }.variant("bare"); Text("bare").font(.caption).foregroundStyle(.secondary) }
+  }
+}
+.padding()

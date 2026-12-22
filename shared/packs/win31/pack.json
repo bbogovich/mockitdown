@@ -770,7 +770,8 @@
       "doc": "MenuItem(\"Save As...\", shortcut:, checked:, disabled:)"
     },
     "MenuSeparator": {
-      "role": "divider"
+      "role": "divider",
+      "doc": "MENUITEM SEPARATOR: the line between groups of menu commands"
     },
     "MENUITEM": {
       "role": "menuitem",
@@ -863,7 +864,8 @@
       "role": "checkbox",
       "params": [
         "label"
-      ]
+      ],
+      "doc": "An AUTOCHECKBOX control: a check box that ticks itself when clicked: AutoCheckBox(\"Wrap\", checked: true)"
     },
     "CHECKBOX": {
       "role": "checkbox",
@@ -876,7 +878,8 @@
       "role": "checkbox",
       "params": [
         "label"
-      ]
+      ],
+      "doc": "Resource-script spelling of AutoCheckBox"
     },
     "RadioButton": {
       "role": "radio",
@@ -889,7 +892,8 @@
       "role": "radio",
       "params": [
         "label"
-      ]
+      ],
+      "doc": "An AUTORADIOBUTTON control: a radio button that selects itself and clears the others of its group"
     },
     "RADIOBUTTON": {
       "role": "radio",
@@ -902,7 +906,8 @@
       "role": "radio",
       "params": [
         "label"
-      ]
+      ],
+      "doc": "Resource-script spelling of AutoRadioButton"
     },
     "GroupBox": {
       "role": "card",
@@ -969,7 +974,8 @@
       "role": "textfield",
       "params": [
         "text"
-      ]
+      ],
+      "doc": "An EDITTEXT control: a single-line edit box with a black border: EditText(\"README.TXT\")"
     },
     "EDITTEXT": {
       "role": "textfield",
@@ -1009,7 +1015,8 @@
       "role": "list",
       "defaults": {
         "variant": "listbox"
-      }
+      },
+      "doc": "Resource-script LISTBOX: a list box with a scroll bar; ListBoxItem children"
     },
     "ListBoxItem": {
       "role": "listitem",
@@ -1040,7 +1047,8 @@
       ],
       "defaults": {
         "variant": "dropdown"
-      }
+      },
+      "doc": "Resource-script COMBOBOX (CBS_DROPDOWN): an edit box with the drop-down arrow button"
     },
     "DropDownList": {
       "role": "select",
@@ -1068,7 +1076,8 @@
       "defaults": {
         "variant": "scrollbar",
         "orientation": "horizontal"
-      }
+      },
+      "doc": "Resource-script SCROLLBAR: a scroll bar control with its arrows and thumb"
     },
     "TrackBar": {
       "role": "slider",
@@ -1140,7 +1149,8 @@
       "role": "icon",
       "params": [
         "name"
-      ]
+      ],
+      "doc": "Resource-script ICON: a 32 × 32 icon in a dialog box: ICON(\"…\")"
     },
     "DialogBox": {
       "role": "dialog",
@@ -1161,7 +1171,8 @@
       "defaults": {
         "variant": "dialog",
         "inline": true
-      }
+      },
+      "doc": "Resource-script DIALOG: a dialog box drawn in place, with its caption and controls"
     },
     "ModalDialog": {
       "role": "dialog",

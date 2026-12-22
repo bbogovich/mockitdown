@@ -1,0 +1,18 @@
+// lcars variants: Meter, Pill, SegmentedBar
+VStack(alignment: .leading, spacing: 16) {
+  HStack(alignment: .top, spacing: 24) {
+    VStack(alignment: .leading, spacing: 4) { Meter("Label").variant("segmented"); Text("segmented").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Meter("Label").variant("solid"); Text("solid").font(.caption).foregroundStyle(.secondary) }
+  }
+  HStack(alignment: .top, spacing: 24) {
+    VStack(alignment: .leading, spacing: 4) { Pill("Label").variant("pill"); Text("pill").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Pill("Label").variant("leading"); Text("leading").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Pill("Label").variant("trailing"); Text("trailing").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Pill("Label").variant("block"); Text("block").font(.caption).foregroundStyle(.secondary) }
+  }
+  HStack(alignment: .top, spacing: 24) {
+    VStack(alignment: .leading, spacing: 4) { SegmentedBar(60).variant("segmented"); Text("segmented").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { SegmentedBar(60).variant("solid"); Text("solid").font(.caption).foregroundStyle(.secondary) }
+  }
+}
+.padding()

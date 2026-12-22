@@ -64,6 +64,8 @@ HStack(alignment: .top, spacing: 24) {
 
 ### `AlertDescription`
 
+AlertDescription: the text of an Alert
+
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -90,6 +92,8 @@ AlertDialog("Title") { Text("Content"); Button("Action") }
 
 ### `AlertDialogAction`
 
+AlertDialogAction: the dialog's confirming button (default label "Continue")
+
 <p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>label: &quot;Continue&quot;</code>, <code>variant: &quot;default&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -102,6 +106,8 @@ AlertDialogAction()
 
 ### `AlertDialogCancel`
 
+AlertDialogCancel: the outline button that dismisses the dialog (default label "Cancel")
+
 <p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>label: &quot;Cancel&quot;</code>, <code>variant: &quot;outline&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -113,6 +119,8 @@ AlertDialogCancel()
 <div class="ref-card" markdown>
 
 ### `AlertTitle`
+
+AlertTitle: the title of an Alert
 
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
@@ -154,6 +162,8 @@ Avatar("Ana Lima")
 
 ### `AvatarFallback`
 
+AvatarFallback: the initials shown when the Avatar's image is missing: AvatarFallback("CN")
+
 <p class="ref-props">role <code>avatar</code> · arguments <code>name</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -184,6 +194,8 @@ HStack(alignment: .top, spacing: 24) {
 <div class="ref-card" markdown>
 
 ### `Breadcrumb`
+
+Breadcrumb: the path to the current page: Breadcrumb(["Home", "Components", "Breadcrumb"])
 
 <p class="ref-props">role <code>breadcrumb</code> · arguments <code>items</code></p>
 
@@ -344,6 +356,8 @@ CardTitle("Content")
 
 ### `Carousel`
 
+Carousel: an Embla carousel: Carousel { CarouselContent { CarouselItem … }; CarouselPrevious(); CarouselNext() }
+
 <p class="ref-props">role <code>hstack</code> · defaults <code>spacing: 16</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -355,6 +369,8 @@ Carousel() { Text("Content"); Button("Action") }
 <div class="ref-card" markdown>
 
 ### `CarouselContent`
+
+CarouselContent: the row of CarouselItems
 
 <p class="ref-props">role <code>hstack</code> · defaults <code>spacing: 16</code></p>
 
@@ -368,6 +384,8 @@ CarouselContent() { Text("Content"); Button("Action") }
 
 ### `CarouselItem`
 
+CarouselItem: a slide of a Carousel
+
 <p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -380,6 +398,8 @@ CarouselItem("Title") { Text("Content"); Button("Action") }
 
 ### `CarouselNext`
 
+CarouselNext: the round outline button that scrolls to the next slide
+
 <p class="ref-props">role <code>button</code> · defaults <code>iconOnly: True</code>, <code>systemImage: &quot;arrow-right&quot;</code>, <code>variant: &quot;outline&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -391,6 +411,8 @@ CarouselNext()
 <div class="ref-card" markdown>
 
 ### `CarouselPrevious`
+
+CarouselPrevious: the round outline button that scrolls to the previous slide
 
 <p class="ref-props">role <code>button</code> · defaults <code>iconOnly: True</code>, <code>systemImage: &quot;arrow-left&quot;</code>, <code>variant: &quot;outline&quot;</code></p>
 
@@ -418,6 +440,8 @@ Chart(values: [3, 5, 2, 6, 4])
 
 ### `ChartContainer`
 
+ChartContainer: wraps a Recharts chart with its config and the chart-1…5 colours
+
 <p class="ref-props">role <code>chart</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -443,6 +467,8 @@ Checkbox("Label")
 <div class="ref-card" markdown>
 
 ### `Collapsible`
+
+Collapsible: a panel that expands and collapses: Collapsible("Repositories") { … }
 
 <p class="ref-props">role <code>accordion</code> · arguments <code>title</code></p>
 
@@ -498,6 +524,8 @@ CommandDialog() { Text("Content"); Button("Action") }
 
 ### `CommandEmpty`
 
+CommandEmpty: the text shown when no item matches: CommandEmpty("No results found.")
+
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -523,6 +551,8 @@ CommandGroup("Title") { Text("First item"); Text("Second item") }
 <div class="ref-card" markdown>
 
 ### `CommandInput`
+
+CommandInput: the search input of a Command: CommandInput("Type a command or search…")
 
 <p class="ref-props">role <code>textfield</code> · arguments <code>placeholder</code> · defaults <code>kind: &quot;search&quot;</code></p>
 
@@ -550,6 +580,8 @@ CommandItem("Label")
 
 ### `CommandList`
 
+CommandList: the scrolling list of a Command's groups and items
+
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -561,6 +593,8 @@ CommandList() { Text("Content"); Button("Action") }
 <div class="ref-card" markdown>
 
 ### `CommandSeparator`
+
+CommandSeparator: a rule between CommandGroups
 
 <p class="ref-props">role <code>divider</code></p>
 
@@ -588,6 +622,8 @@ ContextMenu() { Button("Open"); Button("Save"); Divider(); Button("Close") }
 
 ### `ContextMenuCheckboxItem`
 
+ContextMenuCheckboxItem: an item with a check mark
+
 <p class="ref-props">role <code>menuitem</code> · arguments <code>label</code> · defaults <code>checked: False</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -599,6 +635,8 @@ ContextMenuCheckboxItem("Label")
 <div class="ref-card" markdown>
 
 ### `ContextMenuItem`
+
+An item of a ContextMenu: ContextMenuItem("Back")
 
 <p class="ref-props">role <code>menuitem</code> · arguments <code>label</code></p>
 
@@ -612,6 +650,8 @@ ContextMenuItem("Label")
 
 ### `ContextMenuLabel`
 
+ContextMenuLabel: a heading inside a ContextMenu
+
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -623,6 +663,8 @@ ContextMenuLabel("Content")
 <div class="ref-card" markdown>
 
 ### `ContextMenuSeparator`
+
+ContextMenuSeparator: a rule between groups of items
 
 <p class="ref-props">role <code>divider</code></p>
 
@@ -678,6 +720,8 @@ Dialog("Title") { Text("Content"); Button("Action") }
 
 ### `DialogClose`
 
+DialogClose: a button that closes the Dialog (default label "Close", outline)
+
 <p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>label: &quot;Close&quot;</code>, <code>variant: &quot;outline&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -718,6 +762,8 @@ DropdownMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close
 
 ### `DropdownMenuCheckboxItem`
 
+DropdownMenuCheckboxItem: an item with a check mark: DropdownMenuCheckboxItem("Status Bar", checked: true)
+
 <p class="ref-props">role <code>menuitem</code> · arguments <code>label</code> · defaults <code>checked: False</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -730,6 +776,8 @@ DropdownMenuCheckboxItem("Label")
 
 ### `DropdownMenuContent`
 
+DropdownMenuContent: the panel of a DropdownMenu that holds its items
+
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -741,6 +789,8 @@ DropdownMenuContent() { Text("Content"); Button("Action") }
 <div class="ref-card" markdown>
 
 ### `DropdownMenuGroup`
+
+DropdownMenuGroup: groups related DropdownMenuItems
 
 <p class="ref-props">role <code>group</code></p>
 
@@ -768,6 +818,8 @@ DropdownMenuItem("Label")
 
 ### `DropdownMenuLabel`
 
+DropdownMenuLabel: a heading inside a DropdownMenu
+
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -779,6 +831,8 @@ DropdownMenuLabel("Content")
 <div class="ref-card" markdown>
 
 ### `DropdownMenuRadioItem`
+
+DropdownMenuRadioItem: one choice of a DropdownMenuRadioGroup, a dot when chosen
 
 <p class="ref-props">role <code>menuitem</code> · arguments <code>label</code> · defaults <code>checked: False</code></p>
 
@@ -792,6 +846,8 @@ DropdownMenuRadioItem("Label")
 
 ### `DropdownMenuSeparator`
 
+DropdownMenuSeparator: a rule between groups of items
+
 <p class="ref-props">role <code>divider</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -803,6 +859,8 @@ DropdownMenuSeparator()
 <div class="ref-card" markdown>
 
 ### `DropdownMenuShortcut`
+
+DropdownMenuShortcut: the muted shortcut at an item's end: DropdownMenuShortcut("⌘S")
 
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
@@ -816,6 +874,8 @@ DropdownMenuShortcut("Content")
 
 ### `DropdownMenuSub`
 
+DropdownMenuSub: an item that opens a submenu (its trigger has a chevron)
+
 <p class="ref-props">role <code>menuitem</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -827,6 +887,8 @@ DropdownMenuSub("Label")
 <div class="ref-card" markdown>
 
 ### `Empty`
+
+Empty: an empty state with its media, title, description and actions
 
 <p class="ref-props">role <code>vstack</code> · defaults <code>spacing: 12</code></p>
 
@@ -854,6 +916,8 @@ Field() { Text("Content"); Button("Action") }
 
 ### `FieldDescription`
 
+FieldDescription: muted help text of a Field or FieldSet
+
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -865,6 +929,8 @@ FieldDescription("Content")
 <div class="ref-card" markdown>
 
 ### `FieldGroup`
+
+FieldGroup: stacks Fields and FieldSets
 
 <p class="ref-props">role <code>vstack</code> · defaults <code>alignment: &quot;stretch&quot;</code>, <code>spacing: 24</code></p>
 
@@ -878,6 +944,8 @@ FieldGroup() { Text("Content"); Button("Action") }
 
 ### `FieldLabel`
 
+FieldLabel: the label of a Field
+
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -889,6 +957,8 @@ FieldLabel("Content")
 <div class="ref-card" markdown>
 
 ### `FieldLegend`
+
+FieldLegend: the legend of a FieldSet
 
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
@@ -902,6 +972,8 @@ FieldLegend("Content")
 
 ### `FieldSeparator`
 
+FieldSeparator: a rule between fields, with optional text: FieldSeparator("Or continue with")
+
 <p class="ref-props">role <code>divider</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -913,6 +985,8 @@ FieldSeparator("Label")
 <div class="ref-card" markdown>
 
 ### `FieldSet`
+
+FieldSet: a <fieldset> of fields with a FieldLegend
 
 <p class="ref-props">role <code>vstack</code> · defaults <code>alignment: &quot;stretch&quot;</code>, <code>spacing: 16</code></p>
 
@@ -926,6 +1000,8 @@ FieldSet() { Text("Content"); Button("Action") }
 
 ### `Form`
 
+Form: a react-hook-form form; FormField { FormItem { FormLabel; …; FormDescription; FormMessage } }
+
 <p class="ref-props">role <code>form</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -937,6 +1013,8 @@ Form() { TextField("Name"); Toggle("Notifications", isOn: true) }
 <div class="ref-card" markdown>
 
 ### `FormDescription`
+
+FormDescription: muted help text under a form control
 
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
@@ -950,6 +1028,8 @@ FormDescription("Content")
 
 ### `FormItem`
 
+FormItem: one field of a Form with its label, control, description and message
+
 <p class="ref-props">role <code>vstack</code> · defaults <code>alignment: &quot;stretch&quot;</code>, <code>spacing: 8</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -962,6 +1042,8 @@ FormItem() { Text("Content"); Button("Action") }
 
 ### `FormLabel`
 
+FormLabel: a form field's label (red when the field is invalid)
+
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -973,6 +1055,8 @@ FormLabel("Content")
 <div class="ref-card" markdown>
 
 ### `FormMessage`
+
+FormMessage: a field's validation message in the destructive colour
 
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
@@ -1070,6 +1154,8 @@ Kbd("Content")
 
 ### `KbdGroup`
 
+KbdGroup: keys side by side: KbdGroup { Kbd("⌘"); Kbd("K") }
+
 <p class="ref-props">role <code>hstack</code> · defaults <code>spacing: 4</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1110,6 +1196,8 @@ Menubar() { Button("Save"); Button("Share") }
 
 ### `MenubarCheckboxItem`
 
+MenubarCheckboxItem: a menubar item with a check mark
+
 <p class="ref-props">role <code>menuitem</code> · arguments <code>label</code> · defaults <code>checked: False</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1121,6 +1209,8 @@ MenubarCheckboxItem("Label")
 <div class="ref-card" markdown>
 
 ### `MenubarItem`
+
+An item of a MenubarMenu: MenubarItem("New Tab")
 
 <p class="ref-props">role <code>menuitem</code> · arguments <code>label</code></p>
 
@@ -1134,6 +1224,8 @@ MenubarItem("Label")
 
 ### `MenubarMenu`
 
+MenubarMenu: a top-level menu of a Menubar: MenubarMenu("File", open: true) { … }
+
 <p class="ref-props">role <code>menu</code> · arguments <code>label</code> · defaults <code>caret: False</code>, <code>variant: &quot;ghost&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1145,6 +1237,8 @@ MenubarMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close"
 <div class="ref-card" markdown>
 
 ### `MenubarSeparator`
+
+MenubarSeparator: a rule between groups of items
 
 <p class="ref-props">role <code>divider</code></p>
 
@@ -1158,6 +1252,8 @@ MenubarSeparator()
 
 ### `MenubarShortcut`
 
+MenubarShortcut: the muted shortcut at an item's end: MenubarShortcut("⌘T")
+
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1169,6 +1265,8 @@ MenubarShortcut("Content")
 <div class="ref-card" markdown>
 
 ### `NativeSelect`
+
+NativeSelect: a styled browser <select>: NativeSelect("Select status")
 
 <p class="ref-props">role <code>select</code> · arguments <code>placeholder</code></p>
 
@@ -1196,6 +1294,8 @@ NavigationMenu() { Button("Save"); Button("Share") }
 
 ### `NavigationMenuItem`
 
+NavigationMenuItem: a top-level entry whose trigger opens its content: NavigationMenuItem("Components") { … }
+
 <p class="ref-props">role <code>menu</code> · arguments <code>label</code> · defaults <code>variant: &quot;ghost&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1207,6 +1307,8 @@ NavigationMenuItem("Label") { Button("Open"); Button("Save"); Divider(); Button(
 <div class="ref-card" markdown>
 
 ### `NavigationMenuLink`
+
+NavigationMenuLink: a link of a NavigationMenu: NavigationMenuLink("Docs")
 
 <p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>variant: &quot;ghost&quot;</code></p>
 
@@ -1248,6 +1350,8 @@ Popover("Title") { Text("Content"); Button("Action") }
 
 ### `PopoverContent`
 
+PopoverContent: the floating panel of a Popover: PopoverContent("Dimensions") { … }
+
 <p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1288,6 +1392,8 @@ RadioGroup("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
 
 ### `RadioGroupItem`
 
+An option of a RadioGroup with its label: RadioGroupItem("Default")
+
 <p class="ref-props">role <code>radio</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1313,6 +1419,8 @@ ResizableHandle()
 <div class="ref-card" markdown>
 
 ### `ResizablePanel`
+
+ResizablePanel: a panel of a ResizablePanelGroup
 
 <p class="ref-props">role <code>vstack</code> · defaults <code>alignment: &quot;stretch&quot;</code>, <code>spacing: 0</code></p>
 
@@ -1340,6 +1448,8 @@ ResizablePanelGroup() { Text("Content"); Button("Action") }
 
 ### `ScrollArea`
 
+ScrollArea: a region with custom scroll bars: ScrollArea(.vertical) { … }
+
 <p class="ref-props">role <code>scroll</code> · arguments <code>axes</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1366,6 +1476,8 @@ Select("Placeholder", options: ["Small", "Medium", "Large"], selection: "Medium"
 
 ### `SelectGroup`
 
+SelectGroup: a group of SelectItems, under a SelectLabel
+
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1378,6 +1490,8 @@ SelectGroup() { Text("Content"); Button("Action") }
 
 ### `SelectItem`
 
+An option of a Select: SelectItem("Light")
+
 <p class="ref-props">role <code>menuitem</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1389,6 +1503,8 @@ SelectItem("Label")
 <div class="ref-card" markdown>
 
 ### `SelectLabel`
+
+SelectLabel: the heading of a SelectGroup
 
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
@@ -1448,6 +1564,8 @@ HStack(alignment: .top, spacing: 24) {
 
 ### `SidebarContent`
 
+SidebarContent: the scrolling middle of a Sidebar, its SidebarGroups
+
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1459,6 +1577,8 @@ SidebarContent() { Text("Content"); Button("Action") }
 <div class="ref-card" markdown>
 
 ### `SidebarFooter`
+
+SidebarFooter: the bottom of a Sidebar, below its content
 
 <p class="ref-props">role <code>vstack</code> · defaults <code>alignment: &quot;stretch&quot;</code>, <code>spacing: 8</code></p>
 
@@ -1472,6 +1592,8 @@ SidebarFooter() { Text("Content"); Button("Action") }
 
 ### `SidebarGroup`
 
+SidebarGroup: a section of a Sidebar: SidebarGroup("Platform") { SidebarMenu { … } }
+
 <p class="ref-props">role <code>section</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1483,6 +1605,8 @@ SidebarGroup("Title") { Text("First item"); Text("Second item") }
 <div class="ref-card" markdown>
 
 ### `SidebarGroupLabel`
+
+SidebarGroupLabel: the label of a SidebarGroup
 
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
@@ -1496,6 +1620,8 @@ SidebarGroupLabel("Content")
 
 ### `SidebarHeader`
 
+SidebarHeader: the top of a Sidebar, above its content
+
 <p class="ref-props">role <code>vstack</code> · defaults <code>alignment: &quot;stretch&quot;</code>, <code>spacing: 8</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1507,6 +1633,8 @@ SidebarHeader() { Text("Content"); Button("Action") }
 <div class="ref-card" markdown>
 
 ### `SidebarInset`
+
+SidebarInset: the main content beside an inset Sidebar
 
 <p class="ref-props">role <code>vstack</code> · defaults <code>alignment: &quot;stretch&quot;</code>, <code>spacing: 0</code></p>
 
@@ -1520,6 +1648,8 @@ SidebarInset() { Text("Content"); Button("Action") }
 
 ### `SidebarMenu`
 
+SidebarMenu: the list of SidebarMenuItems
+
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1531,6 +1661,8 @@ SidebarMenu() { Text("Content"); Button("Action") }
 <div class="ref-card" markdown>
 
 ### `SidebarMenuBadge`
+
+SidebarMenuBadge: a count at a SidebarMenuItem's end: SidebarMenuBadge("24")
 
 <p class="ref-props">role <code>badge</code> · arguments <code>text</code></p>
 
@@ -1558,6 +1690,8 @@ SidebarMenuButton("Label")
 
 ### `SidebarMenuItem`
 
+SidebarMenuItem: an entry of a SidebarMenu: SidebarMenuItem("Dashboard")
+
 <p class="ref-props">role <code>navitem</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1570,6 +1704,8 @@ SidebarMenuItem("Label")
 
 ### `SidebarMenuSub`
 
+SidebarMenuSub: a nested list under a SidebarMenuItem
+
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1581,6 +1717,8 @@ SidebarMenuSub() { Text("Content"); Button("Action") }
 <div class="ref-card" markdown>
 
 ### `SidebarMenuSubItem`
+
+SidebarMenuSubItem: an entry of a SidebarMenuSub
 
 <p class="ref-props">role <code>navitem</code> · arguments <code>label</code></p>
 
@@ -1608,6 +1746,8 @@ SidebarProvider() { Text("Content"); Button("Action") }
 
 ### `SidebarSeparator`
 
+SidebarSeparator: a rule inside a Sidebar
+
 <p class="ref-props">role <code>divider</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1619,6 +1759,8 @@ SidebarSeparator()
 <div class="ref-card" markdown>
 
 ### `SidebarTrigger`
+
+SidebarTrigger: the ghost icon button that opens and closes the Sidebar
 
 <p class="ref-props">role <code>button</code> · defaults <code>iconOnly: True</code>, <code>size: &quot;icon&quot;</code>, <code>systemImage: &quot;panel-left&quot;</code>, <code>variant: &quot;ghost&quot;</code></p>
 
@@ -1674,6 +1816,8 @@ Sonner("Message")
 
 ### `Spinner`
 
+Spinner: a loading indicator (the lucide loader icon, spinning)
+
 <p class="ref-props">role <code>progress</code> · defaults <code>variant: &quot;spinner&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1714,6 +1858,8 @@ Table(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor",
 
 ### `TableCell`
 
+TableCell: a cell of a TableRow: TableCell("INV001")
+
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1726,6 +1872,8 @@ TableCell("Content")
 
 ### `TableHead`
 
+TableHead: a header cell of a Table: TableHead("Invoice")
+
 <p class="ref-props">role <code>tablecolumn</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1737,6 +1885,8 @@ TableHead("Title")
 <div class="ref-card" markdown>
 
 ### `TableRow`
+
+A row of a Table: TableRow { TableCell(…) … }
 
 <p class="ref-props">role <code>tablerow</code></p>
 
@@ -1764,6 +1914,8 @@ Tabs(["One", "Two", "Three"]) { Text("First tab").tabItem { Text("One") }; Text(
 
 ### `TabsContent`
 
+TabsContent: a tab's panel; its label names its trigger: TabsContent("Account") { … }
+
 <p class="ref-props">role <code>tab</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1775,6 +1927,8 @@ TabView { TabsContent("Inbox") { Text("Inbox content") }; TabsContent("Archive")
 <div class="ref-card" markdown>
 
 ### `TabsTrigger`
+
+TabsTrigger: a tab of a TabsList: TabsTrigger("Account")
 
 <p class="ref-props">role <code>tab</code> · arguments <code>label</code></p>
 
@@ -1802,6 +1956,8 @@ Textarea("Placeholder")
 
 ### `Toast`
 
+Toast: the older shadcn toast (deprecated for Sonner): Toast("Scheduled: Catch up")
+
 <p class="ref-props">role <code>toast</code> · arguments <code>message</code> · defaults <code>position: &quot;bottom-right&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1813,6 +1969,8 @@ Toast("Message")
 <div class="ref-card" markdown>
 
 ### `Toaster`
+
+Toaster: renders the app's toasts, bottom right: Toaster("Your message has been sent.")
 
 <p class="ref-props">role <code>toast</code> · arguments <code>message</code> · defaults <code>position: &quot;bottom-right&quot;</code></p>
 
@@ -1882,6 +2040,8 @@ Tooltip("Text") { Text("Content"); Button("Action") }
 
 ### `TypographyBlockquote`
 
+The blockquote style of shadcn's Typography: italic, a border on the left
+
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1893,6 +2053,8 @@ TypographyBlockquote("Content")
 <div class="ref-card" markdown>
 
 ### `TypographyH1`
+
+The h1 style of shadcn's Typography: 4xl, extra bold
 
 <p class="ref-props">role <code>text</code> · arguments <code>content</code> · defaults <code>style: &quot;h1&quot;</code></p>
 
@@ -1906,6 +2068,8 @@ TypographyH1("Content")
 
 ### `TypographyH2`
 
+The h2 style of shadcn's Typography: 3xl, semibold, a rule beneath
+
 <p class="ref-props">role <code>text</code> · arguments <code>content</code> · defaults <code>style: &quot;h2&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1917,6 +2081,8 @@ TypographyH2("Content")
 <div class="ref-card" markdown>
 
 ### `TypographyH3`
+
+The h3 style of shadcn's Typography: 2xl, semibold
 
 <p class="ref-props">role <code>text</code> · arguments <code>content</code> · defaults <code>style: &quot;h3&quot;</code></p>
 
@@ -1930,6 +2096,8 @@ TypographyH3("Content")
 
 ### `TypographyH4`
 
+The h4 style of shadcn's Typography: xl, semibold
+
 <p class="ref-props">role <code>text</code> · arguments <code>content</code> · defaults <code>style: &quot;h4&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1941,6 +2109,8 @@ TypographyH4("Content")
 <div class="ref-card" markdown>
 
 ### `TypographyInlineCode`
+
+The inline code style of shadcn's Typography: monospaced on a muted background
 
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
@@ -1954,6 +2124,8 @@ TypographyInlineCode("Content")
 
 ### `TypographyLarge`
 
+The large style of shadcn's Typography: lg, semibold
+
 <p class="ref-props">role <code>text</code> · arguments <code>content</code> · defaults <code>style: &quot;large&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1965,6 +2137,8 @@ TypographyLarge("Content")
 <div class="ref-card" markdown>
 
 ### `TypographyLead`
+
+The lead style of shadcn's Typography: xl, muted, for an introduction
 
 <p class="ref-props">role <code>text</code> · arguments <code>content</code> · defaults <code>style: &quot;lead&quot;</code></p>
 
@@ -1978,6 +2152,8 @@ TypographyLead("Content")
 
 ### `TypographyMuted`
 
+The muted style of shadcn's Typography: sm in the muted colour
+
 <p class="ref-props">role <code>text</code> · arguments <code>content</code> · defaults <code>style: &quot;muted&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -1990,6 +2166,8 @@ TypographyMuted("Content")
 
 ### `TypographyP`
 
+The paragraph style of shadcn's Typography
+
 <p class="ref-props">role <code>text</code> · arguments <code>content</code> · defaults <code>style: &quot;p&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2001,6 +2179,8 @@ TypographyP("Content")
 <div class="ref-card" markdown>
 
 ### `TypographySmall`
+
+The small style of shadcn's Typography: sm, medium
 
 <p class="ref-props">role <code>text</code> · arguments <code>content</code> · defaults <code>style: &quot;small&quot;</code></p>
 
@@ -2020,6 +2200,8 @@ TypographySmall("Content")
 
 ### `AppBar`
 
+A bar across the top of a screen with its title and actions: AppBar("Inbox", leading:, trailing:)
+
 <p class="ref-props">role <code>appbar</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2031,6 +2213,8 @@ AppBar("Title") { Text("Content"); Button("Action") }
 <div class="ref-card ref-card--wide" markdown>
 
 ### `AreaChart`
+
+An area chart: AreaChart(values: [..], labels: [..], title:) or series:
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;area&quot;</code></p>
 
@@ -2044,6 +2228,8 @@ AreaChart(values: [12, 18, 15, 24, 21, 30], labels: ["Jan", "Feb", "Mar", "Apr",
 
 ### `AsyncImage`
 
+An image loaded from a URL: AsyncImage(url: "https://…"); drawn as its image or a placeholder
+
 <p class="ref-props">role <code>image</code> · arguments <code>url</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2056,6 +2242,8 @@ AsyncImage().frame(width: 160, height: 96)
 
 ### `Banner`
 
+A message across the content: Banner("Update available", description:, severity: "warning")
+
 <p class="ref-props">role <code>alert</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2067,6 +2255,8 @@ Banner("Title")
 <div class="ref-card ref-card--wide" markdown>
 
 ### `BarChart`
+
+A bar chart: BarChart(values: [..], labels: [..], title:) or series: [[..], [..]]
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;bar&quot;</code></p>
 
@@ -2108,6 +2298,8 @@ BoardColumn("Title") { KanbanCard("Write copy"); KanbanCard("Review") }
 
 ### `BubbleChart`
 
+Points sized by a third value: BubbleChart(points: [[x, y, size], …])
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;bubble&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2133,6 +2325,8 @@ Callout(1, "Text")
 <div class="ref-card ref-card--wide" markdown>
 
 ### `CandlestickChart`
+
+Open, high, low and close per period: CandlestickChart(points: [[o, h, l, c], …], labels:)
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;candlestick&quot;</code></p>
 
@@ -2160,6 +2354,8 @@ Canvas() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
 
 ### `Capsule`
 
+A rectangle whose short sides are half-circles; .fill(…), .frame(…)
+
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;capsule&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2171,6 +2367,8 @@ Capsule().frame(width: 160, height: 96)
 <div class="ref-card" markdown>
 
 ### `Chip`
+
+A compact item for a choice, filter or entity: Chip("Design", systemImage:, removable: true)
 
 <p class="ref-props">role <code>chip</code> · arguments <code>label</code></p>
 
@@ -2184,6 +2382,8 @@ Chip("Label")
 
 ### `Circle`
 
+A circle filling the smaller side of its frame; .fill(…), .stroke(…)
+
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;circle&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2195,6 +2395,8 @@ Circle().frame(width: 160, height: 96)
 <div class="ref-card ref-card--wide" markdown>
 
 ### `CodeBlock`
+
+Code in a monospaced block: CodeBlock("let x = 1", language: "swift", lineNumbers: true)
 
 <p class="ref-props">role <code>code</code> · arguments <code>code</code> · defaults <code>lineNumbers: False</code></p>
 
@@ -2222,6 +2424,8 @@ CodeEditor("let total = items.count")
 
 ### `Color`
 
+A colour as a view, filling the space it is given: Color(.blue) or Color("#0a84ff")
+
 <p class="ref-props">role <code>color</code> · arguments <code>color</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2247,6 +2451,8 @@ ColorSwatches()
 <div class="ref-card ref-card--wide" markdown>
 
 ### `ComboChart`
+
+Bars and a line together: ComboChart(values: [[..], [..]], labels:, seriesNames:)
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;combo&quot;</code></p>
 
@@ -2274,6 +2480,8 @@ Comment("Text")
 
 ### `ControlGroup`
 
+Related controls joined into one group: ControlGroup { Button(…); Button(…) }
+
 <p class="ref-props">role <code>toolbar</code> · defaults <code>variant: &quot;group&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2285,6 +2493,8 @@ ControlGroup() { Button("Save"); Button("Share") }
 <div class="ref-card" markdown>
 
 ### `DisclosureGroup`
+
+A row with a disclosure triangle that shows or hides its content: DisclosureGroup("Advanced", isExpanded: true) { … }
 
 <p class="ref-props">role <code>accordion</code> · arguments <code>title</code></p>
 
@@ -2298,6 +2508,8 @@ DisclosureGroup("Title") { Text("Content"); Button("Action") }
 
 ### `Divider`
 
+A thin rule: horizontal in a VStack or a list, vertical in an HStack
+
 <p class="ref-props">role <code>divider</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2309,6 +2521,8 @@ Divider()
 <div class="ref-card ref-card--wide" markdown>
 
 ### `DonutChart`
+
+A ring chart: DonutChart(values: [..], labels: [..], centerLabel:)
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;donut&quot;</code></p>
 
@@ -2322,6 +2536,8 @@ DonutChart(values: [45, 30, 25], labels: ["Direct", "Search", "Social"])
 
 ### `Dropzone`
 
+An area to drop files on: Dropzone("Drop files here", description:, systemImage:)
+
 <p class="ref-props">role <code>dropzone</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2333,6 +2549,8 @@ Dropzone("Label")
 <div class="ref-card" markdown>
 
 ### `Ellipse`
+
+An ellipse filling its frame; .fill(…), .stroke(…)
 
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;ellipse&quot;</code></p>
 
@@ -2360,6 +2578,8 @@ EmptyState("Title")
 
 ### `FloatingActionButton`
 
+The screen's main action floating over the content: FloatingActionButton("plus", label:)
+
 <p class="ref-props">role <code>fab</code> · arguments <code>icon</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2371,6 +2591,8 @@ FloatingActionButton("star")
 <div class="ref-card ref-card--wide" markdown>
 
 ### `FunnelChart`
+
+Stages that narrow down: FunnelChart(values: [..], labels: [..])
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;funnel&quot;</code></p>
 
@@ -2398,6 +2620,8 @@ Gantt(tasks: [("Design", 0, 3), ("Build", 2, 5)])
 
 ### `Gauge`
 
+A value within a range: Gauge(value: 0.7, label:, currentValueLabel:)
+
 <p class="ref-props">role <code>progress</code> · arguments <code>value</code> · defaults <code>variant: &quot;gauge&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2409,6 +2633,8 @@ Gauge(60)
 <div class="ref-card ref-card--wide" markdown>
 
 ### `GaugeChart`
+
+A dial for one value: GaugeChart(value: 72, unit: "%")
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;gauge&quot;</code></p>
 
@@ -2436,6 +2662,8 @@ Grid() { Text("Content"); Button("Action") }
 
 ### `GridRow`
 
+A row of a Grid: GridRow { Text("Name"); Text("Size") }, one cell per child
+
 <p class="ref-props">role <code>gridrow</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2448,6 +2676,8 @@ GridRow() { Text("Content"); Button("Action") }
 
 ### `Group`
 
+Groups views without drawing anything: its children are laid out by the enclosing container
+
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2459,6 +2689,8 @@ Group() { Text("Content"); Button("Action") }
 <div class="ref-card" markdown>
 
 ### `GroupBox`
+
+SwiftUI's GroupBox: a titled box around related content: GroupBox("Settings") { … }
 
 <p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
 
@@ -2486,6 +2718,8 @@ HStack() { Text("Content"); Button("Action") }
 
 ### `Heatmap`
 
+A grid of cells shaded by value: Heatmap(matrix: [[..], …], labels:, yLabels:)
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;heatmap&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2497,6 +2731,8 @@ Heatmap(matrix: [[1, 4, 2, 5, 3], [3, 6, 4, 2, 5], [5, 2, 7, 3, 1]], labels: ["M
 <div class="ref-card ref-card--wide" markdown>
 
 ### `Histogram`
+
+Counts by bin: Histogram(values: [..], labels: [..], xLabel:)
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;histogram&quot;</code></p>
 
@@ -2510,6 +2746,8 @@ Histogram(values: [2, 6, 11, 14, 9, 4], labels: ["0", "10", "20", "30", "40", "5
 
 ### `Icon`
 
+A symbol on its own: Icon("star") — an icon name of the pack, or a core icon name
+
 <p class="ref-props">role <code>icon</code> · arguments <code>name</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2521,6 +2759,8 @@ Icon("star")
 <div class="ref-card" markdown>
 
 ### `IconButton`
+
+A button with only an icon: IconButton("trash"); give it a label: for its accessible name
 
 <p class="ref-props">role <code>button</code> · arguments <code>icon</code> · defaults <code>iconOnly: True</code></p>
 
@@ -2562,6 +2802,8 @@ KanbanCard("Title")
 
 ### `LabeledContent`
 
+A label and its value on one row: LabeledContent("Version", value: "2.1")
+
 <p class="ref-props">role <code>labeled</code> · arguments <code>label</code>, <code>value</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2574,6 +2816,8 @@ LabeledContent("Label", "Value") { Text("Content"); Button("Action") }
 
 ### `LazyHGrid`
 
+SwiftUI's grid that fills its rows first and grows sideways (rows: [GridItem]); drawn as a grid of its children
+
 <p class="ref-props">role <code>grid</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2585,6 +2829,8 @@ LazyHGrid() { Text("Content"); Button("Action") }
 <div class="ref-card" markdown>
 
 ### `LazyHStack`
+
+A horizontal stack that SwiftUI builds lazily; drawn like HStack. spacing:, alignment:
 
 <p class="ref-props">role <code>hstack</code></p>
 
@@ -2612,6 +2858,8 @@ LazyVGrid() { Text("Content"); Button("Action") }
 
 ### `LazyVStack`
 
+A vertical stack that SwiftUI builds lazily; drawn like VStack. spacing:, alignment:
+
 <p class="ref-props">role <code>vstack</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2624,6 +2872,8 @@ LazyVStack() { Text("Content"); Button("Action") }
 
 ### `LineChart`
 
+A line chart: LineChart(values: [..], labels: [..], title:) or series:
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;line&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2635,6 +2885,8 @@ LineChart(values: [18, 22, 19, 27, 25, 31], labels: ["Jan", "Feb", "Mar", "Apr",
 <div class="ref-card" markdown>
 
 ### `Link`
+
+A text link: Link("Docs", destination: "https://…")
 
 <p class="ref-props">role <code>link</code> · arguments <code>label</code>, <code>destination</code></p>
 
@@ -2662,6 +2914,8 @@ List() { Text("First item"); Text("Second item") }
 
 ### `ListItem`
 
+A row of a List: ListItem("Title", subtitle:, detail:, systemImage:)
+
 <p class="ref-props">role <code>listitem</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2688,6 +2942,8 @@ Map().frame(width: 160, height: 96)
 
 ### `Menu`
 
+A button that opens a menu of commands: Menu("Sort", open: true) { MenuItem(…) }
+
 <p class="ref-props">role <code>menu</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2699,6 +2955,8 @@ Menu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
 <div class="ref-card" markdown>
 
 ### `MenuItem`
+
+A command of a Menu: MenuItem("Rename", systemImage:, shortcut:, destructive:)
 
 <p class="ref-props">role <code>menuitem</code> · arguments <code>label</code></p>
 
@@ -2726,6 +2984,8 @@ MessageBubble("Running ten minutes late because the train stopped outside the st
 
 ### `NavItem`
 
+An entry of a Sidebar: NavItem("Inbox", systemImage: "tray", badge: 3).selected()
+
 <p class="ref-props">role <code>navitem</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2737,6 +2997,8 @@ NavItem("Label")
 <div class="ref-card" markdown>
 
 ### `NavigationLink`
+
+A row that opens another screen, a chevron at its end: NavigationLink("Account") { … }
 
 <p class="ref-props">role <code>listitem</code> · arguments <code>title</code> · defaults <code>chevron: True</code></p>
 
@@ -2786,6 +3048,8 @@ NavigationStack() { Text("Content"); Button("Action") }
 
 ### `NavigationView`
 
+SwiftUI's older navigation container (NavigationStack replaces it); the content's .navigationTitle forms the bar
+
 <p class="ref-props">role <code>navstack</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2811,6 +3075,8 @@ Picker("Size", selection: "Medium") { Text("Small"); Text("Medium"); Text("Large
 <div class="ref-card ref-card--wide" markdown>
 
 ### `PieChart`
+
+A pie chart: PieChart(values: [..], labels: [..])
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;pie&quot;</code></p>
 
@@ -2866,6 +3132,8 @@ ProgressView("Label")
 
 ### `RadarChart`
 
+Values on spokes around a centre: RadarChart(values: [..], labels: [..])
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;radar&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2877,6 +3145,8 @@ RadarChart(values: [4, 3, 5, 2, 4], labels: ["Speed", "Power", "Range", "Cost", 
 <div class="ref-card" markdown>
 
 ### `RadioButton`
+
+One choice of a set, a filled circle when chosen: RadioButton("Monthly", checked: true)
 
 <p class="ref-props">role <code>radio</code> · arguments <code>label</code></p>
 
@@ -2890,6 +3160,8 @@ RadioButton("Label")
 
 ### `Rating`
 
+Stars for a score: Rating(value: 4) of max: (5)
+
 <p class="ref-props">role <code>rating</code> · arguments <code>value</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2902,6 +3174,8 @@ Rating(60)
 
 ### `Rectangle`
 
+A filled rectangle shape; .fill(…), .stroke(…), .frame(…)
+
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;rectangle&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2913,6 +3187,8 @@ Rectangle().frame(width: 160, height: 96)
 <div class="ref-card" markdown>
 
 ### `RoundedRectangle`
+
+A rectangle with rounded corners: RoundedRectangle(cornerRadius: 8)
 
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;rounded&quot;</code></p>
 
@@ -2940,6 +3216,8 @@ Row("Title")
 
 ### `ScatterChart`
 
+Points on two axes: ScatterChart(points: [[x, y], …], xLabel:, yLabel:)
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;scatter&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2966,6 +3244,8 @@ Schedule()
 
 ### `ScrollView`
 
+A scrolling region: ScrollView(.horizontal) { … }; the default axis is vertical
+
 <p class="ref-props">role <code>scroll</code> · arguments <code>axes</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -2977,6 +3257,8 @@ ScrollView() { Text("Content"); Button("Action") }
 <div class="ref-card" markdown>
 
 ### `SearchField`
+
+A text field with a magnifier for searching: SearchField("Search", text:)
 
 <p class="ref-props">role <code>textfield</code> · arguments <code>placeholder</code> · defaults <code>kind: &quot;search&quot;</code></p>
 
@@ -3004,6 +3286,8 @@ Section("Title") { Text("First item"); Text("Second item") }
 
 ### `SecureField`
 
+A text field whose text is hidden: SecureField("Password", text: "secret")
+
 <p class="ref-props">role <code>textfield</code> · arguments <code>placeholder</code> · defaults <code>kind: &quot;password&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -3015,6 +3299,8 @@ SecureField("Placeholder")
 <div class="ref-card" markdown>
 
 ### `SegmentedControl`
+
+A row of joined segments of which one is chosen: SegmentedControl(["Day", "Week"], selection: "Day")
 
 <p class="ref-props">role <code>segmented</code> · arguments <code>items</code></p>
 
@@ -3042,6 +3328,8 @@ SelectionRect()
 
 ### `Spacer`
 
+Flexible space that pushes its neighbours apart along a stack's axis; minLength:
+
 <p class="ref-props">role <code>spacer</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -3053,6 +3341,8 @@ Spacer()
 <div class="ref-card ref-card--wide" markdown>
 
 ### `Sparkline`
+
+A small line without axes, for inline trends: Sparkline([3, 5, 4, 6])
 
 <p class="ref-props">role <code>chart</code> · arguments <code>values</code> · defaults <code>kind: &quot;sparkline&quot;</code></p>
 
@@ -3094,6 +3384,8 @@ Stat("Label", 60)
 
 ### `Stepper`
 
+A value with − and + buttons: Stepper("Quantity", value: 2)
+
 <p class="ref-props">role <code>stepper</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -3105,6 +3397,8 @@ Stepper("Label")
 <div class="ref-card" markdown>
 
 ### `Steps`
+
+The steps of a process, the current one marked: Steps(["Cart", "Address", "Pay"], current: 1)
 
 <p class="ref-props">role <code>steps</code> · arguments <code>steps</code></p>
 
@@ -3178,6 +3472,8 @@ TableColumn("Title")
 
 ### `Tag`
 
+A label for a category or keyword: Tag("bug") — a Chip under another name
+
 <p class="ref-props">role <code>chip</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -3218,6 +3514,8 @@ Text("Content")
 
 ### `TextEditor`
 
+A multi-line text area: TextEditor(text: "…")
+
 <p class="ref-props">role <code>textfield</code> · arguments <code>text</code> · defaults <code>kind: &quot;multiline&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -3243,6 +3541,8 @@ TextField("Placeholder")
 <div class="ref-card ref-card--wide" markdown>
 
 ### `Timeline`
+
+Events down a line: Timeline { TimelineItem("Shipped", time:) … }
 
 <p class="ref-props">role <code>timeline</code></p>
 
@@ -3270,6 +3570,8 @@ TimelineItem("Title")
 
 ### `Toolbar`
 
+A row of tool buttons: Toolbar { Button(…); Divider(); Button(…) }
+
 <p class="ref-props">role <code>toolbar</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -3295,6 +3597,8 @@ ToolbarItem() { Text("Content"); Button("Action") }
 <div class="ref-card" markdown>
 
 ### `ToolbarItemGroup`
+
+Several toolbar items at one placement: ToolbarItemGroup(placement: .bottomBar) { … }
 
 <p class="ref-props">role <code>toolbaritem</code></p>
 
@@ -3336,6 +3640,8 @@ TreeItem("Label")
 
 ### `Treemap`
 
+Rectangles sized by value: Treemap(values: [..], labels: [..])
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;treemap&quot;</code></p>
 
 ```mockitdown pack="shadcn" device="fit" source="true"
@@ -3375,6 +3681,8 @@ VideoPlayer().frame(width: 160, height: 96)
 <div class="ref-card ref-card--wide" markdown>
 
 ### `Whiteboard`
+
+A dotted board for free placement: place children with .position(x:y:); grid: .lines\|.dots
 
 <p class="ref-props">role <code>canvas</code> · defaults <code>grid: &quot;dots&quot;</code></p>
 

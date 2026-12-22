@@ -210,7 +210,7 @@
                    "doc": "QFormLayout { FormRow(\"Name:\") { LineEdit() } } — labels right-aligned in the first column"},
     "FormRow": {"role": "labeled", "params": ["label"], "doc": "QFormLayout::addRow(label, field): FormRow(\"Name:\") { LineEdit() }"},
     "StackedWidget": {"role": "vstack", "defaults": {"alignment": "stretch"}, "doc": "QStackedWidget: holds the current page only"},
-    "StackedLayout": {"role": "vstack", "defaults": {"alignment": "stretch"}},
+    "StackedLayout": {"role": "vstack", "defaults": {"alignment": "stretch"}, "doc": "QStackedLayout: widgets on top of one another, only the current one shown; put the shown page inside"},
     "Splitter": {"role": "hstack", "defaults": {"spacing": 0}, "doc": "QSplitter(orientation: .horizontal|.vertical) — panes separated by a handle; size panes with .frame(width:)"},
     "ScrollArea": {"role": "scroll", "params": ["axes"], "doc": "QScrollArea with Fusion scroll bars"},
     "GroupBox": {"role": "card", "params": ["title"],

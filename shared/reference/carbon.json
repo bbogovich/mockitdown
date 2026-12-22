@@ -84,7 +84,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A section of an Accordion: AccordionItem(title: \"Section 1\", open: true) { … }",
    "own": true,
    "sample": "AccordionItem(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -113,7 +113,7 @@
     "kind": "area"
    },
    "variants": [],
-   "doc": "",
+   "doc": "Carbon Charts AreaChart: AreaChart(values: [..], labels: [..])",
    "own": true,
    "sample": "AreaChart(values: [3, 5, 2, 6, 4])",
    "variants_sample": null
@@ -124,7 +124,7 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "Carbon's AspectRatio box (16x9, 4x3, 1x1 …); here its children are layered at their own size",
    "own": true,
    "sample": "AspectRatio() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -151,7 +151,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "An item of a Breadcrumb: BreadcrumbItem(\"Projects\", href:, isCurrentPage:)",
    "own": true,
    "sample": "BreadcrumbItem(\"Label\", \"#\")",
    "variants_sample": null
@@ -164,7 +164,7 @@
     "kind": "bubble"
    },
    "variants": [],
-   "doc": "",
+   "doc": "Carbon Charts BubbleChart: BubbleChart(points: [[x, y, size], …])",
    "own": true,
    "sample": "BubbleChart(values: [3, 5, 2, 6, 4])",
    "variants_sample": null
@@ -286,7 +286,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "ComboBox: a dropdown whose input filters its items: ComboBox(titleText:, selectedItem:, helperText:)",
    "own": true,
    "sample": "ComboBox(\"Label\", options: [\"Small\", \"Medium\", \"Large\"], selection: \"Medium\")",
    "variants_sample": null
@@ -312,7 +312,7 @@
     "kind": "combo"
    },
    "variants": [],
-   "doc": "",
+   "doc": "Carbon Charts ComboChart: bars and a line together: ComboChart(values: [[..], [..]], labels:)",
    "own": true,
    "sample": "ComboChart(values: [3, 5, 2, 6, 4])",
    "variants_sample": null
@@ -368,7 +368,7 @@
     "variant": "ghost"
    },
    "variants": [],
-   "doc": "",
+   "doc": "CopyButton: an icon button that copies text, showing \"Copied!\" feedback",
    "own": true,
    "sample": "CopyButton()",
    "variants_sample": null
@@ -394,7 +394,7 @@
     "lines": 6
    },
    "variants": [],
-   "doc": "",
+   "doc": "DataTableSkeleton: a DataTable's skeleton while its rows load: DataTableSkeleton(rowCount: 6)",
    "own": true,
    "sample": "DataTableSkeleton().frame(width: 160, height: 96)",
    "variants_sample": null
@@ -426,7 +426,7 @@
     "placeholder": "mm/dd/yyyy"
    },
    "variants": [],
-   "doc": "",
+   "doc": "The input of a DatePicker, with its calendar icon: DatePickerInput(labelText: \"Date\")",
    "own": true,
    "sample": "DatePickerInput(\"Label\", selection: \"2026-11-23\")",
    "variants_sample": null
@@ -439,7 +439,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "DefinitionTooltip: a term with a dotted underline whose definition shows on hover: DefinitionTooltip(definition: \"…\")",
    "own": true,
    "sample": "DefinitionTooltip(\"Text\") { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -455,7 +455,7 @@
     "removable": true
    },
    "variants": [],
-   "doc": "",
+   "doc": "DismissibleTag: a tag with a close button: DismissibleTag(text: \"Filter\", type: \"blue\")",
    "own": true,
    "sample": "DismissibleTag(\"Label\")",
    "variants_sample": null
@@ -468,7 +468,7 @@
     "kind": "donut"
    },
    "variants": [],
-   "doc": "",
+   "doc": "Carbon Charts DonutChart: DonutChart(values: [..], labels: [..], centerLabel:)",
    "own": true,
    "sample": "DonutChart(values: [3, 5, 2, 6, 4])",
    "variants_sample": null
@@ -496,7 +496,7 @@
     "kind": "search"
    },
    "variants": [],
-   "doc": "",
+   "doc": "ExpandableSearch: a search icon that opens into a Search field; drawn expanded",
    "own": true,
    "sample": "ExpandableSearch(\"Placeholder\")",
    "variants_sample": null
@@ -540,7 +540,7 @@
     "variant": "primary"
    },
    "variants": [],
-   "doc": "",
+   "doc": "FileUploaderButton: a button that opens the file chooser: FileUploaderButton(labelText: \"Add file\", buttonKind: \"primary\")",
    "own": true,
    "sample": "FileUploaderButton(\"Label\")",
    "variants_sample": null
@@ -586,7 +586,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "FilterableMultiSelect: a MultiSelect with a filter input: FilterableMultiSelect(titleText:, selectedItems:)",
    "own": true,
    "sample": "FilterableMultiSelect(\"Label\", options: [\"Small\", \"Medium\", \"Large\"], selection: \"Medium\")",
    "variants_sample": null
@@ -599,7 +599,7 @@
     "alignment": "stretch"
    },
    "variants": [],
-   "doc": "",
+   "doc": "FlexGrid: Carbon's flexbox grid, Row and Column inside; children stack vertically",
    "own": true,
    "sample": "FlexGrid() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -636,7 +636,7 @@
     "alignment": "stretch"
    },
    "variants": [],
-   "doc": "",
+   "doc": "FormItem: wraps one form control with its label and helper text",
    "own": true,
    "sample": "FormItem() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -662,7 +662,7 @@
     "kind": "gauge"
    },
    "variants": [],
-   "doc": "",
+   "doc": "Carbon Charts GaugeChart: GaugeChart(value: 42)",
    "own": true,
    "sample": "GaugeChart(values: [3, 5, 2, 6, 4])",
    "variants_sample": null
@@ -760,7 +760,7 @@
     "iconOnly": true
    },
    "variants": [],
-   "doc": "",
+   "doc": "The UI Shell header's menu button (the hamburger) that opens the SideNav",
    "own": true,
    "sample": "HeaderMenuButton()",
    "variants_sample": null
@@ -840,7 +840,7 @@
     "kind": "heatmap"
    },
    "variants": [],
-   "doc": "",
+   "doc": "Carbon Charts HeatmapChart: HeatmapChart(matrix: [[..], …], labels:, yLabels:)",
    "own": true,
    "sample": "HeatmapChart(values: [3, 5, 2, 6, 4])",
    "variants_sample": null
@@ -866,7 +866,7 @@
     "kind": "histogram"
    },
    "variants": [],
-   "doc": "",
+   "doc": "Carbon Charts HistogramChart: HistogramChart(values: [..], labels: [..])",
    "own": true,
    "sample": "HistogramChart(values: [3, 5, 2, 6, 4])",
    "variants_sample": null
@@ -903,7 +903,7 @@
     "size": "small"
    },
    "variants": [],
-   "doc": "",
+   "doc": "InlineLoading: a small spinner with a description: InlineLoading(description: \"Loading…\")",
    "own": true,
    "sample": "InlineLoading(\"Label\")",
    "variants_sample": null
@@ -947,7 +947,7 @@
     "kind": "line"
    },
    "variants": [],
-   "doc": "",
+   "doc": "Carbon Charts LineChart: LineChart(values: [..], labels: [..]) or series:",
    "own": true,
    "sample": "LineChart(values: [3, 5, 2, 6, 4])",
    "variants_sample": null
@@ -1026,7 +1026,7 @@
     "alignment": "stretch"
    },
    "variants": [],
-   "doc": "",
+   "doc": "The body of a Modal, between ModalHeader and ModalFooter",
    "own": true,
    "sample": "ModalBody() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -1067,7 +1067,7 @@
     "color": "gray"
    },
    "variants": [],
-   "doc": "",
+   "doc": "OperationalTag: a clickable tag, for example to open details: OperationalTag(text: \"Tag\", type:)",
    "own": true,
    "sample": "OperationalTag(\"Label\")",
    "variants_sample": null
@@ -1104,7 +1104,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "An item of an OverflowMenu: OverflowMenuItem(itemText: \"Delete\", isDelete: true)",
    "own": true,
    "sample": "OverflowMenuItem(\"Label\")",
    "variants_sample": null
@@ -1146,7 +1146,7 @@
     "trailingIcon": "eye"
    },
    "variants": [],
-   "doc": "",
+   "doc": "PasswordInput: a TextInput that hides its text, with the show-password button: PasswordInput(labelText:, helperText:, invalidText:)",
    "own": true,
    "sample": "PasswordInput(\"Label\")",
    "variants_sample": null
@@ -1159,7 +1159,7 @@
     "kind": "pie"
    },
    "variants": [],
-   "doc": "",
+   "doc": "Carbon Charts PieChart: PieChart(values: [..], labels: [..])",
    "own": true,
    "sample": "PieChart(values: [3, 5, 2, 6, 4])",
    "variants_sample": null
@@ -1211,7 +1211,7 @@
     "kind": "radar"
    },
    "variants": [],
-   "doc": "",
+   "doc": "Carbon Charts RadarChart: RadarChart(values: [..], labels: [..])",
    "own": true,
    "sample": "RadarChart(values: [3, 5, 2, 6, 4])",
    "variants_sample": null
@@ -1224,7 +1224,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A radio button of a RadioButtonGroup: RadioButton(labelText: \"Standard\", checked: true)",
    "own": true,
    "sample": "RadioButton(\"Label\")",
    "variants_sample": null
@@ -1265,7 +1265,7 @@
     "kind": "scatter"
    },
    "variants": [],
-   "doc": "",
+   "doc": "Carbon Charts ScatterChart: ScatterChart(points: [[x, y], …])",
    "own": true,
    "sample": "ScatterChart(values: [3, 5, 2, 6, 4])",
    "variants_sample": null
@@ -1361,7 +1361,7 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A rule between groups of SideNav links",
    "own": true,
    "sample": "SideNavDivider()",
    "variants_sample": null
@@ -1372,7 +1372,7 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "The list of links inside a SideNav",
    "own": true,
    "sample": "SideNavItems() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -1385,7 +1385,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A link in the SideNav: SideNavLink(\"Overview\", renderIcon: \"Dashboard\", isActive: true)",
    "own": true,
    "sample": "SideNavLink(\"Label\")",
    "variants_sample": null
@@ -1411,7 +1411,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A link inside a SideNavMenu: SideNavMenuItem(\"Link\", isActive:)",
    "own": true,
    "sample": "SideNavMenuItem(\"Label\")",
    "variants_sample": null
@@ -1438,7 +1438,7 @@
     "shape": "rectangle"
    },
    "variants": [],
-   "doc": "",
+   "doc": "SkeletonPlaceholder: a grey block where an image or other content will load",
    "own": true,
    "sample": "SkeletonPlaceholder().frame(width: 160, height: 96)",
    "variants_sample": null
@@ -1451,7 +1451,7 @@
     "lines": 3
    },
    "variants": [],
-   "doc": "",
+   "doc": "SkeletonText: grey bars where text will load: SkeletonText(lineCount: 3)",
    "own": true,
    "sample": "SkeletonText().frame(width: 160, height: 96)",
    "variants_sample": null
@@ -1491,7 +1491,7 @@
     "stacked": true
    },
    "variants": [],
-   "doc": "",
+   "doc": "Carbon Charts StackedAreaChart: StackedAreaChart(series: [[..], [..]], seriesNames:, labels:)",
    "own": true,
    "sample": "StackedAreaChart(values: [3, 5, 2, 6, 4])",
    "variants_sample": null
@@ -1505,7 +1505,7 @@
     "stacked": true
    },
    "variants": [],
-   "doc": "",
+   "doc": "Carbon Charts StackedBarChart: StackedBarChart(series: [[..], [..]], seriesNames:, labels:)",
    "own": true,
    "sample": "StackedBarChart(values: [3, 5, 2, 6, 4])",
    "variants_sample": null
@@ -1542,7 +1542,7 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A row of a StructuredList: StructuredListRow { StructuredListCell(…) … }",
    "own": true,
    "sample": "StructuredListRow() { Text(\"Ana Lima\"); Text(\"Active\") }",
    "variants_sample": null
@@ -1555,7 +1555,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "StructuredList: rows of information in columns, without the DataTable's tools: StructuredListWrapper(columns:)",
    "own": true,
    "sample": "StructuredListWrapper([\"Name\", \"Status\"], columns: [\"Name\", \"Status\"], rows: [[\"Ana Lima\", \"Active\"], [\"Ben Okafor\", \"Away\"]])",
    "variants_sample": null
@@ -1579,7 +1579,7 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "Switcher: the list of products or apps in the UI Shell's right HeaderPanel",
    "own": true,
    "sample": "Switcher() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -1590,7 +1590,7 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A rule between groups of SwitcherItems",
    "own": true,
    "sample": "SwitcherDivider()",
    "variants_sample": null
@@ -1603,7 +1603,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "An entry of a Switcher: SwitcherItem(\"Link 1\")",
    "own": true,
    "sample": "SwitcherItem(\"Label\")",
    "variants_sample": null
@@ -1616,7 +1616,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A tab of a TabList: Tab(\"Dashboard\", renderIcon:)",
    "own": true,
    "sample": "TabView { Tab(\"Inbox\") { Text(\"Inbox content\") }; Tab(\"Archive\") { Text(\"Archive content\") } }",
    "variants_sample": null
@@ -1631,7 +1631,7 @@
     "placement": "top"
    },
    "variants": [],
-   "doc": "",
+   "doc": "The row of Tabs of a Tabs: TabList([\"Dashboard\", \"Monitoring\"], selectedIndex: 0)",
    "own": true,
    "sample": "TabList([\"One\", \"Two\", \"Three\"]) { Text(\"First tab\").tabItem { Text(\"One\") }; Text(\"Second tab\").tabItem { Text(\"Two\") } }",
    "variants_sample": null
@@ -1644,7 +1644,7 @@
     "alignment": "stretch"
    },
    "variants": [],
-   "doc": "",
+   "doc": "The content of one Tab, inside TabPanels",
    "own": true,
    "sample": "TabPanel() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -1655,7 +1655,7 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "Table: the table of a DataTable: Table(headers: [..]) { TableRow … }",
    "own": true,
    "sample": "Table(columns: [\"Name\", \"Status\"], rows: [[\"Ana Lima\", \"Active\"], [\"Ben Okafor\", \"Away\"]])",
    "variants_sample": null
@@ -1668,7 +1668,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A button of the batch-action bar shown when rows are selected: TableBatchAction(\"Delete\", renderIcon:)",
    "own": true,
    "sample": "TableBatchAction(\"Label\")",
    "variants_sample": null
@@ -1746,7 +1746,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A header cell of a Table: TableHeader(\"Name\")",
    "own": true,
    "sample": "TableHeader(\"Title\")",
    "variants_sample": null
@@ -1757,7 +1757,7 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A row of a Table: TableRow { TableCell(…) … }",
    "own": true,
    "sample": "TableRow() { Text(\"Ana Lima\"); Text(\"Active\") }",
    "variants_sample": null
@@ -1781,7 +1781,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "An item of a TableToolbarMenu: TableToolbarAction(\"Action 1\")",
    "own": true,
    "sample": "TableToolbarAction(\"Label\")",
    "variants_sample": null
@@ -1794,7 +1794,7 @@
     "spacing": 0
    },
    "variants": [],
-   "doc": "",
+   "doc": "The tools on the right of a DataTable's TableToolbar",
    "own": true,
    "sample": "TableToolbarContent() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -1807,7 +1807,7 @@
     "icon": "gear"
    },
    "variants": [],
-   "doc": "",
+   "doc": "The overflow menu of a TableToolbar (its settings icon): TableToolbarMenu { TableToolbarAction(…) }",
    "own": true,
    "sample": "TableToolbarMenu() { Button(\"Open\"); Button(\"Save\"); Divider(); Button(\"Close\") }",
    "variants_sample": null
@@ -1823,7 +1823,7 @@
     "placeholder": "Search"
    },
    "variants": [],
-   "doc": "",
+   "doc": "The expandable search field of a TableToolbar",
    "own": true,
    "sample": "TableToolbarSearch()",
    "variants_sample": null
@@ -1930,7 +1930,7 @@
     "alignment": "stretch"
    },
    "variants": [],
-   "doc": "",
+   "doc": "The part of an ExpandableTile shown while it is collapsed",
    "own": true,
    "sample": "TileAboveTheFoldContent() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -1972,7 +1972,7 @@
     "placeholder": "hh:mm"
    },
    "variants": [],
-   "doc": "",
+   "doc": "TimePicker: a time input (hh:mm), usually with TimePickerSelects for AM/PM and the zone",
    "own": true,
    "sample": "TimePicker(\"Label\", selection: \"2026-11-23\")",
    "variants_sample": null
@@ -2018,7 +2018,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "Toggletip: a tip opened by clicking its button, which may hold links and actions",
    "own": true,
    "sample": "Toggletip(\"Text\") { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -2044,7 +2044,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A node of a TreeView: TreeNode(\"Folder\", renderIcon:, isExpanded: true) { … }",
    "own": true,
    "sample": "TreeNode(\"Label\")",
    "variants_sample": null
@@ -2057,7 +2057,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "TreeView: a hierarchy of TreeNodes: TreeView(label: \"Files\")",
    "own": true,
    "sample": "TreeView(\"Label\") { TreeItem(\"Folder\") { TreeItem(\"File\") } }",
    "variants_sample": null
@@ -2070,7 +2070,7 @@
     "kind": "treemap"
    },
    "variants": [],
-   "doc": "",
+   "doc": "Carbon Charts TreemapChart: TreemapChart(values: [..], labels: [..])",
    "own": true,
    "sample": "TreemapChart(values: [3, 5, 2, 6, 4])",
    "variants_sample": null
@@ -2096,7 +2096,7 @@
     "variant": "alert"
    },
    "variants": [],
-   "doc": "",
+   "doc": "A short modal alert with a title, a message and its buttons: Alert(\"Delete?\", message:, actions: { … })",
    "own": false,
    "sample": "Alert(\"Delete this draft?\", message: \"The draft and its attachments will be removed permanently.\", actions: { Button(\"Cancel\", role: .cancel); Button(\"Delete\", role: .destructive) })",
    "variants_sample": null
@@ -2109,7 +2109,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A bar across the top of a screen with its title and actions: AppBar(\"Inbox\", leading:, trailing:)",
    "own": false,
    "sample": "AppBar(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -2122,7 +2122,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "An image loaded from a URL: AsyncImage(url: \"https://…\"); drawn as its image or a placeholder",
    "own": false,
    "sample": "AsyncImage().frame(width: 160, height: 96)",
    "variants_sample": null
@@ -2135,7 +2135,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A person's picture, or their initials in a circle: Avatar(\"Ana Lima\", image:, status:)",
    "own": false,
    "sample": "Avatar(\"Ana Lima\")",
    "variants_sample": null
@@ -2148,7 +2148,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A small count or label: Badge(\"New\") or Badge(3); .badge(3) puts one on another view",
    "own": false,
    "sample": "Badge(\"Text\")",
    "variants_sample": null
@@ -2161,7 +2161,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A message across the content: Banner(\"Update available\", description:, severity: \"warning\")",
    "own": false,
    "sample": "Banner(\"Title\")",
    "variants_sample": null
@@ -2174,7 +2174,7 @@
     "kind": "bar"
    },
    "variants": [],
-   "doc": "",
+   "doc": "A bar chart: BarChart(values: [..], labels: [..], title:) or series: [[..], [..]]",
    "own": false,
    "sample": "BarChart(values: [42, 58, 35, 64], labels: [\"Q1\", \"Q2\", \"Q3\", \"Q4\"], title: \"Orders\")",
    "variants_sample": null
@@ -2209,7 +2209,7 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A month of days with one selected: Calendar(selection: \"2026-11-23\") · range:, events:",
    "own": false,
    "sample": "Calendar()",
    "variants_sample": null
@@ -2236,7 +2236,7 @@
     "kind": "candlestick"
    },
    "variants": [],
-   "doc": "",
+   "doc": "Open, high, low and close per period: CandlestickChart(points: [[o, h, l, c], …], labels:)",
    "own": false,
    "sample": "CandlestickChart(points: [[20, 26, 18, 24], [24, 28, 22, 23], [23, 25, 19, 21], [21, 27, 20, 26], [26, 30, 25, 29]], labels: [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"])",
    "variants_sample": null
@@ -2260,7 +2260,7 @@
     "shape": "capsule"
    },
    "variants": [],
-   "doc": "",
+   "doc": "A rectangle whose short sides are half-circles; .fill(…), .frame(…)",
    "own": false,
    "sample": "Capsule().frame(width: 160, height: 96)",
    "variants_sample": null
@@ -2273,7 +2273,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A framed group of content: Card(\"Title\", subtitle:) { … } footer: { … }",
    "own": false,
    "sample": "Card(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -2297,7 +2297,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A compact item for a choice, filter or entity: Chip(\"Design\", systemImage:, removable: true)",
    "own": false,
    "sample": "Chip(\"Label\")",
    "variants_sample": null
@@ -2310,7 +2310,7 @@
     "shape": "circle"
    },
    "variants": [],
-   "doc": "",
+   "doc": "A circle filling the smaller side of its frame; .fill(…), .stroke(…)",
    "own": false,
    "sample": "Circle().frame(width: 160, height: 96)",
    "variants_sample": null
@@ -2325,7 +2325,7 @@
     "lineNumbers": false
    },
    "variants": [],
-   "doc": "",
+   "doc": "Code in a monospaced block: CodeBlock(\"let x = 1\", language: \"swift\", lineNumbers: true)",
    "own": false,
    "sample": "CodeBlock(\"let total = items.count\")",
    "variants_sample": null
@@ -2351,7 +2351,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A colour as a view, filling the space it is given: Color(.blue) or Color(\"#0a84ff\")",
    "own": false,
    "sample": "Color(.blue).frame(width: 160, height: 96)",
    "variants_sample": null
@@ -2390,7 +2390,7 @@
     "variant": "group"
    },
    "variants": [],
-   "doc": "",
+   "doc": "Related controls joined into one group: ControlGroup { Button(…); Button(…) }",
    "own": false,
    "sample": "ControlGroup() { Button(\"Save\"); Button(\"Share\") }",
    "variants_sample": null
@@ -2403,7 +2403,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A modal dialog with a title, message, content and actions: Dialog(\"Rename\", message:, actions: { … }) { … }",
    "own": false,
    "sample": "Dialog(\"Rename file\", message: \"Enter a new name for the report.\", actions: { Button(\"Cancel\"); Button(\"Rename\") }) { TextField(\"Name\", text: \"Quarterly report\") }",
    "variants_sample": null
@@ -2416,7 +2416,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A row with a disclosure triangle that shows or hides its content: DisclosureGroup(\"Advanced\", isExpanded: true) { … }",
    "own": false,
    "sample": "DisclosureGroup(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -2427,7 +2427,7 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A thin rule: horizontal in a VStack or a list, vertical in an HStack",
    "own": false,
    "sample": "Divider()",
    "variants_sample": null
@@ -2440,7 +2440,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "An area to drop files on: Dropzone(\"Drop files here\", description:, systemImage:)",
    "own": false,
    "sample": "Dropzone(\"Label\")",
    "variants_sample": null
@@ -2453,7 +2453,7 @@
     "shape": "ellipse"
    },
    "variants": [],
-   "doc": "",
+   "doc": "An ellipse filling its frame; .fill(…), .stroke(…)",
    "own": false,
    "sample": "Ellipse().frame(width: 160, height: 96)",
    "variants_sample": null
@@ -2479,7 +2479,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "The screen's main action floating over the content: FloatingActionButton(\"plus\", label:)",
    "own": false,
    "sample": "FloatingActionButton(\"star\")",
    "variants_sample": null
@@ -2492,7 +2492,7 @@
     "kind": "funnel"
    },
    "variants": [],
-   "doc": "",
+   "doc": "Stages that narrow down: FunnelChart(values: [..], labels: [..])",
    "own": false,
    "sample": "FunnelChart(values: [1200, 640, 310, 120], labels: [\"Visits\", \"Sign-ups\", \"Trials\", \"Purchases\"])",
    "variants_sample": null
@@ -2518,7 +2518,7 @@
     "variant": "gauge"
    },
    "variants": [],
-   "doc": "",
+   "doc": "A value within a range: Gauge(value: 0.7, label:, currentValueLabel:)",
    "own": false,
    "sample": "Gauge(60)",
    "variants_sample": null
@@ -2529,7 +2529,7 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A row of a Grid: GridRow { Text(\"Name\"); Text(\"Size\") }, one cell per child",
    "own": false,
    "sample": "GridRow() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -2540,7 +2540,7 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "Groups views without drawing anything: its children are laid out by the enclosing container",
    "own": false,
    "sample": "Group() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -2553,7 +2553,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "SwiftUI's GroupBox: a titled box around related content: GroupBox(\"Settings\") { … }",
    "own": false,
    "sample": "GroupBox(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -2577,7 +2577,7 @@
     "kind": "heatmap"
    },
    "variants": [],
-   "doc": "",
+   "doc": "A grid of cells shaded by value: Heatmap(matrix: [[..], …], labels:, yLabels:)",
    "own": false,
    "sample": "Heatmap(matrix: [[1, 4, 2, 5, 3], [3, 6, 4, 2, 5], [5, 2, 7, 3, 1]], labels: [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"], yLabels: [\"Morning\", \"Noon\", \"Evening\"])",
    "variants_sample": null
@@ -2590,7 +2590,7 @@
     "kind": "histogram"
    },
    "variants": [],
-   "doc": "",
+   "doc": "Counts by bin: Histogram(values: [..], labels: [..], xLabel:)",
    "own": false,
    "sample": "Histogram(values: [2, 6, 11, 14, 9, 4], labels: [\"0\", \"10\", \"20\", \"30\", \"40\", \"50\"], xLabel: \"Minutes\")",
    "variants_sample": null
@@ -2603,7 +2603,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A symbol on its own: Icon(\"star\") — an icon name of the pack, or a core icon name",
    "own": false,
    "sample": "Icon(\"star\")",
    "variants_sample": null
@@ -2669,7 +2669,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A label and its value on one row: LabeledContent(\"Version\", value: \"2.1\")",
    "own": false,
    "sample": "LabeledContent(\"Label\", \"Value\") { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -2680,7 +2680,7 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "SwiftUI's grid that fills its rows first and grows sideways (rows: [GridItem]); drawn as a grid of its children",
    "own": false,
    "sample": "LazyHGrid() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -2691,7 +2691,7 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A horizontal stack that SwiftUI builds lazily; drawn like HStack. spacing:, alignment:",
    "own": false,
    "sample": "LazyHStack() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -2713,7 +2713,7 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A vertical stack that SwiftUI builds lazily; drawn like VStack. spacing:, alignment:",
    "own": false,
    "sample": "LazyVStack() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -2737,7 +2737,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A row of a List: ListItem(\"Title\", subtitle:, detail:, systemImage:)",
    "own": false,
    "sample": "ListItem(\"Title\")",
    "variants_sample": null
@@ -2761,7 +2761,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A button that opens a menu of commands: Menu(\"Sort\", open: true) { MenuItem(…) }",
    "own": false,
    "sample": "Menu(\"Label\") { Button(\"Open\"); Button(\"Save\"); Divider(); Button(\"Close\") }",
    "variants_sample": null
@@ -2774,7 +2774,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A command of a Menu: MenuItem(\"Rename\", systemImage:, shortcut:, destructive:)",
    "own": false,
    "sample": "MenuItem(\"Label\")",
    "variants_sample": null
@@ -2800,7 +2800,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "An entry of a Sidebar: NavItem(\"Inbox\", systemImage: \"tray\", badge: 3).selected()",
    "own": false,
    "sample": "NavItem(\"Label\")",
    "variants_sample": null
@@ -2815,7 +2815,7 @@
     "chevron": true
    },
    "variants": [],
-   "doc": "",
+   "doc": "A row that opens another screen, a chevron at its end: NavigationLink(\"Account\") { … }",
    "own": false,
    "sample": "NavigationLink(\"Title\")",
    "variants_sample": null
@@ -2848,7 +2848,7 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "SwiftUI's older navigation container (NavigationStack replaces it); the content's .navigationTitle forms the bar",
    "own": false,
    "sample": "NavigationView() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -2913,7 +2913,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A set of RadioButtons of which one is chosen: RadioGroup(\"Plan\", options: [..], selection:)",
    "own": false,
    "sample": "RadioGroup(\"Label\", options: [\"Small\", \"Medium\", \"Large\"], selection: \"Medium\")",
    "variants_sample": null
@@ -2926,7 +2926,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "Stars for a score: Rating(value: 4) of max: (5)",
    "own": false,
    "sample": "Rating(60)",
    "variants_sample": null
@@ -2939,7 +2939,7 @@
     "shape": "rectangle"
    },
    "variants": [],
-   "doc": "",
+   "doc": "A filled rectangle shape; .fill(…), .stroke(…), .frame(…)",
    "own": false,
    "sample": "Rectangle().frame(width: 160, height: 96)",
    "variants_sample": null
@@ -2952,7 +2952,7 @@
     "shape": "rounded"
    },
    "variants": [],
-   "doc": "",
+   "doc": "A rectangle with rounded corners: RoundedRectangle(cornerRadius: 8)",
    "own": false,
    "sample": "RoundedRectangle().frame(width: 160, height: 96)",
    "variants_sample": null
@@ -2989,7 +2989,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A scrolling region: ScrollView(.horizontal) { … }; the default axis is vertical",
    "own": false,
    "sample": "ScrollView() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -3004,7 +3004,7 @@
     "kind": "search"
    },
    "variants": [],
-   "doc": "",
+   "doc": "A text field with a magnifier for searching: SearchField(\"Search\", text:)",
    "own": false,
    "sample": "SearchField(\"Placeholder\")",
    "variants_sample": null
@@ -3032,7 +3032,7 @@
     "kind": "password"
    },
    "variants": [],
-   "doc": "",
+   "doc": "A text field whose text is hidden: SecureField(\"Password\", text: \"secret\")",
    "own": false,
    "sample": "SecureField(\"Placeholder\")",
    "variants_sample": null
@@ -3045,7 +3045,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A row of joined segments of which one is chosen: SegmentedControl([\"Day\", \"Week\"], selection: \"Day\")",
    "own": false,
    "sample": "SegmentedControl([\"One\", \"Two\", \"Three\"])",
    "variants_sample": null
@@ -3071,7 +3071,7 @@
     "variant": "sheet"
    },
    "variants": [],
-   "doc": "",
+   "doc": "A modal sheet over the screen: Sheet(\"New reminder\", message:, actions: { … }) { … }",
    "own": false,
    "sample": "Sheet(\"New reminder\", message: \"It is added to your Today list.\", actions: { Button(\"Cancel\"); Button(\"Add\") }) {\n  TextField(\"Title\", text: \"Call the dentist\")\n  Toggle(\"Remind me on a day\", isOn: true)\n}",
    "variants_sample": null
@@ -3084,7 +3084,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A navigation column beside the content: Sidebar(\"Mail\") { NavItem(…) } header: footer:",
    "own": false,
    "sample": "Sidebar(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -3106,7 +3106,7 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "Flexible space that pushes its neighbours apart along a stack's axis; minLength:",
    "own": false,
    "sample": "Spacer()",
    "variants_sample": null
@@ -3121,7 +3121,7 @@
     "kind": "sparkline"
    },
    "variants": [],
-   "doc": "",
+   "doc": "A small line without axes, for inline trends: Sparkline([3, 5, 4, 6])",
    "own": false,
    "sample": "Sparkline([3, 5, 4, 6, 5, 8, 7, 9])",
    "variants_sample": null
@@ -3159,7 +3159,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A value with − and + buttons: Stepper(\"Quantity\", value: 2)",
    "own": false,
    "sample": "Stepper(\"Label\")",
    "variants_sample": null
@@ -3172,7 +3172,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "The steps of a process, the current one marked: Steps([\"Cart\", \"Address\", \"Pay\"], current: 1)",
    "own": false,
    "sample": "Steps([\"Cart\", \"Shipping\", \"Payment\"])",
    "variants_sample": null
@@ -3254,7 +3254,7 @@
     "kind": "multiline"
    },
    "variants": [],
-   "doc": "",
+   "doc": "A multi-line text area: TextEditor(text: \"…\")",
    "own": false,
    "sample": "TextEditor(\"Text\")",
    "variants_sample": null
@@ -3278,7 +3278,7 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "Events down a line: Timeline { TimelineItem(\"Shipped\", time:) … }",
    "own": false,
    "sample": "Timeline() { TimelineItem(\"Created\"); TimelineItem(\"Shipped\") }",
    "variants_sample": null
@@ -3304,7 +3304,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A brief message over the content: Toast(\"Message sent\", description:, action: \"Undo\")",
    "own": false,
    "sample": "Toast(\"Message sent\", description: \"Your reply reached 3 people.\", action: \"Undo\", systemImage: \"checkmark.circle\")",
    "variants_sample": null
@@ -3315,7 +3315,7 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A row of tool buttons: Toolbar { Button(…); Divider(); Button(…) }",
    "own": false,
    "sample": "Toolbar() { Button(\"Save\"); Button(\"Share\") }",
    "variants_sample": null
@@ -3337,7 +3337,7 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "Several toolbar items at one placement: ToolbarItemGroup(placement: .bottomBar) { … }",
    "own": false,
    "sample": "ToolbarItemGroup() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -3374,7 +3374,7 @@
     "kind": "treemap"
    },
    "variants": [],
-   "doc": "",
+   "doc": "Rectangles sized by value: Treemap(values: [..], labels: [..])",
    "own": false,
    "sample": "Treemap(values: [48, 26, 14, 8, 4], labels: [\"Photos\", \"Video\", \"Mail\", \"Apps\", \"Other\"])",
    "variants_sample": null
@@ -3411,7 +3411,7 @@
     "grid": "dots"
    },
    "variants": [],
-   "doc": "",
+   "doc": "A dotted board for free placement: place children with .position(x:y:); grid: .lines|.dots",
    "own": false,
    "sample": "Whiteboard() { Text(\"Content\"); Button(\"Action\") }.frame(width: 160, height: 96)",
    "variants_sample": null

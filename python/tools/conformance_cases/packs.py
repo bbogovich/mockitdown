@@ -66,6 +66,160 @@ def pack_cases() -> list[Case]:
     return out
 
 
+#: The themed packs (R-PACK-008.C4): hidden eggs and the wireframe pack have no gallery example of their
+#: own, so each gets a screen that uses every one of its own elements and one case per chunk of the
+#: elements with variants, every variant side by side.
+THEMED_PACKS = ("hologram", "lcars", "phosphor", "sketch")
+
+THEMED_SCREENS: dict[str, str] = {
+    "hologram": """\
+@Screen(title: "Tactical")
+HStack(alignment: .top, spacing: 16) {
+  VStack(alignment: .leading, spacing: 12) {
+    Header("Tactical overview")
+    Caption("Sector 7G, sweep 14")
+    Rule("Contacts")
+    Scanner().frame(width: 220, height: 140)
+    HStack { Reticle().frame(width: 104, height: 80); TargetLock().frame(width: 104, height: 80) }
+    HStack { HexBadge("3 new"); HUDButton("Engage"); HUDButton("Hold").variant("ghost") }
+  }
+  VStack(alignment: .leading, spacing: 12) {
+    Alert("Shield harmonics drifting", message: "Recalibrate within 4 minutes.")
+    Critical("Hull breach on deck 3")
+    HStack { Readout("Velocity", "0.82 c"); Ring(74); RadialGauge("Reactor", value: 0.62) }
+    SegmentBar("Shields", value: 0.8)
+    HUDFrame("Telemetry") { Telemetry(values: [3, 5, 4, 7, 6, 8]) }
+    Panel("Comms") { Waveform(values: [2, 6, 3, 7, 2, 5, 4]) }
+    DataPanel("Crew") {
+      DataTable(columns: ["Name", "Station"], rows: [["Ana Lima", "Helm"], ["Ben Okafor", "Science"]])
+    }
+  }
+}
+.padding()
+""",
+    "lcars": """\
+@Screen(title: "Operations")
+HStack(alignment: .top, spacing: 12) {
+  VStack(spacing: 6) {
+    Elbow().frame(width: 120, height: 64)
+    SidebarButton("Main")
+    SidebarButton("Sensors")
+    Pill("Comms")
+    ConsoleButton("Engineering").variant("block")
+    Bar().frame(width: 120, height: 24)
+    Elbow().variant("bottomLeading").frame(width: 120, height: 64)
+  }
+  VStack(alignment: .leading, spacing: 10) {
+    Header("Operations")
+    Cascade("47 11 2366 0592 2104 18 66")
+    Caption("Stardate 47634.4")
+    RedAlert("Red alert")
+    Alert("Warp core breach imminent", message: "Eject the core.")
+    HStack { Indicator("Online"); StatusLight("Shields up"); Readout("Warp", "6.2") }
+    Divider()
+    ConsoleFrame("Sensors") {
+      HStack { SensorSweep().frame(width: 140, height: 96); SensorGrid().frame(width: 140, height: 96) }
+      SensorTable(columns: ["Contact", "Bearing"], rows: [["Shuttle", "210 mark 4"], ["Probe", "045 mark 12"]])
+    }
+    Frame("Systems") {
+      Gauge(72)
+      Meter("Power", value: 0.55)
+      SegmentedBar(40)
+      ConsoleToggle("Auto pilot", isOn: true)
+    }
+    Panel("Crew") {
+      ListItem("Ana Lima, helm")
+      DataGrid(columns: ["Deck", "Status"], rows: [["3", "Sealed"], ["4", "Normal"]])
+    }
+    ConsoleTabs(["Log", "Notes"]) {
+      Text("Shuttle bay doors opened").tabItem { Text("Log") }
+      Text("No notes").tabItem { Text("Notes") }
+    }
+    ConsoleLog("Shuttle bay doors opened")
+    HStack { Button("Acknowledge"); Button("Cancel").variant("secondary") }
+  }
+}
+.padding()
+""",
+    "phosphor": """\
+@Screen(title: "Payroll")
+Screen("PAYROLL SYSTEM") {
+  StatusLine("PAY01  BATCH 0412") { Button("F1 HELP"); Button("F3 EXIT") }
+  Header("Payroll run 12 of 2026")
+  Caption("Operator ALIMA, terminal 3")
+  Banner("Batch open")
+  Priority("Two records rejected")
+  HStack(alignment: .top, spacing: 16) {
+    MenuList() {
+      MenuOption("Employees")
+      MenuOption("Time sheets")
+      MenuOption("Close period")
+    }
+    Box("Totals") {
+      Readout("Gross", "184,220.00")
+      DataTable(columns: ["Item", "Amount"], rows: [["Tax", "41,300.00"], ["Net", "142,920.00"]])
+    }
+  }
+  Rule("Detail")
+  Ledger(columns: ["Employee", "Hours", "Pay"], rows: [["Lima", 160, 5120], ["Okafor", 152, 4864]])
+  LoadBar("Posting", value: 0.45)
+  HStack(spacing: 16) {
+    Plot(values: [3, 5, 2, 6, 4])
+    VectorPlot(values: [4, 2, 6, 3, 5])
+    Wireframe().frame(width: 160, height: 96)
+  }
+  Panel("Messages") { Log("PAY014 2 RECORDS REJECTED") }
+  Console("Job") { Cursor("RUN PAY01") }
+  Prompt("Employee number")
+  CommandLine("SUBMIT BATCH")
+}
+""",
+    "sketch": """\
+@Screen(title: "Landing page")
+VStack(alignment: .leading, spacing: 16) {
+  HStack {
+    Highlight("Acme")
+    Spacer()
+    Button("Sign up")
+  }
+  CrossedImage("Hero image").frame(height: 160)
+  Text("Plan trips together").font(.title)
+  Lorem()
+  HStack(alignment: .top, spacing: 16) {
+    Scribble().frame(width: 200, height: 80)
+    Squiggle().frame(width: 200, height: 24)
+  }
+  HStack {
+    Annotation("Copy from marketing")
+    Arrow("opens the form")
+    Note("Ask about pricing")
+  }
+}
+.padding()
+""",
+}
+
+#: Elements with variants per pack-<id>-variants-<n> case.
+VARIANT_CHUNK = 4
+
+
+def themed_cases() -> list[Case]:
+    """<pack>-screen and pack-<id>-variants-<n> for the themed packs."""
+    out = []
+    for pid in THEMED_PACKS:
+        out.append(Case(f"{pid}-screen", f"{pid}: a screen that uses every element of its own", THEMED_SCREENS[pid],
+                        {"pack": pid, "device": "fit"}))
+        varied = [e for e in reference(pid)["elements"] if e["own"] and e.get("variants")]
+        for i in range(0, len(varied), VARIANT_CHUNK):
+            part = varied[i:i + VARIANT_CHUNK]
+            names = ", ".join(e["name"] for e in part)
+            body = "VStack(alignment: .leading, spacing: 16) {\n" + "".join(
+                "  " + e["variants_sample"].replace("\n", "\n  ") + "\n" for e in part) + "}\n.padding()"
+            out.append(Case(f"pack-{pid}-variants-{i // VARIANT_CHUNK + 1}", f"{pid} variants: {names}", body,
+                            {"pack": pid, "device": "fit"}))
+    return out
+
+
 #: <pack>-screen cases: a pack's complete example of its system, the gallery pattern of that name
 #: (`shared/patterns/<pattern>.mockitdown`, rendered with its index entry's device and chrome).
 SCREEN_PATTERNS: dict[str, str] = {

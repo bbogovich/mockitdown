@@ -345,6 +345,8 @@ ConfirmationDialog("Discard this swim?", message: "It is not saved yet.", action
 
 ### `ContainerRelativeShape`
 
+A shape that takes the rounded corners of its container, such as a widget's; drawn as a rounded rectangle
+
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;rounded&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
@@ -1182,6 +1184,8 @@ NavigationStack {
 
 ### `UnevenRoundedRectangle`
 
+A rectangle with a radius per corner (iOS 17): UnevenRoundedRectangle(topLeadingRadius: 12, …); drawn with even corners
+
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;rounded&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
@@ -1246,6 +1250,8 @@ WindowGroup {
 
 ### `AreaChart`
 
+An area chart: AreaChart(values: [..], labels: [..], title:) or series:
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;area&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
@@ -1258,6 +1264,8 @@ AreaChart(values: [12, 18, 15, 24, 21], labels: ["M", "T", "W", "T", "F"]).frame
 
 ### `Avatar`
 
+A person's picture, or their initials in a circle: Avatar("Ana Lima", image:, status:)
+
 <p class="ref-props">role <code>avatar</code> · arguments <code>name</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
@@ -1269,6 +1277,8 @@ Avatar("Ana Lima")
 <div class="ref-card ref-card--wide" markdown>
 
 ### `BarChart`
+
+A bar chart: BarChart(values: [..], labels: [..], title:) or series: [[..], [..]]
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;bar&quot;</code></p>
 
@@ -1296,6 +1306,8 @@ Callout(1, "Turn the Crown")
 
 ### `Capsule`
 
+A rectangle whose short sides are half-circles; .fill(…), .frame(…)
+
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;capsule&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
@@ -1307,6 +1319,8 @@ Capsule().frame(width: 96, height: 60)
 <div class="ref-card" markdown>
 
 ### `Chip`
+
+A compact item for a choice, filter or entity: Chip("Design", systemImage:, removable: true)
 
 <p class="ref-props">role <code>chip</code> · arguments <code>label</code></p>
 
@@ -1320,6 +1334,8 @@ Chip("25 m")
 
 ### `Circle`
 
+A circle filling the smaller side of its frame; .fill(…), .stroke(…)
+
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;circle&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
@@ -1331,6 +1347,8 @@ Circle().frame(width: 60, height: 60)
 <div class="ref-card" markdown>
 
 ### `Color`
+
+A colour as a view, filling the space it is given: Color(.blue) or Color("#0a84ff")
 
 <p class="ref-props">role <code>color</code> · arguments <code>color</code></p>
 
@@ -1344,6 +1362,8 @@ Color(.blue).frame(width: 96, height: 60)
 
 ### `ComboChart`
 
+Bars and a line together: ComboChart(values: [[..], [..]], labels:, seriesNames:)
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;combo&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
@@ -1355,6 +1375,8 @@ ComboChart(values: [[40, 52, 48, 61], [45, 50, 55, 60]], labels: ["M", "T", "W",
 <div class="ref-card" markdown>
 
 ### `Divider`
+
+A thin rule: horizontal in a VStack or a list, vertical in an HStack
 
 <p class="ref-props">role <code>divider</code></p>
 
@@ -1372,6 +1394,8 @@ VStack {
 
 ### `DonutChart`
 
+A ring chart: DonutChart(values: [..], labels: [..], centerLabel:)
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;donut&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
@@ -1383,6 +1407,8 @@ DonutChart(values: [45, 30, 25], labels: ["Crawl", "Breast", "Back"]).frame(widt
 <div class="ref-card" markdown>
 
 ### `Ellipse`
+
+An ellipse filling its frame; .fill(…), .stroke(…)
 
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;ellipse&quot;</code></p>
 
@@ -1409,6 +1435,8 @@ EmptyState("No Swims", systemImage: "calendar").frame(width: 184)
 <div class="ref-card ref-card--wide" markdown>
 
 ### `GaugeChart`
+
+A dial for one value: GaugeChart(value: 72, unit: "%")
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;gauge&quot;</code></p>
 
@@ -1439,6 +1467,8 @@ Grid {
 
 ### `GridRow`
 
+A row of a Grid: GridRow { Text("Name"); Text("Size") }, one cell per child
+
 <p class="ref-props">role <code>gridrow</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
@@ -1452,6 +1482,8 @@ Grid {
 <div class="ref-card" markdown>
 
 ### `Group`
+
+Groups views without drawing anything: its children are laid out by the enclosing container
 
 <p class="ref-props">role <code>group</code></p>
 
@@ -1485,6 +1517,8 @@ HStack {
 
 ### `Heatmap`
 
+A grid of cells shaded by value: Heatmap(matrix: [[..], …], labels:, yLabels:)
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;heatmap&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
@@ -1496,6 +1530,8 @@ Heatmap(matrix: [[1, 4, 2, 5], [3, 6, 4, 2]], labels: ["M", "T", "W", "T"], yLab
 <div class="ref-card ref-card--wide" markdown>
 
 ### `Histogram`
+
+Counts by bin: Histogram(values: [..], labels: [..], xLabel:)
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;histogram&quot;</code></p>
 
@@ -1509,6 +1545,8 @@ Histogram(values: [2, 6, 11, 14, 9, 4], labels: ["0", "10", "20", "30", "40", "5
 
 ### `Icon`
 
+A symbol on its own: Icon("star") — an icon name of the pack, or a core icon name
+
 <p class="ref-props">role <code>icon</code> · arguments <code>name</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
@@ -1521,6 +1559,8 @@ Icon("star")
 
 ### `IconButton`
 
+A button with only an icon: IconButton("trash"); give it a label: for its accessible name
+
 <p class="ref-props">role <code>button</code> · arguments <code>icon</code> · defaults <code>iconOnly: True</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
@@ -1532,6 +1572,8 @@ IconButton("plus")
 <div class="ref-card" markdown>
 
 ### `LazyHGrid`
+
+SwiftUI's grid that fills its rows first and grows sideways (rows: [GridItem]); drawn as a grid of its children
 
 <p class="ref-props">role <code>grid</code></p>
 
@@ -1547,6 +1589,8 @@ LazyHGrid {
 <div class="ref-card" markdown>
 
 ### `LazyHStack`
+
+A horizontal stack that SwiftUI builds lazily; drawn like HStack. spacing:, alignment:
 
 <p class="ref-props">role <code>hstack</code></p>
 
@@ -1580,6 +1624,8 @@ LazyVGrid(columns: 2) {
 
 ### `LazyVStack`
 
+A vertical stack that SwiftUI builds lazily; drawn like VStack. spacing:, alignment:
+
 <p class="ref-props">role <code>vstack</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
@@ -1595,6 +1641,8 @@ LazyVStack {
 
 ### `LineChart`
 
+A line chart: LineChart(values: [..], labels: [..], title:) or series:
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;line&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
@@ -1606,6 +1654,8 @@ LineChart(values: [18, 22, 19, 27, 25], labels: ["M", "T", "W", "T", "F"]).frame
 <div class="ref-card" markdown>
 
 ### `ListItem`
+
+A row of a List: ListItem("Title", subtitle:, detail:, systemImage:)
 
 <p class="ref-props">role <code>listitem</code> · arguments <code>title</code></p>
 
@@ -1637,6 +1687,8 @@ VStack(alignment: .leading) {
 
 ### `PieChart`
 
+A pie chart: PieChart(values: [..], labels: [..])
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;pie&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
@@ -1663,6 +1715,8 @@ Placeholder("Route").frame(width: 160, height: 96)
 
 ### `Rectangle`
 
+A filled rectangle shape; .fill(…), .stroke(…), .frame(…)
+
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;rectangle&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
@@ -1674,6 +1728,8 @@ Rectangle().frame(width: 96, height: 60)
 <div class="ref-card" markdown>
 
 ### `RoundedRectangle`
+
+A rectangle with rounded corners: RoundedRectangle(cornerRadius: 8)
 
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;rounded&quot;</code></p>
 
@@ -1687,6 +1743,8 @@ RoundedRectangle().frame(width: 96, height: 60)
 
 ### `ScatterChart`
 
+Points on two axes: ScatterChart(points: [[x, y], …], xLabel:, yLabel:)
+
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;scatter&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
@@ -1698,6 +1756,8 @@ ScatterChart(points: [[1, 3], [2, 5], [3, 4], [4, 7], [5, 6], [6, 9]]).frame(wid
 <div class="ref-card" markdown>
 
 ### `SearchField`
+
+A text field with a magnifier for searching: SearchField("Search", text:)
 
 <p class="ref-props">role <code>textfield</code> · arguments <code>placeholder</code> · defaults <code>kind: &quot;search&quot;</code></p>
 
@@ -1725,6 +1785,8 @@ Skeleton().frame(width: 140, height: 20)
 
 ### `Spacer`
 
+Flexible space that pushes its neighbours apart along a stack's axis; minLength:
+
 <p class="ref-props">role <code>spacer</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
@@ -1740,6 +1802,8 @@ HStack {
 <div class="ref-card ref-card--wide" markdown>
 
 ### `Sparkline`
+
+A small line without axes, for inline trends: Sparkline([3, 5, 4, 6])
 
 <p class="ref-props">role <code>chart</code> · arguments <code>values</code> · defaults <code>kind: &quot;sparkline&quot;</code></p>
 
@@ -1767,6 +1831,8 @@ Stat("Lengths", 12)
 
 ### `Tag`
 
+A label for a category or keyword: Tag("bug") — a Chip under another name
+
 <p class="ref-props">role <code>chip</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
@@ -1778,6 +1844,8 @@ Tag("Pool")
 <div class="ref-card ref-card--wide" markdown>
 
 ### `Timeline`
+
+Events down a line: Timeline { TimelineItem("Shipped", time:) … }
 
 <p class="ref-props">role <code>timeline</code></p>
 

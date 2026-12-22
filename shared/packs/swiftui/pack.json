@@ -547,8 +547,8 @@
     "GlassEffectContainer": {"role": "hstack", "doc": "iOS 26: groups glass shapes; renders as an HStack", "platforms": ["ios", "macos", "watchos", "tvos"]},
     "HSplitView": {"role": "hstack", "doc": "macOS horizontal split", "platforms": ["macos"]},
     "VSplitView": {"role": "vstack", "doc": "macOS vertical split", "platforms": ["macos"]},
-    "UnevenRoundedRectangle": {"role": "shape", "defaults": {"shape": "rounded"}},
-    "ContainerRelativeShape": {"role": "shape", "defaults": {"shape": "rounded"}},
+    "UnevenRoundedRectangle": {"role": "shape", "defaults": {"shape": "rounded"}, "doc": "A rectangle with a radius per corner (iOS 17): UnevenRoundedRectangle(topLeadingRadius: 12, …); drawn with even corners"},
+    "ContainerRelativeShape": {"role": "shape", "defaults": {"shape": "rounded"}, "doc": "A shape that takes the rounded corners of its container, such as a widget's; drawn as a rounded rectangle"},
     "ConcentricRectangle": {"role": "shape", "defaults": {"shape": "rounded"}, "doc": "iOS 26 concentric shape"},
 
     "Desktop": {"role": "canvas", "doc": "The macOS desktop over its wallpaper, drawn in the stylesheet (never the picture). MenuBar first, then windows, icons and the Dock placed with .position(x:y:)", "platforms": ["macos"]},

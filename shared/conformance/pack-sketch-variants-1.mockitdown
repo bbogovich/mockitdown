@@ -1,0 +1,16 @@
+// sketch variants: Annotation, Arrow
+VStack(alignment: .leading, spacing: 16) {
+  HStack(alignment: .top, spacing: 24) {
+    VStack(alignment: .leading, spacing: 4) { Annotation("Text").variant("left"); Text("left").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Annotation("Text").variant("right"); Text("right").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Annotation("Text").variant("up"); Text("up").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Annotation("Text").variant("down"); Text("down").font(.caption).foregroundStyle(.secondary) }
+  }
+  HStack(alignment: .top, spacing: 24) {
+    VStack(alignment: .leading, spacing: 4) { Arrow("Label").variant("right"); Text("right").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Arrow("Label").variant("left"); Text("left").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Arrow("Label").variant("down"); Text("down").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Arrow("Label").variant("up"); Text("up").font(.caption).foregroundStyle(.secondary) }
+  }
+}
+.padding()

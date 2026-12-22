@@ -1,0 +1,31 @@
+// lcars variants: Alert, Bar, Button, ConsoleButton
+VStack(alignment: .leading, spacing: 16) {
+  HStack(alignment: .top, spacing: 24) {
+    VStack(alignment: .leading, spacing: 4) { Alert("Title").variant("redAlert"); Text("redAlert").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Alert("Title").variant("standard"); Text("standard").font(.caption).foregroundStyle(.secondary) }
+  }
+  HStack(alignment: .top, spacing: 24) {
+    VStack(alignment: .leading, spacing: 4) { Bar().variant("plain").frame(width: 160, height: 96); Text("plain").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Bar().variant("capLeading").frame(width: 160, height: 96); Text("capLeading").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Bar().variant("capTrailing").frame(width: 160, height: 96); Text("capTrailing").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Bar().variant("pill").frame(width: 160, height: 96); Text("pill").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Bar().variant("thin").frame(width: 160, height: 96); Text("thin").font(.caption).foregroundStyle(.secondary) }
+  }
+  HStack(alignment: .top, spacing: 24) {
+    VStack(alignment: .leading, spacing: 4) { Button("Label").variant("pill"); Text("pill").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Button("Label").variant("leading"); Text("leading").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Button("Label").variant("trailing"); Text("trailing").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Button("Label").variant("block"); Text("block").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Button("Label").variant("primary"); Text("primary").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Button("Label").variant("secondary"); Text("secondary").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Button("Label").variant("destructive"); Text("destructive").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Button("Label").variant("plain"); Text("plain").font(.caption).foregroundStyle(.secondary) }
+  }
+  HStack(alignment: .top, spacing: 24) {
+    VStack(alignment: .leading, spacing: 4) { ConsoleButton("Label").variant("pill"); Text("pill").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { ConsoleButton("Label").variant("leading"); Text("leading").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { ConsoleButton("Label").variant("trailing"); Text("trailing").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { ConsoleButton("Label").variant("block"); Text("block").font(.caption).foregroundStyle(.secondary) }
+  }
+}
+.padding()

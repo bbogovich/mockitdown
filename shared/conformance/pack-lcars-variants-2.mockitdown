@@ -1,0 +1,22 @@
+// lcars variants: ConsoleFrame, Elbow, Frame, Gauge
+VStack(alignment: .leading, spacing: 16) {
+  HStack(alignment: .top, spacing: 24) {
+    VStack(alignment: .leading, spacing: 4) { ConsoleFrame("Title") { Text("Content"); Button("Action") }.variant("standard"); Text("standard").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { ConsoleFrame("Title") { Text("Content"); Button("Action") }.variant("open"); Text("open").font(.caption).foregroundStyle(.secondary) }
+  }
+  HStack(alignment: .top, spacing: 24) {
+    VStack(alignment: .leading, spacing: 4) { Elbow().variant("topLeading").frame(width: 160, height: 96); Text("topLeading").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Elbow().variant("topTrailing").frame(width: 160, height: 96); Text("topTrailing").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Elbow().variant("bottomLeading").frame(width: 160, height: 96); Text("bottomLeading").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Elbow().variant("bottomTrailing").frame(width: 160, height: 96); Text("bottomTrailing").font(.caption).foregroundStyle(.secondary) }
+  }
+  HStack(alignment: .top, spacing: 24) {
+    VStack(alignment: .leading, spacing: 4) { Frame("Title") { Text("Content"); Button("Action") }.variant("standard"); Text("standard").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Frame("Title") { Text("Content"); Button("Action") }.variant("open"); Text("open").font(.caption).foregroundStyle(.secondary) }
+  }
+  HStack(alignment: .top, spacing: 24) {
+    VStack(alignment: .leading, spacing: 4) { Gauge(60).variant("segmented"); Text("segmented").font(.caption).foregroundStyle(.secondary) }
+    VStack(alignment: .leading, spacing: 4) { Gauge(60).variant("solid"); Text("solid").font(.caption).foregroundStyle(.secondary) }
+  }
+}
+.padding()

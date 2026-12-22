@@ -70,7 +70,7 @@ class AvaloniaTwelveTests(unittest.TestCase):
                 el = self.pack["elements"].get(name)
                 self.assertIsNotNone(el, name)
                 self.assertEqual(el["role"], role)
-                self.assertTrue(el.get("doc") or name in ("CommandBarSeparator", "TableViewColumn"), name)
+                self.assertTrue(el.get("doc"), name)
         html = self.render(
             'VStack {\n'
             '  GroupBox("Account") { TextBlock("x") }\n'

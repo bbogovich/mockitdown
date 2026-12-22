@@ -2681,6 +2681,54 @@
       "area": "flutter"
     },
     {
+      "name": "hologram-screen",
+      "area": "hologram"
+    },
+    {
+      "name": "pack-hologram-variants-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-hologram-variants-2",
+      "area": "pack"
+    },
+    {
+      "name": "lcars-screen",
+      "area": "lcars"
+    },
+    {
+      "name": "pack-lcars-variants-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-lcars-variants-2",
+      "area": "pack"
+    },
+    {
+      "name": "pack-lcars-variants-3",
+      "area": "pack"
+    },
+    {
+      "name": "phosphor-screen",
+      "area": "phosphor"
+    },
+    {
+      "name": "pack-phosphor-variants-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-phosphor-variants-2",
+      "area": "pack"
+    },
+    {
+      "name": "sketch-screen",
+      "area": "sketch"
+    },
+    {
+      "name": "pack-sketch-variants-1",
+      "area": "pack"
+    },
+    {
       "name": "appearance-light",
       "area": "appearance"
     },
