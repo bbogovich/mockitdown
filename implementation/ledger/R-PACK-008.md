@@ -2,9 +2,9 @@
 requirement: R-PACK-008
 title: Shipped packs
 status: implemented
-version: 0.31.6
+version: 0.31.8
 date: 2026-12-21
-issue: 251
+issue: 253
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,6 +13,7 @@ issue: 251
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.31.8 | 2026-12-21 | implemented | #253 | Every element of every pack has a doc line (420 added in 12 packs) and a test for it (C4, TC-1 step 7); one test file per web and themed pack (TC-1 step 8); themed screen and variant conformance cases (#253) | [Packs](../narrative/architecture/packs.md), [Packs: the web component libraries](../narrative/architecture/packs-web.md), [Packs: the themed and fictional packs](../narrative/architecture/packs-themed.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |
 | 0.31.6 | 2026-12-21 | implemented | #251 | C14 as built: a name inside a xerox-star document's, record file's or folder's pictogram is 10 points high in a 50-point line and wraps with overflow-wrap: break-word (was anywhere at 11 points in 46), so 'Customers' and 'Blank Document' stay whole in all three examples; test_retro_xerox_star.py and retro-xerox-star.spec.mjs (pack's letters, and wider letters for containment); C24's win31 Setup icon checked in dark: its black outline drops on the High Contrast Black desktop as every program icon's does, unchanged | [Packs: the period and retro packs](../narrative/architecture/packs-retro.md), [Testing](../narrative/testing.md) |
 | 0.3.237 | 2026-12-18 | implemented | #250 | C1: sections for angular-material, antd, bootstrap, carbon, mui, prime, primer, shadcn, tailwind, vuetify (new page packs-web.md), qt (packs-systems.md) and sketch (packs-themed.md), from their pack.json, pack.css and tests; documents only | [Packs: the web component libraries](../narrative/architecture/packs-web.md), [Packs: the system shells and the shared examples](../narrative/architecture/packs-systems.md), [Packs: the themed and fictional packs](../narrative/architecture/packs-themed.md), [Packs](../narrative/architecture/packs.md) |
 | 0.30.6 | 2026-12-18 | implemented | #236 | as built (#236): C1 avalonia follows Avalonia UI 12 (12.2) with FluentTheme: version, framework, PlaceholderText and 12's placeholder brushes (TextBox 0.3, ComboBox 0.5), TabItem icon gap, the new GroupBox, PipsPager, CommandBar, TableView and FlexPanel; TitleBar and watermark kept; selected: on DataGrid and TableView maps to selectedRows; test_pack_avalonia.py, avalonia.spec.mjs, conformance pack-avalonia-own-9 | [Packs: the system shells and the shared examples](../narrative/architecture/packs-systems.md), [Testing](../narrative/testing.md) |

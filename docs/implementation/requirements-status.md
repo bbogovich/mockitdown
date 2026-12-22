@@ -118,7 +118,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-MDX-006 | Compatibility with instant navigation | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-001 | Pack directory layout and lookup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-003 | Pack inheritance | 0.25.15 | 0.25.15 | 2026-12-14 | #173 |
-| R-PACK-008 | Shipped packs | 0.31.6 | 0.31.6 | 2026-12-21 | #251 |
+| R-PACK-008 | Shipped packs | 0.31.8 | 0.31.8 | 2026-12-21 | #253 |
 | R-PACK-009 | The core vocabulary | 0.30.5 | 0.30.5 | 2026-12-18 | #233 |
 | R-PACK-013 | Element samples | 0.26.16 | 0.26.16 | 2026-12-15 | #196 |
 | R-PACK-014 | SwiftUI control styles | 0.31.7 | 0.31.7 | 2026-12-21 | #252 |

@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.31.7
+spec_version: 0.31.8
 status: draft
 updated: 2026-12-21
 page_id: PACK.1
@@ -503,6 +503,15 @@ each pack issue of C8 (its pack is then listed and placed).
    control tests: style modifiers map to `variant` and render the framework's variants (C5).
 6. `python/tests/test_site_nav.py` `TestSiteNav.test_group_order`: the Reference nav and `shared/reference/index.json`
    list the Retro, Mobile and Retro Mobile groups in the order of C9 and the packs of C43 where it places them, leaving out packs not yet built (C9, C43).
+7. `python/tests/test_packs.py` `PackTests.test_every_element_has_a_doc_line`: no element of any `shared/packs/*/pack.json`
+   has an empty or missing `doc` line (C4).
+8. One test file per web and themed pack, `python/tests/test_web_<pack>.py` (`mui`, `angular-material`, `sapui5`,
+   `bootstrap`, `shadcn`, `antd`, `tailwind`, `carbon`, `primer`, `vuetify`, `prime`) and `test_themed_<pack>.py`
+   (`sketch`, `hologram`, `lcars`, `phosphor`), with the checks of `tests/pack_particulars.py`: the pack's identity,
+   its import modules (each selects it, no other pack claims them), its theme's documented light and dark tokens, its
+   elements under the framework's own names with their roles, doc lines and rendered samples, its type scale's
+   aliases, and its attribute and modifier aliases; the themed files also find the pack's `<pack>-screen` case using
+   every element of its own and `pack-<pack>-variants-<n>` cases showing every variant of them (C1, C3, C4, C5).
 
 **R-PACK-008.TC-2 — Operating-system examples**
 
@@ -1070,7 +1079,7 @@ screenshots and the KDE logo of Wikimedia Commons, and the screenshot of KMail o
 | C7 | mockitdown MUST ship the retro packs `nls` (Engelbart's NLS, 1968), `xerox-star` (Xerox Star), `lisa` (Lisa Office System), `mac-classic` (Macintosh System 1–6), `win1` (Windows 1.0), `win2` (Windows 2.x), `gsos` (Apple IIgs GS/OS), `nextstep` (NeXTSTEP, greyscale), `openstep` (OPENSTEP 4.2, the final colour release, R-PACK-050), `win31` (Windows 3.1.1), `win95` (Windows 95), `macos9` (Mac OS 9, Platinum), `cde` (Solaris CDE), `aqua` (Mac OS X Aqua), `winxp` (Windows XP, Luna) and `vista` (Windows Vista, Aero), and the hidden easter-egg packs `lcars`, `phosphor` and `hologram` (R-PACK-010, ADR-16). |
 | C2 | Every shipped pack other than `base` MUST extend `base` directly or indirectly, declare at least one import module, define light and dark tokens, and choose a default device and per-device chrome that match its platform. |
 | C3 | The `swiftui` pack MUST be selected by `import SwiftUI`. |
-| C4 | Each framework pack SHOULD define elements for as many of its framework's components as practical, under the framework's own names, with `doc` lines and documented `variants`. |
+| C4 | Each framework pack SHOULD define elements for as many of its framework's components as practical, under the framework's own names, with documented `variants`; every element of every pack, `base` and the hidden packs included, MUST have a `doc` line saying what the element is in its framework. |
 | C5 | Each framework pack MUST map the framework's style modifiers or properties onto attributes its CSS styles (for example a button style onto `variant`), so that the same core elements take on the framework's variants. |
 | C6 | The pack's `framework` and `version` keys MUST name the imitated framework and the version whose design it follows. |
 | C8 | mockitdown MUST also ship the retro packs `gem` (R-PACK-022), `geos` (R-PACK-023), `amiga` (R-PACK-019), `riscos` (R-PACK-024), `irix` (R-PACK-033), `beos` (R-PACK-025), `xerox-alto` (R-PACK-036), `perq` (R-PACK-037), `visi-on` (R-PACK-038) and `news` (R-PACK-039), `apple2-desktop` (R-PACK-052), `qnx-photon` (R-PACK-053), `os2` (R-PACK-054), `globalview` (R-PACK-055) and `ms-bob` (R-PACK-057) and the handheld packs `psion` (R-PACK-051), `magic-cap` (R-PACK-056), `newton` (R-PACK-026), `palm` (R-PACK-027), `wince` (R-PACK-028) and `blackberry` (R-PACK-029), each as its own requirement says. |
@@ -1825,6 +1834,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.31.8 | 2026-12-21 | as built (#253): every element of every pack has a doc line (C4, 420 added); TC-1 steps 7 and 8: the completeness test and one test file per web and themed pack |
 | 0.31.7 | 2026-12-21 | as built (#252): a Text's or Label's badge in a List row is the row's grey trailing count (R-PACK-014.C5); a badge on an item of the Mac and iPad toolbar capsule stands inside the item, and on a Mac a badged box keeps clear of a following view (C22); on watchOS only the first automatic or primary-action toolbar item is drawn, pinned beneath the navigation bar (R-DEV-011.C25) |
 | 0.31.6 | 2026-12-21 | as built (#251): gem's Alert shows its title (the first argument) as the first line of its text and its message under it, where the first argument used to replace the message (R-PACK-022.C7); a name inside a xerox-star pictogram breaks between its words, and inside a word only when no line could hold it (R-PACK-008.C14); the tests that check both |
 | 0.31.0 | 2026-12-19 | OS/2 Warp 4, Xerox GlobalView 2.1 and Microsoft Bob (Retro) and Magic Cap (Retro Mobile) as new packs (SRC-37) |
@@ -1932,6 +1942,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.31.0 | 2026-12-19 | OS/2 Warp 4, Xerox GlobalView 2.1 and Microsoft Bob (Retro) and Magic Cap (Retro Mobile) as new packs (SRC-37) |
 | 0.30.6 | 2026-12-18 | as built (#236): the avalonia pack follows Avalonia UI 12 (12.2) with the Fluent theme |
 | 0.30.5 | 2026-12-18 | as built (#233): pickerStyle on a container styles its Pickers, the container keeps its style (R-PACK-009.C2); a Button labelled only by symbols is icon-only (R-PACK-014.C21); swiftui's button badge after its content or over a drawn box's corner, covering neither symbol nor words (C22); the Mac alert's generic app icon (R-PACK-048.C17) and no destination text for a form's NavigationLink (C18); catalyst's UIColorWell takes its stack's alignment (R-PACK-041.C8); riscos's bell without the alarm's red marks (R-PACK-024.C12) |
 | 0.30.4 | 2026-12-18 | as built (#235): a dialog's buttons inside its panel at any width; a button's badge over its corner with a ring; list-detail's last column kept on small screens; Star's property sheet whole; win31 names broken between words; win95's dark icon outlines; win1's dark inactive title; one source per History footnote label |

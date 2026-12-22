@@ -22,3 +22,12 @@ each pack issue of C8 (its pack is then listed and placed).
    control tests: style modifiers map to `variant` and render the framework's variants (C5).
 6. `python/tests/test_site_nav.py` `TestSiteNav.test_group_order`: the Reference nav and `shared/reference/index.json`
    list the Retro, Mobile and Retro Mobile groups in the order of C9 and the packs of C43 where it places them, leaving out packs not yet built (C9, C43).
+7. `python/tests/test_packs.py` `PackTests.test_every_element_has_a_doc_line`: no element of any `shared/packs/*/pack.json`
+   has an empty or missing `doc` line (C4).
+8. One test file per web and themed pack, `python/tests/test_web_<pack>.py` (`mui`, `angular-material`, `sapui5`,
+   `bootstrap`, `shadcn`, `antd`, `tailwind`, `carbon`, `primer`, `vuetify`, `prime`) and `test_themed_<pack>.py`
+   (`sketch`, `hologram`, `lcars`, `phosphor`), with the checks of `tests/pack_particulars.py`: the pack's identity,
+   its import modules (each selects it, no other pack claims them), its theme's documented light and dark tokens, its
+   elements under the framework's own names with their roles, doc lines and rendered samples, its type scale's
+   aliases, and its attribute and modifier aliases; the themed files also find the pack's `<pack>-screen` case using
+   every element of its own and `pack-<pack>-variants-<n>` cases showing every variant of them (C1, C3, C4, C5).

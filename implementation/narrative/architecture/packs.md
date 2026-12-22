@@ -1,8 +1,8 @@
 ---
 title: Packs
-impl_version: 0.3.241
+impl_version: 0.3.245
 status: draft
-updated: 2026-12-20
+updated: 2026-12-21
 page_id: IMPL.PACKS
 ---
 
@@ -35,7 +35,10 @@ R-DEV-010 and R-DEV-011 and the rest, are on the pages listed under *Where the s
 | Directory | Contents |
 |---|---|
 | `base/` | the core vocabulary (90 elements), base tokens, generic modifier maps, the structural CSS of every role (`pack.css`, ~650 lines) |
-| `swiftui/`, `fluent/`, `mui/`, `angular-material/`, `sapui5/`, `bootstrap/`, `shadcn/` | framework packs (R-PACK-008), each `extends` base |
+| every other `<id>/` (68 of them) | a framework, system, period or themed pack (R-PACK-008, R-PACK-010), each `extends` base; `python/tools/pack_groups.py` lists each shipped one once in its Reference group (Wireframe, Desktop, Web, Mobile, Watch, TV and headset, Retro, Retro Mobile; the Web group `mui`, `angular-material`, `sapui5`, `bootstrap`, `shadcn`, `antd`, `tailwind`, `carbon`, `primer`, `vuetify`, `prime`, `slds`, `atlassian`, `fluent-web`, `chakra`, `mantine`), the hidden `hologram`, `lcars` and `phosphor` in none; the pages below say where each is described |
+
+Every element of every pack, `base` and the hidden packs included, has a `doc` line saying what it is in its framework
+(R-PACK-008.C4); `PackTests.test_every_element_has_a_doc_line` fails on one without (#253).
 
 The packs are written only in `shared/packs/<id>/` (R-REPO-002.C1). The Python build copies them
 into `python/src/mockitdown/packs/<id>/`, where `BUILTIN_DIR` finds them, and ships them as package
@@ -244,3 +247,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.228 | 2026-12-18 | Audit: the later retro packs page lists `openstep`, `psion`, `apple2-desktop` and `qnx-photon` |
 | 0.3.229 | 2026-12-18 | base: the badge over the corner with a ring, list-detail's columns giving way on a small screen, the dialog's action row wrapping; `carbon`'s buttons in one row (R-PACK-009.C6, C7, R-DEV-008.C11, #235) |
 | 0.3.237 | 2026-12-18 | Pages for [the web component libraries](packs-web.md) and [the themed and fictional packs](packs-themed.md); Qt in [the system shells](packs-systems.md) (R-PACK-008.C1, R-PACK-010, #250) |
+| 0.3.245 | 2026-12-21 | The built-in packs: every pack by its group (the framework list named only seven); every element has a doc line, and a test says so (R-PACK-008.C4, #253) |

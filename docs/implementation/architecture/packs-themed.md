@@ -1,8 +1,8 @@
 ---
 title: "Packs: the themed and fictional packs"
-impl_version: 0.3.237
+impl_version: 0.3.245
 status: draft
-updated: 2026-12-18
+updated: 2026-12-21
 page_id: IMPL.PACKS.THEMED
 ---
 
@@ -12,7 +12,7 @@ Part of [Packs](packs.md) (A-PACK-2): the packs that imitate no shipping toolkit
 
 What they have in common, from `shared/packs/<id>/pack.json` and `pack.css`: no `extends` (each sits on `base`), no `glyphs`, no `trademarks`, no keyframes; only `phosphor` imports a partial. Their elements are their own (the names below); each maps onto a base role through `role`.
 
-The three hidden packs (R-PACK-010.C1 to C5) have `"hidden": true` in `pack.json`; `mockitdown packs` omits them unless `--all`; `shared/reference/<id>.json` has `group: null` and `trademarks: null` and `shared/reference/index.json` lists them under `hidden`; they have no Reference page and no navigation entry, but an unlisted page of examples, `python/examples/site/docs/eggs/<id>.md`; and their conformance cases are `shared/conformance/pack-<id>.mockitdown` and `pack-<id>-own-<n>.mockitdown`. Their chrome is `none` on all six forms. Tests: IT-3 (`python/tests/test_packs.py`: the `HIDDEN` and `EASTER_EGGS` sets, and `import LCARS` renders with `packs == ["base", "lcars"]`), IT-4 (`test_examples.py`, `test_hidden_packs_have_egg_pages_only`), IT-7 (`test_shared.py`: the hidden list `["hologram", "lcars", "phosphor"]`, `lcars` with `trademarks` None), IT-8 and IT-10 (the conformance cases).
+The three hidden packs (R-PACK-010.C1 to C5) have `"hidden": true` in `pack.json`; `mockitdown packs` omits them unless `--all`; `shared/reference/<id>.json` has `group: null` and `trademarks: null` and `shared/reference/index.json` lists them under `hidden`; they have no Reference page and no navigation entry, but an unlisted page of examples, `python/examples/site/docs/eggs/<id>.md`; and their conformance cases are `shared/conformance/pack-<id>.mockitdown` and `pack-<id>-own-<n>.mockitdown`. All four packs also have `<id>-screen`, a screen written by hand in `THEMED_SCREENS` of `python/tools/conformance_cases/packs.py` that uses every element of its own (hologram's tactical display, lcars' operations console, phosphor's payroll terminal, sketch's landing page; device `fit`), and `pack-<id>-variants-<n>`, the variant samples of the elements of its own with variants, four to a case (`themed_cases()`, #253). Each has a test file, `python/tests/test_themed_<id>.py` (IT-129), with its identity, modules, tokens, elements, type aliases and those conformance cases. Their chrome is `none` on all six forms. Tests: IT-3 (`python/tests/test_packs.py`: the `HIDDEN` and `EASTER_EGGS` sets, and `import LCARS` renders with `packs == ["base", "lcars"]`), IT-4 (`test_examples.py`, `test_hidden_packs_have_egg_pages_only`), IT-7 (`test_shared.py`: the hidden list `["hologram", "lcars", "phosphor"]`, `lcars` with `trademarks` None), IT-8 and IT-10 (the conformance cases).
 
 ## Sketch — `shared/packs/sketch/` (R-PACK-008.C1)
 
@@ -55,3 +55,4 @@ The three hidden packs (R-PACK-010.C1 to C5) have `"hidden": true` in `pack.json
 | Version | Date | Change |
 |---|---|---|
 | 0.3.237 | 2026-12-18 | New page: sections for `sketch`, `hologram`, `lcars` and `phosphor` (R-PACK-008.C1, R-PACK-010, #250) |
+| 0.3.245 | 2026-12-21 | Conformance: `<pack>-screen` with every element of its own and `pack-<pack>-variants-<n>` for each pack; one test file per pack, `test_themed_<pack>.py` (R-PACK-008.C4, R-PACK-010.C5, #253) |

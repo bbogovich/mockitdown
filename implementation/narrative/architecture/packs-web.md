@@ -1,8 +1,8 @@
 ---
 title: "Packs: the web component libraries"
-impl_version: 0.3.237
+impl_version: 0.3.245
 status: draft
-updated: 2026-12-18
+updated: 2026-12-21
 page_id: IMPL.PACKS.WEB
 ---
 
@@ -15,7 +15,7 @@ What the ten have in common, from `shared/packs/<id>/pack.json` and `pack.css`:
 - None has an `extends`: each sits on `base` alone. Only `angular-material` imports a partial, `material3.css` (73 rules it shares with `android`, R-PACK-018.C9, #244); the others import none.
 - None declares `glyphs`, `trademarks` or keyframes. The marks they draw are the shared icons, which `icons` renames: each library's icon names (Material names, Octicons, Lucide, Heroicons, Bootstrap Icons, PrimeIcons, Ant's `*Outlined` and so on) are aliases onto the names of `shared/icons/icons.json`; every alias target exists there.
 - The pack page is `python/examples/site/docs/packs/<id>.md`, the Reference page `python/examples/site/docs/reference/<id>.md` with its data in `shared/reference/<id>.json` (group "Web").
-- Conformance: `shared/conformance/pack-<id>.mockitdown` renders the pack's gallery; `pack-<id>-own-<n>.mockitdown` are its own cases, with their `.html` and `.diag.json` (counts below). The pack contract (IT-3, `python/tests/test_packs.py`), the Reference data (IT-7), the conformance runs (IT-8 Python, IT-10 TypeScript) and the gallery's element samples and geometry (IT-15, IT-16, `gallery-packs.spec.mjs`) cover each of them as they cover every pack; none of the ten has a test file of its own.
+- Conformance: `shared/conformance/pack-<id>.mockitdown` renders the pack's gallery; `pack-<id>-own-<n>.mockitdown` are its own cases, with their `.html` and `.diag.json` (counts below). The pack contract (IT-3, `python/tests/test_packs.py`), the Reference data (IT-7), the conformance runs (IT-8 Python, IT-10 TypeScript) and the gallery's element samples and geometry (IT-15, IT-16, `gallery-packs.spec.mjs`) cover each of them as they cover every pack. Each also has a test file of its own (IT-129, #253): `python/tests/test_web_<pack>.py` (with `sapui5`'s, eleven), which names by hand from the library's documentation what is particular to the pack (its identity, its import modules, its theme's light and dark tokens, its elements under the library's names with their roles, its type scale's aliases, its prop names as attribute and modifier aliases) and checks them through the mixin `PackParticularChecks` in `python/tests/pack_particulars.py`. Every element has a doc line (R-PACK-008.C4); 246 were added in #253.
 - Every pack's `pack.css` scopes its rules under the pack's own class (see [Packs](packs.md)); a `variants` entry on an element maps a value of its first argument onto a look.
 
 ## Angular Material — `shared/packs/angular-material/` (R-PACK-008.C1)
@@ -120,3 +120,4 @@ What the ten have in common, from `shared/packs/<id>/pack.json` and `pack.css`:
 | Version | Date | Change |
 |---|---|---|
 | 0.3.237 | 2026-12-18 | New page: sections for `angular-material`, `antd`, `bootstrap`, `carbon`, `mui`, `prime`, `primer`, `shadcn`, `tailwind` and `vuetify` (R-PACK-008.C1, #250) |
+| 0.3.245 | 2026-12-21 | Doc lines for every element (`shadcn` 90, `carbon` 62, `mui` 36, `primer` 35, `antd` 23 added; R-PACK-008.C4); one test file per pack, `test_web_<pack>.py` with `pack_particulars.py` (#253) |

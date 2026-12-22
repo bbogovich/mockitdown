@@ -2,8 +2,8 @@
 id: R-PACK-008
 title: Shipped packs
 status: active
-version: 0.31.6
-rev: 70
+version: 0.31.8
+rev: 71
 page: PACK.1
 slot: reqs
 order: 8
@@ -11,7 +11,7 @@ source: [SRC-2, SRC-4, SRC-5, SRC-6, SRC-7, SRC-18, SRC-22, SRC-23, SRC-26, SRC-
 realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-13, ADR-16, ADR-25, ADR-26]
-hash: 0142819cb89a
+hash: 4bd794b4c574
 refs: [ADR-16, ADR-25, F-14, R-DEV-011, R-PACK-009, R-PACK-010, R-PACK-012, R-PACK-019, R-PACK-022, R-PACK-023, R-PACK-024, R-PACK-025, R-PACK-026, R-PACK-027, R-PACK-028, R-PACK-029, R-PACK-031, R-PACK-032, R-PACK-033, R-PACK-036, R-PACK-037, R-PACK-038, R-PACK-039, R-PACK-040, R-PACK-041, R-PACK-042, R-PACK-043, R-PACK-044, R-PACK-045, R-PACK-046, R-PACK-048, R-PACK-050, R-PACK-051, R-PACK-052, R-PACK-053, R-PACK-054, R-PACK-055, R-PACK-056, R-PACK-057, R-WEB-004, R-WEB-005]
 pins: [specification@0.26.7]
 ---
@@ -20,7 +20,7 @@ C1: mockitdown MUST ship these packs: `base` (neutral wireframe, the core vocabu
 C7: mockitdown MUST ship the retro packs `nls` (Engelbart's NLS, 1968), `xerox-star` (Xerox Star), `lisa` (Lisa Office System), `mac-classic` (Macintosh System 1–6), `win1` (Windows 1.0), `win2` (Windows 2.x), `gsos` (Apple IIgs GS/OS), `nextstep` (NeXTSTEP, greyscale), `openstep` (OPENSTEP 4.2, the final colour release, R-PACK-050), `win31` (Windows 3.1.1), `win95` (Windows 95), `macos9` (Mac OS 9, Platinum), `cde` (Solaris CDE), `aqua` (Mac OS X Aqua), `winxp` (Windows XP, Luna) and `vista` (Windows Vista, Aero), and the hidden easter-egg packs `lcars`, `phosphor` and `hologram` (R-PACK-010, ADR-16).
 C2: Every shipped pack other than `base` MUST extend `base` directly or indirectly, declare at least one import module, define light and dark tokens, and choose a default device and per-device chrome that match its platform.
 C3: The `swiftui` pack MUST be selected by `import SwiftUI`.
-C4: Each framework pack SHOULD define elements for as many of its framework's components as practical, under the framework's own names, with `doc` lines and documented `variants`.
+C4: Each framework pack SHOULD define elements for as many of its framework's components as practical, under the framework's own names, with documented `variants`; every element of every pack, `base` and the hidden packs included, MUST have a `doc` line saying what the element is in its framework.
 C5: Each framework pack MUST map the framework's style modifiers or properties onto attributes its CSS styles (for example a button style onto `variant`), so that the same core elements take on the framework's variants.
 C6: The pack's `framework` and `version` keys MUST name the imitated framework and the version whose design it follows.
 C8: mockitdown MUST also ship the retro packs `gem` (R-PACK-022), `geos` (R-PACK-023), `amiga` (R-PACK-019), `riscos` (R-PACK-024), `irix` (R-PACK-033), `beos` (R-PACK-025), `xerox-alto` (R-PACK-036), `perq` (R-PACK-037), `visi-on` (R-PACK-038) and `news` (R-PACK-039), `apple2-desktop` (R-PACK-052), `qnx-photon` (R-PACK-053), `os2` (R-PACK-054), `globalview` (R-PACK-055) and `ms-bob` (R-PACK-057) and the handheld packs `psion` (R-PACK-051), `magic-cap` (R-PACK-056), `newton` (R-PACK-026), `palm` (R-PACK-027), `wince` (R-PACK-028) and `blackberry` (R-PACK-029), each as its own requirement says.
