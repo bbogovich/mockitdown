@@ -92,7 +92,8 @@
    "name": "Alert",
    "role": "alert",
    "params": [
-    "message"
+    "message",
+    "title"
    ],
    "defaults": {
     "severity": "success",
@@ -103,7 +104,7 @@
     "filled",
     "outlined"
    ],
-   "doc": "Alert(\"Saved\", severity: \"info\", title: \"Info\", variant: \"filled\", closable: true)",
+   "doc": "Alert(\"Saved\", severity: \"info\", title: \"Info\", variant: \"filled\", closable: true); Alert(\"Info\", message: \"Saved\") takes the first argument as the title",
    "own": true,
    "sample": "Alert(\"Message\")",
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Alert(\"Message\").variant(\"standard\"); Text(\"standard\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Alert(\"Message\").variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Alert(\"Message\").variant(\"outlined\"); Text(\"outlined\").font(.caption).foregroundStyle(.secondary) }\n}"

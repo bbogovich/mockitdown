@@ -421,22 +421,32 @@ class Evaluator:
         el = self._number_stepper(el, call, values) or el
         attrs: dict[str, object] = el.default_attrs
         extra: list[object] = []
-        positional: list[object] = []
+        positional: list[tuple[A.Arg, object]] = []
+        labelled: set[str] = set()  # the attributes labelled arguments give
         renames = dict(el.attrs)
         for arg, val in zip(call.args, values):
             if arg.label is None:
-                positional.append(val)
+                positional.append((arg, val))
             else:
                 if not self._understood(el, arg, val):
                     self.diags.warning(f"'{arg.label}' is not understood by {name} in pack '{self.pack.id}'",
                                        arg.loc or call.loc, "argument")
                 label = renames.get(arg.label) or self.pack.attrs.get(arg.label, arg.label)
                 attrs[label] = val
-        for i, val in enumerate(positional):
-            if i < len(el.params):
-                # A positional argument takes its parameter's name through the same renames as a labelled one.
-                param = el.params[i]
-                attrs[renames.get(param) or self.pack.attrs.get(param, param)] = val
+                labelled.add(label)
+        # A positional argument takes its parameter's name through the same renames as a labelled one.
+        keys = [renames.get(p) or self.pack.attrs.get(p, p) for p in el.params]
+        # R-EVAL-004.C2, C14: positional arguments fill, in order, the parameters no labelled argument gives.
+        free = [k for k in keys if k not in labelled]
+        for i, (arg, val) in enumerate(positional):
+            if i < len(free):
+                attrs[free[i]] = val
+            elif i < len(keys):
+                # C15: no parameter is left for it; reported unless the label gives its own parameter the same value.
+                if not (keys[i] in labelled and val == attrs.get(keys[i])):
+                    self.diags.warning(f"argument {i + 1} of {name} is dropped in pack '{self.pack.id}': "
+                                       f"a labelled argument gives its parameter",
+                                       getattr(arg.value, "loc", None) or call.loc, "argument")
             else:
                 extra.append(val)
         view = self._mark(View(name, el.role, el, attrs, extra, loc=call.loc), call, env)

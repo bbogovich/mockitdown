@@ -1,0 +1,16 @@
+{
+  "packs": [
+    "base",
+    "mui"
+  ],
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "code": "argument",
+      "message": "argument 2 of Alert is dropped in pack 'mui': a labelled argument gives its parameter",
+      "line": 7,
+      "col": 21,
+      "source": ""
+    }
+  ]
+}

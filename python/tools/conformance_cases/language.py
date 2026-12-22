@@ -97,6 +97,17 @@ def eval_cases() -> list[Case]:
              'VStack {\n  Stepper("Guests", value: 2)\n  Stepper("Quantity: 1")\n  Stepper(value: 3)\n'
              '  Stepper(["Cart", "Pay"], active: 1)\n  Stepper(["Cart", "Pay"], value: 1)\n}',
              {"pack": "mantine"}, diagnostics=True),
+        Case("eval-positional-label-clash", "positional arguments fill, in order, the parameters no labelled "
+             "argument gives; one left without a parameter is dropped and reported (R-EVAL-004.C14, C15)",
+             'VStack {\n  Alert("Heads up", message: "The import finished.")\n  Alert("Saved", message: "Saved")\n'
+             '  Alert("Positional only")\n  Alert(message: "Labelled only", title: "Title")\n'
+             '  Alert("Heads up", "Second", message: "Kept")\n}',
+             {"pack": "mui"}, diagnostics=True),
+        Case("eval-positional-label-dropped", "a positional argument whose only parameter a labelled argument gives "
+             "is dropped and reported, unless both give the same value (R-EVAL-004.C15)",
+             'VStack {\n  Alert("Heads up", message: "The import finished.")\n  Alert("Same", message: "Same")\n'
+             '  Alert("Positional only")\n  TextField("Name", text: "Ana Lima")\n}',
+             {"pack": "lisa"}, diagnostics=True),
     ]
     for c in out:
         c.options.setdefault("device", "fit")

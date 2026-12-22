@@ -39,9 +39,9 @@ AboutIrix() {
 
 ### `Alert`
 
-A Motif message box in a 4Dwm frame: its icon at the left (icon: info, warning, error, help), the message, the buttons along the bottom; inline: true draws it in place
+A Motif message box in a 4Dwm frame titled by title: (or by the first argument when message: is given): its icon at the left (icon: info, warning, error, help), the message, the buttons along the bottom; inline: true draws it in place
 
-<p class="ref-props">role <code>dialog</code> · arguments <code>message</code> · defaults <code>buttons: [&quot;OK&quot;]</code>, <code>icon: &quot;info&quot;</code>, <code>primary: &quot;OK&quot;</code>, <code>severity: &quot;info&quot;</code>, <code>title: &quot;Desktop&quot;</code>, <code>variant: &quot;alert&quot;</code></p>
+<p class="ref-props">role <code>dialog</code> · arguments <code>message</code>, <code>title</code> · defaults <code>buttons: [&quot;OK&quot;]</code>, <code>icon: &quot;info&quot;</code>, <code>primary: &quot;OK&quot;</code>, <code>severity: &quot;info&quot;</code>, <code>title: &quot;Desktop&quot;</code>, <code>variant: &quot;alert&quot;</code></p>
 
 ```mockitdown pack="irix" device="fit" source="true"
 Alert("The dumpster is empty.", inline: true)

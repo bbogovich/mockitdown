@@ -47,9 +47,9 @@ AccordionItem("Title") { Text("Content"); Button("Action") }
 
 ### `Alert`
 
-Alert("Saved!", variant: "success", title:, dismissible: true) { AlertLink… }
+Alert("Saved!", variant: "success", title:, dismissible: true) { AlertLink… }; Alert("Heads up!", message: "…") takes the first argument as the title
 
-<p class="ref-props">role <code>alert</code> · arguments <code>message</code> · defaults <code>showIcon: False</code>, <code>variant: &quot;primary&quot;</code> · variants <code>primary</code>, <code>secondary</code>, <code>success</code>, <code>danger</code>, <code>warning</code>, <code>info</code>, <code>light</code>, <code>dark</code></p>
+<p class="ref-props">role <code>alert</code> · arguments <code>message</code>, <code>title</code> · defaults <code>showIcon: False</code>, <code>variant: &quot;primary&quot;</code> · variants <code>primary</code>, <code>secondary</code>, <code>success</code>, <code>danger</code>, <code>warning</code>, <code>info</code>, <code>light</code>, <code>dark</code></p>
 
 ```mockitdown pack="bootstrap" device="fit" source="true"
 HStack(alignment: .top, spacing: 24) {

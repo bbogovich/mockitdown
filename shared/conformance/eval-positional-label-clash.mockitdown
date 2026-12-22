@@ -1,0 +1,8 @@
+// positional arguments fill, in order, the parameters no labelled argument gives; one left without a parameter is dropped and reported (R-EVAL-004.C14, C15)
+VStack {
+  Alert("Heads up", message: "The import finished.")
+  Alert("Saved", message: "Saved")
+  Alert("Positional only")
+  Alert(message: "Labelled only", title: "Title")
+  Alert("Heads up", "Second", message: "Kept")
+}

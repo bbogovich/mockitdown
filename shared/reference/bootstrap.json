@@ -93,7 +93,8 @@
    "name": "Alert",
    "role": "alert",
    "params": [
-    "message"
+    "message",
+    "title"
    ],
    "defaults": {
     "showIcon": false,
@@ -109,7 +110,7 @@
     "light",
     "dark"
    ],
-   "doc": "Alert(\"Saved!\", variant: \"success\", title:, dismissible: true) { AlertLink… }",
+   "doc": "Alert(\"Saved!\", variant: \"success\", title:, dismissible: true) { AlertLink… }; Alert(\"Heads up!\", message: \"…\") takes the first argument as the title",
    "own": true,
    "sample": "Alert(\"Message\")",
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Alert(\"Message\").variant(\"primary\"); Text(\"primary\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Alert(\"Message\").variant(\"secondary\"); Text(\"secondary\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Alert(\"Message\").variant(\"success\"); Text(\"success\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Alert(\"Message\").variant(\"danger\"); Text(\"danger\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Alert(\"Message\").variant(\"warning\"); Text(\"warning\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Alert(\"Message\").variant(\"info\"); Text(\"info\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Alert(\"Message\").variant(\"light\"); Text(\"light\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Alert(\"Message\").variant(\"dark\"); Text(\"dark\").font(.caption).foregroundStyle(.secondary) }\n}"

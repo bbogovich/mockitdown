@@ -681,9 +681,9 @@ TextEdit("Text")
 
 ### `TextField`
 
-Editable text box
+Editable text box; its first argument is its text, or with text: the field's name
 
-<p class="ref-props">role <code>textfield</code> · arguments <code>text</code></p>
+<p class="ref-props">role <code>textfield</code> · arguments <code>text</code>, <code>placeholder</code></p>
 
 ```mockitdown pack="mac-classic" device="fit" source="true"
 TextField("Text")

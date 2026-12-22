@@ -91,7 +91,8 @@
    "name": "Alert",
    "role": "dialog",
    "params": [
-    "message"
+    "message",
+    "title"
    ],
    "defaults": {
     "buttons": [
@@ -104,7 +105,7 @@
     "variant": "alert"
    },
    "variants": [],
-   "doc": "A Motif message box in a 4Dwm frame: its icon at the left (icon: info, warning, error, help), the message, the buttons along the bottom; inline: true draws it in place",
+   "doc": "A Motif message box in a 4Dwm frame titled by title: (or by the first argument when message: is given): its icon at the left (icon: info, warning, error, help), the message, the buttons along the bottom; inline: true draws it in place",
    "own": true,
    "sample": "Alert(\"The dumpster is empty.\", inline: true)",
    "variants_sample": null

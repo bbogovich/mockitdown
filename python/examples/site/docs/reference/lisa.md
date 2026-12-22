@@ -496,9 +496,9 @@ StopAlert("Message") { Text("Content"); Button("Action") }
 
 ### `TextField`
 
-A typing field: an underlined area
+A typing field: an underlined area; its first argument is its text, or with text: the field's name
 
-<p class="ref-props">role <code>textfield</code> · arguments <code>text</code></p>
+<p class="ref-props">role <code>textfield</code> · arguments <code>text</code>, <code>placeholder</code></p>
 
 ```mockitdown pack="lisa" device="fit" source="true"
 TextField("Text")

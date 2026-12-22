@@ -1302,7 +1302,7 @@ Toolbar: ToolbarButton, ToolbarToggleButton and ToolbarDivider children; size .s
 <p class="ref-props">role <code>toolbar</code> · defaults <code>variant: &quot;fluent&quot;</code></p>
 
 ```mockitdown pack="fluent-web" device="fit" source="true"
-Toolbar { ToolbarButton("Bold", icon: "text_bold"); ToolbarButton("Italic", icon: "text_italic"); ToolbarDivider(); ToolbarButton("Share", icon: "share", label: true) }
+Toolbar { ToolbarButton("Bold", icon: "text_bold"); ToolbarButton("Italic", icon: "text_italic"); ToolbarDivider(); ToolbarButton("Share", icon: "share", iconOnly: false) }
 ```
 
 </div>
@@ -1311,7 +1311,7 @@ Toolbar { ToolbarButton("Bold", icon: "text_bold"); ToolbarButton("Italic", icon
 
 ### `ToolbarButton`
 
-Toolbar button: an icon button of a Toolbar (label: true shows its name)
+Toolbar button: an icon button of a Toolbar (iconOnly: false shows its name)
 
 <p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>iconOnly: True</code>, <code>variant: &quot;subtle&quot;</code></p>
 

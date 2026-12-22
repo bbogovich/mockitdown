@@ -3853,6 +3853,14 @@
       "area": "eval"
     },
     {
+      "name": "eval-positional-label-clash",
+      "area": "eval"
+    },
+    {
+      "name": "eval-positional-label-dropped",
+      "area": "eval"
+    },
+    {
       "name": "template-slots",
       "area": "template"
     },

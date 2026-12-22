@@ -2,7 +2,7 @@
 VStack(alignment: .leading, spacing: 12) {
   Toast("Crossing saved", body: "The 07:40 to Ilha Verde is on the timetable.", intent: .success, action: "Undo")
   ToggleButton("Mute", icon: "mic", checked: true)
-  Toolbar { ToolbarButton("Bold", icon: "text_bold"); ToolbarButton("Italic", icon: "text_italic"); ToolbarDivider(); ToolbarButton("Share", icon: "share", label: true) }
+  Toolbar { ToolbarButton("Bold", icon: "text_bold"); ToolbarButton("Italic", icon: "text_italic"); ToolbarDivider(); ToolbarButton("Share", icon: "share", iconOnly: false) }
   ToolbarButton("Copy", icon: "copy")
   ToolbarDivider()
   ToolbarToggleButton("Bold", icon: "text_bold", checked: true)

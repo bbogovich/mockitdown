@@ -545,7 +545,7 @@
     "text",
     "plain"
    ],
-   "doc": "VChip(\"Active\", color: \"success\", variant: \"tonal\" | \"flat\" | \"outlined\" | \"elevated\" | \"text\", size: \"small\", closable: true, prependIcon:, label: true)",
+   "doc": "VChip(\"Active\", color: \"success\", variant: \"tonal\" | \"flat\" | \"outlined\" | \"elevated\" | \"text\", size: \"small\", closable: true, prependIcon:)",
    "own": true,
    "sample": "VChip(\"Label\")",
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { VChip(\"Label\").variant(\"elevated\"); Text(\"elevated\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { VChip(\"Label\").variant(\"flat\"); Text(\"flat\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { VChip(\"Label\").variant(\"tonal\"); Text(\"tonal\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { VChip(\"Label\").variant(\"outlined\"); Text(\"outlined\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { VChip(\"Label\").variant(\"text\"); Text(\"text\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { VChip(\"Label\").variant(\"plain\"); Text(\"plain\").font(.caption).foregroundStyle(.secondary) }\n}"

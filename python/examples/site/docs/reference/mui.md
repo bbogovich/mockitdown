@@ -47,9 +47,9 @@ AccordionDetails() { Text("Content"); Button("Action") }
 
 ### `Alert`
 
-Alert("Saved", severity: "info", title: "Info", variant: "filled", closable: true)
+Alert("Saved", severity: "info", title: "Info", variant: "filled", closable: true); Alert("Info", message: "Saved") takes the first argument as the title
 
-<p class="ref-props">role <code>alert</code> · arguments <code>message</code> · defaults <code>severity: &quot;success&quot;</code>, <code>variant: &quot;standard&quot;</code> · variants <code>standard</code>, <code>filled</code>, <code>outlined</code></p>
+<p class="ref-props">role <code>alert</code> · arguments <code>message</code>, <code>title</code> · defaults <code>severity: &quot;success&quot;</code>, <code>variant: &quot;standard&quot;</code> · variants <code>standard</code>, <code>filled</code>, <code>outlined</code></p>
 
 ```mockitdown pack="mui" device="fit" source="true"
 HStack(alignment: .top, spacing: 24) {

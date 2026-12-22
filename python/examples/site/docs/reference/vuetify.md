@@ -503,7 +503,7 @@ VCheckboxBtn("Label")
 
 ### `VChip`
 
-VChip("Active", color: "success", variant: "tonal" \| "flat" \| "outlined" \| "elevated" \| "text", size: "small", closable: true, prependIcon:, label: true)
+VChip("Active", color: "success", variant: "tonal" \| "flat" \| "outlined" \| "elevated" \| "text", size: "small", closable: true, prependIcon:)
 
 <p class="ref-props">role <code>chip</code> · arguments <code>label</code> · defaults <code>variant: &quot;tonal&quot;</code> · variants <code>elevated</code>, <code>flat</code>, <code>tonal</code>, <code>outlined</code>, <code>text</code>, <code>plain</code></p>
 

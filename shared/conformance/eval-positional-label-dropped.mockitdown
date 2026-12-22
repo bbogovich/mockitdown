@@ -1,0 +1,7 @@
+// a positional argument whose only parameter a labelled argument gives is dropped and reported, unless both give the same value (R-EVAL-004.C15)
+VStack {
+  Alert("Heads up", message: "The import finished.")
+  Alert("Same", message: "Same")
+  Alert("Positional only")
+  TextField("Name", text: "Ana Lima")
+}

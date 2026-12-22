@@ -768,11 +768,12 @@
    "name": "TextField",
    "role": "textfield",
    "params": [
-    "text"
+    "text",
+    "placeholder"
    ],
    "defaults": {},
    "variants": [],
-   "doc": "Editable text box",
+   "doc": "Editable text box; its first argument is its text, or with text: the field's name",
    "own": true,
    "sample": "TextField(\"Text\")",
    "variants_sample": null

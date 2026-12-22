@@ -1,0 +1,16 @@
+{
+  "packs": [
+    "base",
+    "lisa"
+  ],
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "code": "argument",
+      "message": "argument 1 of Alert is dropped in pack 'lisa': a labelled argument gives its parameter",
+      "line": 3,
+      "col": 9,
+      "source": ""
+    }
+  ]
+}

@@ -445,9 +445,11 @@
     "TextField": {
       "role": "textfield",
       "params": [
-        "text"
+        "text",
+        "placeholder"
       ],
-      "doc": "A typing field: an underlined area"
+      "doc": "A typing field: an underlined area; its first argument is its text, or with text: the field's name",
+      "sample": "TextField(\"Text\")"
     },
     "EditText": {
       "role": "textfield",

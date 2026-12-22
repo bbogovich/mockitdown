@@ -271,9 +271,9 @@
     "InputGroup": {"role": "hstack", "defaults": {"spacing": 0}, "doc": "InputGroup { InputGroupText(\"@\"); FormControl(\"Username\") } — joined controls"},
     "InputGroupText": {"role": "text", "params": ["content"], "doc": "An add-on box inside an InputGroup"},
 
-    "Alert": {"role": "alert", "params": ["message"], "defaults": {"variant": "primary", "showIcon": false},
+    "Alert": {"role": "alert", "params": ["message", "title"], "defaults": {"variant": "primary", "showIcon": false},
               "variants": ["primary", "secondary", "success", "danger", "warning", "info", "light", "dark"],
-              "doc": "Alert(\"Saved!\", variant: \"success\", title:, dismissible: true) { AlertLink… }"},
+              "doc": "Alert(\"Saved!\", variant: \"success\", title:, dismissible: true) { AlertLink… }; Alert(\"Heads up!\", message: \"…\") takes the first argument as the title", "sample": "Alert(\"Message\")"},
     "AlertHeading": {"role": "text", "params": ["content"], "defaults": {"font": "h4"}, "doc": "An alert heading"},
     "AlertLink": {"role": "link", "params": ["label"], "doc": "A bold link coloured for its alert"},
     "Badge": {"role": "badge", "params": ["text"], "defaults": {"color": "primary"},

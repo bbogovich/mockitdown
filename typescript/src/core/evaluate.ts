@@ -25,7 +25,7 @@ import { isViewProperty } from "./syntax/ast.js";
 import { structViewNodes, viewNodeOrdinals } from "./syntax/tree.js";
 import {
   floatRepr, formatG, isFloat, isIntLike, isNumberLike, isSeq, num, PyDict, PyError,
-  pyNeg, pyTypeName, strLen, strRepr, toFloat, tuple,
+  pyEq, pyNeg, pyTypeName, strLen, strRepr, toFloat, tuple,
 } from "./values.js";
 import { IGNORED, NEUTRAL_MODULES, RENDERED } from "./vocabulary.js";
 
@@ -511,21 +511,35 @@ export class Evaluator {
     const el = this.numberStepper(own, call, values) ?? own;
     const attrs = el.default_attrs;
     const extra: Value[] = [];
-    const positional: Value[] = [];
+    const positional: [A.Arg, Value][] = [];
+    const labelled = new Set<string>(); // the attributes labelled arguments give
     for (const [i, arg] of call.args.entries()) {
       const val = values[i];
-      if (arg.label === null) positional.push(val);
+      if (arg.label === null) positional.push([arg, val]);
       else {
         if (!this.understood(el, arg, val)) {
           this.diags.warning(`'${arg.label}' is not understood by ${name} in pack '${this.p.id}'`, arg.loc ?? call.loc, "argument");
         }
-        attrs.set(this.labelFor(el, arg.label), val);
+        const key = this.labelFor(el, arg.label);
+        attrs.set(key, val);
+        labelled.add(key);
       }
     }
-    positional.forEach((val, i) => {
-      // A positional argument takes its parameter's name through the same renames as a labelled one.
-      if (i < el.params.length) attrs.set(this.labelFor(el, el.params[i]), val);
-      else extra.push(val);
+    // A positional argument takes its parameter's name through the same renames as a labelled one.
+    const keys = el.params.map((p) => this.labelFor(el, p));
+    // R-EVAL-004.C2, C14: positional arguments fill, in order, the parameters no labelled argument gives.
+    const free = keys.filter((k) => !labelled.has(k));
+    positional.forEach(([arg, val], i) => {
+      if (i < free.length) attrs.set(free[i], val);
+      else if (i < keys.length) {
+        // C15: no parameter is left for it; reported unless the label gives its own parameter the same value.
+        if (!(labelled.has(keys[i]) && pyEq(val, attrs.get(keys[i])))) {
+          this.diags.warning(
+            `argument ${i + 1} of ${name} is dropped in pack '${this.p.id}': a labelled argument gives its parameter`,
+            arg.value.loc ?? call.loc, "argument",
+          );
+        }
+      } else extra.push(val);
     });
     const view = this.mark(new View(name, el.role, { element: el, attrs, extra_args: extra, loc: call.loc }), call, env);
     for (const [label, closure] of call.trailing) {
